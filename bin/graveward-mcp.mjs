@@ -23853,11 +23853,12 @@ var DEPENDENCY_FIELDS = [
 function nonRegistryReason(range) {
   if (/^(?:github:|git\+|git:\/\/)/.test(range)) return "git-url";
   if (range.startsWith("file:")) return "file:";
-  if (range.startsWith("link:")) return "local-path";
+  if (range.startsWith("link:") || range.startsWith("portal:")) return "local-path";
+  if (range.startsWith("workspace:") || range.startsWith("catalog:")) return "workspace";
   if (/^https?:/.test(range)) return "tarball";
   return void 0;
 }
-function parsePackageJson(text) {
+function parsePackageJson(text, options = {}) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
   }
@@ -23876,6 +23877,8 @@ function parsePackageJson(text) {
     if (!pkg || typeof pkg !== "object" || Array.isArray(pkg)) {
       return { specs: [], skipped: [], error: "package.json must be a JSON object" };
     }
+    const siblings = new Set(options.workspaceNames ?? []);
+    const privateScopes = new Set(options.privateScopes ?? []);
     const specs = [];
     const skipped = [];
     for (const field of DEPENDENCY_FIELDS) {
@@ -23888,7 +23891,7 @@ function parsePackageJson(text) {
           continue;
         }
         const rawSpec = `${name}@${version2}`;
-        const reason = nonRegistryReason(version2);
+        const reason = nonRegistryReason(version2) ?? (siblings.has(name) ? "workspace" : void 0) ?? (privateScopes.has(name.split("/")[0]) ? "private-registry" : void 0);
         if (reason) {
           skipped.push({ raw: rawSpec, reason });
           continue;

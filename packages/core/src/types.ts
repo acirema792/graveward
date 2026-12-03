@@ -34,7 +34,16 @@ export interface Spec {
 
 export interface ParseResult {
   specs: Spec[];
-  skipped: { raw: string; reason: 'local-path' | 'git-url' | 'tarball' | 'file:' }[];
+  skipped: {
+    raw: string;
+    reason:
+      | 'local-path'
+      | 'git-url'
+      | 'tarball'
+      | 'file:'
+      | 'workspace' // workspace:/catalog: range, or the name of a workspace package
+      | 'private-registry'; // scope mapped to another registry in .npmrc
+  }[];
   error?: string; // descriptive; present only on hard failure (bad JSON etc.)
 }
 

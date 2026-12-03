@@ -3,6 +3,7 @@
 // check, scan, and hook commands for package dependency quality gates
 
 import { readFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import {
   check,
   checkSpecs,
@@ -12,6 +13,7 @@ import {
   ParseResult,
 } from 'graveward-core';
 import { createDataSource } from './data-source.js';
+import { readProjectContext } from './workspace.js';
 import { decideHook } from './hook.js';
 
 // Exit codes
@@ -139,7 +141,9 @@ async function handleScan(args: string[]) {
   }
 
   const isLock = filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock');
-  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content);
+  const parsed = isLock
+    ? parsePackageLock(content)
+    : parsePackageJson(content, await readProjectContext(dirname(resolve(filePath))));
   if (parsed.error) {
     console.error(`Error: ${filePath}: ${parsed.error}`);
     return finish(EXIT_ERROR);
@@ -150,6 +154,15 @@ async function handleScan(args: string[]) {
   outputSkipped(parsed.skipped, results.length);
   return finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
 }
+
+const SKIP_TEXT: Record<ParseResult['skipped'][number]['reason'], string> = {
+  'local-path': 'local-path',
+  'git-url': 'git-url',
+  tarball: 'tarball',
+  'file:': 'file:',
+  workspace: 'workspace package',
+  'private-registry': 'private registry',
+};
 
 /**
  * Dependencies that do not come from the registry (git, file, link, tarball URL) are not checked.
@@ -167,11 +180,17 @@ function outputSkipped(skipped: ParseResult['skipped'], checked: number) {
   }
   for (const s of skipped) {
     if (json) {
-      console.error(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.error(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     } else if (markdown) {
-      console.log(`| ${s.raw} | - | SKIPPED | not checked against the registry (${s.reason}) |`);
+      console.log(
+        `| ${s.raw} | - | SKIPPED | not checked against the registry (${SKIP_TEXT[s.reason]}) |`
+      );
     } else {
-      console.log(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.log(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     }
   }
 }

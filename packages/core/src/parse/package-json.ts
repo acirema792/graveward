@@ -16,16 +16,25 @@ const DEPENDENCY_FIELDS = [
 
 type SkipReason = ParseResult['skipped'][number]['reason'];
 
+/** What the caller knows about the project that the manifest alone does not say. */
+export interface PackageJsonOptions {
+  /** Names of the packages in the same workspace (npm/yarn `workspaces`, pnpm-workspace.yaml). */
+  workspaceNames?: readonly string[];
+  /** Scopes (`@corp`) that .npmrc maps to a registry other than npmjs.org. */
+  privateScopes?: readonly string[];
+}
+
 /** Why a dependency range is not looked up on the registry, or undefined when it is. */
 function nonRegistryReason(range: string): SkipReason | undefined {
   if (/^(?:github:|git\+|git:\/\/)/.test(range)) return 'git-url';
   if (range.startsWith('file:')) return 'file:';
-  if (range.startsWith('link:')) return 'local-path';
+  if (range.startsWith('link:') || range.startsWith('portal:')) return 'local-path';
+  if (range.startsWith('workspace:') || range.startsWith('catalog:')) return 'workspace';
   if (/^https?:/.test(range)) return 'tarball';
   return undefined;
 }
 
-export function parsePackageJson(text: string): ParseResult {
+export function parsePackageJson(text: string, options: PackageJsonOptions = {}): ParseResult {
   if (!text || typeof text !== 'string') {
     return { specs: [], skipped: [] };
   }
@@ -48,6 +57,8 @@ export function parsePackageJson(text: string): ParseResult {
       return { specs: [], skipped: [], error: 'package.json must be a JSON object' };
     }
 
+    const siblings = new Set(options.workspaceNames ?? []);
+    const privateScopes = new Set(options.privateScopes ?? []);
     const specs: Spec[] = [];
     const skipped: ParseResult['skipped'] = [];
 
@@ -65,7 +76,10 @@ export function parsePackageJson(text: string): ParseResult {
 
         // Build the spec string as name@version
         const rawSpec = `${name}@${version}`;
-        const reason = nonRegistryReason(version);
+        const reason =
+          nonRegistryReason(version) ??
+          (siblings.has(name) ? 'workspace' : undefined) ??
+          (privateScopes.has(name.split('/')[0]) ? 'private-registry' : undefined);
         if (reason) {
           skipped.push({ raw: rawSpec, reason });
           continue;

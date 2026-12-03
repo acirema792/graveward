@@ -2239,7 +2239,8 @@ var require_semver2 = __commonJS({
 });
 
 // packages/cli/src/main.ts
-import { readFile as readFile2 } from "node:fs/promises";
+import { readFile as readFile3 } from "node:fs/promises";
+import { dirname as dirname2, resolve as resolve3 } from "node:path";
 
 // packages/core/src/parse/shell.ts
 var MAX_DEPTH = 4;
@@ -2713,11 +2714,12 @@ var DEPENDENCY_FIELDS = [
 function nonRegistryReason(range) {
   if (/^(?:github:|git\+|git:\/\/)/.test(range)) return "git-url";
   if (range.startsWith("file:")) return "file:";
-  if (range.startsWith("link:")) return "local-path";
+  if (range.startsWith("link:") || range.startsWith("portal:")) return "local-path";
+  if (range.startsWith("workspace:") || range.startsWith("catalog:")) return "workspace";
   if (/^https?:/.test(range)) return "tarball";
   return void 0;
 }
-function parsePackageJson(text) {
+function parsePackageJson(text, options = {}) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
   }
@@ -2736,6 +2738,8 @@ function parsePackageJson(text) {
     if (!pkg || typeof pkg !== "object" || Array.isArray(pkg)) {
       return { specs: [], skipped: [], error: "package.json must be a JSON object" };
     }
+    const siblings = new Set(options.workspaceNames ?? []);
+    const privateScopes2 = new Set(options.privateScopes ?? []);
     const specs = [];
     const skipped = [];
     for (const field of DEPENDENCY_FIELDS) {
@@ -2748,7 +2752,7 @@ function parsePackageJson(text) {
           continue;
         }
         const rawSpec = `${name}@${version}`;
-        const reason = nonRegistryReason(version);
+        const reason = nonRegistryReason(version) ?? (siblings.has(name) ? "workspace" : void 0) ?? (privateScopes2.has(name.split("/")[0]) ? "private-registry" : void 0);
         if (reason) {
           skipped.push({ raw: rawSpec, reason });
           continue;
@@ -4337,10 +4341,10 @@ var ConcurrencyQueue = class {
   activeCount = 0;
   queue = [];
   async run(fn) {
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       this.queue.push({
         fn,
-        resolve: resolve3,
+        resolve: resolve4,
         reject
       });
       this.process();
@@ -4376,16 +4380,16 @@ var LiveHttpDataSource = class {
   }
   /** Wait before a retry; resolves at once when the data source has been aborted. */
   backoff(ms) {
-    return new Promise((resolve3) => {
+    return new Promise((resolve4) => {
       const signal = this.signal;
-      if (signal?.aborted) return resolve3();
+      if (signal?.aborted) return resolve4();
       const onAbort = () => {
         clearTimeout(handle);
-        resolve3();
+        resolve4();
       };
       const handle = setTimeout(() => {
         signal?.removeEventListener("abort", onAbort);
-        resolve3();
+        resolve4();
       }, ms);
       signal?.addEventListener("abort", onAbort, { once: true });
     });
@@ -4647,9 +4651,139 @@ function createDataSource(env = process.env) {
   return dataSource;
 }
 
+// packages/cli/src/workspace.ts
+import { readFile, readdir } from "node:fs/promises";
+import { dirname, join } from "node:path";
+var MAX_DIRECTORIES = 5e3;
+async function readText(path) {
+  try {
+    return await readFile(path, "utf8");
+  } catch {
+    return void 0;
+  }
+}
+function ancestors(dir) {
+  const out = [];
+  for (let d = dir; ; d = dirname(d)) {
+    out.push(d);
+    if (dirname(d) === d) return out;
+  }
+}
+function pnpmPatterns(yaml) {
+  const out = [];
+  let inPackages = false;
+  for (const raw of yaml.split(/\r?\n/)) {
+    const line = raw.replace(/\s+#.*$/, "").trimEnd();
+    if (!line.trim()) continue;
+    if (/^\S/.test(line)) {
+      inPackages = /^packages\s*:\s*$/.test(line);
+      continue;
+    }
+    const item = inPackages ? /^\s*-\s*(.+)$/.exec(line) : null;
+    if (item) out.push(item[1].trim().replace(/^(["'])(.*)\1$/, "$2"));
+  }
+  return out;
+}
+function manifestPatterns(text) {
+  try {
+    const pkg = JSON.parse(text);
+    const ws = pkg.workspaces;
+    const list = Array.isArray(ws) ? ws : ws?.packages;
+    return Array.isArray(list) ? list.filter((p) => typeof p === "string") : [];
+  } catch {
+    return [];
+  }
+}
+async function subdirectories(dir) {
+  try {
+    const entries = await readdir(dir, { withFileTypes: true });
+    return entries.filter((e) => e.isDirectory() && e.name !== "node_modules" && !e.name.startsWith(".")).map((e) => e.name);
+  } catch {
+    return [];
+  }
+}
+async function expandGlob(root, pattern, budget) {
+  const segments = pattern.replace(/^\.\//, "").replace(/\/+$/, "").split("/").filter(Boolean);
+  const found = [];
+  const walk = async (base, i) => {
+    if (budget.left-- <= 0) return;
+    if (i === segments.length) {
+      found.push(base);
+      return;
+    }
+    const segment = segments[i];
+    if (segment === "**") {
+      await walk(base, i + 1);
+      for (const name of await subdirectories(base)) await walk(join(base, name), i);
+    } else if (segment.includes("*")) {
+      const escaped = segment.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*");
+      const re = new RegExp(`^${escaped}$`);
+      for (const name of await subdirectories(base)) {
+        if (re.test(name)) await walk(join(base, name), i + 1);
+      }
+    } else {
+      await walk(join(base, segment), i + 1);
+    }
+  };
+  await walk(root, 0);
+  return found;
+}
+async function workspaceNames(dir) {
+  for (const d of ancestors(dir)) {
+    const manifest = await readText(join(d, "package.json"));
+    const yaml = await readText(join(d, "pnpm-workspace.yaml"));
+    const patterns = [
+      ...manifest ? manifestPatterns(manifest) : [],
+      ...yaml ? pnpmPatterns(yaml) : []
+    ];
+    if (patterns.length === 0) continue;
+    const budget = { left: MAX_DIRECTORIES };
+    const members = /* @__PURE__ */ new Set();
+    for (const pattern of patterns.filter((p) => !p.startsWith("!"))) {
+      for (const m of await expandGlob(d, pattern, budget)) members.add(m);
+    }
+    for (const pattern of patterns.filter((p) => p.startsWith("!"))) {
+      for (const m of await expandGlob(d, pattern.slice(1), budget)) members.delete(m);
+    }
+    const names = [];
+    for (const member of members) {
+      const text = await readText(join(member, "package.json"));
+      try {
+        const name = JSON.parse(text ?? "").name;
+        if (typeof name === "string") names.push(name);
+      } catch {
+      }
+    }
+    return names;
+  }
+  return [];
+}
+async function privateScopes(dir) {
+  const seen = /* @__PURE__ */ new Map();
+  for (const d of ancestors(dir)) {
+    const text = await readText(join(d, ".npmrc"));
+    if (!text) continue;
+    for (const line of text.split(/\r?\n/)) {
+      const m = /^\s*(@[^:\s=]+):registry\s*=\s*(.*?)\s*$/.exec(line);
+      if (!m || seen.has(m[1])) continue;
+      const url = m[2].replace(/^(["'])(.*)\1$/, "$2");
+      seen.set(m[1], !/^https?:\/\/registry\.npmjs\.org(?:[/:]|$)/i.test(url));
+    }
+  }
+  return [...seen].filter(([, isPrivate]) => isPrivate).map(([scope]) => scope);
+}
+async function readProjectContext(dir) {
+  return { workspaceNames: await workspaceNames(dir), privateScopes: await privateScopes(dir) };
+}
+function withoutLocalPackages(specs, context) {
+  const names = new Set(context.workspaceNames);
+  const scopes = new Set(context.privateScopes);
+  return specs.filter((s) => !names.has(s.name) && !scopes.has(s.name.split("/")[0]));
+}
+
 // packages/cli/src/hook.ts
-import { access, readFile } from "node:fs/promises";
-import { join, resolve as resolve2 } from "node:path";
+import { access, readFile as readFile2 } from "node:fs/promises";
+import { join as join2, resolve as resolve2 } from "node:path";
 
 // packages/cli/src/bare-install.ts
 import { homedir } from "node:os";
@@ -4762,14 +4896,14 @@ var ALLOW = { exitCode: 0, stdout: "", stderr: "" };
 var CONCURRENCY = 8;
 async function readManifestFromDisk(dir) {
   try {
-    return await readFile(join(dir, "package.json"), "utf8");
+    return await readFile2(join2(dir, "package.json"), "utf8");
   } catch {
     return void 0;
   }
 }
 async function hasLocalBinOnDisk(dir, name) {
   try {
-    await access(join(dir, "node_modules", ".bin", name));
+    await access(join2(dir, "node_modules", ".bin", name));
     return true;
   } catch {
     return false;
@@ -4828,11 +4962,12 @@ async function decideHook(input, makeDataSource, options = {}) {
   }
   try {
     const startDir = startDirectory(payload, options.cwd ?? process.cwd());
-    const specs = await dropLocalRunners(
+    const named = await dropLocalRunners(
       parseInstallCommand(command).specs,
       startDir,
       options.hasLocalBin ?? hasLocalBinOnDisk
     );
+    const specs = named.length ? withoutLocalPackages(named, await readProjectContext(startDir)) : named;
     const origins = /* @__PURE__ */ new Map();
     const notes = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
@@ -4840,9 +4975,9 @@ async function decideHook(input, makeDataSource, options = {}) {
     for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === void 0) continue;
-      const parsed = parsePackageJson(text);
+      const parsed = parsePackageJson(text, await readProjectContext(dir));
       if (parsed.error) {
-        notes.push(`Graveward error: ${join(dir, "package.json")}: ${parsed.error}
+        notes.push(`Graveward error: ${join2(dir, "package.json")}: ${parsed.error}
 `);
         continue;
       }
@@ -4850,7 +4985,7 @@ async function decideHook(input, makeDataSource, options = {}) {
         if (seen.has(spec.rawSpec)) continue;
         seen.add(spec.rawSpec);
         specs.push(spec);
-        origins.set(spec, join(dir, "package.json"));
+        origins.set(spec, join2(dir, "package.json"));
       }
     }
     if (specs.length === 0) {
@@ -4986,7 +5121,7 @@ async function handleScan(args) {
   const filePath = args[0];
   let content;
   try {
-    content = await readFile2(filePath, "utf8");
+    content = await readFile3(filePath, "utf8");
   } catch (err) {
     console.error(`Error: cannot read ${filePath}: ${err instanceof Error ? err.message : err}`);
     return finish(EXIT_ERROR);
@@ -4996,7 +5131,7 @@ async function handleScan(args) {
     return finish(EXIT_ERROR);
   }
   const isLock = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock");
-  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content);
+  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content, await readProjectContext(dirname2(resolve3(filePath))));
   if (parsed.error) {
     console.error(`Error: ${filePath}: ${parsed.error}`);
     return finish(EXIT_ERROR);
@@ -5006,6 +5141,14 @@ async function handleScan(args) {
   outputSkipped(parsed.skipped, results.length);
   return finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
 }
+var SKIP_TEXT = {
+  "local-path": "local-path",
+  "git-url": "git-url",
+  tarball: "tarball",
+  "file:": "file:",
+  workspace: "workspace package",
+  "private-registry": "private registry"
+};
 function outputSkipped(skipped, checked) {
   const json = process.argv.includes("--json");
   const markdown = process.argv.includes("--markdown");
@@ -5018,11 +5161,17 @@ function outputSkipped(skipped, checked) {
   }
   for (const s of skipped) {
     if (json) {
-      console.error(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.error(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     } else if (markdown) {
-      console.log(`| ${s.raw} | - | SKIPPED | not checked against the registry (${s.reason}) |`);
+      console.log(
+        `| ${s.raw} | - | SKIPPED | not checked against the registry (${SKIP_TEXT[s.reason]}) |`
+      );
     } else {
-      console.log(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.log(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     }
   }
 }
@@ -5050,11 +5199,11 @@ function printMarkdown(results) {
   }
 }
 function readAllStdin() {
-  return new Promise((resolve3, reject) => {
+  return new Promise((resolve4, reject) => {
     let data = "";
     process.stdin.setEncoding("utf8");
     process.stdin.on("data", (chunk) => data += chunk);
-    process.stdin.on("end", () => resolve3(data));
+    process.stdin.on("end", () => resolve4(data));
     process.stdin.on("error", reject);
   });
 }

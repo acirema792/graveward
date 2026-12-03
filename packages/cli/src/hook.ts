@@ -25,6 +25,7 @@ import {
   stripHeredocs,
 } from 'graveward-core';
 import { findBareInstallDirs } from './bare-install.js';
+import { readProjectContext, withoutLocalPackages } from './workspace.js';
 
 export interface HookDecision {
   exitCode: 0 | 2;
@@ -144,11 +145,15 @@ export async function decideHook(
 
   try {
     const startDir = startDirectory(payload, options.cwd ?? process.cwd());
-    const specs: Spec[] = await dropLocalRunners(
+    const named = await dropLocalRunners(
       parseInstallCommand(command).specs,
       startDir,
       options.hasLocalBin ?? hasLocalBinOnDisk
     );
+    // Workspace siblings and private-registry scopes are not on the public registry: never check them.
+    const specs: Spec[] = named.length
+      ? withoutLocalPackages(named, await readProjectContext(startDir))
+      : named;
     const origins = new Map<Spec, string>();
     const notes: string[] = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
@@ -157,7 +162,7 @@ export async function decideHook(
     for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === undefined) continue; // no package.json: nothing to install
-      const parsed = parsePackageJson(text);
+      const parsed = parsePackageJson(text, await readProjectContext(dir));
       if (parsed.error) {
         notes.push(`Graveward error: ${join(dir, 'package.json')}: ${parsed.error}\n`);
         continue;
