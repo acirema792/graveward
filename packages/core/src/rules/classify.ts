@@ -4,10 +4,10 @@
  * Completely deterministic and free of side effects.
  */
 
-import { CheckResult, Evidence, Facts, Spec, Verdict } from '../types.js';
+import { Advisory, CheckResult, Evidence, Facts, Spec, Successor, Verdict } from '../types.js';
 import { thresholds } from './thresholds.js';
 import { detectChangeling, findLookalike } from './changeling.js';
-import { extractFixedVersion, extractSuccessorFromMessage } from './successor.js';
+import { NO_FIXED_VERSION, extractFixedVersion, extractSuccessorFromMessage } from './successor.js';
 
 export interface ClassifyOptions {
   spec: Spec;
@@ -28,6 +28,37 @@ function lookalikeSuccessor(
       value: imitated,
       sourceUrl: 'https://registry.npmjs.org/' + imitated,
       reason: 'imitated package',
+    },
+  };
+}
+
+/** Every advisory known for the package: the ones for the queried version plus the package-wide list. */
+function allAdvisories(facts: Facts): Advisory[] {
+  const byId = new Map(facts.advisories.map((a) => [a.id, a]));
+  for (const a of facts.packageAdvisories ?? []) if (!byId.has(a.id)) byId.set(a.id, a);
+  return [...byId.values()];
+}
+
+/**
+ * The version to move to from the queried one: lowest published version above it that is not
+ * deprecated and sits in no advisory range. When none exists the evidence says so.
+ */
+function versionSuccessor(facts: Facts): { successor?: Successor; note?: Evidence } {
+  const successor = extractFixedVersion(
+    allAdvisories(facts),
+    facts.queriedVersion,
+    {
+      name: facts.name,
+      version: facts.latestVersion,
+    },
+    facts.versionCatalog
+  );
+  if (successor || !facts.versionCatalog?.length) return { successor };
+  return {
+    note: {
+      kind: 'no-fixed-version',
+      detail: NO_FIXED_VERSION,
+      sourceUrl: 'https://registry.npmjs.org/' + facts.name,
     },
   };
 }
@@ -61,11 +92,16 @@ export function classify(
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl,
     });
+    const lookalike = lookalikeSuccessor(facts.name, popularPackages);
+    // A look-alike name has no clean version of its own; a real package's cursed version does.
+    const { successor, note } = lookalike.successor ? {} : versionSuccessor(facts);
+    if (note) evidence.push(note);
     return {
       verdict,
       action: 'BLOCK',
       evidence,
-      ...lookalikeSuccessor(facts.name, popularPackages),
+      ...lookalike,
+      ...(successor && { successor }),
     };
   }
 
@@ -203,15 +239,9 @@ export function classify(
         });
       }
     }
-    return {
-      verdict,
-      action: 'WARN',
-      evidence,
-      successor: extractFixedVersion(facts.advisories, facts.queriedVersion, {
-        name: facts.name,
-        version: facts.latestVersion,
-      }),
-    };
+    const { successor, note } = versionSuccessor(facts);
+    if (note) evidence.push(note);
+    return { verdict, action: 'WARN', evidence, successor };
   }
 
   // Rule 8: ABANDONED - only when repo is archived (per product spec)

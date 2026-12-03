@@ -102,6 +102,14 @@ export class FixtureDataSource implements DataSource {
     return fixture as OsvBatchResult;
   }
 
+  async osvPackageVulns(name: string): Promise<{ vulns: OsvVuln[] } | SourceError> {
+    const fixture = this.fixtures.get(`osv-query-${name}`);
+    if (fixture === undefined) {
+      return { kind: 'source-error', source: 'osv-query', error: `No fixture for ${name}` };
+    }
+    return fixture as { vulns: OsvVuln[] };
+  }
+
   async osvVulnDetail(id: string): Promise<OsvVuln | SourceError> {
     const url = `https://api.osv.dev/v1/vulns/${id}`;
     return this.loadFixture<OsvVuln>(url);

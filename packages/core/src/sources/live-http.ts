@@ -161,6 +161,28 @@ export class LiveHttpDataSource implements DataSource {
     return this.postJson<OsvBatchResult>(url, body);
   }
 
+  async osvPackageVulns(name: string): Promise<{ vulns: OsvVuln[] } | SourceError> {
+    const url = 'https://api.osv.dev/v1/query';
+    const vulns: OsvVuln[] = [];
+    let pageToken: string | undefined;
+    // OSV pages large result sets; 20 pages is far beyond any real package.
+    for (let page = 0; page < 20; page++) {
+      const body = {
+        package: { name, ecosystem: 'npm' },
+        ...(pageToken && { page_token: pageToken }),
+      };
+      const result = await this.postJson<{ vulns?: OsvVuln[]; next_page_token?: string }>(
+        url,
+        body
+      );
+      if ('kind' in result) return result;
+      vulns.push(...(result.vulns ?? []));
+      pageToken = result.next_page_token;
+      if (!pageToken) break;
+    }
+    return { vulns };
+  }
+
   async osvVulnDetail(id: string): Promise<OsvVuln | SourceError> {
     const url = `https://api.osv.dev/v1/vulns/${id}`;
     return this.fetchJson<OsvVuln>(url);

@@ -4,7 +4,7 @@
  */
 
 import { Advisory } from '../types.js';
-import { coerce, gt, lte, compare, valid } from 'semver';
+import { coerce, gt, lt, lte, gte, compare, valid, prerelease } from 'semver';
 
 type Successor = {
   kind: 'package' | 'version';
@@ -30,6 +30,55 @@ export function extractSuccessorFromMessage(msg: string): Successor | undefined 
   return undefined;
 }
 
+/** One entry of the packument's version list. */
+export interface VersionInfo {
+  version: string;
+  deprecated: boolean;
+}
+
+/** Why no version could be suggested; shown as evidence. */
+export const NO_FIXED_VERSION = 'no fixed version known; consider replacing';
+
+function lowerBound(introduced: string): string {
+  return valid(introduced) ?? coerce(introduced)?.version ?? '0.0.0';
+}
+
+/**
+ * True when `version` is inside any affected range of the advisory, or is listed by name.
+ * A range with a fix ends before it, one with last_affected ends at it (inclusive), and one with
+ * neither is open: every version from `introduced` on is affected. Advisories built without
+ * affectedRanges fall back to their fixedRanges.
+ */
+export function isAffectedBy(advisory: Advisory, version: string): boolean {
+  if (advisory.affectedVersions?.includes(version)) return true;
+  const ranges = advisory.affectedRanges ?? advisory.fixedRanges;
+  return ranges.some((r) => {
+    if (!gte(version, lowerBound(r.introduced))) return false;
+    const fixed = 'fixed' in r && r.fixed !== undefined ? valid(r.fixed) : null;
+    if (fixed) return lt(version, fixed);
+    const last = 'lastAffected' in r && r.lastAffected ? valid(r.lastAffected) : null;
+    return last ? lte(version, last) : true;
+  });
+}
+
+/**
+ * The lowest published version above `version` that is not deprecated and inside no advisory
+ * range. Prereleases are only offered to a prerelease. Undefined when nothing qualifies.
+ */
+function nearestCleanVersion(
+  advisories: Advisory[],
+  version: string,
+  catalog: VersionInfo[]
+): string | undefined {
+  const stable = prerelease(version) === null;
+  const candidates = catalog
+    .filter((c) => !c.deprecated && valid(c.version) && gt(c.version, version))
+    .filter((c) => !stable || prerelease(c.version) === null)
+    .filter((c) => !advisories.some((a) => isAffectedBy(a, c.version)))
+    .map((c) => c.version);
+  return candidates.sort(compare)[0];
+}
+
 interface Fix {
   advisory: Advisory;
   introduced: string;
@@ -46,9 +95,32 @@ interface Fix {
 export function extractFixedVersion(
   advisories: Advisory[],
   version: string | undefined,
-  latest: { name: string; version?: string }
+  latest: { name: string; version?: string },
+  catalog?: VersionInfo[]
 ): Successor | undefined {
   const v = version ? valid(version) : null;
+  if (v && catalog && catalog.length > 0) {
+    const clean = nearestCleanVersion(advisories, v, catalog);
+    if (!clean) return undefined;
+    // Credit the advisory that hits the queried version and has the highest fix at or below the pick
+    const hits = advisories.filter((a) => isAffectedBy(a, v));
+    const fixOf = (a: Advisory) =>
+      a.fixedRanges.map((r) => valid(r.fixed)).filter((f): f is string => !!f && lte(f, clean));
+    const credited = hits
+      .filter((a) => fixOf(a).length > 0)
+      .sort((a, b) => compare(fixOf(b).sort(compare).pop()!, fixOf(a).sort(compare).pop()!))[0];
+    const source = credited ?? hits[0];
+    return {
+      kind: 'version',
+      value: clean,
+      sourceUrl: source?.sourceUrl ?? `https://registry.npmjs.org/${latest.name}`,
+      reason: credited
+        ? 'fixed version from advisory'
+        : source
+          ? 'nearest clean version'
+          : 'nearest non-deprecated version',
+    };
+  }
   const all: Fix[] = [];
   for (const advisory of advisories) {
     for (const range of advisory.fixedRanges) {
@@ -88,7 +160,7 @@ export function extractFixedVersion(
       reason: 'fixed version from advisory',
     };
   }
-  if (latest.version) {
+  if (latest.version && valid(latest.version) && (!v || gt(latest.version, v))) {
     return {
       kind: 'version',
       value: latest.version,

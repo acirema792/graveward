@@ -96,6 +96,9 @@ All numbers used by the classifier live in a single thresholds module. `classify
 4. WHEN the latest version of the package matches `/^0\.0\.\d+-security$/`, THE Classifier SHALL return CURSED.
 5. WHEN the registry returns 404 for the package name, THE Classifier SHALL return PHANTOM.
 6. WHEN the spec name is not in the bundled popular list and its Damerau-Levenshtein distance to a popular name is at most 1 for names of 4-5 characters or at most 2 for names of 6 or more characters, or equals that popular name after removing separators and digits, and the spec's weekly downloads are below 1 percent of that popular package's downloads, THE Classifier SHALL return CHANGELING with evidence naming the imitated package.
+   - Known deviation: `packages/core/src/rules/changeling.ts` uses plain Levenshtein distance; a transposition costs 2 edits, not 1 (`damerauLevenshteinDistance` delegates to it).
+   - Known deviation: the folded-equality test only turns `_` and `.` into `-`, collapses repeated dashes, trims them and lowercases. It does not remove separators or digits, so `lodash` and `lo-dash` do not fold together, and neither do `lodash` and `lodash2`.
+   - Known deviation: names shorter than 4 characters use the 4-5 character limit (distance 1), and a distance match is skipped when the spec has 100000 or more weekly downloads (`thresholds.changelingMaxAbsoluteDownloads`). Neither rule is stated here.
 7. WHEN the package's deprecation message contains the word `typosquat`, THE Classifier SHALL return CHANGELING with evidence naming the imitated package.
 8. WHEN the latest version of the package carries an npm deprecated message, THE Classifier SHALL return DECEASED.
 9. WHEN the source repository is archived (Scorecard Maintained reason contains `archived`) and no higher-precedence rule fired, THE Classifier SHALL return ABANDONED.
