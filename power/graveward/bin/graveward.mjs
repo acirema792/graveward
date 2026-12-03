@@ -4941,6 +4941,7 @@ function findBareInstallDirs(command, startDir) {
 }
 
 // packages/cli/src/hook.ts
+var FAIL_CLOSED_ENV = "GRAVEWARD_FAIL_CLOSED";
 var ALLOW = { exitCode: 0, stdout: "", stderr: "" };
 var CONCURRENCY = 8;
 async function readManifestFromDisk(dir) {
@@ -5041,7 +5042,8 @@ async function decideHook(input, makeDataSource, options = {}) {
       return notes.length ? { exitCode: 0, stdout: "", stderr: notes.join("") } : ALLOW;
     }
     const results = await checkSpecs(specs, makeDataSource(), { concurrency: CONCURRENCY });
-    const decision = toDecision(results, origins);
+    const failClosed = (options.env ?? process.env)[FAIL_CLOSED_ENV] === "1";
+    const decision = toDecision(results, origins, failClosed);
     return notes.length ? { ...decision, stderr: notes.join("") + decision.stderr } : decision;
   } catch (error) {
     return failOpen(error instanceof Error ? error.message : String(error));
@@ -5051,23 +5053,39 @@ function failOpen(reason) {
   return { exitCode: 0, stdout: "", stderr: `Graveward error: ${reason}
 ` };
 }
-function toDecision(results, origins = /* @__PURE__ */ new Map()) {
-  const blocked = results.filter((r) => r.action === "BLOCK");
+function toDecision(results, origins = /* @__PURE__ */ new Map(), failClosed = false) {
+  const unknown = results.filter((r) => r.verdict === "UNKNOWN");
+  const blocked = results.filter(
+    (r) => r.action === "BLOCK" || failClosed && r.verdict === "UNKNOWN"
+  );
   const warned = results.filter((r) => r.action === "WARN");
+  const unverified = unknown.map(
+    (r) => `Graveward could not verify ${r.spec.name} (${evidenceText(r)}); proceed with care and tell the user.
+`
+  ).join("");
   const list = (rs) => rs.map((r) => `  - ${describe(r, origins.get(r.spec))}`).join("\n") + "\n";
   const warning = "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n" + list(warned);
   if (blocked.length > 0) {
+    const failClosedNote = failClosed && unknown.length > 0 ? `${FAIL_CLOSED_ENV}=1 is set, so packages Graveward could not verify are blocked.
+` : "";
     return {
       exitCode: 2,
       stdout: "",
       stderr: `Graveward blocked ${blocked.length} package(s). Do not install them. Use the suggested successor instead, or ask the user.
-` + list(blocked) + (warned.length > 0 ? warning : "")
+` + list(blocked) + (warned.length > 0 ? warning : "") + (failClosed ? failClosedNote : unverified)
     };
   }
-  if (warned.length > 0) {
-    return { exitCode: 0, stdout: warning, stderr: "" };
+  if (warned.length > 0 || unknown.length > 0) {
+    return {
+      exitCode: 0,
+      stdout: (warned.length > 0 ? warning : "") + unverified,
+      stderr: ""
+    };
   }
   return ALLOW;
+}
+function evidenceText(result) {
+  return result.evidence.map((e) => e.detail).join("; ");
 }
 function describe(result, origin) {
   const evidence = result.evidence.map((e) => `${e.kind}: ${e.detail}`).join("; ");

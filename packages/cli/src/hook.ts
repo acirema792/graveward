@@ -40,7 +40,12 @@ export interface HookOptions {
   readManifest?: (dir: string) => Promise<string | undefined>;
   /** Is `<dir>/node_modules/.bin/<name>` there? Default: the file system. */
   hasLocalBin?: (dir: string, name: string) => Promise<boolean>;
+  /** Environment to read GRAVEWARD_FAIL_CLOSED from. Default: process.env. */
+  env?: NodeJS.ProcessEnv;
 }
+
+/** Set GRAVEWARD_FAIL_CLOSED=1 to block a package that could not be verified (UNKNOWN). */
+export const FAIL_CLOSED_ENV = 'GRAVEWARD_FAIL_CLOSED';
 
 const ALLOW: HookDecision = { exitCode: 0, stdout: '', stderr: '' };
 const CONCURRENCY = 8;
@@ -179,7 +184,8 @@ export async function decideHook(
       return notes.length ? { exitCode: 0, stdout: '', stderr: notes.join('') } : ALLOW;
     }
     const results = await checkSpecs(specs, makeDataSource(), { concurrency: CONCURRENCY });
-    const decision = toDecision(results, origins);
+    const failClosed = (options.env ?? process.env)[FAIL_CLOSED_ENV] === '1';
+    const decision = toDecision(results, origins, failClosed);
     return notes.length ? { ...decision, stderr: notes.join('') + decision.stderr } : decision;
   } catch (error) {
     return failOpen(error instanceof Error ? error.message : String(error));
@@ -193,13 +199,26 @@ function failOpen(reason: string): HookDecision {
 /**
  * Turn check results into a decision. BLOCK beats WARN. `origins` maps specs that came from a
  * package.json (bare installs) to that file, so the message says where the package is declared.
+ * A package that could not be verified (UNKNOWN) is allowed with one line per package on STDOUT,
+ * or blocked when `failClosed` is set.
  */
 export function toDecision(
   results: CheckResult[],
-  origins: Map<Spec, string> = new Map()
+  origins: Map<Spec, string> = new Map(),
+  failClosed = false
 ): HookDecision {
-  const blocked = results.filter((r) => r.action === 'BLOCK');
+  const unknown = results.filter((r) => r.verdict === 'UNKNOWN');
+  const blocked = results.filter(
+    (r) => r.action === 'BLOCK' || (failClosed && r.verdict === 'UNKNOWN')
+  );
   const warned = results.filter((r) => r.action === 'WARN');
+  const unverified = unknown
+    .map(
+      (r) =>
+        `Graveward could not verify ${r.spec.name} (${evidenceText(r)}); ` +
+        'proceed with care and tell the user.\n'
+    )
+    .join('');
   const list = (rs: CheckResult[]) =>
     rs.map((r) => `  - ${describe(r, origins.get(r.spec))}`).join('\n') + '\n';
   const warning =
@@ -208,6 +227,10 @@ export function toDecision(
     list(warned);
 
   if (blocked.length > 0) {
+    const failClosedNote =
+      failClosed && unknown.length > 0
+        ? `${FAIL_CLOSED_ENV}=1 is set, so packages Graveward could not verify are blocked.\n`
+        : '';
     return {
       exitCode: 2,
       stdout: '',
@@ -215,15 +238,24 @@ export function toDecision(
         `Graveward blocked ${blocked.length} package(s). Do not install them. ` +
         `Use the suggested successor instead, or ask the user.\n` +
         list(blocked) +
-        (warned.length > 0 ? warning : ''),
+        (warned.length > 0 ? warning : '') +
+        (failClosed ? failClosedNote : unverified),
     };
   }
 
-  if (warned.length > 0) {
-    return { exitCode: 0, stdout: warning, stderr: '' };
+  if (warned.length > 0 || unknown.length > 0) {
+    return {
+      exitCode: 0,
+      stdout: (warned.length > 0 ? warning : '') + unverified,
+      stderr: '',
+    };
   }
 
   return ALLOW;
+}
+
+function evidenceText(result: CheckResult): string {
+  return result.evidence.map((e) => e.detail).join('; ');
 }
 
 function describe(result: CheckResult, origin?: string): string {
