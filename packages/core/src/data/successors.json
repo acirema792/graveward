@@ -1,0 +1,80 @@
+{
+  "request": {
+    "kind": "package",
+    "value": "node-fetch",
+    "sourceUrl": "https://registry.npmjs.org/node-fetch",
+    "reason": "request is deprecated, use node-fetch or undici"
+  },
+  "request-promise": {
+    "kind": "package",
+    "value": "got",
+    "sourceUrl": "https://registry.npmjs.org/got",
+    "reason": "request-promise is deprecated, use got or axios"
+  },
+  "left-pad": {
+    "kind": "package",
+    "value": "pad-start",
+    "sourceUrl": "https://registry.npmjs.org/pad-start",
+    "reason": "left-pad is deprecated, use string padding methods or pad-start"
+  },
+  "tslint": {
+    "kind": "package",
+    "value": "eslint",
+    "sourceUrl": "https://registry.npmjs.org/eslint",
+    "reason": "tslint is deprecated, use eslint with typescript-eslint plugin"
+  },
+  "istanbul": {
+    "kind": "package",
+    "value": "nyc",
+    "sourceUrl": "https://registry.npmjs.org/nyc",
+    "reason": "istanbul is deprecated, use nyc"
+  },
+  "node-uuid": {
+    "kind": "package",
+    "value": "uuid",
+    "sourceUrl": "https://registry.npmjs.org/uuid",
+    "reason": "node-uuid is deprecated, use uuid"
+  },
+  "q": {
+    "kind": "package",
+    "value": "bluebird",
+    "sourceUrl": "https://registry.npmjs.org/bluebird",
+    "reason": "q is deprecated, use native promises or bluebird"
+  },
+  "path-is-absolute": {
+    "kind": "package",
+    "value": "path",
+    "sourceUrl": "https://registry.npmjs.org/path",
+    "reason": "path-is-absolute is deprecated, use path.isAbsolute (Node.js built-in)"
+  },
+  "@babel/polyfill": {
+    "kind": "package",
+    "value": "core-js",
+    "sourceUrl": "https://registry.npmjs.org/core-js",
+    "reason": "@babel/polyfill is deprecated, use core-js directly"
+  },
+  "moment": {
+    "kind": "package",
+    "value": "date-fns",
+    "sourceUrl": "https://registry.npmjs.org/date-fns",
+    "reason": "moment is deprecated, use date-fns or dayjs"
+  },
+  "node-sass": {
+    "kind": "package",
+    "value": "sass",
+    "sourceUrl": "https://registry.npmjs.org/sass",
+    "reason": "node-sass is deprecated, use sass (Dart Sass)"
+  },
+  "gulp-util": {
+    "kind": "package",
+    "value": "plugin-error",
+    "sourceUrl": "https://registry.npmjs.org/plugin-error",
+    "reason": "gulp-util is deprecated, use plugin-error and other modern utilities"
+  },
+  "har-validator": {
+    "kind": "package",
+    "value": "har-validator",
+    "sourceUrl": "https://registry.npmjs.org/har-validator",
+    "reason": "har-validator is deprecated, use har-validator or custom validation"
+  }
+}

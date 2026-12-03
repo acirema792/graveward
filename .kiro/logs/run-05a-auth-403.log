@@ -1,0 +1,11 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[ERROR] [KRS] HTTP 403 requestId=8c44d841-dadd-47c9-9d59-1a37ecdb038f body={"__type":"com.amazon.kiro.runtimeservice#AccessDeniedException","message":"The bearer token included in the request is invalid."}
+[ERROR] [KRS] HTTP 403 requestId=bd677cf4-b178-42d2-9cd3-7c6c8416b8e0 body={"__type":"com.amazon.kiro.runtimeservice#AccessDeniedException","message":"The bearer token included in the request is invalid."}
+[ERROR] [KRS] HTTP 403 requestId=e8592c31-ac7a-404a-8886-304f073c1728 body={"__type":"com.amazon.kiro.runtimeservice#AccessDeniedException","message":"The bearer token included in the request is invalid."}
+[ERROR] [KRS] HTTP 403 requestId=49be95ac-87a6-47cb-a729-8e337d6f7be5 body={"__type":"com.amazon.kiro.runtimeservice#AccessDeniedException","message":"The bearer token included in the request is invalid."}
+Error: Access denied. Please check your authentication. (Request ID: 49be95ac-87a6-47cb-a729-8e337d6f7be5) (code -32000): {"errorType":"AccessDeniedError","retryErrorType":"CLIENT_ERROR","requestId":"49be95ac-87a6-47cb-a729-8e337d6f7be5"}
+
+real	0m10.553s
+user	0m5.587s
+sys	0m1.654s
+EXIT 1

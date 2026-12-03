@@ -1,0 +1,518 @@
+[
+  {
+    "name": "debug",
+    "weeklyDownloads": 917811988
+  },
+  {
+    "name": "chalk",
+    "weeklyDownloads": 625789446
+  },
+  {
+    "name": "ajv",
+    "weeklyDownloads": 512535748
+  },
+  {
+    "name": "zod",
+    "weeklyDownloads": 434677044
+  },
+  {
+    "name": "typescript",
+    "weeklyDownloads": 423733324
+  },
+  {
+    "name": "postcss",
+    "weeklyDownloads": 416018037
+  },
+  {
+    "name": "uuid",
+    "weeklyDownloads": 371232931
+  },
+  {
+    "name": "undici",
+    "weeklyDownloads": 333581874
+  },
+  {
+    "name": "node-fetch",
+    "weeklyDownloads": 286995410
+  },
+  {
+    "name": "vite",
+    "weeklyDownloads": 275756940
+  },
+  {
+    "name": "react",
+    "weeklyDownloads": 257515717
+  },
+  {
+    "name": "react-dom",
+    "weeklyDownloads": 243426623
+  },
+  {
+    "name": "eslint",
+    "weeklyDownloads": 199823257
+  },
+  {
+    "name": "express",
+    "weeklyDownloads": 198912592
+  },
+  {
+    "name": "lodash",
+    "weeklyDownloads": 197356363
+  },
+  {
+    "name": "prettier",
+    "weeklyDownloads": 182158652
+  },
+  {
+    "name": "tailwindcss",
+    "weeklyDownloads": 175744813
+  },
+  {
+    "name": "axios",
+    "weeklyDownloads": 139000967
+  },
+  {
+    "name": "date-fns",
+    "weeklyDownloads": 114737763
+  },
+  {
+    "name": "dayjs",
+    "weeklyDownloads": 109565194
+  },
+  {
+    "name": "immer",
+    "weeklyDownloads": 91472691
+  },
+  {
+    "name": "zustand",
+    "weeklyDownloads": 90077836
+  },
+  {
+    "name": "@tanstack/react-query",
+    "weeklyDownloads": 85964535
+  },
+  {
+    "name": "next",
+    "weeklyDownloads": 83174296
+  },
+  {
+    "name": "react-router",
+    "weeklyDownloads": 77453688
+  },
+  {
+    "name": "webpack",
+    "weeklyDownloads": 71190540
+  },
+  {
+    "name": "framer-motion",
+    "weeklyDownloads": 68814924
+  },
+  {
+    "name": "react-hook-form",
+    "weeklyDownloads": 61603586
+  },
+  {
+    "name": "jest",
+    "weeklyDownloads": 58131887
+  },
+  {
+    "name": "moment",
+    "weeklyDownloads": 48824526
+  },
+  {
+    "name": "cross-env",
+    "weeklyDownloads": 35543296
+  },
+  {
+    "name": "joi",
+    "weeklyDownloads": 31622718
+  },
+  {
+    "name": "vue",
+    "weeklyDownloads": 26111119
+  },
+  {
+    "name": "cssnano",
+    "weeklyDownloads": 22570424
+  },
+  {
+    "name": "yup",
+    "weeklyDownloads": 15174806
+  },
+  {
+    "name": "request",
+    "weeklyDownloads": 13018920
+  },
+  {
+    "name": "svelte",
+    "weeklyDownloads": 9937458
+  },
+  {
+    "name": "ky",
+    "weeklyDownloads": 9506951
+  },
+  {
+    "name": "angular",
+    "weeklyDownloads": 602402
+  },
+  {
+    "name": "babel",
+    "weeklyDownloads": 142973
+  },
+  {
+    "name": "got",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "cli-color",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "ansi-styles",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "picocolors",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "pino",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "bunyan",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "winston",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "loglevel",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "dotenv",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "configstore",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "envinfo",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "execa",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "listr",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "ora",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "meow",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "yargs",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "commander",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "cac",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "clipanion",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "clap",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "semver",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "nanoid",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "cuid",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "shortid",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "underscore",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "ramda",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "lodash-es",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "luxon",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "timeago",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "koa",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "fastify",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "hapi",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "sveltekit",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "preact",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "solid-js",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "nuxt",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "remix",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "astro",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "parcel",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "esbuild",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "rollup",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "swc",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "terser",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "vitest",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "cypress",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "playwright",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "playwright-core",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "stylelint",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "lint-staged",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "husky",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "gitmoji",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "commitlint",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "conventional-changelog",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "standard-version",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "nodemon",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "pm2",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "forever",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "supervisor",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "mocha",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "jasmine",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "tape",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "ava",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "sinon",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "proxyquire",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "rewire",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "mockery",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "chai",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "expect",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "should",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "assert",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "power-assert",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "superagent",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "marked",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "gray-matter",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "remark",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "unified",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "rehype",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "cheerio",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "jsdom",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "puppeteer",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "crawlee",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "pdfkit",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "docx",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "xlsx",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "csv",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "json5",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "crypto-js",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "lodash-fp",
+    "weeklyDownloads": 0
+  },
+  {
+    "name": "polka",
+    "weeklyDownloads": 0
+  }
+]

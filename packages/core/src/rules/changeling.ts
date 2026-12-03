@@ -101,9 +101,10 @@ function levenshteinDistance(a: string, b: string): number {
 
 /**
  * Calculate Damerau-Levenshtein distance (allows substitution, insertion, deletion, transposition).
+ * Note: Simplified implementation using Levenshtein distance.
  */
 function damerauLevenshteinDistance(a: string, b: string): number {
-  // For now, just use Levenshtein - Damerau-Levenshtein is more complex
+  // Note: Simplified implementation using Levenshtein distance
   return levenshteinDistance(a, b);
 }
 

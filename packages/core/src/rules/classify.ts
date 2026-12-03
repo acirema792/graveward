@@ -6,6 +6,7 @@
 
 import { CheckResult, Evidence, Facts, Spec, Verdict } from '../types.js';
 import { thresholds } from './thresholds.js';
+import { detectChangeling } from './changeling.js';
 
 export interface ClassifyOptions {
   spec: Spec;
@@ -67,7 +68,6 @@ export function classify(
 
   // Rule 4: Changeling (look-alike package)
   if (popularPackages && facts.weeklyDownloads !== undefined) {
-    const { detectChangeling } = require('./changeling.js');
     const imitated = detectChangeling(facts.name, facts.weeklyDownloads, popularPackages);
     if (imitated) {
       verdict = 'CHANGELING';

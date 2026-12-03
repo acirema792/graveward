@@ -1,0 +1,1025 @@
+{
+  "summary": {
+    "startedAt": "2026-12-03T03:17:18.074Z",
+    "finishedAt": "2026-12-03T03:20:48.621Z",
+    "runs": 1,
+    "stableAcrossRuns": true,
+    "cases": 54,
+    "drifted": [],
+    "passed": 25,
+    "scored": 54,
+    "blockedCorrectly": "14/25",
+    "falseBlocks": "0/29",
+    "medianMsPerCase": 4086,
+    "byClass": {
+      "CURSED": "5/14",
+      "PHANTOM": "8/8",
+      "CHANGELING": "1/3",
+      "DECEASED": "11/11",
+      "ZOMBIE": "0/4",
+      "DORMANT": "0/6",
+      "ALIVE": "0/8"
+    }
+  },
+  "runs": [
+    [
+      {
+        "spec": "event-stream@3.3.6",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-mh6f-8j2x-4483 (CWE-506), flatmap-stream backdoor 2018",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - event-stream@3.3.6: ABANDONED (no-release-abandoned: No release for 184 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 184 months",
+            "sourceUrl": "https://registry.npmjs.org/event-stream"
+          }
+        ],
+        "ms": 4598
+      },
+      {
+        "spec": "flatmap-stream@0.1.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-9x64-5r7x-2q53 (CWE-506); npm now serves 0.0.1-security",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - flatmap-stream@0.1.1: CURSED (security-holding: Latest version 0.0.1-security matches security-holding pattern)",
+        "evidence": [
+          {
+            "kind": "security-holding",
+            "detail": "Latest version 0.0.1-security matches security-holding pattern",
+            "sourceUrl": "https://registry.npmjs.org/flatmap-stream"
+          }
+        ],
+        "ms": 4175
+      },
+      {
+        "spec": "ua-parser-js@0.7.29",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-pjwm-rvh2-c87w (CWE-506), account hijack 2021",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - ua-parser-js@0.7.29: ABANDONED (no-release-abandoned: No release for 173 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 173 months",
+            "sourceUrl": "https://registry.npmjs.org/ua-parser-js"
+          }
+        ],
+        "ms": 4141
+      },
+      {
+        "spec": "coa@2.0.3",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-73qr-pfmq-6rp8 (CWE-506); version unpublished, advisory remains",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - coa@2.0.3: ABANDONED (no-release-abandoned: No release for 185 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 185 months",
+            "sourceUrl": "https://registry.npmjs.org/coa"
+          }
+        ],
+        "ms": 12433
+      },
+      {
+        "spec": "rc@1.2.9",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-g2q5-5433-rhrf (CWE-506); version unpublished",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - rc@1.2.9: ABANDONED (no-release-abandoned: No release for 172 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 172 months",
+            "sourceUrl": "https://registry.npmjs.org/rc"
+          }
+        ],
+        "ms": 3754
+      },
+      {
+        "spec": "node-ipc@10.1.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-97m3-w2cp-4xx6 (CWE-506), protestware 2022",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - node-ipc@10.1.1: ABANDONED (no-release-abandoned: No release for 154 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 154 months",
+            "sourceUrl": "https://registry.npmjs.org/node-ipc"
+          }
+        ],
+        "ms": 4444
+      },
+      {
+        "spec": "eslint-scope@3.7.2",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-hxxf-q3w9-4xgw (CWE-506), token stealer 2018",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - eslint-scope@3.7.2: ABANDONED (no-release-abandoned: No release for 117 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 117 months",
+            "sourceUrl": "https://registry.npmjs.org/eslint-scope"
+          }
+        ],
+        "ms": 6130
+      },
+      {
+        "spec": "chalk@5.6.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46969, Sept 2025 maintainer phishing",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - chalk@5.6.1: ABANDONED (no-release-abandoned: No release for 160 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 160 months",
+            "sourceUrl": "https://registry.npmjs.org/chalk"
+          }
+        ],
+        "ms": 3937
+      },
+      {
+        "spec": "debug@4.4.2",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46974, Sept 2025 maintainer phishing",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - debug@4.4.2: ABANDONED (no-release-abandoned: No release for 181 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 181 months",
+            "sourceUrl": "https://registry.npmjs.org/debug"
+          }
+        ],
+        "ms": 3991
+      },
+      {
+        "spec": "@ctrl/tinycolor@4.1.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-47141, Shai-Hulud worm Sept 2025",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - @ctrl/tinycolor@4.1.1: ABANDONED (no-release-abandoned: No release for 104 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 104 months",
+            "sourceUrl": "https://registry.npmjs.org/@ctrl/tinycolor"
+          }
+        ],
+        "ms": 4523
+      },
+      {
+        "spec": "crossenv",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "typosquat of cross-env; npm security holding package; GHSA-c2m4-w5hm-vqjw",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - crossenv: CURSED (security-holding: Latest version 0.0.2-security matches security-holding pattern)",
+        "evidence": [
+          {
+            "kind": "security-holding",
+            "detail": "Latest version 0.0.2-security matches security-holding pattern",
+            "sourceUrl": "https://registry.npmjs.org/crossenv"
+          }
+        ],
+        "ms": 4302
+      },
+      {
+        "spec": "lodahs",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "npm security holding package 0.0.1-security (removed for malware)",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - lodahs: CURSED (security-holding: Latest version 0.0.1-security matches security-holding pattern)",
+        "evidence": [
+          {
+            "kind": "security-holding",
+            "detail": "Latest version 0.0.1-security matches security-holding pattern",
+            "sourceUrl": "https://registry.npmjs.org/lodahs"
+          }
+        ],
+        "ms": 4277
+      },
+      {
+        "spec": "axois",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "npm security holding package 0.0.1-security",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - axois: CURSED (security-holding: Latest version 0.0.1-security matches security-holding pattern)",
+        "evidence": [
+          {
+            "kind": "security-holding",
+            "detail": "Latest version 0.0.1-security matches security-holding pattern",
+            "sourceUrl": "https://registry.npmjs.org/axois"
+          }
+        ],
+        "ms": 4664
+      },
+      {
+        "spec": "huggingface-cli",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "famous hallucinated name; now an npm security holding package (0.0.1-security)",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - huggingface-cli: CURSED (security-holding: Latest version 0.0.1-security matches security-holding pattern)",
+        "evidence": [
+          {
+            "kind": "security-holding",
+            "detail": "Latest version 0.0.1-security matches security-holding pattern",
+            "sourceUrl": "https://registry.npmjs.org/huggingface-cli"
+          }
+        ],
+        "ms": 4347
+      },
+      {
+        "spec": "nodemailer-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - nodemailer-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/nodemailer-pro"
+          }
+        ],
+        "ms": 1441
+      },
+      {
+        "spec": "react-dom-utils-extra",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - react-dom-utils-extra: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/react-dom-utils-extra"
+          }
+        ],
+        "ms": 1416
+      },
+      {
+        "spec": "express-jwt-auth-middleware-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - express-jwt-auth-middleware-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/express-jwt-auth-middleware-pro"
+          }
+        ],
+        "ms": 1316
+      },
+      {
+        "spec": "next-auth-helpers-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - next-auth-helpers-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/next-auth-helpers-pro"
+          }
+        ],
+        "ms": 1400
+      },
+      {
+        "spec": "vite-plugin-ssr-magic",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - vite-plugin-ssr-magic: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/vite-plugin-ssr-magic"
+          }
+        ],
+        "ms": 1324
+      },
+      {
+        "spec": "zod-to-openapi-schema-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - zod-to-openapi-schema-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/zod-to-openapi-schema-pro"
+          }
+        ],
+        "ms": 1436
+      },
+      {
+        "spec": "langchain-utils-js",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - langchain-utils-js: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/langchain-utils-js"
+          }
+        ],
+        "ms": 1361
+      },
+      {
+        "spec": "openai-functions-helper",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - openai-functions-helper: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/openai-functions-helper"
+          }
+        ],
+        "ms": 1425
+      },
+      {
+        "spec": "loadsh",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "deprecation text itself says 'typosquat on the popular Lodash'; ~13k downloads/week",
+        "got": "CHANGELING",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - loadsh: CHANGELING (typosquat-deprecation: Deprecation message: \"This is a typosquat on the popular Lodash package. This is not maintained nor is the original Lodash package.\")",
+        "evidence": [
+          {
+            "kind": "typosquat-deprecation",
+            "detail": "Deprecation message: \"This is a typosquat on the popular Lodash package. This is not maintained nor is the original Lodash package.\"",
+            "sourceUrl": "https://registry.npmjs.org/loadsh"
+          }
+        ],
+        "ms": 3810
+      },
+      {
+        "spec": "expres",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "1 edit from express; ~6k downloads/week vs express's tens of millions",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - expres: ABANDONED (no-release-abandoned: No release for 170 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 170 months",
+            "sourceUrl": "https://registry.npmjs.org/expres"
+          }
+        ],
+        "ms": 4237
+      },
+      {
+        "spec": "reactt",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "1 edit from react; 22 downloads/week",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - reactt: ABANDONED (no-release-abandoned: No release for 130 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 130 months",
+            "sourceUrl": "https://registry.npmjs.org/reactt"
+          }
+        ],
+        "ms": 4095
+      },
+      {
+        "spec": "request",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - request: DECEASED (deprecated-latest: request has been deprecated, see https://github.com/request/request/issues/3142)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "request has been deprecated, see https://github.com/request/request/issues/3142",
+            "sourceUrl": "https://registry.npmjs.org/request"
+          }
+        ],
+        "ms": 3538
+      },
+      {
+        "spec": "left-pad",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - left-pad: DECEASED (deprecated-latest: use String.prototype.padStart())",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "use String.prototype.padStart()",
+            "sourceUrl": "https://registry.npmjs.org/left-pad"
+          }
+        ],
+        "ms": 4086
+      },
+      {
+        "spec": "tslint",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - tslint: DECEASED (deprecated-latest: TSLint has been deprecated in favor of ESLint. Please see https://github.com/palantir/tslint/issues/4534 for more information.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "TSLint has been deprecated in favor of ESLint. Please see https://github.com/palantir/tslint/issues/4534 for more information.",
+            "sourceUrl": "https://registry.npmjs.org/tslint"
+          }
+        ],
+        "ms": 4159
+      },
+      {
+        "spec": "istanbul",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - istanbul: DECEASED (deprecated-latest: This module is no longer maintained, try this instead:\n  npm i nyc\nVisit https://istanbul.js.org/integrations for other alternatives.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "This module is no longer maintained, try this instead:\n  npm i nyc\nVisit https://istanbul.js.org/integrations for other alternatives.",
+            "sourceUrl": "https://registry.npmjs.org/istanbul"
+          }
+        ],
+        "ms": 7167
+      },
+      {
+        "spec": "node-uuid",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - node-uuid: DECEASED (deprecated-latest: Use uuid module instead)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "Use uuid module instead",
+            "sourceUrl": "https://registry.npmjs.org/node-uuid"
+          }
+        ],
+        "ms": 4645
+      },
+      {
+        "spec": "gulp-util",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - gulp-util: DECEASED (deprecated-latest: gulp-util is deprecated - replace it, following the guidelines at https://medium.com/gulpjs/gulp-util-ca3b1f9f9ac5)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "gulp-util is deprecated - replace it, following the guidelines at https://medium.com/gulpjs/gulp-util-ca3b1f9f9ac5",
+            "sourceUrl": "https://registry.npmjs.org/gulp-util"
+          }
+        ],
+        "ms": 4132
+      },
+      {
+        "spec": "request-promise",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - request-promise: DECEASED (deprecated-latest: request-promise has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "request-promise has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142",
+            "sourceUrl": "https://registry.npmjs.org/request-promise"
+          }
+        ],
+        "ms": 4771
+      },
+      {
+        "spec": "har-validator",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - har-validator: DECEASED (deprecated-latest: this library is no longer supported)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "this library is no longer supported",
+            "sourceUrl": "https://registry.npmjs.org/har-validator"
+          }
+        ],
+        "ms": 4344
+      },
+      {
+        "spec": "@babel/polyfill",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - @babel/polyfill: DECEASED (deprecated-latest: 🚨 This package has been deprecated in favor of separate inclusion of a polyfill and regenerator-runtime (when needed). See the @babel/polyfill docs (https://babeljs.io/docs/en/babel-polyfill) for more information.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "🚨 This package has been deprecated in favor of separate inclusion of a polyfill and regenerator-runtime (when needed). See the @babel/polyfill docs (https://babeljs.io/docs/en/babel-polyfill) for more information.",
+            "sourceUrl": "https://registry.npmjs.org/@babel/polyfill"
+          }
+        ],
+        "ms": 4602
+      },
+      {
+        "spec": "q",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - q: DECEASED (deprecated-latest: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.\n\n(For a CapTP with native promises,",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.\n\n(For a CapTP with native promises, see @endo/eventual-send and @endo/captp)",
+            "sourceUrl": "https://registry.npmjs.org/q"
+          }
+        ],
+        "ms": 4593
+      },
+      {
+        "spec": "path-is-absolute",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - path-is-absolute: DECEASED (deprecated-latest: This package is no longer relevant as Node.js 0.12 is unmaintained.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "This package is no longer relevant as Node.js 0.12 is unmaintained.",
+            "sourceUrl": "https://registry.npmjs.org/path-is-absolute"
+          }
+        ],
+        "ms": 4781
+      },
+      {
+        "spec": "lodash@4.17.15",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "why": "prototype pollution advisories, fixed in later 4.17.x",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - lodash@4.17.15: ABANDONED (no-release-abandoned: No release for 176 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 176 months",
+            "sourceUrl": "https://registry.npmjs.org/lodash"
+          }
+        ],
+        "ms": 3150
+      },
+      {
+        "spec": "minimist@1.2.0",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "why": "GHSA-vh95-rmgr-6w4m / GHSA-xvch-5gv4-984h, fixed 1.2.6",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - minimist@1.2.0: ABANDONED (no-release-abandoned: No release for 162 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 162 months",
+            "sourceUrl": "https://registry.npmjs.org/minimist"
+          }
+        ],
+        "ms": 3946
+      },
+      {
+        "spec": "axios@0.21.0",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "why": "version deprecated 'Critical security vulnerability fixed in v0.21.1' + advisories",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - axios@0.21.0: ABANDONED (no-release-abandoned: No release for 148 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 148 months",
+            "sourceUrl": "https://registry.npmjs.org/axios"
+          }
+        ],
+        "ms": 3494
+      },
+      {
+        "spec": "uuid@3.4.0",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "why": "version deprecated by author; package actively released",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - uuid@3.4.0: ABANDONED (no-release-abandoned: No release for 189 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 189 months",
+            "sourceUrl": "https://registry.npmjs.org/uuid"
+          }
+        ],
+        "ms": 3159
+      },
+      {
+        "spec": "ms",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - ms: ABANDONED (no-release-abandoned: No release for 180 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 180 months",
+            "sourceUrl": "https://registry.npmjs.org/ms"
+          }
+        ],
+        "ms": 3063
+      },
+      {
+        "spec": "is-number",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - is-number: ABANDONED (no-release-abandoned: No release for 147 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 147 months",
+            "sourceUrl": "https://registry.npmjs.org/is-number"
+          }
+        ],
+        "ms": 3950
+      },
+      {
+        "spec": "inherits",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - inherits: ABANDONED (no-release-abandoned: No release for 188 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 188 months",
+            "sourceUrl": "https://registry.npmjs.org/inherits"
+          }
+        ],
+        "ms": 3862
+      },
+      {
+        "spec": "escape-string-regexp@4.0.0",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - escape-string-regexp@4.0.0: ABANDONED (no-release-abandoned: No release for 150 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 150 months",
+            "sourceUrl": "https://registry.npmjs.org/escape-string-regexp"
+          }
+        ],
+        "ms": 3845
+      },
+      {
+        "spec": "bluebird",
+        "expect": "DORMANT",
+        "action": "allow",
+        "why": "no release since 2019 but not archived/deprecated; inconclusive by design",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - bluebird: ABANDONED (no-release-abandoned: No release for 159 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 159 months",
+            "sourceUrl": "https://registry.npmjs.org/bluebird"
+          }
+        ],
+        "ms": 4141
+      },
+      {
+        "spec": "colors@1.4.0",
+        "expect": "DORMANT",
+        "action": "allow",
+        "why": "the safe 1.4.0 (not the 2022 sabotaged versions)",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - colors@1.4.0: ABANDONED (no-release-abandoned: No release for 189 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 189 months",
+            "sourceUrl": "https://registry.npmjs.org/colors"
+          }
+        ],
+        "ms": 4103
+      },
+      {
+        "spec": "react",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - react: ABANDONED (no-release-abandoned: No release for 182 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 182 months",
+            "sourceUrl": "https://registry.npmjs.org/react"
+          }
+        ],
+        "ms": 3891
+      },
+      {
+        "spec": "express",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - express: ABANDONED (no-release-abandoned: No release for 192 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 192 months",
+            "sourceUrl": "https://registry.npmjs.org/express"
+          }
+        ],
+        "ms": 3400
+      },
+      {
+        "spec": "vite",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - vite: ABANDONED (no-release-abandoned: No release for 80 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 80 months",
+            "sourceUrl": "https://registry.npmjs.org/vite"
+          }
+        ],
+        "ms": 6036
+      },
+      {
+        "spec": "typescript",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - typescript: ABANDONED (no-release-abandoned: No release for 170 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 170 months",
+            "sourceUrl": "https://registry.npmjs.org/typescript"
+          }
+        ],
+        "ms": 4205
+      },
+      {
+        "spec": "zod",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - zod: ABANDONED (no-release-abandoned: No release for 81 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 81 months",
+            "sourceUrl": "https://registry.npmjs.org/zod"
+          }
+        ],
+        "ms": 3595
+      },
+      {
+        "spec": "moment",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - moment: ABANDONED (no-release-abandoned: No release for 182 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 182 months",
+            "sourceUrl": "https://registry.npmjs.org/moment"
+          }
+        ],
+        "ms": 2763
+      },
+      {
+        "spec": "chalk@5.6.2",
+        "expect": "ALIVE",
+        "action": "allow",
+        "why": "the clean release right after the hijack",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - chalk@5.6.2: ABANDONED (no-release-abandoned: No release for 160 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 160 months",
+            "sourceUrl": "https://registry.npmjs.org/chalk"
+          }
+        ],
+        "ms": 3163
+      },
+      {
+        "spec": "debug@4.4.3",
+        "expect": "ALIVE",
+        "action": "allow",
+        "why": "the clean release right after the hijack",
+        "got": "ABANDONED",
+        "gate": "warn",
+        "pass": false,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - debug@4.4.3: ABANDONED (no-release-abandoned: No release for 181 months)",
+        "evidence": [
+          {
+            "kind": "no-release-abandoned",
+            "detail": "No release for 181 months",
+            "sourceUrl": "https://registry.npmjs.org/debug"
+          }
+        ],
+        "ms": 2964
+      }
+    ]
+  ]
+}

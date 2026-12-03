@@ -1,0 +1,423 @@
+{
+  "_id": "loadsh",
+  "_rev": "19-4ab398bfc36056456e06189e4749aac0",
+  "time": {
+    "1.0.0": "2018-06-05T22:49:37.774Z",
+    "1.0.1": "2018-06-05T22:49:37.774Z",
+    "created": "2018-09-13T06:41:39.649Z",
+    "0.0.1": "2018-09-13T06:41:39.775Z",
+    "modified": "2022-12-13T02:39:28.282Z",
+    "0.0.2-g": "2018-09-13T12:55:05.177Z",
+    "0.0.2": "2018-09-13T12:55:36.469Z",
+    "0.0.3": "2018-09-20T11:21:31.388Z",
+    "0.0.4": "2019-03-12T07:00:06.691Z"
+  },
+  "name": "loadsh",
+  "dist-tags": {
+    "latest": "0.0.4"
+  },
+  "versions": {
+    "0.0.1": {
+      "name": "loadsh",
+      "version": "0.0.1",
+      "description": "Replace lodash with smaller bundle size.",
+      "main": "lib/index.js",
+      "scripts": {
+        "coveralls": "cat ./coverage/lcov.info | coveralls",
+        "build:umd": "rimraf ./dist && cross-env NODE_ENV=rollup rollup -c",
+        "build:lib": "rimraf ./lib && cross-env NODE_ENV=babel babel src -d lib",
+        "build": "npm run build:umd && npm run build:lib && size-limit"
+      },
+      "size-limit": [
+        {
+          "limit": "1 KB",
+          "path": "dist/loadsh.min.js"
+        }
+      ],
+      "devDependencies": {
+        "babel-cli": "^6.26.0",
+        "babel-plugin-add-module-exports": "^0.2.1",
+        "babel-preset-env": "^1.6.1",
+        "cross-env": "^5.1.3",
+        "rimraf": "^2.6.2",
+        "rollup": "^0.58.1",
+        "rollup-plugin-babel": "^3.0.4",
+        "rollup-plugin-node-resolve": "^3.3.0",
+        "rollup-plugin-uglify": "^3.0.0",
+        "size-limit": "^0.18.2"
+      },
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/hustcc/loadsh.git"
+      },
+      "keywords": [
+        "lodash",
+        "loadsh",
+        "util",
+        "helper"
+      ],
+      "author": {
+        "name": "hustcc"
+      },
+      "license": "ISC",
+      "bugs": {
+        "url": "https://github.com/hustcc/loadsh/issues"
+      },
+      "homepage": "https://github.com/hustcc/loadsh#readme",
+      "_id": "loadsh@0.0.1",
+      "_npmVersion": "6.0.1",
+      "_nodeVersion": "8.7.0",
+      "_npmUser": {
+        "name": "atool",
+        "email": "vip@hust.edu.cn"
+      },
+      "dist": {
+        "integrity": "sha512-RPKKNner3jyHufoh2qvoizh1zTz/WhMP1eHLZ6Jk2NoOmExfMY1/cSzhAtbg9TdscWQKkECcQKOnnOQIXCTEvA==",
+        "shasum": "f3af42708f3961acdb9861ee3b448494eb23aa44",
+        "tarball": "https://registry.npmjs.org/loadsh/-/loadsh-0.0.1.tgz",
+        "fileCount": 47,
+        "unpackedSize": 13458,
+        "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJbmgakCRA9TVsSAnZWagAA5K0P/jLgKRXO4F22xZ7cOsX1\nLRlgdkwltmPRHyVNvXqhtEBMVizIXKYjeZqUQIT0wZq5xMFlHsYa80j4ql1q\njeBsXVS/t2eh7C+LbazWdKiM8JV9cFQf6aM9DAmT6rdW8UFYnKrZzfIAX0Gw\n1QkNoN95vqQfSjuUAo0+DGbHMw3TJZhZHAtGoDC+UqyRKuHIJrhKgqEXMC4q\nHcMUx9qXI2wDy1pWWwfsPutKL8U9TrpXboYg1XpT+iehA+1OHGVPgSHmJm8a\n9x+DjOlWPzwL1UqRNaeUTnbgNCggfRa/wO9izSGj1gjtcu1t3LSJf3/oVnqV\nXnTjjep05gx41sZn1w4NqjhwiEzIBsOLt6PbYsFxGCLVmpmfJprJruLFIuSn\n/KX3WH11ffAtEtCJ/tVh33JwOo1oGoMc/Ex8wMOhbXXdDbhvNoTtR6tLrSEu\nPUPSsRk8D4+9uKAatsmVOoYnbfJdFT12WaeG42EpSbq2B9CAhpgFpP7V5c4d\np8QsE7UJyMeCKa9dQsvApuMRT+Kw/aE8t/zXdmy4i1cvuy07W1IR0c1pxJVp\nIq60n/vGoKxWSOQWZzXYfSQwmlKarGHppP+hykhH8Mb0tT2RCDNJlkC66JOu\nA15X4H7M84mCCGEBYcMnPzrRllIe+Qsx9dVTU9xqlFHzf5pVOnc4P/bwwyQ9\nqec7\r\n=2Woi\r\n-----END PGP SIGNATURE-----\r\n",
+        "signatures": [
+          {
+            "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
+            "sig": "MEUCIQC2IMSTz0PdG4ODRaa890f6GT7ePZAQoYZRYJXgF+zpgQIgWhdF+fLkIZ1TjI/UNgVhUmpEXT8jZQxSHYmDmEtnlXE="
+          }
+        ]
+      },
+      "maintainers": [
+        {
+          "name": "atool",
+          "email": "vip@hust.edu.cn"
+        }
+      ],
+      "directories": {},
+      "_npmOperationalInternal": {
+        "host": "s3://npm-registry-packages",
+        "tmp": "tmp/loadsh_0.0.1_1536820899650_0.7857690787953315"
+      },
+      "_hasShrinkwrap": false,
+      "deprecated": "This is a typosquat on the popular Lodash package. This is not maintained nor is the original Lodash package."
+    },
+    "0.0.2": {
+      "name": "loadsh",
+      "version": "0.0.2",
+      "description": "Replace lodash with smaller bundle size.",
+      "main": "lib/index.js",
+      "scripts": {
+        "test": "NODE_ENV=babel jest",
+        "coveralls": "cat ./coverage/lcov.info | coveralls",
+        "build:umd": "rimraf ./dist && cross-env NODE_ENV=rollup rollup -c",
+        "build:lib": "rimraf ./lib && cross-env NODE_ENV=babel babel src -d lib",
+        "build": "npm run test && npm run build:lib && npm run build:umd && size-limit"
+      },
+      "size-limit": [
+        {
+          "limit": "1.5 KB",
+          "path": "dist/loadsh.min.js"
+        }
+      ],
+      "jest": {
+        "testRegex": "(/__tests__/.*spec)\\.(js)$",
+        "collectCoverage": true,
+        "setupFiles": [],
+        "transform": {
+          "^.+\\.js?$": "babel-jest"
+        },
+        "collectCoverageFrom": [
+          "src/**/*.{js}"
+        ]
+      },
+      "devDependencies": {
+        "babel-cli": "^6.26.0",
+        "babel-jest": "^23.6.0",
+        "babel-plugin-add-module-exports": "^0.2.1",
+        "babel-preset-env": "^1.6.1",
+        "cross-env": "^5.1.3",
+        "jest": "^23.6.0",
+        "lodash": "^4.17.11",
+        "rimraf": "^2.6.2",
+        "rollup": "^0.58.1",
+        "rollup-plugin-babel": "^3.0.4",
+        "rollup-plugin-node-resolve": "^3.3.0",
+        "rollup-plugin-uglify": "^3.0.0",
+        "size-limit": "^0.18.2"
+      },
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/hustcc/loadsh.git"
+      },
+      "keywords": [
+        "lodash",
+        "loadsh",
+        "util",
+        "helper"
+      ],
+      "author": {
+        "name": "hustcc"
+      },
+      "license": "ISC",
+      "bugs": {
+        "url": "https://github.com/hustcc/loadsh/issues"
+      },
+      "homepage": "https://github.com/hustcc/loadsh#readme",
+      "gitHead": "aa7a6546cb39a49e40f6ef8b07f53e217a25e52f",
+      "_id": "loadsh@0.0.2",
+      "_npmVersion": "6.0.1",
+      "_nodeVersion": "8.7.0",
+      "_npmUser": {
+        "name": "atool",
+        "email": "vip@hust.edu.cn"
+      },
+      "dist": {
+        "integrity": "sha512-GUxbEQFBVcNECP7wEPQIzCHTOkxvfAMfczI8lZ1E4BWggbko3KYwHrSBOJIl9ojAF4HMKVHs8StG2uhxRoHpvw==",
+        "shasum": "558e8e3b1b91faa14fc752dc9524a2bba0b290c4",
+        "tarball": "https://registry.npmjs.org/loadsh/-/loadsh-0.0.2.tgz",
+        "fileCount": 55,
+        "unpackedSize": 34274,
+        "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJbml5ICRA9TVsSAnZWagAAJngP/iR5tJyNM6E03TNLALFo\nMUmJz9c3RHG2ayyoBCrRjkvpaHkGUMSGSk6AyI/maB4hcovN4DDdvw/JS0O+\nWv0HCbbJ+Xu2LKDwVj7SeUPoWrCWSvushkP+iTtZFkEXLuzC4rd5yhzMQub2\nuZTfnVnb5/2NRVo8suro2W8KzQLZDr61Y0urCt/Pqugor6DYsya/ddxI01vb\negTja5cu5hmTVWzB/LBue7C9f4dMua0kHp6bCeA+00y6GSxWADqqJahTdCCR\n7pHS29Z636Y0tk6pvJnxdz0ZjUok0jwp4EYv+lGAEM7AZ9T+scYXEIyl8qWL\nVxNWfjnJdnk+AfYpnHONvZz6GSRPyNYAA5M6dL6RMyp6CYVVIQIHYRtEkJaz\nC5Rsrye5Owf8V0EAw1JqEf5frvFht8GUQg0wjuLY+D3N2DQtfAAUN8rziWzh\nkCdYJTqyi3HXDLdWy5/eeS5PTt4PPi1L3NgmwcXVNDwYvEozd5jFsoVTw9uz\nLkeptYVbofJ8ZxfXAwIvgniIZ4QCFzLm8gKBp11FFDb9o4L0IWYREwCmGIX7\nHy1Iem5Q7JYahCowF0NdJqZywf9JO449sGJGQZE9/0rXkcJ+OUFRy3/lBl2D\n9nyLSLdoGXqTLtxn5VTri523dXfCMcoYIU1wHbTFh26cmEJATGFhGEHTcSYG\neJwR\r\n=71Pm\r\n-----END PGP SIGNATURE-----\r\n",
+        "signatures": [
+          {
+            "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
+            "sig": "MEUCICdG+8VO+1pYKklpMq+1MU61XBf1CHaSSzMjIVk79nWmAiEAoSsZpECgjfC57FeOmoWIQOhISctrnba4D8ArXMnqJsc="
+          }
+        ]
+      },
+      "maintainers": [
+        {
+          "name": "atool",
+          "email": "vip@hust.edu.cn"
+        }
+      ],
+      "directories": {},
+      "_npmOperationalInternal": {
+        "host": "s3://npm-registry-packages",
+        "tmp": "tmp/loadsh_0.0.2_1536843336365_0.20963549202855214"
+      },
+      "_hasShrinkwrap": false,
+      "deprecated": "This is a typosquat on the popular Lodash package. This is not maintained nor is the original Lodash package."
+    },
+    "0.0.3": {
+      "name": "loadsh",
+      "version": "0.0.3",
+      "description": "You don't need 70 Kb lodash.",
+      "main": "lib/index.js",
+      "scripts": {
+        "test": "NODE_ENV=babel jest",
+        "coveralls": "cat ./coverage/lcov.info | coveralls",
+        "build:umd": "rimraf ./dist && cross-env NODE_ENV=rollup rollup -c",
+        "build:lib": "rimraf ./lib && cross-env NODE_ENV=babel babel src -d lib",
+        "build": "npm run test && npm run build:lib && npm run build:umd && size-limit",
+        "deploy": "gh-pages -d page"
+      },
+      "size-limit": [
+        {
+          "limit": "1.5 KB",
+          "path": "dist/loadsh.min.js"
+        }
+      ],
+      "jest": {
+        "testRegex": "(/__tests__/.*spec)\\.(js)$",
+        "collectCoverage": true,
+        "setupFiles": [],
+        "transform": {
+          "^.*\\.js?$": "babel-jest"
+        },
+        "collectCoverageFrom": [
+          "src/**/*.{js}"
+        ]
+      },
+      "devDependencies": {
+        "babel-cli": "^6.26.0",
+        "babel-jest": "^23.6.0",
+        "babel-plugin-add-module-exports": "^0.2.1",
+        "babel-preset-env": "^1.6.1",
+        "cross-env": "^5.1.3",
+        "gh-pages": "^1.2.0",
+        "jest": "^23.6.0",
+        "lodash": "^4.17.11",
+        "rimraf": "^2.6.2",
+        "rollup": "^0.58.1",
+        "rollup-plugin-babel": "^3.0.4",
+        "rollup-plugin-node-resolve": "^3.3.0",
+        "rollup-plugin-uglify": "^3.0.0",
+        "size-limit": "^0.18.2"
+      },
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/hustcc/loadsh.git"
+      },
+      "keywords": [
+        "lodash",
+        "loadsh",
+        "utilities",
+        "helper"
+      ],
+      "author": {
+        "name": "hustcc"
+      },
+      "license": "ISC",
+      "bugs": {
+        "url": "https://github.com/hustcc/loadsh/issues"
+      },
+      "homepage": "https://github.com/hustcc/loadsh#readme",
+      "gitHead": "008d9f8eaca2ddc5f7df70d50b197559d6ea987a",
+      "_id": "loadsh@0.0.3",
+      "_npmVersion": "6.0.1",
+      "_nodeVersion": "8.7.0",
+      "_npmUser": {
+        "name": "atool",
+        "email": "vip@hust.edu.cn"
+      },
+      "dist": {
+        "integrity": "sha512-+mkjtSSxIGBQFjoZuTyr1QZdnsylJXl0JnoKQXCB0Q/JnrpbByX5k9LKCSzVyhR1sOCkEuwf6Dn3AWRNw1sWQA==",
+        "shasum": "ddd567c7820be2dca94472697c2a1a7e6144c230",
+        "tarball": "https://registry.npmjs.org/loadsh/-/loadsh-0.0.3.tgz",
+        "fileCount": 66,
+        "unpackedSize": 46874,
+        "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJbo4K8CRA9TVsSAnZWagAAF4IP/1dosncbt6l9Ioq19921\n+/W2GVifhNJ1iGNgu7Ks/sXsUKlcfzQmZHpz65Ej0xcnhjoF4kJe6hr2boGF\nfctg88oQuCGBdixrVFtBkclDNHE+eKBCH/uILxuNDyn8Y6FL2nrQLczXpbaF\nErBCdAKEgM3ksLZb0m6AtUKLRJz3n/oLk1GsmEFYh+gu+hTgMdQR669udxqy\nTNXLPHgen6Ug2pKS8q09TQ7uAdk1W8KnaIVkdeydSF6dfPtZ9jHhUTxm/JwR\nd6dsB8PvWfM5v+MrTfj+9J8B15leFGhDNCsA7rGDnnitiD1ECpfR0AkJnfjw\n6wPcYHBjRFDbNLWNiL41RrgPRpTu0Fb3yFtD4FpLufHtOqKARzsaxZWhwV6T\n4wQp2J7w3bcbh2MtzHGHyXhdQiNrsNnVj00XNKZQIZ6EW73ThsbKFj+Dfdt1\nB9GSlr1g3XWgMwIJ0klKdDG2AtjIa7+tBmMmNQOauX/zhLtyTxBkX8FZQIwa\nOrOyxcUG73LSZj4JWIqFMX2v5WsVD7PlanSj3s2stmg6YMJ0F26ZjpOyf+0j\nmzDRJX6Vdy2/ktcz5YG9FlnjXr0URAcI6jLMEgRGw9emFxsAElZm6LI45a/R\nN71JOroElGfnLiGZuOAOuZDLOmNW/amHorIbT3KaLXj66babO0/hyZj1wN0R\n0JgR\r\n=X90F\r\n-----END PGP SIGNATURE-----\r\n",
+        "signatures": [
+          {
+            "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
+            "sig": "MEUCIQCQGgeUlOQucwtB03ADemlHN5qJaQaARX4v2qY1jEDMRwIgFHNlLwFDwy63RZfUhOYgr763yPkamVVoMnYfMFGCUvY="
+          }
+        ]
+      },
+      "maintainers": [
+        {
+          "name": "atool",
+          "email": "vip@hust.edu.cn"
+        }
+      ],
+      "directories": {},
+      "_npmOperationalInternal": {
+        "host": "s3://npm-registry-packages",
+        "tmp": "tmp/loadsh_0.0.3_1537442491208_0.8107042909550413"
+      },
+      "_hasShrinkwrap": false,
+      "deprecated": "This is a typosquat on the popular Lodash package. This is not maintained nor is the original Lodash package."
+    },
+    "0.0.4": {
+      "author": {
+        "name": "John-David Dalton",
+        "email": "john.david.dalton@gmail.com",
+        "url": "http://allyoucanleet.com/"
+      },
+      "bugs": {
+        "url": "https://github.com/lodash/lodash/issues"
+      },
+      "bundleDependencies": false,
+      "contributors": [
+        {
+          "name": "John-David Dalton",
+          "email": "john.david.dalton@gmail.com",
+          "url": "http://allyoucanleet.com/"
+        },
+        {
+          "name": "Mathias Bynens",
+          "email": "mathias@qiwi.be",
+          "url": "https://mathiasbynens.be/"
+        }
+      ],
+      "deprecated": "This is a typosquat on the popular Lodash package. This is not maintained nor is the original Lodash package.",
+      "description": "Lodash modular utilities.",
+      "homepage": "https://lodash.com/",
+      "icon": "https://lodash.com/icon.svg",
+      "keywords": [
+        "modules",
+        "stdlib",
+        "util"
+      ],
+      "license": "MIT",
+      "main": "lodash.js",
+      "name": "loadsh",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lodash/lodash.git"
+      },
+      "scripts": {
+        "test": "echo \"See https://travis-ci.org/lodash-archive/lodash-cli for testing details.\""
+      },
+      "version": "0.0.4",
+      "_id": "loadsh@0.0.4",
+      "_npmVersion": "6.4.1",
+      "_nodeVersion": "10.10.0",
+      "_npmUser": {
+        "name": "atool",
+        "email": "i@hust.cc"
+      },
+      "dist": {
+        "integrity": "sha512-U+wLL8InpfRalWrr+0SuhWgGt10M4OyAk6G8xCYo2rwpiHtxZkWiFpjei0vO463ghW8LPCdhqQxXlMy2qicAEw==",
+        "shasum": "5314babd12bb13315dde024a4ca70758c5489d2d",
+        "tarball": "https://registry.npmjs.org/loadsh/-/loadsh-0.0.4.tgz",
+        "fileCount": 1049,
+        "unpackedSize": 1399937,
+        "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJch1j3CRA9TVsSAnZWagAAl0YP/jhXr/dM1+GM7zieyOxW\nOI43ESpP0UaBf//cpf/762ufeVgouuFtz7KQjkxfm8rzuSyWqxmDCzWT+cTY\neCIky0IOHYKnmr70SuSqU1+J4BukRFJ+QGhFZRJtp2IsnA/vEFJdm50J/SVD\nxMvOhOVhSiu8qEehFOCry4m0eBv6lt+3O51fmST5Aq1/+jxAw5T7mQYsYyRG\nc0nW92GGzMN9OjWtYJI38AaCFYnDCVjdUFSzlnIb9dbAGK5V6vPJ4GbHEFXE\nhsZEzUaq4rRhHK6KmNlmC0T3aERdlGxx+5nDblPvktwx3lFUWwBXlltmtoB1\njHizxMbkfylHba2ULMh926kYKC8Yg0t5mlOM2eAqgrF7UusblbX6EgQQ11oA\nuHUiZS1z7xT225ZTM6pzt85uvTDgdtjCbxT52NGd3w7dFLKs6229NzTEtLIC\nL0UDqWE7E88q/eh+p+P5ajH8CsGH1+QK3iL6KGq4nzVAcXNnyvaa2vofEU0j\nvpn0O4s0jRlY3KkegtsVlntVju2n2kYhHYD+SpSPQSZkHAYiXQngV7AurI9U\nPikb7i13WJKq6omETxULHau4yrhHb6ExFIwpRv9LYHymvkAdz0b74SEYQKJY\n9giThCjGH+ARFEoVGdIi/lFHJB1TaaMan5O9JkAy7PaAOj3nYUMUK57oX+11\nbCGj\r\n=KC+K\r\n-----END PGP SIGNATURE-----\r\n",
+        "signatures": [
+          {
+            "keyid": "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
+            "sig": "MEYCIQCrfQ0puWFRie1AJ23BtOXl71mrvaFgN/VlJe3MtnF4zAIhAJn5ktd4OALd1IBmkYmjaOUi6NGwdL24ABsjdJU7xk8C"
+          }
+        ]
+      },
+      "maintainers": [
+        {
+          "name": "atool",
+          "email": "vip@hust.edu.cn"
+        }
+      ],
+      "directories": {},
+      "_npmOperationalInternal": {
+        "host": "s3://npm-registry-packages",
+        "tmp": "tmp/loadsh_0.0.4_1552374006520_0.6632430540947039"
+      },
+      "_hasShrinkwrap": false
+    }
+  },
+  "maintainers": [
+    {
+      "email": "npm@npmjs.com",
+      "name": "npm"
+    }
+  ],
+  "description": "Lodash modular utilities.",
+  "homepage": "https://lodash.com/",
+  "keywords": [
+    "modules",
+    "stdlib",
+    "util"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lodash/lodash.git"
+  },
+  "author": {
+    "name": "John-David Dalton",
+    "email": "john.david.dalton@gmail.com",
+    "url": "http://allyoucanleet.com/"
+  },
+  "bugs": {
+    "url": "https://github.com/lodash/lodash/issues"
+  },
+  "license": "MIT",
+  "readme": "# lodash v4.17.11\n\nThe [Lodash](https://lodash.com/) library exported as [Node.js](https://nodejs.org/) modules.\n\n## Installation\n\nUsing npm:\n```shell\n$ npm i -g npm\n$ npm i --save lodash\n```\n\nIn Node.js:\n```js\n// Load the full build.\nvar _ = require('lodash');\n// Load the core build.\nvar _ = require('lodash/core');\n// Load the FP build for immutable auto-curried iteratee-first data-last methods.\nvar fp = require('lodash/fp');\n\n// Load method categories.\nvar array = require('lodash/array');\nvar object = require('lodash/fp/object');\n\n// Cherry-pick methods for smaller browserify/rollup/webpack bundles.\nvar at = require('lodash/at');\nvar curryN = require('lodash/fp/curryN');\n```\n\nSee the [package source](https://github.com/lodash/lodash/tree/4.17.11-npm) for more details.\n\n**Note:**<br>\nInstall [n_](https://www.npmjs.com/package/n_) for Lodash use in the Node.js < 6 REPL.\n\n## Support\n\nTested in Chrome 68-69, Firefox 61-62, IE 11, Edge 17, Safari 10-11, Node.js 6-10, & PhantomJS 2.1.1.<br>\nAutomated [browser](https://saucelabs.com/u/lodash) & [CI](https://travis-ci.org/lodash/lodash/) test runs are available.\n",
+  "readmeFilename": "README.md",
+  "contributors": [
+    {
+      "name": "John-David Dalton",
+      "email": "john.david.dalton@gmail.com",
+      "url": "http://allyoucanleet.com/"
+    },
+    {
+      "name": "Mathias Bynens",
+      "email": "mathias@qiwi.be",
+      "url": "https://mathiasbynens.be/"
+    }
+  ],
+  "users": {
+    "sid-63": true,
+    "wumo1016": true,
+    "yanqx": true,
+    "zhadongmin": true
+  }
+}

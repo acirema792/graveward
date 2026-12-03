@@ -9,7 +9,7 @@ import { parseSpec } from './npm-spec.js';
 
 export function parseInstallCommand(command: string): ParseResult {
   if (!command || typeof command !== 'string') {
-    return { specs: [], skipped: [], error: undefined };
+    return { specs: [], skipped: [] };
   }
 
   try {
@@ -38,20 +38,24 @@ export function parseInstallCommand(command: string): ParseResult {
         const classified = classifyToken(token);
 
         if (classified.type === 'package') {
-          const parsed = parseSpec(classified.value);
-          if (parsed) {
-            specs.push({
-              rawSpec: classified.value,
-              name: parsed.name,
-              range: parsed.range,
-              source: 'command',
-            });
+          if (classified.value) {
+            const parsed = parseSpec(classified.value);
+            if (parsed) {
+              specs.push({
+                rawSpec: classified.value,
+                name: parsed.name,
+                range: parsed.range,
+                source: 'command',
+              });
+            }
           }
         } else if (classified.type === 'skipped') {
-          skipped.push({
-            raw: token,
-            reason: classified.reason,
-          });
+          if (classified.reason) {
+            skipped.push({
+              raw: token,
+              reason: classified.reason,
+            });
+          }
         }
         // noise is ignored
       }

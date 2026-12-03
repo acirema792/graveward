@@ -10,9 +10,10 @@ export type {
   ParseResult,
   Advisory,
   Facts,
-  Successor,
   CheckResult,
 } from './types.js';
+
+export { Successor } from './data/loader.js';
 
 export { parseInstallCommand } from './parse/install-command.js';
 export { parsePackageJson } from './parse/package-json.js';
@@ -24,7 +25,11 @@ export { FixtureDataSource } from './sources/fixture.js';
 export { LiveHttpDataSource } from './sources/live-http.js';
 
 export { classify } from './rules/classify.js';
-export { detectChangeling } from './rules/changeling.js';
+export { detectChangeling, type PopularPackage } from './rules/changeling.js';
 export { thresholds } from './rules/thresholds.js';
+
+export { gatherFacts, resolveSpecVersion } from './facts.js';
+
+export { loadSuccessors, loadPopularPackages } from './data/loader.js';
 
 export const version = '1.0.0';
