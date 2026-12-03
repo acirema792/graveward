@@ -59,7 +59,7 @@ export function formatRecordedDate(recordedAt: string): string {
   return `${MONTHS[Number(m[2]) - 1] ?? m[2]} ${Number(m[3])}, ${m[1]}`;
 }
 
-/** The label printed on the first-load scene. */
-export function previewLabel(recordedAt: string): string {
-  return `Recorded ${formatRecordedDate(recordedAt)} — click a stone`;
+/** The label printed on the first-load scene. On a phone the scene is a list of cards. */
+export function previewLabel(recordedAt: string, narrow = false): string {
+  return `Recorded ${formatRecordedDate(recordedAt)} — ${narrow ? 'tap a card' : 'click a stone'}`;
 }

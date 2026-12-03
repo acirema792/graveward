@@ -3,6 +3,7 @@ import hijackWeek from '../../public/recorded/hijack-week.json';
 import { isRecordedResult, previewLabel, type RecordedResult } from '../results/recorded';
 import { AutopsyDrawer } from './autopsy-drawer';
 import { GraveyardScene } from './graveyard-scene';
+import { useNarrow } from './use-narrow';
 
 /** The bundled "Hijack week" recording: it ships inside the JS, so the first screen needs no network. */
 const BUNDLED: RecordedResult | null = isRecordedResult(hijackWeek)
@@ -16,6 +17,7 @@ const BUNDLED: RecordedResult | null = isRecordedResult(hijackWeek)
 export function RecordedPreview() {
   const [open, setOpen] = useState<number | null>(null);
   const invoker = useRef<HTMLElement | null>(null);
+  const narrow = useNarrow();
   if (!BUNDLED) return null;
 
   function openAutopsy(index: number, el: HTMLElement) {
@@ -33,7 +35,7 @@ export function RecordedPreview() {
     <section className="preview" aria-labelledby="preview-label">
       <p className="preview-caption">
         <strong id="preview-label" className="preview-label" data-testid="preview-label">
-          {previewLabel(BUNDLED.recordedAt)}
+          {previewLabel(BUNDLED.recordedAt, narrow)}
         </strong>
         <span className="muted">
           {' '}
