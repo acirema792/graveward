@@ -273,7 +273,7 @@ describe('InputPanel (Req 2.5)', () => {
   });
 });
 
-describe('Feature: graveward-web, Property 14: Sample data stays inert until activated', () => {
+describe('Feature: graveward-web, Property 14: Samples are never pre-filled; a sample click loads and starts the Dig', () => {
   const never: EngineRunner = vi.fn(async () => []);
   const deps = { engine: never, fetch: () => Promise.reject(new Error('no network in tests')) };
 

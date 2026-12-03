@@ -107,7 +107,7 @@ The web graveyard is Graveward's public, no-backend surface: a static Vite + Rea
 #### Acceptance Criteria
 
 1. THE WebApp SHALL offer four samples, each labelled "Sample": "An agent's hallucinated installs", "Hijack week, Sept 2025" (chalk@5.6.1, debug@4.4.2, @ctrl/tinycolor@4.1.1 and their clean neighbours), "A 2019 Express app" (a package.json containing request, moment, node-uuid, left-pad, lodash@4.17.15, bluebird, express@4.16.0), and "Your own repo" (prompts for a GitHub URL).
-2. WHEN a sample is loaded, the WebApp SHALL fill the input box with the sample text and start Detection, and the input SHALL remain fully editable before the Dig is triggered.
+2. WHEN a sample is clicked, the WebApp SHALL fill the input box with the sample text, start Detection and start the Dig at once, and the input SHALL remain editable. Input that is typed or pasted SHALL NOT start the Dig until the user triggers it.
 3. THE WebApp SHALL leave the input box empty on first load; samples SHALL be applied only when the user clicks them, never pre-filled. A sample click SHALL load the sample and start the Dig at once.
 4. WHEN the user activates "Your own repo", THE WebApp SHALL prompt for a GitHub URL and proceed as a `github-url` Input.
 
