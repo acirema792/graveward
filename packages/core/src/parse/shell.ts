@@ -131,6 +131,7 @@ const WRAPPERS: Record<string, Wrapper> = {
   },
   env: { short: 'uCS', long: ['unset', 'chdir', 'split-string'] },
   command: { short: '', long: [] },
+  corepack: { short: '', long: [] },
   exec: { short: 'a', long: [] },
   nohup: { short: '', long: [] },
   nice: { short: 'n', long: ['adjustment'] },
@@ -198,7 +199,8 @@ function stripLeading(command: string): string {
   }
 }
 
-const RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?=\s|$)/;
+// `pnpm@9` is how corepack takes a version: `corepack pnpm@9 add x`.
+const RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?:@\S*)?(?=\s|$)/;
 const SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 
 /**
@@ -210,7 +212,8 @@ export function findManagerCalls(input: string, depth = 0): string[] {
   if (depth > MAX_DEPTH) return [];
   const found: string[] = [];
   for (const part of splitCommands(stripHeredocs(input))) {
-    const command = stripLeading(part);
+    // A leading backslash only turns off shell aliases: `\npm i x` runs npm.
+    const command = stripLeading(part).replace(/^\\(?=[A-Za-z])/, '');
     const runner = RUNNER.exec(command);
     if (runner) {
       found.push(runner[1] + command.slice(runner[0].length));

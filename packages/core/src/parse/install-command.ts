@@ -8,6 +8,7 @@
 import { ParseResult, Spec } from '../types.js';
 import { findManagerCalls } from './shell.js';
 import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
+import { createPackage, parseSubcommand, stripGlobalOptions } from './subcommand.js';
 
 export function parseInstallCommand(command: string): ParseResult {
   if (!command || typeof command !== 'string') {
@@ -137,90 +138,27 @@ function parseRunner(tokens: string[]): CommandParse | null {
 }
 
 /**
- * Parse a single install command into manager and tokens.
+ * Parse a single manager call into manager and package tokens. Options before the subcommand are
+ * skipped, `create`/`init` map to the `create-<name>` package they run, and the values of options
+ * such as `-w web` or `--tag next` are not packages.
  */
 function parseCommand(input: string): CommandParse {
-  const tokens = tokenize(input);
-
-  if (tokens.length === 0) {
-    return { manager: null, tokens: [] };
-  }
+  const tokens = stripGlobalOptions(tokenize(input));
 
   const runner = parseRunner(tokens);
   if (runner) {
     return runner;
   }
 
-  // Find the manager and skip flags
-  let manager: string | null = null;
-  let packageTokensStart = 0;
-
-  for (let i = 0; i < tokens.length; i++) {
-    const token = tokens[i];
-
-    // Identify manager
-    if (!manager) {
-      if (token === 'npm') {
-        // npm i, npm install, or npm add
-        if (
-          i + 1 < tokens.length &&
-          (tokens[i + 1] === 'i' || tokens[i + 1] === 'install' || tokens[i + 1] === 'add')
-        ) {
-          manager = 'npm';
-          packageTokensStart = i + 2;
-          i++; // Skip the subcommand
-          continue;
-        }
-      } else if (token === 'pnpm') {
-        if (i + 1 < tokens.length && (tokens[i + 1] === 'add' || tokens[i + 1] === 'install')) {
-          manager = 'pnpm';
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === 'yarn') {
-        if (i + 1 < tokens.length && tokens[i + 1] === 'add') {
-          manager = 'yarn';
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === 'bun') {
-        if (i + 1 < tokens.length && tokens[i + 1] === 'add') {
-          manager = 'bun';
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      }
-    }
-
-    // If we have a manager, skip flags
-    if (manager && i >= packageTokensStart) {
-      if (token.startsWith('-')) {
-        // Skip flag
-        if (token === '-D' || token === '--save-dev' || token === '-E' || token === '-g') {
-          continue;
-        }
-        // Skip flag with value
-        if (token === '--registry' && i + 1 < tokens.length) {
-          i++; // Skip the value
-          continue;
-        }
-      }
-    }
-  }
-
-  if (!manager) {
+  const sub = parseSubcommand(tokens);
+  if (!sub) {
     return { manager: null, tokens: [] };
   }
-
-  return {
-    manager,
-    tokens: tokens
-      .slice(packageTokensStart)
-      .filter((t) => !t.startsWith('-') && t !== '--registry'),
-  };
+  if (sub.kind === 'create') {
+    const created = sub.args[0] ? createPackage(sub.args[0]) : undefined;
+    return { manager: tokens[0], tokens: created ? [created] : [], runner: true };
+  }
+  return { manager: tokens[0], tokens: sub.args };
 }
 
 /**

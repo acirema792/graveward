@@ -23826,6 +23826,12 @@ function parseSpec(rawSpec) {
   }
   return { name, range: version2 };
 }
+function formatSpec(spec) {
+  if (spec.range) {
+    return `${spec.name}@${spec.range}`;
+  }
+  return spec.name;
+}
 function isValidName(name) {
   if (!name) {
     return false;
@@ -23842,6 +23848,53 @@ function isValidScope(scope) {
   const name = scope.substring(1);
   return /^[a-z0-9-]+$/.test(name);
 }
+function resolveAlias(rawSpec) {
+  const outer = parseSpec(rawSpec);
+  if (!outer?.range?.startsWith("npm:")) {
+    return null;
+  }
+  const real = parseSpec(outer.range.slice("npm:".length));
+  return real ? { ...real, alias: outer.name } : null;
+}
+function dependencySpec(name, range, source, path) {
+  const withPath = path && path.length > 0 ? { path } : {};
+  const rawSpec = `${name}@${range}`;
+  const aliased = resolveAlias(rawSpec);
+  if (aliased) {
+    return {
+      rawSpec: formatSpec(aliased),
+      name: aliased.name,
+      range: aliased.range,
+      alias: aliased.alias,
+      source,
+      ...withPath
+    };
+  }
+  const parsed = parseSpec(rawSpec);
+  return parsed ? { rawSpec, name: parsed.name, range: parsed.range, source, ...withPath } : null;
+}
+
+// packages/core/src/parse/subcommand.ts
+var COMMON_VALUE_FLAGS = ["--registry", "--tag", "--loglevel", "--cache", "--userconfig"];
+var VALUE_FLAGS = {
+  npm: [
+    ...COMMON_VALUE_FLAGS,
+    "--prefix",
+    "-C",
+    "--workspace",
+    "-w",
+    "--omit",
+    "--include",
+    "--scope",
+    "--otp",
+    "--before",
+    "--install-strategy",
+    "--save-prefix"
+  ],
+  pnpm: [...COMMON_VALUE_FLAGS, "--dir", "-C", "--filter", "-F", "--reporter", "--store-dir"],
+  yarn: [...COMMON_VALUE_FLAGS, "--cwd", "--modules-folder", "--network-timeout", "--mutex"],
+  bun: [...COMMON_VALUE_FLAGS, "--cwd", "--cache-dir", "--config", "--backend"]
+};
 
 // packages/core/src/parse/package-json.ts
 var DEPENDENCY_FIELDS = [
@@ -23853,11 +23906,12 @@ var DEPENDENCY_FIELDS = [
 function nonRegistryReason(range) {
   if (/^(?:github:|git\+|git:\/\/)/.test(range)) return "git-url";
   if (range.startsWith("file:")) return "file:";
-  if (range.startsWith("link:")) return "local-path";
+  if (range.startsWith("link:") || range.startsWith("portal:")) return "local-path";
+  if (range.startsWith("workspace:") || range.startsWith("catalog:")) return "workspace";
   if (/^https?:/.test(range)) return "tarball";
   return void 0;
 }
-function parsePackageJson(text) {
+function parsePackageJson(text, options = {}) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
   }
@@ -23876,6 +23930,8 @@ function parsePackageJson(text) {
     if (!pkg || typeof pkg !== "object" || Array.isArray(pkg)) {
       return { specs: [], skipped: [], error: "package.json must be a JSON object" };
     }
+    const siblings = new Set(options.workspaceNames ?? []);
+    const privateScopes = new Set(options.privateScopes ?? []);
     const specs = [];
     const skipped = [];
     for (const field of DEPENDENCY_FIELDS) {
@@ -23888,19 +23944,13 @@ function parsePackageJson(text) {
           continue;
         }
         const rawSpec = `${name}@${version2}`;
-        const reason = nonRegistryReason(version2);
+        const notRegistry = nonRegistryReason(version2);
+        const spec = notRegistry ? null : dependencySpec(name, version2, "package.json");
+        const reason = notRegistry ?? (spec && siblings.has(spec.name) ? "workspace" : void 0) ?? (spec && privateScopes.has(spec.name.split("/")[0]) ? "private-registry" : void 0);
         if (reason) {
           skipped.push({ raw: rawSpec, reason });
-          continue;
-        }
-        const parsed = parseSpec(rawSpec);
-        if (parsed) {
-          specs.push({
-            rawSpec,
-            name: parsed.name,
-            range: parsed.range,
-            source: "package.json"
-          });
+        } else if (spec) {
+          specs.push(spec);
         }
       }
     }
@@ -23979,16 +24029,8 @@ function extractFromV1(lock, specs) {
     if (!version2 || typeof version2 !== "string") {
       continue;
     }
-    const rawSpec = `${name}@${version2}`;
-    const parsed = parseSpec(rawSpec);
-    if (parsed) {
-      specs.push({
-        rawSpec,
-        name: parsed.name,
-        range: parsed.range,
-        source: "lockfile"
-      });
-    }
+    const spec = dependencySpec(name, version2, "lockfile");
+    if (spec) specs.push(spec);
     const nested = dep.dependencies;
     if (nested && typeof nested === "object") {
       extractFromV1Nested(nested, specs, [name]);
@@ -24005,17 +24047,8 @@ function extractFromV1Nested(dependencies, specs, path) {
     if (!version2 || typeof version2 !== "string") {
       continue;
     }
-    const rawSpec = `${name}@${version2}`;
-    const parsed = parseSpec(rawSpec);
-    if (parsed) {
-      specs.push({
-        rawSpec,
-        name: parsed.name,
-        range: parsed.range,
-        source: "lockfile",
-        path: path.length > 0 ? path : void 0
-      });
-    }
+    const spec = dependencySpec(name, version2, "lockfile", path);
+    if (spec) specs.push(spec);
     const nested = dep.dependencies;
     if (nested && typeof nested === "object") {
       extractFromV1Nested(nested, specs, [...path, name]);

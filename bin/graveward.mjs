@@ -2239,7 +2239,8 @@ var require_semver2 = __commonJS({
 });
 
 // packages/cli/src/main.ts
-import { readFile as readFile2 } from "node:fs/promises";
+import { readFile as readFile3 } from "node:fs/promises";
+import { dirname as dirname2, resolve as resolve3 } from "node:path";
 
 // packages/core/src/parse/shell.ts
 var MAX_DEPTH = 4;
@@ -2341,6 +2342,7 @@ var WRAPPERS = {
   },
   env: { short: "uCS", long: ["unset", "chdir", "split-string"] },
   command: { short: "", long: [] },
+  corepack: { short: "", long: [] },
   exec: { short: "a", long: [] },
   nohup: { short: "", long: [] },
   nice: { short: "n", long: ["adjustment"] },
@@ -2370,8 +2372,8 @@ function skipWrapperArguments(name, wrapper, text) {
     if (name === "command" && /^-[a-zA-Z]*[vV]/.test(word)) return "";
     const long = /^--([\w-]+)$/.exec(word);
     const cluster = /^-([A-Za-z]+)$/.exec(word);
-    const takesValue = long ? wrapper.long.includes(long[1]) : cluster !== null && wrapper.short.includes(cluster[1].slice(-1));
-    if (takesValue) rest = takeWord(rest)?.[1] ?? "";
+    const takesValue2 = long ? wrapper.long.includes(long[1]) : cluster !== null && wrapper.short.includes(cluster[1].slice(-1));
+    if (takesValue2) rest = takeWord(rest)?.[1] ?? "";
   }
   for (let i = 0; i < (wrapper.positional ?? 0); i++) rest = takeWord(rest)?.[1] ?? "";
   return rest;
@@ -2390,13 +2392,13 @@ function stripLeading(command) {
     rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
   }
 }
-var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?=\s|$)/;
+var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?:@\S*)?(?=\s|$)/;
 var SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 function findManagerCalls(input, depth = 0) {
   if (depth > MAX_DEPTH) return [];
   const found = [];
   for (const part of splitCommands(stripHeredocs(input))) {
-    const command = stripLeading(part);
+    const command = stripLeading(part).replace(/^\\(?=[A-Za-z])/, "");
     const runner = RUNNER.exec(command);
     if (runner) {
       found.push(runner[1] + command.slice(runner[0].length));
@@ -2494,6 +2496,126 @@ function resolveAlias(rawSpec) {
   const real = parseSpec(outer.range.slice("npm:".length));
   return real ? { ...real, alias: outer.name } : null;
 }
+function dependencySpec(name, range, source, path) {
+  const withPath = path && path.length > 0 ? { path } : {};
+  const rawSpec = `${name}@${range}`;
+  const aliased = resolveAlias(rawSpec);
+  if (aliased) {
+    return {
+      rawSpec: formatSpec(aliased),
+      name: aliased.name,
+      range: aliased.range,
+      alias: aliased.alias,
+      source,
+      ...withPath
+    };
+  }
+  const parsed = parseSpec(rawSpec);
+  return parsed ? { rawSpec, name: parsed.name, range: parsed.range, source, ...withPath } : null;
+}
+
+// packages/core/src/parse/subcommand.ts
+var NPM_INSTALL_ALIASES = [
+  "i",
+  "in",
+  "ins",
+  "inst",
+  "insta",
+  "instal",
+  "install",
+  "isnt",
+  "isnta",
+  "isntal",
+  "isntall",
+  "add",
+  "it",
+  "install-test",
+  "install-ci-test"
+];
+var INSTALL = {
+  npm: NPM_INSTALL_ALIASES,
+  pnpm: ["add", "install", "i"],
+  yarn: ["add"],
+  bun: ["add", "a", "install", "i"]
+};
+var CREATE = {
+  npm: ["init", "create", "innit"],
+  pnpm: ["create"],
+  yarn: ["create"],
+  bun: ["create"]
+};
+var COMMON_VALUE_FLAGS = ["--registry", "--tag", "--loglevel", "--cache", "--userconfig"];
+var VALUE_FLAGS = {
+  npm: [
+    ...COMMON_VALUE_FLAGS,
+    "--prefix",
+    "-C",
+    "--workspace",
+    "-w",
+    "--omit",
+    "--include",
+    "--scope",
+    "--otp",
+    "--before",
+    "--install-strategy",
+    "--save-prefix"
+  ],
+  pnpm: [...COMMON_VALUE_FLAGS, "--dir", "-C", "--filter", "-F", "--reporter", "--store-dir"],
+  yarn: [...COMMON_VALUE_FLAGS, "--cwd", "--modules-folder", "--network-timeout", "--mutex"],
+  bun: [...COMMON_VALUE_FLAGS, "--cwd", "--cache-dir", "--config", "--backend"]
+};
+function takesValue(manager, flag) {
+  return VALUE_FLAGS[manager].includes(flag);
+}
+function isManager(word) {
+  return word === "npm" || word === "pnpm" || word === "yarn" || word === "bun";
+}
+function skipOptions(tokens, i, manager) {
+  while (i < tokens.length) {
+    const t = tokens[i];
+    if (t === "--" || !t.startsWith("-") || t === "-") return i;
+    i += !t.includes("=") && takesValue(manager, t) ? 2 : 1;
+  }
+  return i;
+}
+function stripGlobalOptions(tokens) {
+  const manager = tokens[0];
+  if (!isManager(manager)) return tokens;
+  let i = skipOptions(tokens, 1, manager);
+  if (manager === "yarn" && tokens[i] === "workspace") i = skipOptions(tokens, i + 2, manager);
+  else if (manager === "yarn" && tokens[i] === "global") i = skipOptions(tokens, i + 1, manager);
+  return [manager, ...tokens.slice(i)];
+}
+function parseSubcommand(tokens) {
+  const manager = tokens[0];
+  if (!isManager(manager) || tokens.length < 2) return null;
+  const sub = tokens[1];
+  const kind = INSTALL[manager].includes(sub) ? "install" : CREATE[manager].includes(sub) ? "create" : null;
+  if (!kind) return null;
+  const args = [];
+  let i = 2;
+  while (i < tokens.length) {
+    i = skipOptions(tokens, i, manager);
+    if (i >= tokens.length) break;
+    if (tokens[i] === "--") {
+      if (kind === "create") break;
+      i++;
+      continue;
+    }
+    args.push(tokens[i++]);
+    if (kind === "create") break;
+  }
+  return { kind, args };
+}
+function createPackage(initializer) {
+  const scoped = /^(@[^/@]+)(?:\/([^@/]*))?(@.*)?$/.exec(initializer);
+  if (scoped) {
+    const [, scope, name, version = ""] = scoped;
+    return name ? `${scope}/create-${name}${version}` : `${scope}/create${version}`;
+  }
+  const plain = /^([^@/.][^@/]*)(@.*)?$/.exec(initializer);
+  return plain ? `create-${plain[1]}${plain[2] ?? ""}` : void 0;
+}
 
 // packages/core/src/parse/install-command.ts
 function parseInstallCommand(command) {
@@ -2588,68 +2710,20 @@ function parseRunner(tokens) {
   return { manager: tokens.slice(0, prefix).join(" "), tokens: packages, runner: true };
 }
 function parseCommand(input) {
-  const tokens = tokenize(input);
-  if (tokens.length === 0) {
-    return { manager: null, tokens: [] };
-  }
+  const tokens = stripGlobalOptions(tokenize(input));
   const runner = parseRunner(tokens);
   if (runner) {
     return runner;
   }
-  let manager = null;
-  let packageTokensStart = 0;
-  for (let i = 0; i < tokens.length; i++) {
-    const token = tokens[i];
-    if (!manager) {
-      if (token === "npm") {
-        if (i + 1 < tokens.length && (tokens[i + 1] === "i" || tokens[i + 1] === "install" || tokens[i + 1] === "add")) {
-          manager = "npm";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === "pnpm") {
-        if (i + 1 < tokens.length && (tokens[i + 1] === "add" || tokens[i + 1] === "install")) {
-          manager = "pnpm";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === "yarn") {
-        if (i + 1 < tokens.length && tokens[i + 1] === "add") {
-          manager = "yarn";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === "bun") {
-        if (i + 1 < tokens.length && tokens[i + 1] === "add") {
-          manager = "bun";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      }
-    }
-    if (manager && i >= packageTokensStart) {
-      if (token.startsWith("-")) {
-        if (token === "-D" || token === "--save-dev" || token === "-E" || token === "-g") {
-          continue;
-        }
-        if (token === "--registry" && i + 1 < tokens.length) {
-          i++;
-          continue;
-        }
-      }
-    }
-  }
-  if (!manager) {
+  const sub = parseSubcommand(tokens);
+  if (!sub) {
     return { manager: null, tokens: [] };
   }
-  return {
-    manager,
-    tokens: tokens.slice(packageTokensStart).filter((t) => !t.startsWith("-") && t !== "--registry")
-  };
+  if (sub.kind === "create") {
+    const created = sub.args[0] ? createPackage(sub.args[0]) : void 0;
+    return { manager: tokens[0], tokens: created ? [created] : [], runner: true };
+  }
+  return { manager: tokens[0], tokens: sub.args };
 }
 function tokenize(input) {
   const tokens = [];
@@ -2713,11 +2787,12 @@ var DEPENDENCY_FIELDS = [
 function nonRegistryReason(range) {
   if (/^(?:github:|git\+|git:\/\/)/.test(range)) return "git-url";
   if (range.startsWith("file:")) return "file:";
-  if (range.startsWith("link:")) return "local-path";
+  if (range.startsWith("link:") || range.startsWith("portal:")) return "local-path";
+  if (range.startsWith("workspace:") || range.startsWith("catalog:")) return "workspace";
   if (/^https?:/.test(range)) return "tarball";
   return void 0;
 }
-function parsePackageJson(text) {
+function parsePackageJson(text, options = {}) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
   }
@@ -2736,6 +2811,8 @@ function parsePackageJson(text) {
     if (!pkg || typeof pkg !== "object" || Array.isArray(pkg)) {
       return { specs: [], skipped: [], error: "package.json must be a JSON object" };
     }
+    const siblings = new Set(options.workspaceNames ?? []);
+    const privateScopes2 = new Set(options.privateScopes ?? []);
     const specs = [];
     const skipped = [];
     for (const field of DEPENDENCY_FIELDS) {
@@ -2748,19 +2825,13 @@ function parsePackageJson(text) {
           continue;
         }
         const rawSpec = `${name}@${version}`;
-        const reason = nonRegistryReason(version);
+        const notRegistry = nonRegistryReason(version);
+        const spec = notRegistry ? null : dependencySpec(name, version, "package.json");
+        const reason = notRegistry ?? (spec && siblings.has(spec.name) ? "workspace" : void 0) ?? (spec && privateScopes2.has(spec.name.split("/")[0]) ? "private-registry" : void 0);
         if (reason) {
           skipped.push({ raw: rawSpec, reason });
-          continue;
-        }
-        const parsed = parseSpec(rawSpec);
-        if (parsed) {
-          specs.push({
-            rawSpec,
-            name: parsed.name,
-            range: parsed.range,
-            source: "package.json"
-          });
+        } else if (spec) {
+          specs.push(spec);
         }
       }
     }
@@ -2839,16 +2910,8 @@ function extractFromV1(lock, specs) {
     if (!version || typeof version !== "string") {
       continue;
     }
-    const rawSpec = `${name}@${version}`;
-    const parsed = parseSpec(rawSpec);
-    if (parsed) {
-      specs.push({
-        rawSpec,
-        name: parsed.name,
-        range: parsed.range,
-        source: "lockfile"
-      });
-    }
+    const spec = dependencySpec(name, version, "lockfile");
+    if (spec) specs.push(spec);
     const nested = dep.dependencies;
     if (nested && typeof nested === "object") {
       extractFromV1Nested(nested, specs, [name]);
@@ -2865,17 +2928,8 @@ function extractFromV1Nested(dependencies, specs, path) {
     if (!version || typeof version !== "string") {
       continue;
     }
-    const rawSpec = `${name}@${version}`;
-    const parsed = parseSpec(rawSpec);
-    if (parsed) {
-      specs.push({
-        rawSpec,
-        name: parsed.name,
-        range: parsed.range,
-        source: "lockfile",
-        path: path.length > 0 ? path : void 0
-      });
-    }
+    const spec = dependencySpec(name, version, "lockfile", path);
+    if (spec) specs.push(spec);
     const nested = dep.dependencies;
     if (nested && typeof nested === "object") {
       extractFromV1Nested(nested, specs, [...path, name]);
@@ -4432,10 +4486,10 @@ var ConcurrencyQueue = class {
   activeCount = 0;
   queue = [];
   async run(fn) {
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       this.queue.push({
         fn,
-        resolve: resolve3,
+        resolve: resolve4,
         reject
       });
       this.process();
@@ -4471,16 +4525,16 @@ var LiveHttpDataSource = class {
   }
   /** Wait before a retry; resolves at once when the data source has been aborted. */
   backoff(ms) {
-    return new Promise((resolve3) => {
+    return new Promise((resolve4) => {
       const signal = this.signal;
-      if (signal?.aborted) return resolve3();
+      if (signal?.aborted) return resolve4();
       const onAbort = () => {
         clearTimeout(handle);
-        resolve3();
+        resolve4();
       };
       const handle = setTimeout(() => {
         signal?.removeEventListener("abort", onAbort);
-        resolve3();
+        resolve4();
       }, ms);
       signal?.addEventListener("abort", onAbort, { once: true });
     });
@@ -4762,20 +4816,149 @@ function createDataSource(env = process.env) {
   return dataSource;
 }
 
+// packages/cli/src/workspace.ts
+import { readFile, readdir } from "node:fs/promises";
+import { dirname, join } from "node:path";
+var MAX_DIRECTORIES = 5e3;
+async function readText(path) {
+  try {
+    return await readFile(path, "utf8");
+  } catch {
+    return void 0;
+  }
+}
+function ancestors(dir) {
+  const out = [];
+  for (let d = dir; ; d = dirname(d)) {
+    out.push(d);
+    if (dirname(d) === d) return out;
+  }
+}
+function pnpmPatterns(yaml) {
+  const out = [];
+  let inPackages = false;
+  for (const raw of yaml.split(/\r?\n/)) {
+    const line = raw.replace(/\s+#.*$/, "").trimEnd();
+    if (!line.trim()) continue;
+    if (/^\S/.test(line)) {
+      inPackages = /^packages\s*:\s*$/.test(line);
+      continue;
+    }
+    const item = inPackages ? /^\s*-\s*(.+)$/.exec(line) : null;
+    if (item) out.push(item[1].trim().replace(/^(["'])(.*)\1$/, "$2"));
+  }
+  return out;
+}
+function manifestPatterns(text) {
+  try {
+    const pkg = JSON.parse(text);
+    const ws = pkg.workspaces;
+    const list = Array.isArray(ws) ? ws : ws?.packages;
+    return Array.isArray(list) ? list.filter((p) => typeof p === "string") : [];
+  } catch {
+    return [];
+  }
+}
+async function subdirectories(dir) {
+  try {
+    const entries = await readdir(dir, { withFileTypes: true });
+    return entries.filter((e) => e.isDirectory() && e.name !== "node_modules" && !e.name.startsWith(".")).map((e) => e.name);
+  } catch {
+    return [];
+  }
+}
+async function expandGlob(root, pattern, budget) {
+  const segments = pattern.replace(/^\.\//, "").replace(/\/+$/, "").split("/").filter(Boolean);
+  const found = [];
+  const walk = async (base, i) => {
+    if (budget.left-- <= 0) return;
+    if (i === segments.length) {
+      found.push(base);
+      return;
+    }
+    const segment = segments[i];
+    if (segment === "**") {
+      await walk(base, i + 1);
+      for (const name of await subdirectories(base)) await walk(join(base, name), i);
+    } else if (segment.includes("*")) {
+      const escaped = segment.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*");
+      const re = new RegExp(`^${escaped}$`);
+      for (const name of await subdirectories(base)) {
+        if (re.test(name)) await walk(join(base, name), i + 1);
+      }
+    } else {
+      await walk(join(base, segment), i + 1);
+    }
+  };
+  await walk(root, 0);
+  return found;
+}
+async function workspaceNames(dir) {
+  for (const d of ancestors(dir)) {
+    const manifest = await readText(join(d, "package.json"));
+    const yaml = await readText(join(d, "pnpm-workspace.yaml"));
+    const patterns = [
+      ...manifest ? manifestPatterns(manifest) : [],
+      ...yaml ? pnpmPatterns(yaml) : []
+    ];
+    if (patterns.length === 0) continue;
+    const budget = { left: MAX_DIRECTORIES };
+    const members = /* @__PURE__ */ new Set();
+    for (const pattern of patterns.filter((p) => !p.startsWith("!"))) {
+      for (const m of await expandGlob(d, pattern, budget)) members.add(m);
+    }
+    for (const pattern of patterns.filter((p) => p.startsWith("!"))) {
+      for (const m of await expandGlob(d, pattern.slice(1), budget)) members.delete(m);
+    }
+    const names = [];
+    for (const member of members) {
+      const text = await readText(join(member, "package.json"));
+      try {
+        const name = JSON.parse(text ?? "").name;
+        if (typeof name === "string") names.push(name);
+      } catch {
+      }
+    }
+    return names;
+  }
+  return [];
+}
+async function privateScopes(dir) {
+  const seen = /* @__PURE__ */ new Map();
+  for (const d of ancestors(dir)) {
+    const text = await readText(join(d, ".npmrc"));
+    if (!text) continue;
+    for (const line of text.split(/\r?\n/)) {
+      const m = /^\s*(@[^:\s=]+):registry\s*=\s*(.*?)\s*$/.exec(line);
+      if (!m || seen.has(m[1])) continue;
+      const url = m[2].replace(/^(["'])(.*)\1$/, "$2");
+      seen.set(m[1], !/^https?:\/\/registry\.npmjs\.org(?:[/:]|$)/i.test(url));
+    }
+  }
+  return [...seen].filter(([, isPrivate]) => isPrivate).map(([scope]) => scope);
+}
+async function readProjectContext(dir) {
+  return { workspaceNames: await workspaceNames(dir), privateScopes: await privateScopes(dir) };
+}
+function withoutLocalPackages(specs, context) {
+  const names = new Set(context.workspaceNames);
+  const scopes = new Set(context.privateScopes);
+  return specs.filter((s) => !names.has(s.name) && !scopes.has(s.name.split("/")[0]));
+}
+
 // packages/cli/src/hook.ts
-import { access, readFile } from "node:fs/promises";
-import { join, resolve as resolve2 } from "node:path";
+import { access, readFile as readFile2 } from "node:fs/promises";
+import { join as join2, resolve as resolve2 } from "node:path";
 
 // packages/cli/src/bare-install.ts
 import { homedir } from "node:os";
 import { isAbsolute, resolve } from "node:path";
 var BARE_SUBCOMMANDS = {
-  npm: ["install", "i", "ci"],
+  npm: [...NPM_INSTALL_ALIASES, "ci"],
   pnpm: ["install", "i"],
   yarn: ["install"],
   bun: ["install", "i"]
 };
-var VALUE_FLAGS = ["--registry", "--tag", "--cache", "--loglevel"];
 var DIR_FLAGS = ["--prefix", "--cwd", "--dir", "-C"];
 function splitSegments(command) {
   const segments = [];
@@ -4844,7 +5027,7 @@ function bareInstallDir(tokens, current) {
       const value = inline ?? tokens[++i];
       if (value === void 0) return void 0;
       dir = isAbsolute(value) ? resolve(value) : resolve(dir, value);
-    } else if (VALUE_FLAGS.includes(flag)) {
+    } else if (takesValue(manager, flag)) {
       if (inline === void 0) i++;
     } else if (!t.startsWith("-")) {
       positionals.push(t);
@@ -4873,18 +5056,19 @@ function findBareInstallDirs(command, startDir) {
 }
 
 // packages/cli/src/hook.ts
+var FAIL_CLOSED_ENV = "GRAVEWARD_FAIL_CLOSED";
 var ALLOW = { exitCode: 0, stdout: "", stderr: "" };
 var CONCURRENCY = 8;
 async function readManifestFromDisk(dir) {
   try {
-    return await readFile(join(dir, "package.json"), "utf8");
+    return await readFile2(join2(dir, "package.json"), "utf8");
   } catch {
     return void 0;
   }
 }
 async function hasLocalBinOnDisk(dir, name) {
   try {
-    await access(join(dir, "node_modules", ".bin", name));
+    await access(join2(dir, "node_modules", ".bin", name));
     return true;
   } catch {
     return false;
@@ -4943,11 +5127,12 @@ async function decideHook(input, makeDataSource, options = {}) {
   }
   try {
     const startDir = startDirectory(payload, options.cwd ?? process.cwd());
-    const specs = await dropLocalRunners(
+    const named = await dropLocalRunners(
       parseInstallCommand(command).specs,
       startDir,
       options.hasLocalBin ?? hasLocalBinOnDisk
     );
+    const specs = named.length ? withoutLocalPackages(named, await readProjectContext(startDir)) : named;
     const origins = /* @__PURE__ */ new Map();
     const notes = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
@@ -4955,9 +5140,9 @@ async function decideHook(input, makeDataSource, options = {}) {
     for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === void 0) continue;
-      const parsed = parsePackageJson(text);
+      const parsed = parsePackageJson(text, await readProjectContext(dir));
       if (parsed.error) {
-        notes.push(`Graveward error: ${join(dir, "package.json")}: ${parsed.error}
+        notes.push(`Graveward error: ${join2(dir, "package.json")}: ${parsed.error}
 `);
         continue;
       }
@@ -4965,14 +5150,15 @@ async function decideHook(input, makeDataSource, options = {}) {
         if (seen.has(spec.rawSpec)) continue;
         seen.add(spec.rawSpec);
         specs.push(spec);
-        origins.set(spec, join(dir, "package.json"));
+        origins.set(spec, join2(dir, "package.json"));
       }
     }
     if (specs.length === 0) {
       return notes.length ? { exitCode: 0, stdout: "", stderr: notes.join("") } : ALLOW;
     }
     const results = await checkSpecs(specs, makeDataSource(), { concurrency: CONCURRENCY });
-    const decision = toDecision(results, origins);
+    const failClosed = (options.env ?? process.env)[FAIL_CLOSED_ENV] === "1";
+    const decision = toDecision(results, origins, failClosed);
     return notes.length ? { ...decision, stderr: notes.join("") + decision.stderr } : decision;
   } catch (error) {
     return failOpen(error instanceof Error ? error.message : String(error));
@@ -4982,23 +5168,39 @@ function failOpen(reason) {
   return { exitCode: 0, stdout: "", stderr: `Graveward error: ${reason}
 ` };
 }
-function toDecision(results, origins = /* @__PURE__ */ new Map()) {
-  const blocked = results.filter((r) => r.action === "BLOCK");
+function toDecision(results, origins = /* @__PURE__ */ new Map(), failClosed = false) {
+  const unknown = results.filter((r) => r.verdict === "UNKNOWN");
+  const blocked = results.filter(
+    (r) => r.action === "BLOCK" || failClosed && r.verdict === "UNKNOWN"
+  );
   const warned = results.filter((r) => r.action === "WARN");
+  const unverified = unknown.map(
+    (r) => `Graveward could not verify ${r.spec.name} (${evidenceText(r)}); proceed with care and tell the user.
+`
+  ).join("");
   const list = (rs) => rs.map((r) => `  - ${describe(r, origins.get(r.spec))}`).join("\n") + "\n";
   const warning = "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n" + list(warned);
   if (blocked.length > 0) {
+    const failClosedNote = failClosed && unknown.length > 0 ? `${FAIL_CLOSED_ENV}=1 is set, so packages Graveward could not verify are blocked.
+` : "";
     return {
       exitCode: 2,
       stdout: "",
       stderr: `Graveward blocked ${blocked.length} package(s). Do not install them. Use the suggested successor instead, or ask the user.
-` + list(blocked) + (warned.length > 0 ? warning : "")
+` + list(blocked) + (warned.length > 0 ? warning : "") + (failClosed ? failClosedNote : unverified)
     };
   }
-  if (warned.length > 0) {
-    return { exitCode: 0, stdout: warning, stderr: "" };
+  if (warned.length > 0 || unknown.length > 0) {
+    return {
+      exitCode: 0,
+      stdout: (warned.length > 0 ? warning : "") + unverified,
+      stderr: ""
+    };
   }
   return ALLOW;
+}
+function evidenceText(result) {
+  return result.evidence.map((e) => e.detail).join("; ");
 }
 function describe(result, origin) {
   const evidence = result.evidence.map((e) => `${e.kind}: ${e.detail}`).join("; ");
@@ -5016,7 +5218,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) {
     printUsage();
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const command = args[0];
   switch (command) {
@@ -5041,7 +5243,8 @@ async function main() {
   }
 }
 function finish(code) {
-  process.exit(code);
+  process.exitCode = code;
+  process.stdout.write("", () => process.stderr.write("", () => process.exit(code)));
 }
 function printUsage() {
   console.log(`
@@ -5081,26 +5284,26 @@ function outputResults(results) {
 async function handleCheck(specs) {
   if (specs.length === 0) {
     console.error("Error: check command requires at least one spec");
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const actualSpecs = specs.filter((s) => !s.startsWith("-"));
   if (actualSpecs.length === 0) {
     console.error("Error: check command requires at least one package spec");
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const results = await check(actualSpecs, createDataSource());
   outputResults(results);
-  finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
 }
 async function handleScan(args) {
   if (args.length === 0) {
     console.error("Error: scan command requires a file path");
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const filePath = args[0];
   let content;
   try {
-    content = await readFile2(filePath, "utf8");
+    content = await readFile3(filePath, "utf8");
   } catch (err) {
     console.error(`Error: cannot read ${filePath}: ${err instanceof Error ? err.message : err}`);
     return finish(EXIT_ERROR);
@@ -5110,7 +5313,7 @@ async function handleScan(args) {
     return finish(EXIT_ERROR);
   }
   const isLock = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock");
-  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content);
+  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content, await readProjectContext(dirname2(resolve3(filePath))));
   if (parsed.error) {
     console.error(`Error: ${filePath}: ${parsed.error}`);
     return finish(EXIT_ERROR);
@@ -5118,8 +5321,16 @@ async function handleScan(args) {
   const results = parsed.specs.length ? await checkSpecs(parsed.specs, createDataSource()) : [];
   outputResults(results);
   outputSkipped(parsed.skipped, results.length);
-  finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
 }
+var SKIP_TEXT = {
+  "local-path": "local-path",
+  "git-url": "git-url",
+  tarball: "tarball",
+  "file:": "file:",
+  workspace: "workspace package",
+  "private-registry": "private registry"
+};
 function outputSkipped(skipped, checked) {
   const json = process.argv.includes("--json");
   const markdown = process.argv.includes("--markdown");
@@ -5132,11 +5343,17 @@ function outputSkipped(skipped, checked) {
   }
   for (const s of skipped) {
     if (json) {
-      console.error(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.error(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     } else if (markdown) {
-      console.log(`| ${s.raw} | - | SKIPPED | not checked against the registry (${s.reason}) |`);
+      console.log(
+        `| ${s.raw} | - | SKIPPED | not checked against the registry (${SKIP_TEXT[s.reason]}) |`
+      );
     } else {
-      console.log(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.log(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     }
   }
 }
@@ -5164,11 +5381,11 @@ function printMarkdown(results) {
   }
 }
 function readAllStdin() {
-  return new Promise((resolve3, reject) => {
+  return new Promise((resolve4, reject) => {
     let data = "";
     process.stdin.setEncoding("utf8");
     process.stdin.on("data", (chunk) => data += chunk);
-    process.stdin.on("end", () => resolve3(data));
+    process.stdin.on("end", () => resolve4(data));
     process.stdin.on("error", reject);
   });
 }

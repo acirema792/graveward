@@ -3,6 +3,7 @@
 // check, scan, and hook commands for package dependency quality gates
 
 import { readFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import {
   check,
   checkSpecs,
@@ -12,6 +13,7 @@ import {
   ParseResult,
 } from 'graveward-core';
 import { createDataSource } from './data-source.js';
+import { readProjectContext } from './workspace.js';
 import { decideHook } from './hook.js';
 
 // Exit codes
@@ -26,7 +28,7 @@ async function main() {
 
   if (args.length === 0) {
     printUsage();
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   const command = args[0];
@@ -53,8 +55,14 @@ async function main() {
   }
 }
 
-function finish(code: number): never {
-  process.exit(code);
+/**
+ * Exit with `code` once stdout and stderr have flushed. Calling process.exit() straight after a
+ * large console.log cuts a piped stdout at the pipe buffer (64 KiB), so wait for both streams.
+ * Callers must `return finish(...)`: this does not stop the code after it.
+ */
+function finish(code: number): void {
+  process.exitCode = code;
+  process.stdout.write('', () => process.stderr.write('', () => process.exit(code)));
 }
 
 function printUsage() {
@@ -97,7 +105,7 @@ function outputResults(results: CheckResult[]) {
 async function handleCheck(specs: string[]) {
   if (specs.length === 0) {
     console.error('Error: check command requires at least one spec');
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   // Filter out flags from specs
@@ -105,18 +113,18 @@ async function handleCheck(specs: string[]) {
 
   if (actualSpecs.length === 0) {
     console.error('Error: check command requires at least one package spec');
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   const results = await check(actualSpecs, createDataSource());
   outputResults(results);
-  finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
 }
 
 async function handleScan(args: string[]) {
   if (args.length === 0) {
     console.error('Error: scan command requires a file path');
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   const filePath = args[0];
@@ -133,7 +141,9 @@ async function handleScan(args: string[]) {
   }
 
   const isLock = filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock');
-  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content);
+  const parsed = isLock
+    ? parsePackageLock(content)
+    : parsePackageJson(content, await readProjectContext(dirname(resolve(filePath))));
   if (parsed.error) {
     console.error(`Error: ${filePath}: ${parsed.error}`);
     return finish(EXIT_ERROR);
@@ -142,8 +152,17 @@ async function handleScan(args: string[]) {
   const results = parsed.specs.length ? await checkSpecs(parsed.specs, createDataSource()) : [];
   outputResults(results);
   outputSkipped(parsed.skipped, results.length);
-  finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
 }
+
+const SKIP_TEXT: Record<ParseResult['skipped'][number]['reason'], string> = {
+  'local-path': 'local-path',
+  'git-url': 'git-url',
+  tarball: 'tarball',
+  'file:': 'file:',
+  workspace: 'workspace package',
+  'private-registry': 'private registry',
+};
 
 /**
  * Dependencies that do not come from the registry (git, file, link, tarball URL) are not checked.
@@ -161,11 +180,17 @@ function outputSkipped(skipped: ParseResult['skipped'], checked: number) {
   }
   for (const s of skipped) {
     if (json) {
-      console.error(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.error(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     } else if (markdown) {
-      console.log(`| ${s.raw} | - | SKIPPED | not checked against the registry (${s.reason}) |`);
+      console.log(
+        `| ${s.raw} | - | SKIPPED | not checked against the registry (${SKIP_TEXT[s.reason]}) |`
+      );
     } else {
-      console.log(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+      console.log(
+        `[SKIP] ${s.raw} - skipped, not checked against the registry (${SKIP_TEXT[s.reason]})`
+      );
     }
   }
 }

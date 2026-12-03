@@ -7,18 +7,17 @@
 
 import { homedir } from 'node:os';
 import { isAbsolute, resolve } from 'node:path';
+import { NPM_INSTALL_ALIASES, takesValue } from 'graveward-core';
 
 type Manager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
 const BARE_SUBCOMMANDS: Record<Manager, string[]> = {
-  npm: ['install', 'i', 'ci'],
+  npm: [...NPM_INSTALL_ALIASES, 'ci'],
   pnpm: ['install', 'i'],
   yarn: ['install'],
   bun: ['install', 'i'],
 };
 
-/** Flags that take a value, as a separate token or as `--flag=value`. */
-const VALUE_FLAGS = ['--registry', '--tag', '--cache', '--loglevel'];
 /** Flags that move the install to another directory. */
 const DIR_FLAGS = ['--prefix', '--cwd', '--dir', '-C'];
 
@@ -100,7 +99,7 @@ function bareInstallDir(tokens: string[], current: string): string | undefined {
       const value = inline ?? tokens[++i];
       if (value === undefined) return undefined;
       dir = isAbsolute(value) ? resolve(value) : resolve(dir, value);
-    } else if (VALUE_FLAGS.includes(flag)) {
+    } else if (takesValue(manager, flag)) {
       if (inline === undefined) i++;
     } else if (!t.startsWith('-')) {
       positionals.push(t);
