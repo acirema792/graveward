@@ -142,6 +142,32 @@ export function classify(
     };
   }
 
+  // Rule 5b: a look-alike whose download count could not be fetched. The ratio test cannot run,
+  // and "allow" would let an attacker's rate limit (or a CORS-blocked 429) switch the check off,
+  // so it is a WARN, below the BLOCK of Rule 4/5 and above every remaining verdict.
+  const downloadsError = facts.sourceErrors?.find((e) => e.source === 'npm-downloads');
+  const lookalike =
+    downloadsError && popularPackages ? findLookalike(facts.name, popularPackages) : null;
+  if (downloadsError && lookalike) {
+    return {
+      verdict: 'CHANGELING',
+      action: 'WARN',
+      evidence: [
+        {
+          kind: 'changeling-pattern',
+          detail: `1–2 edits from ${lookalike}; download count unavailable (${downloadsError.error})`,
+          sourceUrl: 'https://registry.npmjs.org/' + lookalike,
+        },
+      ],
+      successor: {
+        kind: 'package',
+        value: lookalike,
+        sourceUrl: 'https://registry.npmjs.org/' + lookalike,
+        reason: 'imitated package',
+      },
+    };
+  }
+
   // Rule 6: Latest version deprecated
   if (facts.latestDeprecated) {
     verdict = 'DECEASED';

@@ -18,6 +18,17 @@ const TIMEOUT_MS = 8000;
 const MAX_RETRIES = 2;
 const RETRY_BACKOFF_MS = [250, 1000];
 const CONCURRENCY_LIMIT = 8;
+/** Longest Retry-After we will wait for; a hook must answer promptly. */
+const MAX_RETRY_AFTER_MS = 5000;
+
+/** Parse a Retry-After header (delta-seconds or HTTP date) into a capped delay, or undefined. */
+function retryAfterMs(response: Response): number | undefined {
+  const raw = response.headers?.get?.('retry-after')?.trim();
+  if (!raw) return undefined;
+  const seconds = /^\d+$/.test(raw) ? Number(raw) : (Date.parse(raw) - Date.now()) / 1000;
+  if (!Number.isFinite(seconds) || seconds < 0) return undefined;
+  return Math.min(seconds * 1000, MAX_RETRY_AFTER_MS);
+}
 
 /**
  * Simple promise-based concurrency queue.
@@ -134,7 +145,7 @@ export class LiveHttpDataSource implements DataSource {
 
   async npmWeeklyDownloads(name: string): Promise<{ downloads: number } | SourceError> {
     const url = `https://api.npmjs.org/downloads/point/last-week/${encodePackageName(name)}`;
-    return this.fetchJson<{ downloads: number }>(url);
+    return this.fetchJson<{ downloads: number }>(url, true);
   }
 
   async osvQueryBatch(
@@ -158,9 +169,9 @@ export class LiveHttpDataSource implements DataSource {
   /**
    * Fetch JSON with retry logic and timeout.
    */
-  private async fetchJson<T>(url: string): Promise<T | SourceError> {
+  private async fetchJson<T>(url: string, honourRetryAfter = false): Promise<T | SourceError> {
     return this.concurrencyQueue.run(async () => {
-      return this.fetchWithRetry<T>(url);
+      return this.fetchWithRetry<T>(url, honourRetryAfter);
     });
   }
 
@@ -185,11 +196,12 @@ export class LiveHttpDataSource implements DataSource {
   /**
    * Fetch with retry on 429/5xx.
    */
-  private async fetchWithRetry<T>(url: string): Promise<T | SourceError> {
+  private async fetchWithRetry<T>(url: string, honourRetryAfter = false): Promise<T | SourceError> {
     const cached = this.cache.get(url);
     if (cached !== undefined) {
       return cached as T;
     }
+    let retryAfterUsed = false;
 
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
       try {
@@ -198,8 +210,13 @@ export class LiveHttpDataSource implements DataSource {
         // Retry on 429/5xx
         if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
           if (attempt < MAX_RETRIES) {
-            const delayMs = RETRY_BACKOFF_MS[attempt];
-            await this.backoff(delayMs);
+            // Once per call, a 429's Retry-After replaces the default backoff
+            const hinted =
+              honourRetryAfter && !retryAfterUsed && response.status === 429
+                ? retryAfterMs(response)
+                : undefined;
+            if (hinted !== undefined) retryAfterUsed = true;
+            await this.backoff(hinted ?? RETRY_BACKOFF_MS[attempt]);
             continue;
           }
         }

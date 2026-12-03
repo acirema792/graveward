@@ -2970,6 +2970,27 @@ function classify(spec, facts, popularPackages) {
       ...successor && { successor }
     };
   }
+  const downloadsError = facts.sourceErrors?.find((e) => e.source === "npm-downloads");
+  const lookalike = downloadsError && popularPackages ? findLookalike(facts.name, popularPackages) : null;
+  if (downloadsError && lookalike) {
+    return {
+      verdict: "CHANGELING",
+      action: "WARN",
+      evidence: [
+        {
+          kind: "changeling-pattern",
+          detail: `1\u20132 edits from ${lookalike}; download count unavailable (${downloadsError.error})`,
+          sourceUrl: "https://registry.npmjs.org/" + lookalike
+        }
+      ],
+      successor: {
+        kind: "package",
+        value: lookalike,
+        sourceUrl: "https://registry.npmjs.org/" + lookalike,
+        reason: "imitated package"
+      }
+    };
+  }
   if (facts.latestDeprecated) {
     verdict = "DECEASED";
     evidence.push({
@@ -4068,6 +4089,14 @@ var TIMEOUT_MS = 8e3;
 var MAX_RETRIES = 2;
 var RETRY_BACKOFF_MS = [250, 1e3];
 var CONCURRENCY_LIMIT = 8;
+var MAX_RETRY_AFTER_MS = 5e3;
+function retryAfterMs(response) {
+  const raw = response.headers?.get?.("retry-after")?.trim();
+  if (!raw) return void 0;
+  const seconds = /^\d+$/.test(raw) ? Number(raw) : (Date.parse(raw) - Date.now()) / 1e3;
+  if (!Number.isFinite(seconds) || seconds < 0) return void 0;
+  return Math.min(seconds * 1e3, MAX_RETRY_AFTER_MS);
+}
 var ConcurrencyQueue = class {
   constructor(limit) {
     this.limit = limit;
@@ -4151,7 +4180,7 @@ var LiveHttpDataSource = class {
   }
   async npmWeeklyDownloads(name) {
     const url = `https://api.npmjs.org/downloads/point/last-week/${encodePackageName2(name)}`;
-    return this.fetchJson(url);
+    return this.fetchJson(url, true);
   }
   async osvQueryBatch(queries) {
     const url = "https://api.osv.dev/v1/querybatch";
@@ -4169,9 +4198,9 @@ var LiveHttpDataSource = class {
   /**
    * Fetch JSON with retry logic and timeout.
    */
-  async fetchJson(url) {
+  async fetchJson(url, honourRetryAfter = false) {
     return this.concurrencyQueue.run(async () => {
-      return this.fetchWithRetry(url);
+      return this.fetchWithRetry(url, honourRetryAfter);
     });
   }
   /**
@@ -4193,18 +4222,20 @@ var LiveHttpDataSource = class {
   /**
    * Fetch with retry on 429/5xx.
    */
-  async fetchWithRetry(url) {
+  async fetchWithRetry(url, honourRetryAfter = false) {
     const cached = this.cache.get(url);
     if (cached !== void 0) {
       return cached;
     }
+    let retryAfterUsed = false;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
       try {
         const response = await this.fetchWithTimeout(url);
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
-            const delayMs = RETRY_BACKOFF_MS[attempt];
-            await this.backoff(delayMs);
+            const hinted = honourRetryAfter && !retryAfterUsed && response.status === 429 ? retryAfterMs(response) : void 0;
+            if (hinted !== void 0) retryAfterUsed = true;
+            await this.backoff(hinted ?? RETRY_BACKOFF_MS[attempt]);
             continue;
           }
         }

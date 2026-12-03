@@ -76,11 +76,14 @@ describe('weekly downloads are requested only for changeling candidates', () => 
     expect(w.downloadCalls.sort()).toEqual(['expres', 'loadsh']);
   });
 
-  it('a candidate whose downloads are unavailable is UNKNOWN with the downloads error', async () => {
+  it('a candidate whose downloads are unavailable is CHANGELING (WARN) naming the popular package', async () => {
     const [r] = await check(['loadsh'], watched(stub(ds, 'loadsh', packument('loadsh')), true).ds);
-    expect(r.verdict).toBe('UNKNOWN');
-    expect(r.action).toBe('ALLOW');
-    expect(r.evidence.map((e) => e.detail).join('\n')).toContain('npm-downloads: Failed to fetch');
+    expect(r.verdict).toBe('CHANGELING');
+    expect(r.action).toBe('WARN');
+    expect(r.evidence.map((e) => e.detail)).toEqual([
+      '1–2 edits from lodash; download count unavailable (Failed to fetch)',
+    ]);
+    expect(r.successor?.value).toBe('lodash');
   });
 });
 

@@ -189,6 +189,57 @@ describe('LiveHttpDataSource', () => {
     });
   });
 
+  describe('Retry-After on the downloads call', () => {
+    const tooMany = () => ({
+      status: 429,
+      headers: new Headers({ 'retry-after': '2' }),
+      json: async () => ({}),
+    });
+    const ok = { status: 200, json: async () => ({ downloads: 7 }) };
+
+    it('waits the advertised time once, then falls back to the default backoff', async () => {
+      vi.useFakeTimers();
+      const mockFetch = vi.fn();
+      mockFetch.mockResolvedValueOnce(tooMany()).mockResolvedValueOnce(tooMany());
+      mockFetch.mockResolvedValueOnce(ok);
+      const originalFetch = global.fetch;
+      global.fetch = mockFetch as never;
+
+      try {
+        const pending = new LiveHttpDataSource().npmWeeklyDownloads('expres');
+        await vi.advanceTimersByTimeAsync(1999); // default first backoff is 250 ms
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+        await vi.advanceTimersByTimeAsync(1); // Retry-After: 2 elapsed
+        expect(mockFetch).toHaveBeenCalledTimes(2);
+        await vi.advanceTimersByTimeAsync(999); // second 429 uses the 1000 ms default
+        expect(mockFetch).toHaveBeenCalledTimes(2);
+        await vi.advanceTimersByTimeAsync(1);
+        expect(await pending).toEqual({ downloads: 7 });
+      } finally {
+        global.fetch = originalFetch;
+        vi.useRealTimers();
+      }
+    });
+
+    it('ignores Retry-After for other endpoints', async () => {
+      vi.useFakeTimers();
+      const mockFetch = vi.fn();
+      mockFetch.mockResolvedValueOnce(tooMany()).mockResolvedValueOnce(ok);
+      const originalFetch = global.fetch;
+      global.fetch = mockFetch as never;
+
+      try {
+        const pending = new LiveHttpDataSource().depsDevPackageVersions('expres');
+        await vi.advanceTimersByTimeAsync(250);
+        expect(mockFetch).toHaveBeenCalledTimes(2);
+        await pending;
+      } finally {
+        global.fetch = originalFetch;
+        vi.useRealTimers();
+      }
+    });
+  });
+
   describe('URL encoding', () => {
     it('encodes scoped packages in URLs', async () => {
       const mockFetch = vi.fn();
