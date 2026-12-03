@@ -75,8 +75,38 @@ describe('only a command position counts', () => {
     ["sh -c 'cd app && npx loadsh'", ['loadsh']],
     ['eval "npm i loadsh"', ['loadsh']],
     ['/usr/local/bin/npm i loadsh', ['loadsh']],
+    ['./node_modules/.bin/pnpm add loadsh', ['loadsh']],
+    ['timeout 60 npm i loadsh', ['loadsh']],
+    ['timeout -s KILL --foreground 60s npm i loadsh', ['loadsh']],
+    ['timeout --kill-after=5 60 npm i loadsh', ['loadsh']],
+    ['nice npm i loadsh', ['loadsh']],
+    ['nice -n 10 npm i loadsh', ['loadsh']],
+    ['nice -10 npm i loadsh', ['loadsh']],
+    ['/usr/bin/env npm i loadsh', ['loadsh']],
+    ['env -i npm i loadsh', ['loadsh']],
+    ['env -u HOME FOO=1 npm i loadsh', ['loadsh']],
+    ['nohup npm i loadsh', ['loadsh']],
+    ['time npm i loadsh', ['loadsh']],
+    ['time -p npm i loadsh', ['loadsh']],
+    ['command npm i loadsh', ['loadsh']],
+    ['command -p npm i loadsh', ['loadsh']],
+    ['exec npm i loadsh', ['loadsh']],
+    ['xargs npm i loadsh', ['loadsh']],
+    ['xargs -n 1 -I {} npm i loadsh', ['loadsh']],
+    ['sudo -u deploy env -i FOO=1 timeout 60 nice -n 5 nohup npm i loadsh', ['loadsh']],
+    ['sudo -- npm i loadsh', ['loadsh']],
   ])('%j', (cmd, expected) => {
     expect(names(cmd)).toEqual(expected);
+  });
+
+  it.each([
+    'timeout 60 echo "npm i loadsh"',
+    'nice -n 10 echo npm i loadsh',
+    'command -v npm i loadsh',
+    'time git commit -m "npm i loadsh"',
+    'xargs echo npm i loadsh',
+  ])('does not install through a wrapper around another command: %s', (cmd) => {
+    expect(names(cmd)).toEqual([]);
   });
 
   it('does not read pnpm or npx as npm', () => {

@@ -108,23 +108,93 @@ function unquotedWords(text: string): string[] {
   return out;
 }
 
-// Words that can come before the command without changing what runs.
-const KEYWORD = /^(?:then|do|else|elif|if|while|until|time|nohup|command|exec|!|\{)(?=\s)\s*/;
+// Shell keywords that can come before the command without changing what runs.
+const KEYWORD = /^(?:then|do|else|elif|if|while|until|!|\{)(?=\s)\s*/;
 const ASSIGNMENT = /^[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s*/;
-const WRAPPER = /^(?:sudo|env)(?=\s)\s*/;
-const WRAPPER_FLAG_VALUE = /^-[ugUCDhprtT]\s+\S+\s*/;
-const WRAPPER_FLAG = /^--?[A-Za-z][\w-]*(?:=\S*)?\s*/;
+// One shell word (quotes and escapes kept) and the whitespace after it.
+const WORD = /^(?:"(?:[^"\\]|\\.)*"|'[^']*'|\\.|[^\s"'\\])+\s*/;
 
-/** Remove sudo, env, assignments and shell keywords from the front of a command. */
+interface Wrapper {
+  /** Short flags that take a value as the next word (`-u root`). */
+  short: string;
+  /** Long flags that take a value as the next word (`--user root`; `--user=root` is one word). */
+  long: string[];
+  /** Words after the options that belong to the wrapper (the DURATION of `timeout`). */
+  positional?: number;
+}
+
+// Commands that run the next command: what they take before it.
+const WRAPPERS: Record<string, Wrapper> = {
+  sudo: {
+    short: 'ugUCDhprtTR',
+    long: ['user', 'group', 'other-user', 'close-from', 'chdir', 'host', 'prompt', 'role', 'type'],
+  },
+  env: { short: 'uCS', long: ['unset', 'chdir', 'split-string'] },
+  command: { short: '', long: [] },
+  exec: { short: 'a', long: [] },
+  nohup: { short: '', long: [] },
+  nice: { short: 'n', long: ['adjustment'] },
+  time: { short: 'fo', long: ['format', 'output'] },
+  timeout: { short: 'sk', long: ['signal', 'kill-after'], positional: 1 },
+  xargs: {
+    short: 'nIPLdEsa',
+    long: ['max-args', 'max-procs', 'max-lines', 'delimiter', 'eof', 'max-chars', 'arg-file'],
+  },
+};
+
+/** The command name of a word: quotes removed, directory dropped. */
+function baseName(word: string): string {
+  const bare = word.trim().replace(/^(["'])(.*)\1$/, '$2');
+  return bare.slice(bare.lastIndexOf('/') + 1);
+}
+
+/** Split off the first word of `text`: [word, rest after it and its whitespace]. */
+function takeWord(text: string): [string, string] | undefined {
+  const m = WORD.exec(text);
+  return m ? [m[0].trim(), text.slice(m[0].length)] : undefined;
+}
+
+/**
+ * Skip the options (and values, and positionals) of a wrapper. Returns the text of the command it
+ * runs, or '' when the wrapper does not run one (`command -v npm` only looks the name up).
+ */
+function skipWrapperArguments(name: string, wrapper: Wrapper, text: string): string {
+  let rest = text;
+  for (;;) {
+    const taken = takeWord(rest);
+    if (!taken || !taken[0].startsWith('-') || taken[0] === '-') break;
+    const [word, after] = taken;
+    rest = after;
+    if (word === '--') break;
+    if (name === 'command' && /^-[a-zA-Z]*[vV]/.test(word)) return '';
+    const long = /^--([\w-]+)$/.exec(word);
+    const cluster = /^-([A-Za-z]+)$/.exec(word);
+    const takesValue = long
+      ? wrapper.long.includes(long[1])
+      : cluster !== null && wrapper.short.includes(cluster[1].slice(-1));
+    if (takesValue) rest = takeWord(rest)?.[1] ?? '';
+  }
+  for (let i = 0; i < (wrapper.positional ?? 0); i++) rest = takeWord(rest)?.[1] ?? '';
+  return rest;
+}
+
+/**
+ * Remove what comes before the command: shell keywords, VAR=value assignments, and wrapper
+ * commands (sudo, env, nice, timeout, xargs, ...) with their options. A wrapper may be given by
+ * path (`/usr/bin/env`).
+ */
 function stripLeading(command: string): string {
   let rest = command;
-  let wrapped = false;
   for (;;) {
-    let m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
-    if (!m && (m = WRAPPER.exec(rest))) wrapped = true;
-    if (!m && wrapped) m = WRAPPER_FLAG_VALUE.exec(rest) ?? WRAPPER_FLAG.exec(rest);
-    if (!m) return rest;
-    rest = rest.slice(m[0].length);
+    const m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
+    if (m) {
+      rest = rest.slice(m[0].length);
+      continue;
+    }
+    const taken = takeWord(rest);
+    const name = taken ? baseName(taken[0]) : '';
+    if (!taken || !Object.hasOwn(WRAPPERS, name)) return rest;
+    rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
   }
 }
 
@@ -133,7 +203,7 @@ const SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 
 /**
  * The text of each command that starts with a package manager or runner, with a leading path,
- * sudo, env and assignments removed. Commands run through `sh -c`, `eval` or `$(...)` are
+ * wrapper commands and assignments removed. Commands run through `sh -c`, `eval` or `$(...)` are
  * searched too.
  */
 export function findManagerCalls(input: string, depth = 0): string[] {

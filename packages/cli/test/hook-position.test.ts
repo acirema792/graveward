@@ -48,4 +48,32 @@ describe('hook: command position', () => {
   it('blocks an install after a heredoc', async () => {
     expect(await exitCode('cat > a <<EOF\nhello\nEOF\nnpm i loadsh')).toBe(2);
   });
+
+  it.each([
+    'timeout 60 npm i loadsh',
+    'nice -n 10 npm i loadsh',
+    'nice npm i loadsh',
+    '/usr/bin/env npm i loadsh',
+    'nohup npm i loadsh',
+    'time npm i loadsh',
+    'command npm i loadsh',
+    '/usr/local/bin/npm i loadsh',
+    './node_modules/.bin/pnpm add loadsh',
+    'sudo -u deploy env -i FOO=1 timeout -k 5 60 nice -n 5 npm i loadsh',
+    'echo loadsh | xargs -n1 npm i loadsh',
+    'cd app && nohup npm i loadsh > out.log 2>&1',
+  ])('blocks a wrapped install: %s', async (command) => {
+    expect(await exitCode(command)).toBe(2);
+  });
+
+  it.each([
+    'git commit -m "npm i loadsh"',
+    'echo npm i loadsh',
+    'printf "npm i loadsh\\n"',
+    'timeout 60 echo "npm i loadsh"',
+    'command -v npm i loadsh',
+    'nice -n 10 git commit -m "npm i loadsh"',
+  ])('lets a mention through: %s', async (command) => {
+    expect(await exitCode(command)).toBe(0);
+  });
 });

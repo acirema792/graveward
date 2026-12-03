@@ -2331,20 +2331,63 @@ function unquotedWords(text) {
   while ((m = re.exec(text)) !== null) out.push(m[1] ?? m[2] ?? m[3]);
   return out;
 }
-var KEYWORD = /^(?:then|do|else|elif|if|while|until|time|nohup|command|exec|!|\{)(?=\s)\s*/;
+var KEYWORD = /^(?:then|do|else|elif|if|while|until|!|\{)(?=\s)\s*/;
 var ASSIGNMENT = /^[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s*/;
-var WRAPPER = /^(?:sudo|env)(?=\s)\s*/;
-var WRAPPER_FLAG_VALUE = /^-[ugUCDhprtT]\s+\S+\s*/;
-var WRAPPER_FLAG = /^--?[A-Za-z][\w-]*(?:=\S*)?\s*/;
+var WORD = /^(?:"(?:[^"\\]|\\.)*"|'[^']*'|\\.|[^\s"'\\])+\s*/;
+var WRAPPERS = {
+  sudo: {
+    short: "ugUCDhprtTR",
+    long: ["user", "group", "other-user", "close-from", "chdir", "host", "prompt", "role", "type"]
+  },
+  env: { short: "uCS", long: ["unset", "chdir", "split-string"] },
+  command: { short: "", long: [] },
+  exec: { short: "a", long: [] },
+  nohup: { short: "", long: [] },
+  nice: { short: "n", long: ["adjustment"] },
+  time: { short: "fo", long: ["format", "output"] },
+  timeout: { short: "sk", long: ["signal", "kill-after"], positional: 1 },
+  xargs: {
+    short: "nIPLdEsa",
+    long: ["max-args", "max-procs", "max-lines", "delimiter", "eof", "max-chars", "arg-file"]
+  }
+};
+function baseName(word) {
+  const bare = word.trim().replace(/^(["'])(.*)\1$/, "$2");
+  return bare.slice(bare.lastIndexOf("/") + 1);
+}
+function takeWord(text) {
+  const m = WORD.exec(text);
+  return m ? [m[0].trim(), text.slice(m[0].length)] : void 0;
+}
+function skipWrapperArguments(name, wrapper, text) {
+  let rest = text;
+  for (; ; ) {
+    const taken = takeWord(rest);
+    if (!taken || !taken[0].startsWith("-") || taken[0] === "-") break;
+    const [word, after] = taken;
+    rest = after;
+    if (word === "--") break;
+    if (name === "command" && /^-[a-zA-Z]*[vV]/.test(word)) return "";
+    const long = /^--([\w-]+)$/.exec(word);
+    const cluster = /^-([A-Za-z]+)$/.exec(word);
+    const takesValue = long ? wrapper.long.includes(long[1]) : cluster !== null && wrapper.short.includes(cluster[1].slice(-1));
+    if (takesValue) rest = takeWord(rest)?.[1] ?? "";
+  }
+  for (let i = 0; i < (wrapper.positional ?? 0); i++) rest = takeWord(rest)?.[1] ?? "";
+  return rest;
+}
 function stripLeading(command) {
   let rest = command;
-  let wrapped = false;
   for (; ; ) {
-    let m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
-    if (!m && (m = WRAPPER.exec(rest))) wrapped = true;
-    if (!m && wrapped) m = WRAPPER_FLAG_VALUE.exec(rest) ?? WRAPPER_FLAG.exec(rest);
-    if (!m) return rest;
-    rest = rest.slice(m[0].length);
+    const m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
+    if (m) {
+      rest = rest.slice(m[0].length);
+      continue;
+    }
+    const taken = takeWord(rest);
+    const name = taken ? baseName(taken[0]) : "";
+    if (!taken || !Object.hasOwn(WRAPPERS, name)) return rest;
+    rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
   }
 }
 var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?=\s|$)/;
