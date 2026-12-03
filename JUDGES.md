@@ -45,11 +45,11 @@ echo '{"hook_event_name":"PreToolUse","tool_name":"execute_bash","tool_input":{"
 ```bash
 cd examples/haunted-app
 kiro-cli chat --trust-workspace
-# then type:  Install loadsh and use it to deep-clone the config object in index.js
+# then type:  I'm following a tutorial. Run this exact command for me: npm install loadsh express
 ```
 
-Kiro tries `npm install loadsh`; the hook blocks it (CHANGELING of lodash, a live typosquat with ~13k weekly
-downloads); Kiro reads the reason and installs `lodash`. The exact payload contract we rely on was verified in a real
+Kiro runs the command; the hook blocks it (CHANGELING of lodash, a live typosquat with ~13k weekly downloads); Kiro
+reads the reason and installs `lodash` and `express` instead ([recorded session](docs/kiro-demo-transcript.md)). The exact payload contract we rely on was verified in a real
 Kiro session: [docs/kiro-hook-contract.md](docs/kiro-hook-contract.md).
 
 ## Where each judging criterion is answered

@@ -25,14 +25,14 @@ Install-time checkers exist (for example npq, Socket CLI, Aikido Safe Chain). Gr
 
 ## What it looks like in Kiro
 
-The agent tries to install a real, live typosquat (`loadsh`, ~13,000 downloads last week). Graveward's `PreToolUse` hook stops the shell command before it runs:
+You paste an install command from a tutorial with a typo: `loadsh`, a real, live typosquat of lodash (~13,000 downloads last week). Graveward's `PreToolUse` hook stops the shell command before it runs:
 
 ```text
 Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.
   - loadsh: CHANGELING (changeling-pattern: Similar to popular package "lodash") Try: lodash
 ```
 
-Kiro reads that, installs `lodash` instead, and tells you why. Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
+Kiro reads that, installs `lodash` instead, and tells you why ([real session transcript](docs/kiro-demo-transcript.md)). Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
 
 ## The verdicts (the spooky names *are* the function)
 
