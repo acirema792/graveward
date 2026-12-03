@@ -1,0 +1,4 @@
+32a1944a917b71c43f2508fc695f1cccd2b42fe62e5aad5b3f491c00c66d4b1f  eval/holdout.yaml
+# 41 held-out cases (9 CURSED, 5 PHANTOM, 2 CHANGELING, 6 DECEASED, 5 ZOMBIE, 6 DORMANT, 8 ALIVE),
+# labelled 2026-12-03 before the classifier bugfix, withheld from the repo and from Kiro until the fix was done.
+# Verify after reveal: shasum -a 256 eval/holdout.yaml
