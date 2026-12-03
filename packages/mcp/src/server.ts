@@ -27,7 +27,8 @@ export function createServer(ctx: ToolContext): McpServer {
       description:
         'Check npm packages before adding them as dependencies. Returns a verdict per package ' +
         '(PHANTOM, CURSED, CHANGELING = BLOCK; DECEASED, ABANDONED, ZOMBIE = WARN; ALIVE, DORMANT, ' +
-        'UNKNOWN = ALLOW), the evidence and a successor when one exists. Call this before every ' +
+        'UNKNOWN = ALLOW; a CHANGELING is WARN, not BLOCK, when its download count is unavailable), ' +
+        'the evidence and a successor when one exists. Call this before every ' +
         'npm install, pnpm add, yarn add or bun add.',
       inputSchema: {
         specs: z

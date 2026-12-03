@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import fc from 'fast-check';
 import { classify, thresholds, runEngine, buildDepTree, parseInstallCommand } from '../src/engine';
+import { detectChangeling, isChangelingCandidate } from 'graveward-core';
 import { FixtureDataSource, checkSpecs } from 'graveward-core';
 import { PRECEDENCE, THRESHOLD_DOCS } from '../src/results/precedence';
 import type { Facts } from '../src/engine';
@@ -43,6 +45,43 @@ describe('the web uses the real engine', () => {
   });
 });
 
+/**
+ * Each row's own condition, written independently of classify(). Kept in the test (not in the
+ * shipped web code) because the web never decides anything itself; it only documents the engine.
+ */
+const monthsSince = (iso: string) => {
+  const d = new Date(iso);
+  const now = new Date();
+  return (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+};
+const MATCHES: Record<string, (f: Facts) => boolean> = {
+  malicious: (f) =>
+    f.advisories.some(
+      (a) =>
+        a.isMalicious ||
+        a.id.startsWith('MAL-') ||
+        a.aliases?.some((alias) => alias.startsWith('MAL-')) ||
+        a.cweIds?.includes('CWE-506')
+    ),
+  'security-holding': (f) => f.isSecurityHolding && !!f.latestVersion,
+  missing: (f) => !f.registryOk,
+  lookalike: (f) =>
+    f.weeklyDownloads !== undefined &&
+    detectChangeling(f.name, f.weeklyDownloads, popular) !== null,
+  'typosquat-notice': (f) =>
+    !!f.latestDeprecated?.includes(thresholds.typosquatKeyword) ||
+    !!f.specVersionDeprecated?.includes(thresholds.typosquatKeyword),
+  'lookalike-no-downloads': (f) =>
+    f.sourceErrors.some((e) => e.source === 'npm-downloads') &&
+    isChangelingCandidate(f.name, popular),
+  deceased: (f) => !!f.latestDeprecated,
+  zombie: (f) => !!f.specVersionDeprecated || f.advisories.length > 0,
+  abandoned: (f) => !!f.repoArchived,
+  unknown: (f) => f.sourceErrors.length > 0,
+  dormant: (f) => !!f.lastPublishAt && monthsSince(f.lastPublishAt) >= thresholds.dormancyMonths,
+  alive: () => true,
+};
+
 describe('Rules of the coroner stay in step with classify()', () => {
   it.each(PRECEDENCE.map((r, i) => [r.id, i] as const))(
     'rule %s fires on its own trigger',
@@ -61,6 +100,66 @@ describe('Rules of the coroner stay in step with classify()', () => {
         );
       }
     }
+  });
+
+  it('the first matching row predicts classify() exactly, and every row is reachable', () => {
+    const iso = (months: number) => {
+      const d = new Date();
+      d.setMonth(d.getMonth() - months);
+      return d.toISOString();
+    };
+    const arbAdvisory = fc.record({
+      id: fc.constantFrom('GHSA-aaaa-bbbb-cccc', 'MAL-2024-1'),
+      aliases: fc.constantFrom([], ['MAL-2023-9'], ['CVE-2024-1']),
+      cweIds: fc.constantFrom([], ['CWE-506'], ['CWE-79']),
+      isMalicious: fc.boolean(),
+      fixedRanges: fc.constant([{ introduced: '0', fixed: '9.9.9' }]),
+      sourceUrl: fc.constant('https://osv.dev/vulnerability/x'),
+    });
+    const arbFacts: fc.Arbitrary<Facts> = fc.record(
+      {
+        name: fc.constantFrom('pkg', 'express', 'expresss', 'expres', '@s/expresss', 'exprss'),
+        registryOk: fc.boolean(),
+        latestVersion: fc.constantFrom('1.0.0', '0.0.1-security'),
+        latestDeprecated: fc.constantFrom(
+          'no longer maintained',
+          `${thresholds.typosquatKeyword} of x`,
+          ''
+        ),
+        specVersionDeprecated: fc.constantFrom('old', `${thresholds.typosquatKeyword} of x`, ''),
+        isSecurityHolding: fc.boolean(),
+        weeklyDownloads: fc.constantFrom(0, 12, 5_000, 50_000_000),
+        lastPublishAt: fc.constantFrom(iso(1), iso(60), ''),
+        advisories: fc.array(arbAdvisory, { maxLength: 2 }),
+        repoArchived: fc.boolean(),
+        sourceErrors: fc.array(
+          fc.record({
+            source: fc.constantFrom('osv', 'npm-downloads', 'deps.dev'),
+            error: fc.constant('timeout'),
+          }),
+          { maxLength: 2 }
+        ),
+      },
+      {
+        requiredKeys: ['name', 'registryOk', 'isSecurityHolding', 'advisories', 'sourceErrors'],
+      }
+    );
+    expect(Object.keys(MATCHES).sort(), 'every row needs a matcher').toEqual(
+      PRECEDENCE.map((r) => r.id).sort()
+    );
+    const reached = new Set<string>();
+    fc.assert(
+      fc.property(arbFacts, (f) => {
+        const row = PRECEDENCE.find((r) => MATCHES[r.id](f));
+        expect(row, 'some row must match; the last row is the catch-all').toBeDefined();
+        const r = run(f);
+        expect(r.verdict, `verdict for first matching row ${row!.id}`).toBe(row!.verdict);
+        expect(r.action, `action for first matching row ${row!.id}`).toBe(row!.action);
+        reached.add(row!.id);
+      }),
+      { numRuns: 4000 }
+    );
+    expect([...reached].sort()).toEqual(PRECEDENCE.map((r) => r.id).sort());
   });
 
   it('documents every engine threshold, and nothing else', () => {
