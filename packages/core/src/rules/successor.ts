@@ -4,7 +4,8 @@
  */
 
 import { Advisory } from '../types.js';
-import { coerce, gt, lt, lte, gte, compare, valid, prerelease } from 'semver';
+import { coerce, gt, lt, lte, gte, compare, rcompare, valid, prerelease } from 'semver';
+import { thresholds } from './thresholds.js';
 
 type Successor = {
   kind: 'package' | 'version';
@@ -77,6 +78,53 @@ function nearestCleanVersion(
     .filter((c) => !advisories.some((a) => isAffectedBy(a, c.version)))
     .map((c) => c.version);
   return candidates.sort(compare)[0];
+}
+
+/** Published, not deprecated, not a security-holding placeholder, outside every advisory range. */
+function isClean(c: VersionInfo, advisories: Advisory[]): boolean {
+  return (
+    !c.deprecated &&
+    valid(c.version) !== null &&
+    !thresholds.securityHoldingPattern.test(c.version) &&
+    !advisories.some((a) => isAffectedBy(a, c.version))
+  );
+}
+
+/** True when the catalog holds a clean version other than `queried` (which is the one flagged). */
+export function hasCleanVersion(
+  advisories: Advisory[],
+  queried: string | undefined,
+  catalog: VersionInfo[] | undefined
+): boolean {
+  return (catalog ?? []).some((c) => c.version !== queried && isClean(c, advisories));
+}
+
+/**
+ * The highest clean version below `version`, for a package whose later versions are all flagged
+ * (a hijacked package). Prereleases are only offered to a prerelease. Undefined when none qualifies.
+ */
+export function lastCleanVersion(
+  advisories: Advisory[],
+  version: string | undefined,
+  catalog: VersionInfo[] | undefined,
+  name: string
+): Successor | undefined {
+  const v = version ? valid(version) : null;
+  if (!v || !catalog) return undefined;
+  const stable = prerelease(v) === null;
+  const below = catalog
+    .filter((c) => isClean(c, advisories) && lt(c.version, v))
+    .filter((c) => !stable || prerelease(c.version) === null)
+    .map((c) => c.version)
+    .sort(rcompare)[0];
+  return below
+    ? {
+        kind: 'version',
+        value: below,
+        sourceUrl: `https://registry.npmjs.org/${name}`,
+        reason: 'last clean version',
+      }
+    : undefined;
 }
 
 interface Fix {

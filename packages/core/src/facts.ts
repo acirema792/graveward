@@ -118,7 +118,8 @@ export async function gatherFacts(
     const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError(scorecard)) {
       facts.sourceErrors.push({ source: 'deps-dev-scorecard', error: scorecard.error });
-    } else {
+    } else if (scorecard !== 'NOT_FOUND') {
+      // 404: deps.dev does not know the repo, so there is no scorecard and repoArchived stays unknown
       facts.repoArchived =
         Array.isArray(scorecard.checks) &&
         scorecard.checks.some(

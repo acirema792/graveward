@@ -7,7 +7,13 @@
 import { Advisory, CheckResult, Evidence, Facts, Spec, Successor, Verdict } from '../types.js';
 import { thresholds } from './thresholds.js';
 import { detectChangeling, findLookalike } from './changeling.js';
-import { NO_FIXED_VERSION, extractFixedVersion, extractSuccessorFromMessage } from './successor.js';
+import {
+  NO_FIXED_VERSION,
+  extractFixedVersion,
+  extractSuccessorFromMessage,
+  hasCleanVersion,
+  lastCleanVersion,
+} from './successor.js';
 
 export interface ClassifyOptions {
   spec: Spec;
@@ -15,12 +21,8 @@ export interface ClassifyOptions {
   popular?: Array<{ name: string; weeklyDownloads: number }>;
 }
 
-/** CURSED names that imitate a popular package point at it; the real package is the way out. */
-function lookalikeSuccessor(
-  name: string,
-  popularPackages?: Array<{ name: string; weeklyDownloads: number }>
-): Pick<CheckResult, 'successor'> {
-  const imitated = popularPackages ? findLookalike(name, popularPackages) : null;
+/** A CURSED name that imitates a popular package points at it; the real package is the way out. */
+function lookalikeSuccessor(imitated: string | null): Pick<CheckResult, 'successor'> {
   if (!imitated) return {};
   return {
     successor: {
@@ -43,16 +45,22 @@ function allAdvisories(facts: Facts): Advisory[] {
  * The version to move to from the queried one: lowest published version above it that is not
  * deprecated and sits in no advisory range. When none exists the evidence says so.
  */
-function versionSuccessor(facts: Facts): { successor?: Successor; note?: Evidence } {
-  const successor = extractFixedVersion(
-    allAdvisories(facts),
-    facts.queriedVersion,
-    {
-      name: facts.name,
-      version: facts.latestVersion,
-    },
-    facts.versionCatalog
-  );
+function versionSuccessor(
+  facts: Facts,
+  cursed = false
+): { successor?: Successor; note?: Evidence } {
+  const advisories = allAdvisories(facts);
+  const successor =
+    extractFixedVersion(
+      advisories,
+      facts.queriedVersion,
+      { name: facts.name, version: facts.latestVersion },
+      facts.versionCatalog
+    ) ??
+    // A hijacked package has no clean version above the bad one: step back to the last clean one.
+    (cursed
+      ? lastCleanVersion(advisories, facts.queriedVersion, facts.versionCatalog, facts.name)
+      : undefined);
   if (successor || !facts.versionCatalog?.length) return { successor };
   return {
     note: {
@@ -92,9 +100,16 @@ export function classify(
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl,
     });
-    const lookalike = lookalikeSuccessor(facts.name, popularPackages);
-    // A look-alike name has no clean version of its own; a real package's cursed version does.
-    const { successor, note } = lookalike.successor ? {} : versionSuccessor(facts);
+    // Point at the imitated package only for an obscure look-alike (the CHANGELING test) or a name
+    // with no clean version. A real package that merely resembles a popular one is not sent there.
+    const imitated =
+      (popularPackages && detectChangeling(facts.name, facts.weeklyDownloads, popularPackages)) ||
+      (popularPackages &&
+      !hasCleanVersion(allAdvisories(facts), facts.queriedVersion, facts.versionCatalog)
+        ? findLookalike(facts.name, popularPackages)
+        : null);
+    const lookalike = lookalikeSuccessor(imitated);
+    const { successor, note } = lookalike.successor ? {} : versionSuccessor(facts, true);
     if (note) evidence.push(note);
     return {
       verdict,
@@ -117,7 +132,7 @@ export function classify(
       verdict,
       action: 'BLOCK',
       evidence,
-      ...lookalikeSuccessor(facts.name, popularPackages),
+      ...lookalikeSuccessor(popularPackages ? findLookalike(facts.name, popularPackages) : null),
     };
   }
 

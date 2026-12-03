@@ -13,9 +13,9 @@
   },
   "left-pad": {
     "kind": "package",
-    "value": "pad-start",
-    "sourceUrl": "https://registry.npmjs.org/pad-start",
-    "reason": "left-pad is deprecated, use string padding methods or pad-start"
+    "value": "String.prototype.padStart() (built-in)",
+    "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+    "reason": "left-pad is deprecated; String.prototype.padStart() ships in every supported Node.js and browser"
   },
   "tslint": {
     "kind": "package",

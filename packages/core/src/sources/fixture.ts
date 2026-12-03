@@ -48,14 +48,15 @@ export class FixtureDataSource implements DataSource {
     return this.loadFixture<DepsDevVersionDetail>(url);
   }
 
-  async depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError> {
+  async depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError | 'NOT_FOUND'> {
     // Convert repoUrl to project key format: https://github.com/owner/repo -> github.com%2Fowner%2Frepo
     const projectKey = repoUrl
       .replace(/^https?:\/\//, '')
       .split('/')
       .join('%2F');
     const url = `https://api.deps.dev/v3/projects/${projectKey}`;
-    return this.loadFixture<Scorecard>(url);
+    // A fixture of 'NOT_FOUND' replays a 404; a missing fixture stays a source error
+    return this.loadFixture<Scorecard | 'NOT_FOUND'>(url);
   }
 
   async npmRegistryMetadata(name: string): Promise<NpmRegistryDoc | SourceError | 'NOT_FOUND'> {

@@ -693,8 +693,8 @@ var require_rcompare = __commonJS({
   "node_modules/semver/functions/rcompare.js"(exports, module) {
     "use strict";
     var compare2 = require_compare();
-    var rcompare = (a, b, loose) => compare2(b, a, loose);
-    module.exports = rcompare;
+    var rcompare2 = (a, b, loose) => compare2(b, a, loose);
+    module.exports = rcompare2;
   }
 });
 
@@ -2159,7 +2159,7 @@ var require_semver2 = __commonJS({
     var patch = require_patch();
     var prerelease2 = require_prerelease();
     var compare2 = require_compare();
-    var rcompare = require_rcompare();
+    var rcompare2 = require_rcompare();
     var compareLoose = require_compare_loose();
     var compareBuild = require_compare_build();
     var sort = require_sort();
@@ -2198,7 +2198,7 @@ var require_semver2 = __commonJS({
       patch,
       prerelease: prerelease2,
       compare: compare2,
-      rcompare,
+      rcompare: rcompare2,
       compareLoose,
       compareBuild,
       sort,
@@ -3162,6 +3162,24 @@ function nearestCleanVersion(advisories, version, catalog) {
   const candidates = catalog.filter((c) => !c.deprecated && (0, import_semver.valid)(c.version) && (0, import_semver.gt)(c.version, version)).filter((c) => !stable || (0, import_semver.prerelease)(c.version) === null).filter((c) => !advisories.some((a) => isAffectedBy(a, c.version))).map((c) => c.version);
   return candidates.sort(import_semver.compare)[0];
 }
+function isClean(c, advisories) {
+  return !c.deprecated && (0, import_semver.valid)(c.version) !== null && !thresholds.securityHoldingPattern.test(c.version) && !advisories.some((a) => isAffectedBy(a, c.version));
+}
+function hasCleanVersion(advisories, queried, catalog) {
+  return (catalog ?? []).some((c) => c.version !== queried && isClean(c, advisories));
+}
+function lastCleanVersion(advisories, version, catalog, name) {
+  const v = version ? (0, import_semver.valid)(version) : null;
+  if (!v || !catalog) return void 0;
+  const stable = (0, import_semver.prerelease)(v) === null;
+  const below = catalog.filter((c) => isClean(c, advisories) && (0, import_semver.lt)(c.version, v)).filter((c) => !stable || (0, import_semver.prerelease)(c.version) === null).map((c) => c.version).sort(import_semver.rcompare)[0];
+  return below ? {
+    kind: "version",
+    value: below,
+    sourceUrl: `https://registry.npmjs.org/${name}`,
+    reason: "last clean version"
+  } : void 0;
+}
 function extractFixedVersion(advisories, version, latest, catalog) {
   const v = version ? (0, import_semver.valid)(version) : null;
   if (v && catalog && catalog.length > 0) {
@@ -3226,8 +3244,7 @@ function extractFixedVersion(advisories, version, latest, catalog) {
 }
 
 // packages/core/src/rules/classify.ts
-function lookalikeSuccessor(name, popularPackages) {
-  const imitated = popularPackages ? findLookalike(name, popularPackages) : null;
+function lookalikeSuccessor(imitated) {
   if (!imitated) return {};
   return {
     successor: {
@@ -3243,16 +3260,15 @@ function allAdvisories(facts) {
   for (const a of facts.packageAdvisories ?? []) if (!byId.has(a.id)) byId.set(a.id, a);
   return [...byId.values()];
 }
-function versionSuccessor(facts) {
+function versionSuccessor(facts, cursed = false) {
+  const advisories = allAdvisories(facts);
   const successor = extractFixedVersion(
-    allAdvisories(facts),
+    advisories,
     facts.queriedVersion,
-    {
-      name: facts.name,
-      version: facts.latestVersion
-    },
+    { name: facts.name, version: facts.latestVersion },
     facts.versionCatalog
-  );
+  ) ?? // A hijacked package has no clean version above the bad one: step back to the last clean one.
+  (cursed ? lastCleanVersion(advisories, facts.queriedVersion, facts.versionCatalog, facts.name) : void 0);
   if (successor || !facts.versionCatalog?.length) return { successor };
   return {
     note: {
@@ -3275,8 +3291,9 @@ function classify(spec, facts, popularPackages) {
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl
     });
-    const lookalike2 = lookalikeSuccessor(facts.name, popularPackages);
-    const { successor, note } = lookalike2.successor ? {} : versionSuccessor(facts);
+    const imitated = popularPackages && detectChangeling(facts.name, facts.weeklyDownloads, popularPackages) || (popularPackages && !hasCleanVersion(allAdvisories(facts), facts.queriedVersion, facts.versionCatalog) ? findLookalike(facts.name, popularPackages) : null);
+    const lookalike2 = lookalikeSuccessor(imitated);
+    const { successor, note } = lookalike2.successor ? {} : versionSuccessor(facts, true);
     if (note) evidence.push(note);
     return {
       verdict,
@@ -3297,7 +3314,7 @@ function classify(spec, facts, popularPackages) {
       verdict,
       action: "BLOCK",
       evidence,
-      ...lookalikeSuccessor(facts.name, popularPackages)
+      ...lookalikeSuccessor(popularPackages ? findLookalike(facts.name, popularPackages) : null)
     };
   }
   if (!facts.registryOk) {
@@ -3604,7 +3621,7 @@ async function gatherFacts(spec, dataSource, popularPackages = []) {
     const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError2(scorecard)) {
       facts.sourceErrors.push({ source: "deps-dev-scorecard", error: scorecard.error });
-    } else {
+    } else if (scorecard !== "NOT_FOUND") {
       facts.repoArchived = Array.isArray(scorecard.checks) && scorecard.checks.some(
         (c) => c.name === "Maintained" && c.reason?.toLowerCase().includes("archived")
       );
@@ -3656,9 +3673,9 @@ var successors_default = {
   },
   "left-pad": {
     kind: "package",
-    value: "pad-start",
-    sourceUrl: "https://registry.npmjs.org/pad-start",
-    reason: "left-pad is deprecated, use string padding methods or pad-start"
+    value: "String.prototype.padStart() (built-in)",
+    sourceUrl: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+    reason: "left-pad is deprecated; String.prototype.padStart() ships in every supported Node.js and browser"
   },
   tslint: {
     kind: "package",
@@ -4575,7 +4592,7 @@ var LiveHttpDataSource = class {
   async depsDevProjectScorecard(repoUrl) {
     const projectKey = repoUrl.replace(/^https?:\/\//, "").split("/").join("%2F");
     const url = `https://api.deps.dev/v3/projects/${projectKey}`;
-    return this.fetchJson(url);
+    return this.fetchJsonWithStatus(url);
   }
   async npmRegistryMetadata(name) {
     const url = `https://registry.npmjs.org/${encodePackageName2(name)}`;

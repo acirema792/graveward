@@ -122,13 +122,13 @@ export class LiveHttpDataSource implements DataSource {
     return this.fetchJson<DepsDevVersionDetail>(url);
   }
 
-  async depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError> {
+  async depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError | 'NOT_FOUND'> {
     const projectKey = repoUrl
       .replace(/^https?:\/\//, '')
       .split('/')
       .join('%2F');
     const url = `https://api.deps.dev/v3/projects/${projectKey}`;
-    return this.fetchJson<Scorecard>(url);
+    return this.fetchJsonWithStatus<Scorecard>(url);
   }
 
   async npmRegistryMetadata(name: string): Promise<NpmRegistryDoc | SourceError | 'NOT_FOUND'> {
