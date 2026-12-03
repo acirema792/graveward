@@ -109,7 +109,8 @@ npx prettier --check .
 
 - [x] 10. Changeling detection (done: all sub-tasks ticked)
   - [x] 10.1 Implement `src/rules/changeling.ts` and `src/data/popular.json` (done: packages/core/src/rules/changeling.ts, packages/core/src/data/popular.json, packages/core/test/changeling.test.ts)
-    - Damerau-Levenshtein distance; separator/digit folding; popular-name scan (top ~500 names with weeklyDownloads); match rule: distance ≤ 1 (len 4-5), ≤ 2 (len ≥ 6), or folded equality.
+    - Damerau-Levenshtein distance; separator/digit folding; popular-name scan (129 names with weeklyDownloads, the list as shipped); match rule: distance ≤ 1 (len 4-5), ≤ 2 (len ≥ 6), or folded equality.
+    - Note: the original plan was ~500 popular names; `popular.json` ships 129. See the known deviations under Req 6.6.
     - _Implements Req 6.6_
   - [x] 10.2 Unit tests + validation (done: packages/core/test/changeling.test.ts, packages/core/test/downloads-scope.test.ts)
     - `node-fetchx` vs `nodefetch`, `reaact` vs `react`, scoped names, distance boundary cases, non-popular names. Footer validation.
