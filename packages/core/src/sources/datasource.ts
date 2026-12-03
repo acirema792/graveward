@@ -61,6 +61,12 @@ export interface DataSource {
   ): Promise<OsvBatchResult | SourceError>;
 
   /**
+   * Every OSV vulnerability record for a package, whatever the version.
+   * POST https://api.osv.dev/v1/query {"package":{"name","ecosystem":"npm"}} (follows next_page_token)
+   */
+  osvPackageVulns(name: string): Promise<{ vulns: OsvVuln[] } | SourceError>;
+
+  /**
    * Fetch vulnerability detail from OSV.
    * GET https://api.osv.dev/v1/vulns/{id}
    */

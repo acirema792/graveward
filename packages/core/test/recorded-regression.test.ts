@@ -80,7 +80,36 @@ describe('regression: recorded fixtures (offline)', () => {
     const [r] = await check(['lodash@4.17.15'], ds);
     expect(r.verdict).toBe('ZOMBIE');
     expect(r.action).toBe('WARN');
-    expect(r.successor).toMatchObject({ kind: 'version', value: '4.18.0' });
+    // 4.18.0 is deprecated on npm ("Bad release"); 4.17.16-4.17.23 sit inside recorded advisory ranges
+    expect(r.successor).toMatchObject({ kind: 'version', value: '4.18.1' });
+  });
+
+  it('chalk@5.6.1 is CURSED and points at the nearest clean version', async () => {
+    const [r] = await check(['chalk@5.6.1'], ds);
+    expect(r.verdict).toBe('CURSED');
+    expect(r.successor).toMatchObject({ kind: 'version', value: '5.6.2' });
+  });
+
+  it('uses the package-wide OSV list: no clean version left gives no successor and says so', async () => {
+    const wide = recordedDataSource();
+    // an open-ended advisory introduced at 4.18.1 leaves nothing above 4.17.15 that is clean
+    wide.registerFixture('osv-query-lodash', {
+      vulns: [
+        {
+          id: 'TEST-OPEN',
+          affected: [
+            {
+              package: { name: 'lodash' },
+              ranges: [{ type: 'SEMVER', events: [{ introduced: '4.0.0' }] }],
+            },
+          ],
+        },
+      ],
+    });
+    const [r] = await check(['lodash@4.17.15'], wide);
+    expect(r.verdict).toBe('ZOMBIE');
+    expect(r.successor).toBeUndefined();
+    expect(r.evidence.map((e) => e.detail)).toContain('no fixed version known; consider replacing');
   });
 
   it('an existing package whose OSV lookup fails is UNKNOWN, not DORMANT/ALIVE', async () => {

@@ -8,7 +8,7 @@
 import { Spec, Facts } from './types.js';
 import { DataSource, SourceError } from './sources/datasource.js';
 import { maxSatisfying, valid } from 'semver';
-import { fetchAdvisories } from './osv.js';
+import { fetchAdvisories, fetchPackageAdvisories } from './osv.js';
 import { isChangelingCandidate, type PopularPackage } from './rules/changeling.js';
 
 /**
@@ -65,6 +65,11 @@ export async function gatherFacts(
       facts.lastPublishAt = registry.time?.created;
     }
     facts.timeCreated = registry.time?.created;
+    facts.versionCatalog = Object.entries(registry.versions ?? {}).map(([version, v]) => ({
+      version,
+      // any: a packument version entry is untyped JSON; only `deprecated` is read
+      deprecated: Boolean((v as any)?.deprecated),
+    }));
 
     // Step 3: resolve the requested version and check its deprecation
     const tagged = spec.range ? registry['dist-tags']?.[spec.range] : undefined;
@@ -97,6 +102,13 @@ export async function gatherFacts(
     const lookup = await fetchAdvisories(spec.name, versionToQuery, dataSource);
     facts.advisories = lookup.advisories;
     facts.sourceErrors.push(...lookup.sourceErrors);
+
+    // A version successor must avoid every advisory range of the package, not only the ones that
+    // hit the queried version, so ask OSV for all of them. If that lookup fails the advisories for
+    // the queried version are all there is; the verdict does not depend on it, so it is not an error.
+    if (registry && (facts.advisories.length > 0 || facts.specVersionDeprecated)) {
+      facts.packageAdvisories = (await fetchPackageAdvisories(spec.name, dataSource)).advisories;
+    }
   }
 
   // Step 6: archived source repo (Scorecard "Maintained" check)

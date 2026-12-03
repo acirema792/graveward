@@ -44,6 +44,10 @@ export interface Advisory {
   cweIds: string[];
   isMalicious: boolean; // id/alias startsWith 'MAL-' or cweIds includes 'CWE-506'
   fixedRanges: { introduced: string; fixed: string }[];
+  /** Every affected range for the package, including open ones (no fix) and last_affected ones. */
+  affectedRanges?: { introduced: string; fixed?: string; lastAffected?: string }[];
+  /** Versions OSV lists one by one in `affected[].versions` (how most MAL-* records name them). */
+  affectedVersions?: string[];
   sourceUrl: string; // https://osv.dev/vulnerability/{id}
 }
 
@@ -60,6 +64,8 @@ export interface Facts {
   weeklyDownloads?: number;
   lastPublishAt?: string; // max publishedAt across versions
   advisories: Advisory[]; // affecting specVersion
+  packageAdvisories?: Advisory[]; // every OSV advisory for the package (any version); only looked up when a version successor may be needed
+  versionCatalog?: { version: string; deprecated: boolean }[]; // every version in the packument
   repoUrl?: string; // source repository from the packument (https://github.com/owner/repo)
   repoArchived?: boolean; // Scorecard Maintained reason contains 'archived'
   sourceErrors: { source: string; error: string }[]; // non-empty ⇒ UNKNOWN path
