@@ -102,6 +102,7 @@ export async function gatherFacts(
   // Step 6: archived source repo (Scorecard "Maintained" check)
   const repoUrl = registry ? extractRepoUrl(registry) : undefined;
   if (repoUrl) {
+    facts.repoUrl = repoUrl;
     const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError(scorecard)) {
       facts.sourceErrors.push({ source: 'deps-dev-scorecard', error: scorecard.error });

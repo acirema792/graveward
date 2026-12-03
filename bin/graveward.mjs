@@ -2961,14 +2961,25 @@ var thresholds = {
 
 // packages/core/src/rules/changeling.ts
 function isChangelingCandidate(specName, popularPackages) {
+  return findLookalike(specName, popularPackages) !== null;
+}
+function findLookalike(specName, popularPackages) {
   if (specName.startsWith("@") || popularPackages.some((p) => p.name === specName)) {
-    return false;
+    return null;
   }
   const maxDistance = specName.length <= thresholds.changelingShortNameMax ? thresholds.changelingMaxDistanceShort : thresholds.changelingMaxDistanceLong;
   const folded = normalizeName(specName);
-  return popularPackages.some(
-    (p) => levenshteinDistance(specName, p.name) <= maxDistance || normalizeName(p.name) === folded
-  );
+  let best = null;
+  let bestDistance = Infinity;
+  for (const p of popularPackages) {
+    const distance = levenshteinDistance(specName, p.name);
+    const matches = distance <= maxDistance || normalizeName(p.name) === folded;
+    if (matches && distance < bestDistance) {
+      best = p.name;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
 function detectChangeling(specName, specDownloads, popularPackages) {
   if (!specDownloads) {
@@ -3054,26 +3065,39 @@ function extractSuccessorFromMessage(msg) {
 }
 function extractFixedVersion(advisories, version, latest) {
   const v = version ? (0, import_semver.valid)(version) : null;
-  const candidates = [];
-  const containing = [];
+  const all = [];
   for (const advisory of advisories) {
     for (const range of advisory.fixedRanges) {
       const fixed = (0, import_semver.valid)(range.fixed);
-      if (!fixed) continue;
-      const entry = { fixed, sourceUrl: advisory.sourceUrl };
-      if (v && !(0, import_semver.gt)(fixed, v)) continue;
-      candidates.push(entry);
-      const introduced = (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0";
-      if (v && (0, import_semver.lte)(introduced, v)) containing.push(entry);
+      if (fixed) {
+        all.push({ advisory, introduced: (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0", fixed });
+      }
     }
   }
-  const pool = containing.length > 0 ? containing : candidates;
-  if (pool.length > 0) {
-    const best = pool.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+  const above = v ? all.filter((f) => (0, import_semver.gt)(f.fixed, v)) : all;
+  const containing = v ? above.filter((f) => (0, import_semver.lte)(f.introduced, v)) : [];
+  let best;
+  if (containing.length > 0) {
+    const perAdvisory = /* @__PURE__ */ new Map();
+    for (const f of containing) {
+      const current = perAdvisory.get(f.advisory);
+      if (!current || (0, import_semver.compare)(f.fixed, current.fixed) < 0) perAdvisory.set(f.advisory, f);
+    }
+    best = [...perAdvisory.values()].reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) > 0 ? b : a);
+  } else if (above.length > 0) {
+    best = above.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+  }
+  while (best) {
+    const at = best.fixed;
+    const hit = all.find((f) => (0, import_semver.lte)(f.introduced, at) && (0, import_semver.gt)(f.fixed, at));
+    if (!hit) break;
+    best = hit;
+  }
+  if (best) {
     return {
       kind: "version",
       value: best.fixed,
-      sourceUrl: best.sourceUrl,
+      sourceUrl: best.advisory.sourceUrl,
       reason: "fixed version from advisory"
     };
   }
@@ -3089,6 +3113,18 @@ function extractFixedVersion(advisories, version, latest) {
 }
 
 // packages/core/src/rules/classify.ts
+function lookalikeSuccessor(name, popularPackages) {
+  const imitated = popularPackages ? findLookalike(name, popularPackages) : null;
+  if (!imitated) return {};
+  return {
+    successor: {
+      kind: "package",
+      value: imitated,
+      sourceUrl: "https://registry.npmjs.org/" + imitated,
+      reason: "imitated package"
+    }
+  };
+}
 function classify(spec, facts, popularPackages) {
   const evidence = [];
   let verdict = "UNKNOWN";
@@ -3102,7 +3138,12 @@ function classify(spec, facts, popularPackages) {
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl
     });
-    return { verdict, action: "BLOCK", evidence };
+    return {
+      verdict,
+      action: "BLOCK",
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages)
+    };
   }
   if (facts.isSecurityHolding && facts.latestVersion) {
     verdict = "CURSED";
@@ -3111,7 +3152,12 @@ function classify(spec, facts, popularPackages) {
       detail: `Latest version ${facts.latestVersion} matches security-holding pattern`,
       sourceUrl: "https://registry.npmjs.org/" + facts.name
     });
-    return { verdict, action: "BLOCK", evidence };
+    return {
+      verdict,
+      action: "BLOCK",
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages)
+    };
   }
   if (!facts.registryOk) {
     verdict = "PHANTOM";
@@ -3158,6 +3204,27 @@ function classify(spec, facts, popularPackages) {
       action: "BLOCK",
       evidence,
       ...successor && { successor }
+    };
+  }
+  const downloadsError = facts.sourceErrors?.find((e) => e.source === "npm-downloads");
+  const lookalike = downloadsError && popularPackages ? findLookalike(facts.name, popularPackages) : null;
+  if (downloadsError && lookalike) {
+    return {
+      verdict: "CHANGELING",
+      action: "WARN",
+      evidence: [
+        {
+          kind: "changeling-pattern",
+          detail: `1\u20132 edits from ${lookalike}; download count unavailable (${downloadsError.error})`,
+          sourceUrl: "https://registry.npmjs.org/" + lookalike
+        }
+      ],
+      successor: {
+        kind: "package",
+        value: lookalike,
+        sourceUrl: "https://registry.npmjs.org/" + lookalike,
+        reason: "imitated package"
+      }
     };
   }
   if (facts.latestDeprecated) {
@@ -3207,8 +3274,7 @@ function classify(spec, facts, popularPackages) {
     evidence.push({
       kind: "repo-archived",
       detail: "Source repository is archived",
-      sourceUrl: "https://github.com"
-      // Generic URL, scorecard URL unknown
+      sourceUrl: facts.repoUrl ?? "https://github.com"
     });
     return { verdict, action: "WARN", evidence };
   }
@@ -3367,6 +3433,7 @@ async function gatherFacts(spec, dataSource, popularPackages = []) {
   }
   const repoUrl = registry ? extractRepoUrl(registry) : void 0;
   if (repoUrl) {
+    facts.repoUrl = repoUrl;
     const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError2(scorecard)) {
       facts.sourceErrors.push({ source: "deps-dev-scorecard", error: scorecard.error });
@@ -4255,6 +4322,14 @@ var TIMEOUT_MS = 8e3;
 var MAX_RETRIES = 2;
 var RETRY_BACKOFF_MS = [250, 1e3];
 var CONCURRENCY_LIMIT = 8;
+var MAX_RETRY_AFTER_MS = 5e3;
+function retryAfterMs(response) {
+  const raw = response.headers?.get?.("retry-after")?.trim();
+  if (!raw) return void 0;
+  const seconds = /^\d+$/.test(raw) ? Number(raw) : (Date.parse(raw) - Date.now()) / 1e3;
+  if (!Number.isFinite(seconds) || seconds < 0) return void 0;
+  return Math.min(seconds * 1e3, MAX_RETRY_AFTER_MS);
+}
 var ConcurrencyQueue = class {
   constructor(limit) {
     this.limit = limit;
@@ -4338,7 +4413,7 @@ var LiveHttpDataSource = class {
   }
   async npmWeeklyDownloads(name) {
     const url = `https://api.npmjs.org/downloads/point/last-week/${encodePackageName2(name)}`;
-    return this.fetchJson(url);
+    return this.fetchJson(url, true);
   }
   async osvQueryBatch(queries) {
     const url = "https://api.osv.dev/v1/querybatch";
@@ -4356,9 +4431,9 @@ var LiveHttpDataSource = class {
   /**
    * Fetch JSON with retry logic and timeout.
    */
-  async fetchJson(url) {
+  async fetchJson(url, honourRetryAfter = false) {
     return this.concurrencyQueue.run(async () => {
-      return this.fetchWithRetry(url);
+      return this.fetchWithRetry(url, honourRetryAfter);
     });
   }
   /**
@@ -4380,18 +4455,20 @@ var LiveHttpDataSource = class {
   /**
    * Fetch with retry on 429/5xx.
    */
-  async fetchWithRetry(url) {
+  async fetchWithRetry(url, honourRetryAfter = false) {
     const cached = this.cache.get(url);
     if (cached !== void 0) {
       return cached;
     }
+    let retryAfterUsed = false;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
       try {
         const response = await this.fetchWithTimeout(url);
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
-            const delayMs = RETRY_BACKOFF_MS[attempt];
-            await this.backoff(delayMs);
+            const hinted = honourRetryAfter && !retryAfterUsed && response.status === 429 ? retryAfterMs(response) : void 0;
+            if (hinted !== void 0) retryAfterUsed = true;
+            await this.backoff(hinted ?? RETRY_BACKOFF_MS[attempt]);
             continue;
           }
         }

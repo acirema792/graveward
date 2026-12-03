@@ -54,6 +54,31 @@ describe('decideHook', () => {
     expect(decision.exitCode).toBe(2);
   });
 
+  it('warns on STDOUT, exit 0, naming express when the downloads lookup fails for a look-alike', async () => {
+    const ds = new FixtureDataSource();
+    ds.registerFixture('https://registry.npmjs.org/expres', {
+      name: 'expres',
+      'dist-tags': { latest: '1.0.0' },
+      time: { created: '2026-11-01T00:00:00.000Z', '1.0.0': '2026-11-01T00:00:00.000Z' },
+      versions: { '1.0.0': { version: '1.0.0' } },
+    });
+    // The real failure: the downloads API answers 429 (or the browser reports "Failed to fetch")
+    ds.npmWeeklyDownloads = async () => ({
+      kind: 'source-error',
+      source: 'npm-downloads',
+      error: 'HTTP 429',
+    });
+
+    const decision = await decideHook(payload('npm i expres'), () => ds);
+
+    expect(decision.exitCode).toBe(0);
+    expect(decision.stdout).toContain('Graveward warning');
+    expect(decision.stdout).toContain('CHANGELING');
+    expect(decision.stdout).toContain('download count unavailable (HTTP 429)');
+    expect(decision.stdout).toContain('Try: express');
+    expect(decision.stderr).toBe('');
+  });
+
   it('warns on a deprecated package with exit 0 and names the successor', async () => {
     const ds = new FixtureDataSource();
     ds.registerFixture('https://registry.npmjs.org/old-lib', deprecatedDoc);

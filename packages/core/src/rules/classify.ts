@@ -6,13 +6,30 @@
 
 import { CheckResult, Evidence, Facts, Spec, Verdict } from '../types.js';
 import { thresholds } from './thresholds.js';
-import { detectChangeling } from './changeling.js';
+import { detectChangeling, findLookalike } from './changeling.js';
 import { extractFixedVersion, extractSuccessorFromMessage } from './successor.js';
 
 export interface ClassifyOptions {
   spec: Spec;
   facts: Facts;
   popular?: Array<{ name: string; weeklyDownloads: number }>;
+}
+
+/** CURSED names that imitate a popular package point at it; the real package is the way out. */
+function lookalikeSuccessor(
+  name: string,
+  popularPackages?: Array<{ name: string; weeklyDownloads: number }>
+): Pick<CheckResult, 'successor'> {
+  const imitated = popularPackages ? findLookalike(name, popularPackages) : null;
+  if (!imitated) return {};
+  return {
+    successor: {
+      kind: 'package',
+      value: imitated,
+      sourceUrl: 'https://registry.npmjs.org/' + imitated,
+      reason: 'imitated package',
+    },
+  };
 }
 
 /**
@@ -44,7 +61,12 @@ export function classify(
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl,
     });
-    return { verdict, action: 'BLOCK', evidence };
+    return {
+      verdict,
+      action: 'BLOCK',
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages),
+    };
   }
 
   // Rule 2: Security-holding package
@@ -55,7 +77,12 @@ export function classify(
       detail: `Latest version ${facts.latestVersion} matches security-holding pattern`,
       sourceUrl: 'https://registry.npmjs.org/' + facts.name,
     });
-    return { verdict, action: 'BLOCK', evidence };
+    return {
+      verdict,
+      action: 'BLOCK',
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages),
+    };
   }
 
   // Rule 3: Registry 404 (name does not exist)
@@ -115,6 +142,32 @@ export function classify(
     };
   }
 
+  // Rule 5b: a look-alike whose download count could not be fetched. The ratio test cannot run,
+  // and "allow" would let an attacker's rate limit (or a CORS-blocked 429) switch the check off,
+  // so it is a WARN, below the BLOCK of Rule 4/5 and above every remaining verdict.
+  const downloadsError = facts.sourceErrors?.find((e) => e.source === 'npm-downloads');
+  const lookalike =
+    downloadsError && popularPackages ? findLookalike(facts.name, popularPackages) : null;
+  if (downloadsError && lookalike) {
+    return {
+      verdict: 'CHANGELING',
+      action: 'WARN',
+      evidence: [
+        {
+          kind: 'changeling-pattern',
+          detail: `1–2 edits from ${lookalike}; download count unavailable (${downloadsError.error})`,
+          sourceUrl: 'https://registry.npmjs.org/' + lookalike,
+        },
+      ],
+      successor: {
+        kind: 'package',
+        value: lookalike,
+        sourceUrl: 'https://registry.npmjs.org/' + lookalike,
+        reason: 'imitated package',
+      },
+    };
+  }
+
   // Rule 6: Latest version deprecated
   if (facts.latestDeprecated) {
     verdict = 'DECEASED';
@@ -167,7 +220,7 @@ export function classify(
     evidence.push({
       kind: 'repo-archived',
       detail: 'Source repository is archived',
-      sourceUrl: 'https://github.com', // Generic URL, scorecard URL unknown
+      sourceUrl: facts.repoUrl ?? 'https://github.com',
     });
     return { verdict, action: 'WARN', evidence };
   }

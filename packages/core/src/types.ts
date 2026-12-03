@@ -60,6 +60,7 @@ export interface Facts {
   weeklyDownloads?: number;
   lastPublishAt?: string; // max publishedAt across versions
   advisories: Advisory[]; // affecting specVersion
+  repoUrl?: string; // source repository from the packument (https://github.com/owner/repo)
   repoArchived?: boolean; // Scorecard Maintained reason contains 'archived'
   sourceErrors: { source: string; error: string }[]; // non-empty ⇒ UNKNOWN path
 }

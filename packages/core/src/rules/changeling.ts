@@ -20,17 +20,33 @@ export function isChangelingCandidate(
   specName: string,
   popularPackages: PopularPackage[]
 ): boolean {
+  return findLookalike(specName, popularPackages) !== null;
+}
+
+/**
+ * Name-only look-alike lookup: the closest popular package that `specName` is within the
+ * edit-distance threshold of, or folds to. Null for scoped names, popular names and no match.
+ */
+export function findLookalike(specName: string, popularPackages: PopularPackage[]): string | null {
   if (specName.startsWith('@') || popularPackages.some((p) => p.name === specName)) {
-    return false;
+    return null;
   }
   const maxDistance =
     specName.length <= thresholds.changelingShortNameMax
       ? thresholds.changelingMaxDistanceShort
       : thresholds.changelingMaxDistanceLong;
   const folded = normalizeName(specName);
-  return popularPackages.some(
-    (p) => levenshteinDistance(specName, p.name) <= maxDistance || normalizeName(p.name) === folded
-  );
+  let best: string | null = null;
+  let bestDistance = Infinity;
+  for (const p of popularPackages) {
+    const distance = levenshteinDistance(specName, p.name);
+    const matches = distance <= maxDistance || normalizeName(p.name) === folded;
+    if (matches && distance < bestDistance) {
+      best = p.name;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
 
 /**
