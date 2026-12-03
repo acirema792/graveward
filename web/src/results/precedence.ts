@@ -89,7 +89,7 @@ export const PRECEDENCE: PrecedenceRule[] = [
     id: 'zombie',
     verdict: 'ZOMBIE',
     action: 'WARN',
-    when: 'The package lives, but this version is deprecated or has known vulnerabilities with a fix.',
+    when: 'The package lives, but this version is deprecated or has known vulnerabilities (with the fixed version when one exists).',
     trigger: (f) => ({
       ...f,
       advisories: [
