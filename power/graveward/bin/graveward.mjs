@@ -2342,6 +2342,7 @@ var WRAPPERS = {
   },
   env: { short: "uCS", long: ["unset", "chdir", "split-string"] },
   command: { short: "", long: [] },
+  corepack: { short: "", long: [] },
   exec: { short: "a", long: [] },
   nohup: { short: "", long: [] },
   nice: { short: "n", long: ["adjustment"] },
@@ -2371,8 +2372,8 @@ function skipWrapperArguments(name, wrapper, text) {
     if (name === "command" && /^-[a-zA-Z]*[vV]/.test(word)) return "";
     const long = /^--([\w-]+)$/.exec(word);
     const cluster = /^-([A-Za-z]+)$/.exec(word);
-    const takesValue = long ? wrapper.long.includes(long[1]) : cluster !== null && wrapper.short.includes(cluster[1].slice(-1));
-    if (takesValue) rest = takeWord(rest)?.[1] ?? "";
+    const takesValue2 = long ? wrapper.long.includes(long[1]) : cluster !== null && wrapper.short.includes(cluster[1].slice(-1));
+    if (takesValue2) rest = takeWord(rest)?.[1] ?? "";
   }
   for (let i = 0; i < (wrapper.positional ?? 0); i++) rest = takeWord(rest)?.[1] ?? "";
   return rest;
@@ -2391,13 +2392,13 @@ function stripLeading(command) {
     rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
   }
 }
-var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?=\s|$)/;
+var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?:@\S*)?(?=\s|$)/;
 var SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 function findManagerCalls(input, depth = 0) {
   if (depth > MAX_DEPTH) return [];
   const found = [];
   for (const part of splitCommands(stripHeredocs(input))) {
-    const command = stripLeading(part);
+    const command = stripLeading(part).replace(/^\\(?=[A-Za-z])/, "");
     const runner = RUNNER.exec(command);
     if (runner) {
       found.push(runner[1] + command.slice(runner[0].length));
@@ -2496,6 +2497,109 @@ function resolveAlias(rawSpec) {
   return real ? { ...real, alias: outer.name } : null;
 }
 
+// packages/core/src/parse/subcommand.ts
+var NPM_INSTALL_ALIASES = [
+  "i",
+  "in",
+  "ins",
+  "inst",
+  "insta",
+  "instal",
+  "install",
+  "isnt",
+  "isnta",
+  "isntal",
+  "isntall",
+  "add",
+  "it",
+  "install-test",
+  "install-ci-test"
+];
+var INSTALL = {
+  npm: NPM_INSTALL_ALIASES,
+  pnpm: ["add", "install", "i"],
+  yarn: ["add"],
+  bun: ["add", "a", "install", "i"]
+};
+var CREATE = {
+  npm: ["init", "create", "innit"],
+  pnpm: ["create"],
+  yarn: ["create"],
+  bun: ["create"]
+};
+var COMMON_VALUE_FLAGS = ["--registry", "--tag", "--loglevel", "--cache", "--userconfig"];
+var VALUE_FLAGS = {
+  npm: [
+    ...COMMON_VALUE_FLAGS,
+    "--prefix",
+    "-C",
+    "--workspace",
+    "-w",
+    "--omit",
+    "--include",
+    "--scope",
+    "--otp",
+    "--before",
+    "--install-strategy",
+    "--save-prefix"
+  ],
+  pnpm: [...COMMON_VALUE_FLAGS, "--dir", "-C", "--filter", "-F", "--reporter", "--store-dir"],
+  yarn: [...COMMON_VALUE_FLAGS, "--cwd", "--modules-folder", "--network-timeout", "--mutex"],
+  bun: [...COMMON_VALUE_FLAGS, "--cwd", "--cache-dir", "--config", "--backend"]
+};
+function takesValue(manager, flag) {
+  return VALUE_FLAGS[manager].includes(flag);
+}
+function isManager(word) {
+  return word === "npm" || word === "pnpm" || word === "yarn" || word === "bun";
+}
+function skipOptions(tokens, i, manager) {
+  while (i < tokens.length) {
+    const t = tokens[i];
+    if (t === "--" || !t.startsWith("-") || t === "-") return i;
+    i += !t.includes("=") && takesValue(manager, t) ? 2 : 1;
+  }
+  return i;
+}
+function stripGlobalOptions(tokens) {
+  const manager = tokens[0];
+  if (!isManager(manager)) return tokens;
+  let i = skipOptions(tokens, 1, manager);
+  if (manager === "yarn" && tokens[i] === "workspace") i = skipOptions(tokens, i + 2, manager);
+  else if (manager === "yarn" && tokens[i] === "global") i = skipOptions(tokens, i + 1, manager);
+  return [manager, ...tokens.slice(i)];
+}
+function parseSubcommand(tokens) {
+  const manager = tokens[0];
+  if (!isManager(manager) || tokens.length < 2) return null;
+  const sub = tokens[1];
+  const kind = INSTALL[manager].includes(sub) ? "install" : CREATE[manager].includes(sub) ? "create" : null;
+  if (!kind) return null;
+  const args = [];
+  let i = 2;
+  while (i < tokens.length) {
+    i = skipOptions(tokens, i, manager);
+    if (i >= tokens.length) break;
+    if (tokens[i] === "--") {
+      if (kind === "create") break;
+      i++;
+      continue;
+    }
+    args.push(tokens[i++]);
+    if (kind === "create") break;
+  }
+  return { kind, args };
+}
+function createPackage(initializer) {
+  const scoped = /^(@[^/@]+)(?:\/([^@/]*))?(@.*)?$/.exec(initializer);
+  if (scoped) {
+    const [, scope, name, version = ""] = scoped;
+    return name ? `${scope}/create-${name}${version}` : `${scope}/create${version}`;
+  }
+  const plain = /^([^@/.][^@/]*)(@.*)?$/.exec(initializer);
+  return plain ? `create-${plain[1]}${plain[2] ?? ""}` : void 0;
+}
+
 // packages/core/src/parse/install-command.ts
 function parseInstallCommand(command) {
   if (!command || typeof command !== "string") {
@@ -2589,68 +2693,20 @@ function parseRunner(tokens) {
   return { manager: tokens.slice(0, prefix).join(" "), tokens: packages, runner: true };
 }
 function parseCommand(input) {
-  const tokens = tokenize(input);
-  if (tokens.length === 0) {
-    return { manager: null, tokens: [] };
-  }
+  const tokens = stripGlobalOptions(tokenize(input));
   const runner = parseRunner(tokens);
   if (runner) {
     return runner;
   }
-  let manager = null;
-  let packageTokensStart = 0;
-  for (let i = 0; i < tokens.length; i++) {
-    const token = tokens[i];
-    if (!manager) {
-      if (token === "npm") {
-        if (i + 1 < tokens.length && (tokens[i + 1] === "i" || tokens[i + 1] === "install" || tokens[i + 1] === "add")) {
-          manager = "npm";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === "pnpm") {
-        if (i + 1 < tokens.length && (tokens[i + 1] === "add" || tokens[i + 1] === "install")) {
-          manager = "pnpm";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === "yarn") {
-        if (i + 1 < tokens.length && tokens[i + 1] === "add") {
-          manager = "yarn";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      } else if (token === "bun") {
-        if (i + 1 < tokens.length && tokens[i + 1] === "add") {
-          manager = "bun";
-          packageTokensStart = i + 2;
-          i++;
-          continue;
-        }
-      }
-    }
-    if (manager && i >= packageTokensStart) {
-      if (token.startsWith("-")) {
-        if (token === "-D" || token === "--save-dev" || token === "-E" || token === "-g") {
-          continue;
-        }
-        if (token === "--registry" && i + 1 < tokens.length) {
-          i++;
-          continue;
-        }
-      }
-    }
-  }
-  if (!manager) {
+  const sub = parseSubcommand(tokens);
+  if (!sub) {
     return { manager: null, tokens: [] };
   }
-  return {
-    manager,
-    tokens: tokens.slice(packageTokensStart).filter((t) => !t.startsWith("-") && t !== "--registry")
-  };
+  if (sub.kind === "create") {
+    const created = sub.args[0] ? createPackage(sub.args[0]) : void 0;
+    return { manager: tokens[0], tokens: created ? [created] : [], runner: true };
+  }
+  return { manager: tokens[0], tokens: sub.args };
 }
 function tokenize(input) {
   const tokens = [];
@@ -4789,12 +4845,11 @@ import { join as join2, resolve as resolve2 } from "node:path";
 import { homedir } from "node:os";
 import { isAbsolute, resolve } from "node:path";
 var BARE_SUBCOMMANDS = {
-  npm: ["install", "i", "ci"],
+  npm: [...NPM_INSTALL_ALIASES, "ci"],
   pnpm: ["install", "i"],
   yarn: ["install"],
   bun: ["install", "i"]
 };
-var VALUE_FLAGS = ["--registry", "--tag", "--cache", "--loglevel"];
 var DIR_FLAGS = ["--prefix", "--cwd", "--dir", "-C"];
 function splitSegments(command) {
   const segments = [];
@@ -4863,7 +4918,7 @@ function bareInstallDir(tokens, current) {
       const value = inline ?? tokens[++i];
       if (value === void 0) return void 0;
       dir = isAbsolute(value) ? resolve(value) : resolve(dir, value);
-    } else if (VALUE_FLAGS.includes(flag)) {
+    } else if (takesValue(manager, flag)) {
       if (inline === void 0) i++;
     } else if (!t.startsWith("-")) {
       positionals.push(t);

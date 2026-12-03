@@ -23843,6 +23843,28 @@ function isValidScope(scope) {
   return /^[a-z0-9-]+$/.test(name);
 }
 
+// packages/core/src/parse/subcommand.ts
+var COMMON_VALUE_FLAGS = ["--registry", "--tag", "--loglevel", "--cache", "--userconfig"];
+var VALUE_FLAGS = {
+  npm: [
+    ...COMMON_VALUE_FLAGS,
+    "--prefix",
+    "-C",
+    "--workspace",
+    "-w",
+    "--omit",
+    "--include",
+    "--scope",
+    "--otp",
+    "--before",
+    "--install-strategy",
+    "--save-prefix"
+  ],
+  pnpm: [...COMMON_VALUE_FLAGS, "--dir", "-C", "--filter", "-F", "--reporter", "--store-dir"],
+  yarn: [...COMMON_VALUE_FLAGS, "--cwd", "--modules-folder", "--network-timeout", "--mutex"],
+  bun: [...COMMON_VALUE_FLAGS, "--cwd", "--cache-dir", "--config", "--backend"]
+};
+
 // packages/core/src/parse/package-json.ts
 var DEPENDENCY_FIELDS = [
   "dependencies",
