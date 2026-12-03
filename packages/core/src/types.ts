@@ -118,7 +118,7 @@ export interface NpmRegistryDoc {
 }
 
 export interface OsvBatchResult {
-  vulns: OsvVuln[];
+  results: Array<{ vulns: OsvVuln[] }>;
 }
 
 export interface OsvVuln {

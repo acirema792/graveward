@@ -112,10 +112,15 @@ export class LiveHttpDataSource implements DataSource {
 
   async osvQueryBatch(
     queries: { name: string; version: string }[]
-  ): Promise<OsvBatchResult[] | SourceError> {
+  ): Promise<OsvBatchResult | SourceError> {
     const url = 'https://api.osv.dev/v1/querybatch';
-    const body = { queries };
-    return this.postJson<OsvBatchResult[]>(url, body);
+    // OSV API expects: {"queries":[{"package":{"name":"...","ecosystem":"npm"},"version":"..."}]}
+    const osvQueries = queries.map((q) => ({
+      package: { name: q.name, ecosystem: 'npm' },
+      version: q.version,
+    }));
+    const body = { queries: osvQueries };
+    return this.postJson<OsvBatchResult>(url, body);
   }
 
   async osvVulnDetail(id: string): Promise<OsvVuln | SourceError> {

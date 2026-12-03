@@ -54,10 +54,11 @@ export interface DataSource {
   /**
    * Query OSV batch for advisories.
    * POST https://api.osv.dev/v1/querybatch
+   * Returns: {"results":[{"vulns":[...]}, ...]} where results[i] corresponds to queries[i]
    */
   osvQueryBatch(
     queries: { name: string; version: string }[]
-  ): Promise<OsvBatchResult[] | SourceError>;
+  ): Promise<OsvBatchResult | SourceError>;
 
   /**
    * Fetch vulnerability detail from OSV.

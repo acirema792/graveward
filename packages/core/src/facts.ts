@@ -24,57 +24,65 @@ export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<F
   // Step 1: Get registry metadata to check existence and get versions
   const registryResult = await dataSource.npmRegistryMetadata(spec.name);
 
-  if (registryResult === 'NOT_FOUND') {
-    facts.registryOk = false;
-    return facts;
-  }
+  let registryOk = true;
+  let registry: any = null;
 
-  if (isSourceError(registryResult)) {
+  if (registryResult === 'NOT_FOUND') {
+    registryOk = false;
+    // Even if registry returns 404, we still need to query OSV for unpublished versions
+    // These may have been removed due to malicious content
+  } else if (isSourceError(registryResult)) {
     facts.sourceErrors.push({
       source: 'npm-registry',
       error: registryResult.error,
     });
-    facts.registryOk = false;
-    return facts;
+    registryOk = false;
+    // Continue to OSV query for error recovery
+  } else {
+    registry = registryResult;
   }
-
-  const registry = registryResult as any;
 
   // Step 2: Get latest version and check if deprecated
-  const latestVersion = registry['dist-tags']?.latest;
-  facts.latestVersion = latestVersion;
+  // When registry is 404, we still want to query OSV but can't get latest from registry
+  let latestVersion: string | undefined;
+  if (registry) {
+    latestVersion = registry['dist-tags']?.latest;
+    facts.latestVersion = latestVersion;
 
-  if (latestVersion && registry.versions) {
-    const latestVerInfo = registry.versions[latestVersion];
-    if (latestVerInfo?.deprecated) {
-      facts.latestDeprecated = latestVerInfo.deprecated;
+    if (latestVersion && registry.versions) {
+      const latestVerInfo = registry.versions[latestVersion];
+      if (latestVerInfo?.deprecated) {
+        facts.latestDeprecated = latestVerInfo.deprecated;
+      }
+    }
+
+    // Step 2b: Set lastPublishAt to the latest version's publish time
+    // Use time[dist-tags.latest] if available, otherwise time.created as fallback
+    if (latestVersion && registry.time?.[latestVersion]) {
+      facts.lastPublishAt = registry.time[latestVersion];
+    } else if (registry.time?.created) {
+      facts.lastPublishAt = registry.time.created;
+    }
+
+    // Step 3: Resolve spec version
+    const versionsInRegistry = Object.keys(registry.versions || {});
+    facts.specVersion = resolveSpecVersion(spec.range, versionsInRegistry);
+
+    // Step 4: Check if spec version is deprecated
+    if (facts.specVersion && registry.versions) {
+      const specVerInfo = registry.versions[facts.specVersion];
+      if (specVerInfo?.deprecated) {
+        facts.specVersionDeprecated = specVerInfo.deprecated;
+      }
     }
   }
-
-  // Step 2b: Set lastPublishAt to the latest version's publish time
-  // Use time[dist-tags.latest] if available, otherwise time.created as fallback
-  if (latestVersion && registry.time?.[latestVersion]) {
-    facts.lastPublishAt = registry.time[latestVersion];
-  } else if (registry.time?.created) {
-    facts.lastPublishAt = registry.time.created;
-  }
-
-  // Step 3: Resolve spec version
-  const versionsInRegistry = Object.keys(registry.versions || {});
-  facts.specVersion = resolveSpecVersion(spec.range, versionsInRegistry);
-
-  // Step 4: Check if spec version is deprecated
-  if (facts.specVersion && registry.versions) {
-    const specVerInfo = registry.versions[facts.specVersion];
-    if (specVerInfo?.deprecated) {
-      facts.specVersionDeprecated = specVerInfo.deprecated;
-    }
-  }
+  // When registry is 404, specVersion remains undefined and we rely on OSV advisories
 
   // Step 5: Check for security-holding version (0.0.1-security or similar)
   facts.isSecurityHolding = isSecurityHoldingVersion(latestVersion);
 
   // Step 6: Get weekly downloads
+  // Note: We always try to get downloads even for 404 packages (OSV-only cases)
   const downloadsResult = await dataSource.npmWeeklyDownloads(spec.name);
   if (isSourceError(downloadsResult)) {
     facts.sourceErrors.push({
@@ -87,13 +95,21 @@ export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<F
 
   // Step 7: Query OSV for advisories on the resolved spec version
   // Use specVersion if available (from range resolution), otherwise latest version
-  const versionToQuery = facts.specVersion || facts.latestVersion || 'latest';
+  // For 404 packages, specVersion may be undefined, so we use the spec's version directly
+  const versionToQuery = facts.specVersion || facts.latestVersion || spec.range || 'latest';
   const advisoryResults = await fetchAdvisories(spec.name, spec.range, versionToQuery, dataSource);
   facts.advisories = advisoryResults.advisories;
-  facts.sourceErrors.push(...advisoryResults.sourceErrors);
+  // OSV errors are treated as source errors, but only if the package would otherwise be ALIVE/DORMANT
+  // Per Req 5.4: OSV source error on ALIVE/DORMANT → UNKNOWN with error as evidence
+  if (advisoryResults.sourceErrors.length > 0) {
+    facts.sourceErrors.push(...advisoryResults.sourceErrors);
+  }
 
   // Step 8: Check repo archived status if we can find the repo
-  const repoUrl = extractRepoUrl(registry);
+  let repoUrl: string | undefined;
+  if (registry) {
+    repoUrl = extractRepoUrl(registry);
+  }
   if (repoUrl) {
     const scorecardResult = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError(scorecardResult)) {
@@ -181,6 +197,7 @@ export function isSecurityHoldingVersion(version?: string): boolean {
 
 /**
  * Fetch OSV advisories for a package.
+ * The OSV batch query returns only basic info (id, modified). We need to fetch full details.
  */
 async function fetchAdvisories(
   name: string,
@@ -205,13 +222,31 @@ async function fetchAdvisories(
     return { advisories, sourceErrors };
   }
 
-  // Process batch results
-  for (const batch of osvResult) {
+  // Collect all vuln IDs from batch results
+  // OSV batch response: {"results": [{vulns: [...]}, ...]}
+  const vulnIds: string[] = [];
+  for (const batch of osvResult.results || osvResult) {
     for (const vuln of batch.vulns || []) {
-      const advisory = convertOsvVulnToAdvisory(vuln, name);
-      if (advisory) {
-        advisories.push(advisory);
+      if (vuln.id) {
+        vulnIds.push(vuln.id);
       }
+    }
+  }
+
+  // Fetch full details for each vuln
+  for (const id of vulnIds) {
+    const vulnResult = await dataSource.osvVulnDetail(id);
+    if (isSourceError(vulnResult)) {
+      sourceErrors.push({
+        source: 'osv',
+        error: vulnResult.error,
+      });
+      continue;
+    }
+    const vuln = vulnResult;
+    const advisory = convertOsvVulnToAdvisory(vuln, name);
+    if (advisory) {
+      advisories.push(advisory);
     }
   }
 

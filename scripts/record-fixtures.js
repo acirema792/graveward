@@ -117,9 +117,16 @@ async function main() {
       `https://api.npmjs.org/downloads/point/last-week/${encodedName}`
     );
 
-    // OSV batch query
+    // OSV batch query (per OSV API contract: {"queries":[{"package":{"name":"...","ecosystem":"npm"},"version":"..."}]})
     const osvQueryUrl = 'https://api.osv.dev/v1/querybatch';
-    const body = { queries: [{ name, version: version || 'latest' }] };
+    const body = {
+      queries: [
+        {
+          package: { name, ecosystem: 'npm' },
+          version: version || 'latest',
+        },
+      ],
+    };
 
     try {
       console.log(`Fetching osv-${name} (POST)`);
@@ -142,6 +149,36 @@ async function main() {
       const outputPath = join(FIXTURES_DIR, `osv-batch-1-${name}.json`);
       writeFileSync(outputPath, JSON.stringify(data, null, 2));
       console.log(`  Saved to ${outputPath}`);
+
+      // Also fetch full vuln details if there are any
+      if (data && data.results) {
+        for (let i = 0; i < data.results.length; i++) {
+          const batch = data.results[i];
+          if (batch && batch.vulns) {
+            for (let j = 0; j < batch.vulns.length; j++) {
+              const vuln = batch.vulns[j];
+              if (vuln.id) {
+                try {
+                  const vulnResponse = await fetch(`https://api.osv.dev/v1/vulns/${vuln.id}`, {
+                    timeout: 10000,
+                  });
+                  if (vulnResponse.ok) {
+                    const vulnDetail = await vulnResponse.json();
+                    const detailOutputPath = join(
+                      FIXTURES_DIR,
+                      `osv-vuln-${vuln.id}.json`
+                    );
+                    writeFileSync(detailOutputPath, JSON.stringify(vulnDetail, null, 2));
+                    console.log(`  Also saved vuln detail: ${detailOutputPath}`);
+                  }
+                } catch (err) {
+                  console.error(`    Error fetching vuln ${vuln.id}: ${err.message}`);
+                }
+              }
+            }
+          }
+        }
+      }
     } catch (error) {
       console.error(`  Error: ${error.message}`);
       const outputPath = join(FIXTURES_DIR, `osv-batch-1-${name}_error.json`);

@@ -1,0 +1,15 @@
+Implement the spec .kiro/specs/graveward-web/ by executing its tasks.md in order, without stopping for confirmation. Follow .kiro/steering/graveyard-design.md exactly; this UI is our Costume Contest entry, so it must look intentional and polished, not like a default template.
+
+Facts about the engine you integrate with (already built and tested in packages/core; read packages/core/src/index.ts and types.ts first): exports check, scanFile, scanCommand, parseInstallCommand, parsePackageJson, parsePackageLock, classify, thresholds, LiveHttpDataSource, FixtureDataSource, loadSuccessors, loadPopularPackages. CheckResult = {spec, verdict, action, evidence[{kind, detail, sourceUrl}], successor?}. Use the real engine; delete any engine stub once wired. Core must stay browser-safe; if core's data loader uses Node fs, add a browser-safe path (import the JSON files) instead of reimplementing the engine in web/.
+
+Constraints:
+- Vite + React 18 + TypeScript, plain CSS with custom properties; base path /graveward/ for GitHub Pages. Add npm workspace "web". `npm run build -w web` must produce web/dist.
+- Graveyard scene in SVG with the headstone shapes per verdict described in the design steering, IM Fell English (Google Fonts) for headings/epitaphs, moonlit night palette from the tokens, fog density = share of non-ALIVE packages, prefers-reduced-motion respected plus a toggle.
+- The ledger table is accessible (th scope, aria-sort, keyboard), and is the default view below 640 px.
+- Samples exactly as in the spec, labelled "Sample", never pre-filled.
+- Recorded fallback: generate web/public/recorded/*.json by running the CLI (node packages/cli/dist/main.js check ... --json) for each sample now, with the recording date in the file; show "Recorded <date>" when used.
+- "Rules of the coroner" page renders thresholds and the precedence table from the engine's thresholds.ts.
+- "Ward your agent" page: copy buttons for the Kiro hook JSON (.kiro/hooks/graveward-guard.json with command `node .kiro/graveward.mjs hook`), the curl line to fetch bin/graveward.mjs from https://raw.githubusercontent.com/acirema792/graveward/main/bin/graveward.mjs into .kiro/graveward.mjs, the MCP config, and the Power install (kiro-cli powers install https://github.com/acirema792/graveward/tree/main/power/graveward).
+- Tests: Vitest + fast-check for the pure modules and properties in the spec; a jsdom render test for the ledger.
+- GitHub Pages deploy workflow: .github/workflows/pages.yml building web and deploying web/dist with actions/deploy-pages.
+Done only when `node scripts/gate.mjs` exits 0 and `npm run build -w web` succeeds. Do not touch eval/, packages/mcp, power/, bin/.

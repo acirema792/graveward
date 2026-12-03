@@ -1,0 +1,15 @@
+Add a section "Round 2" to .kiro/specs/graveward-classify-bugfix/bugfix.md and fix this bug. Do not touch eval/ (it is in .prettierignore; never run prettier on it).
+
+Independent benchmark (54 cases, eval/results/latest.md): 43/54. All 11 failures are advisory-based: CURSED via OSV (event-stream@3.3.6, ua-parser-js@0.7.29, coa@2.0.3, rc@1.2.9, node-ipc@10.1.1, eslint-scope@3.7.2, chalk@5.6.1, debug@4.4.2, @ctrl/tinycolor@4.1.1) and ZOMBIE via OSV (lodash@4.17.15, minimist@1.2.0).
+
+Root cause (confirmed): LiveHttpDataSource.osvQueryBatch posts {"queries":[{"name":"event-stream","version":"3.3.6"}]} and OSV answers HTTP 400. The engine then treats it as "no advisories". The recorded fixtures packages/core/test/fixtures/osv-batch-1-*_error.json are all {"error":"HTTP 400"}.
+
+The OSV API contract:
+- POST https://api.osv.dev/v1/querybatch with body {"queries":[{"package":{"name":"event-stream","ecosystem":"npm"},"version":"3.3.6"}]}
+- Response: {"results":[{"vulns":[{"id":"GHSA-mh6f-8j2x-4483","modified":"..."}]}, {}]} — one result per query, in order; a query with no vulns returns {} (no "vulns" key).
+- Then GET https://api.osv.dev/v1/vulns/{id} for each id: fields id, aliases[], summary, database_specific.cwe_ids[] (GitHub advisories), affected[].ranges[].events[] with {introduced}/{fixed}.
+- Malicious if id or any alias starts with "MAL-" or database_specific.cwe_ids includes "CWE-506".
+
+Also: an OSV source error must NOT silently become "no advisories". If OSV fails for a spec that would otherwise be ALIVE/DORMANT, the verdict must be UNKNOWN with the error as evidence (requirement 5.4).
+
+Steps: fix the request/response mapping; re-record the OSV fixtures with scripts/record-fixtures.js so they contain real responses; add regression tests (fixture: event-stream@3.3.6 -> CURSED with evidence naming GHSA-mh6f-8j2x-4483; lodash@4.17.15 -> ZOMBIE with a fixed-version successor; OSV 400 -> UNKNOWN); `node scripts/gate.mjs` must exit 0; then run `node eval/run.mjs --runs 1` and report its exact summary line counts (it must say "cases": 54).

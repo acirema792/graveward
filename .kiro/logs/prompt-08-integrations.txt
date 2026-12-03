@@ -1,0 +1,21 @@
+Quick Spec then implement: write .kiro/specs/graveward-agent-integrations/{requirements.md,design.md,tasks.md} in one pass (no approval stops), then implement every task. Do not touch web/ or eval/. Never run prettier on eval/.
+
+Goal: make Graveward usable by any Kiro user (and other agents) in under a minute, and dogfood it in this repo.
+
+1. Single-file bundles (esbuild, committed to the repo so nobody needs to build): bin/graveward.mjs (the CLI incl. `hook`) and bin/graveward-mcp.mjs (the MCP server). Node >= 20, zero runtime deps beyond the bundle. Add `npm run bundle`.
+2. MCP server packages/mcp (@modelcontextprotocol/sdk, stdio). Tools (names match ^[a-zA-Z][a-zA-Z0-9_]*$):
+   - graveward_check_packages {specs: string[]} -> per package verdict, action, one-line evidence, successor; plus a short instruction for the agent ("Do not install BLOCK packages; prefer the successor").
+   - graveward_scan_manifest {path: string} -> scans package.json or package-lock.json in the workspace and returns counts per verdict and the BLOCK/WARN items.
+   - graveward_suggest_replacement {name: string} -> successor with provenance, or "no known successor".
+   Return text content that is compact and readable by an agent. Errors as tool errors, never crashes.
+3. Dogfood in this repo:
+   - .kiro/hooks/graveward-guard.json: {"version":"v1","hooks":[{"name":"Graveward guard","description":"Block installs of phantom, cursed or look-alike npm packages before the agent's shell runs them; warn on deceased/abandoned/zombie with the successor.","trigger":"PreToolUse","matcher":"shell","action":{"type":"command","command":"node bin/graveward.mjs hook"},"timeout":30}]}
+     Verified contract (docs/kiro-hook-contract.md): stdin JSON has tool_name "execute_bash" and tool_input.command; non-zero exit blocks; stderr is shown to the agent.
+   - .kiro/settings/mcp.json registering the graveward MCP server via node bin/graveward-mcp.mjs.
+4. Kiro Power in power/graveward/ (Agent Plugins format): plugin.json {"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json","name":"graveward","version":"1.0.0","description":...,"author":{"name":"Oscar Ariza"},"keywords":["npm","dependencies","supply chain","typosquat","slopsquatting","deprecated","malicious package","install"],"repository":"https://github.com/acirema792/graveward","license":"MIT"}; skills/choosing-npm-dependencies/SKILL.md (when adding any npm dependency: call graveward_check_packages first, never install BLOCK, prefer successors, explain to the user); mcp.json pointing at the bundled MCP server via npx-free node command with a path the README explains; dev.kiro/INSTRUCTIONS.md (overview + how to also add the PreToolUse hook, copy-paste JSON) and dev.kiro/steering/dependency-hygiene.md.
+5. Custom agents (Kiro agent config format, markdown with YAML front matter):
+   - .kiro/agents/dependency-warden.md: model auto, tools read/write/shell/@graveward, resources ["file://.kiro/steering/**/*.md"], includeMcpJson true, hooks: the graveward PreToolUse shell hook; system prompt: a careful engineer that checks every new dependency with graveward before installing and reports the verdicts.
+   - .kiro/agents/judge-auditor.md: read-only (tools read, grep; no write, no shell except `node eval/run.mjs` and `npx vitest --run`), resources include README.md, eval/*.md, .kiro/specs/**; prompt: audit the repo against the Kiroween judging criteria and report gaps with file:line evidence; never edit files.
+6. GitHub Action: .github/workflows/graveward.yml on pull_request when package.json or package-lock.json changes: node bin/graveward.mjs scan package-lock.json --markdown >> $GITHUB_STEP_SUMMARY; fail the job on exit code 2. Also action.yml at repo root (composite action) so other repos can `uses: acirema792/graveward@main`.
+7. Tests: MCP tool handlers unit-tested against the fixture DataSource; a test that runs bin/graveward.mjs hook with a captured Kiro payload for `npm install nodemailer-pro` (fixture) and expects exit 2 and a stderr message naming PHANTOM; a test that a non-install command exits 0 with no network.
+Done only when `node scripts/gate.mjs` exits 0 and `echo '{"hook_event_name":"PreToolUse","tool_name":"execute_bash","tool_input":{"command":"npm install nodemailer-pro"}}' | node bin/graveward.mjs hook` exits 2 against the live registry.

@@ -3274,11 +3274,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3347,11 +3358,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3421,11 +3443,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3495,11 +3528,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3565,11 +3609,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3638,11 +3693,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3711,11 +3777,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": "Dominic Tarr <dominic.tarr@gmail.com> (http://bit.ly/dominictarr)",
@@ -3771,11 +3848,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": "Dominic Tarr <dominic.tarr@gmail.com> (http://bit.ly/dominictarr)",
@@ -3831,11 +3919,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3904,11 +4003,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -3977,11 +4087,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4050,11 +4171,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4123,11 +4255,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4196,11 +4339,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4269,11 +4423,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4344,11 +4509,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4421,11 +4597,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4498,11 +4685,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4575,11 +4773,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4652,11 +4861,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "author": {
@@ -4729,11 +4949,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "license": "MIT",
@@ -4807,11 +5038,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "license": "MIT",
@@ -4889,11 +5131,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "license": "MIT",
@@ -4971,11 +5224,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "license": "MIT",
@@ -5059,11 +5323,22 @@
       "testling": {
         "files": "test/*.js",
         "browsers": {
-          "ie": [8, 9],
-          "firefox": [13],
-          "chrome": [20],
-          "safari": [5.1],
-          "opera": [12]
+          "ie": [
+            8,
+            9
+          ],
+          "firefox": [
+            13
+          ],
+          "chrome": [
+            20
+          ],
+          "safari": [
+            5.1
+          ],
+          "opera": [
+            12
+          ]
         }
       },
       "license": "MIT",
@@ -5140,7 +5415,16 @@
         "test": "asynct test/",
         "test_tap": "set -e; for t in test/*.js; do node $t; done"
       },
-      "keywords": ["stream", "map", "flatmap", "filter", "split", "join", "merge", "replace"],
+      "keywords": [
+        "stream",
+        "map",
+        "flatmap",
+        "filter",
+        "split",
+        "join",
+        "merge",
+        "replace"
+      ],
       "license": "MIT",
       "author": {
         "name": "Dominic Tarr",
@@ -5400,5 +5684,14 @@
   },
   "readmeFilename": "",
   "license": "MIT",
-  "keywords": ["stream", "map", "flatmap", "filter", "split", "join", "merge", "replace"]
+  "keywords": [
+    "stream",
+    "map",
+    "flatmap",
+    "filter",
+    "split",
+    "join",
+    "merge",
+    "replace"
+  ]
 }

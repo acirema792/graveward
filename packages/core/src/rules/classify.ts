@@ -27,6 +27,8 @@ export function classify(
   let verdict: Verdict = 'UNKNOWN';
 
   // Rule 1: Malicious advisory (CWE-506 or MAL-* id)
+  // This must come BEFORE the PHANTOM check because unpublished malicious packages
+  // will have registryOk=false but still have OSV advisories (e.g., event-stream@3.3.6)
   const malAdvisory = facts.advisories.find(
     (a) =>
       a.isMalicious ||
@@ -186,7 +188,20 @@ export function classify(
     }
   }
 
-  // Rule 10: ALIVE - maintained, no problems
+  // Rule 10: UNKNOWN - data source failed (e.g., OSV query failed for ALIVE package)
+  if (facts.sourceErrors && facts.sourceErrors.length > 0) {
+    verdict = 'UNKNOWN';
+    for (const err of facts.sourceErrors) {
+      evidence.push({
+        kind: 'source-error',
+        detail: `${err.source}: ${err.error}`,
+        sourceUrl: '',
+      });
+    }
+    return { verdict, action: 'ALLOW', evidence };
+  }
+
+  // Rule 11: ALIVE - maintained, no problems
   verdict = 'ALIVE';
   evidence.push({
     kind: 'maintained',

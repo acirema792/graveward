@@ -82,7 +82,7 @@ export class FixtureDataSource implements DataSource {
 
   async osvQueryBatch(
     queries: { name: string; version: string }[]
-  ): Promise<OsvBatchResult[] | SourceError> {
+  ): Promise<OsvBatchResult | SourceError> {
     // For batch queries, use a deterministic key based on query count and first package
     const key =
       queries.length > 0 ? `osv-batch-${queries.length}-${queries[0].name}` : `osv-batch-0`;
@@ -96,7 +96,7 @@ export class FixtureDataSource implements DataSource {
       };
     }
 
-    return fixture as OsvBatchResult[];
+    return fixture as OsvBatchResult;
   }
 
   async osvVulnDetail(id: string): Promise<OsvVuln | SourceError> {
