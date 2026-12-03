@@ -1,0 +1,21 @@
+name: Graveward
+description: Scan a package.json or package-lock.json for phantom, cursed, look-alike, deprecated and abandoned npm packages. Fails the job on any BLOCK package.
+author: Oscar Ariza
+branding:
+  icon: alert-triangle
+  color: gray-dark
+inputs:
+  file:
+    description: Manifest to scan, relative to the repository root.
+    required: false
+    default: package-lock.json
+runs:
+  using: composite
+  steps:
+    - name: Scan dependencies with Graveward
+      shell: bash
+      env:
+        GW_FILE: ${{ inputs.file }}
+        GW_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        node "$GW_ACTION_PATH/bin/graveward.mjs" scan "$GW_FILE" --markdown >> "$GITHUB_STEP_SUMMARY"
