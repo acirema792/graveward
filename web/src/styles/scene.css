@@ -23,6 +23,10 @@
   color: var(--lantern);
 }
 
+.scene-frame {
+  /* The tooltip lives here, not in the clipped stage, so it can rise above a tall stone. */
+  position: relative;
+}
 .scene-stage {
   position: relative;
   border: 1px solid var(--line);
@@ -89,6 +93,7 @@
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
 }
 .tooltip-name {
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 0.85rem;
 }

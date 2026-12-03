@@ -212,7 +212,7 @@ Shape per verdict follows the steering mapping (rounded/sprout = ALIVE, cross = 
 
 ## Samples and recorded snapshot
 
-Four sample buttons, each labelled "Sample" (Req 7.1, 11.4). Loading one fills the input box and runs detection, but never auto-starts the Dig; the input stays editable (Req 7.2). Input is empty on first load; samples apply only on activation (Req 7.3). "Your own repo" opens a small inline prompt for a GitHub URL and treats it as a `github-url` input (Req 7.4).
+Four sample buttons, each labelled "Sample" (Req 7.1, 11.4). A sample click loads the sample and starts the Dig at once: it fills the input box, runs detection and begins the Dig, and the input is still editable afterwards (Req 7.2, 7.3). Typing or pasting still waits for Dig: only the Dig button starts it. Input is empty on first load; samples apply only on activation (Req 7.3). "Your own repo" opens a small inline prompt for a GitHub URL and treats it as a `github-url` input (Req 7.4).
 
 `recorded/recorded-result.json` is produced at build time by a maintenance script (out of band, same as core fixture recording) and bundled into the static build: `{ "recordedAt": "2026-12-01", "input": "…", "results": [CheckResult…] }`. Displayed only via the fallback offer (Req 8.1) or a "view recorded demo" link, always labelled with the date (Req 8.2, 11.4).
 
@@ -358,7 +358,7 @@ _For any_ multiset of `sourceErrors` grouped by source, each rendered error mess
 
 Generator: random groupings of `{source, error}` across the four source names with counts 1–20. Strategy: message builder output contains `source` and `String(count)`.
 
-### Property 14: Sample data stays inert until activated
+### Property 14: Samples are never pre-filled; a sample click loads and starts the Dig
 
 _For any_ initial app load, the input box is empty and no sample text is present; clicking any sample fills the input with its text and starts the Dig at once, without a further user action.
 

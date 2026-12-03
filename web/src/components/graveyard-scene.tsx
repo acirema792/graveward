@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { CheckResult, DepTree } from '../engine';
-import { layoutScene, SCENE_WIDTH, type PlacedStone } from '../results/scene-layout';
+import { layoutScene, BOTTOM_PAD, SCENE_WIDTH, type PlacedStone } from '../results/scene-layout';
+import { stoneLabel } from '../results/stone-label';
 import { rankCap } from '../results/rank-cap';
 import { fogDensity } from '../results/summary';
 import { hashName, toStones, type Stone } from '../results/stone-model';
@@ -29,6 +30,9 @@ function label(s: Stone): string {
 }
 
 /** Fixed backdrop: moon, stars, a bare tree, an iron fence and engraved ground. */
+/** Ground band: the front baseline stands 100 units below its top edge (the fence line). */
+const GROUND = BOTTOM_PAD + 100;
+
 function Backdrop({ height }: { height: number }) {
   const stars = useMemo(
     () =>
@@ -95,14 +99,14 @@ function Backdrop({ height }: { height: number }) {
       />
       <path
         className="fence"
-        d={`M 0 ${height - 150} H ${SCENE_WIDTH} ${Array.from({ length: 34 }, (_, i) => `M ${i * 30 + 6} ${height - 150} v -26 l 3 -7 l 3 7 v 26`).join(' ')}`}
+        d={`M 0 ${height - GROUND} H ${SCENE_WIDTH} ${Array.from({ length: 34 }, (_, i) => `M ${i * 30 + 6} ${height - GROUND} v -26 l 3 -7 l 3 7 v 26`).join(' ')}`}
       />
-      <rect x="0" y={height - 150} width={SCENE_WIDTH} height="150" fill="url(#gw-ground)" />
+      <rect x="0" y={height - GROUND} width={SCENE_WIDTH} height={GROUND} fill="url(#gw-ground)" />
       <rect
         x="0"
-        y={height - 150}
+        y={height - GROUND}
         width={SCENE_WIDTH}
-        height="150"
+        height={GROUND}
         fill="url(#gw-hatch)"
         opacity="0.5"
       />
@@ -124,6 +128,7 @@ function StoneGroup({
   const s = p.stone;
   const idx = resultIndex(s);
   const open = (el: Element) => onOpen(idx, el as HTMLElement);
+  const text = stoneLabel(s.name);
   return (
     <g
       className={`stone v-${slug(s.verdict)}${active ? ' is-active' : ''}`}
@@ -146,6 +151,7 @@ function StoneGroup({
         }
       }}
     >
+      <title>{s.name}</title>
       <ellipse
         className="lantern"
         cx={0}
@@ -176,9 +182,13 @@ function StoneGroup({
         y={16}
         textAnchor="middle"
         // Counter-scale so the label stays about 14 units tall however big the stone is.
-        style={{ fontSize: `${(14 / p.scale).toFixed(1)}px` }}
+        style={{ fontSize: `${((14 * text.size) / p.scale).toFixed(1)}px` }}
       >
-        {s.name.length > 13 ? `${s.name.slice(0, 12)}…` : s.name}
+        {text.lines.map((line, i) => (
+          <tspan key={i} x={0} dy={i === 0 ? 0 : '1.15em'}>
+            {line}
+          </tspan>
+        ))}
       </text>
     </g>
   );
@@ -234,26 +244,28 @@ export function GraveyardScene({ results, depTree, onOpen, onShowLedger, compact
       {narrow ? (
         <StoneList stones={shown} onOpen={onOpen} />
       ) : (
-        <div className="scene-stage" style={{ ['--fog-density' as string]: fog.toFixed(3) }}>
-          <svg
-            className="scene-svg"
-            viewBox={`0 0 ${layout.width} ${layout.height}`}
-            role="group"
-            aria-label={`Graveyard of ${shown.length} headstones`}
-          >
-            <Backdrop height={layout.height} />
-            {layout.placed.map((p) => (
-              <StoneGroup
-                key={p.stone.key}
-                p={p}
-                active={p.stone.key === active}
-                onActive={setActive}
-                onOpen={onOpen}
-              />
-            ))}
-          </svg>
-          <div className="fog fog-a" aria-hidden="true" />
-          <div className="fog fog-b" aria-hidden="true" />
+        <div className="scene-frame">
+          <div className="scene-stage" style={{ ['--fog-density' as string]: fog.toFixed(3) }}>
+            <svg
+              className="scene-svg"
+              viewBox={`0 0 ${layout.width} ${layout.height}`}
+              role="group"
+              aria-label={`Graveyard of ${shown.length} headstones`}
+            >
+              <Backdrop height={layout.height} />
+              {layout.placed.map((p) => (
+                <StoneGroup
+                  key={p.stone.key}
+                  p={p}
+                  active={p.stone.key === active}
+                  onActive={setActive}
+                  onOpen={onOpen}
+                />
+              ))}
+            </svg>
+            <div className="fog fog-a" aria-hidden="true" />
+            <div className="fog fog-b" aria-hidden="true" />
+          </div>
           {tip && (
             <div
               className="tooltip"

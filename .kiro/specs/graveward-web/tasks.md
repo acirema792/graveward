@@ -58,7 +58,7 @@ Build the static web graveyard in `/web` (Vite + React 18, strict TS, ESM, plain
   - [x]* 4.5 Property tests for state-machine logic (done: web/src/results/source-error-message.ts, web/test/hash-and-state.test.ts, web/test/components.test.tsx)
     - **Property 12: Recorded and live never mix** — validates Requirements 8.1–8.4 (failure-ratio predicate + reducer fold)
     - **Property 13: Error messages name source and count** — validates Requirement 11.5 (implement `src/results/source-error-message.ts` here if 4.3 left it pending)
-    - **Property 14: Sample data stays inert until activated** — validates Requirements 7.2, 7.3 (component-based)
+    - **Property 14: Samples are never pre-filled; a sample click loads and starts the Dig** — validates Requirements 7.2, 7.3 (component-based)
 
 - [x] 5. App state and Dig controller (done: all sub-tasks ticked)
   - [x] 5.1 Implement `src/state/use-app-state.ts` and `src/dig/progress.ts` (done: web/src/state/app-state.ts, web/src/state/use-dig.ts, web/src/dig/progress.ts, web/test/hash-and-state.test.ts, web/test/components.test.tsx)

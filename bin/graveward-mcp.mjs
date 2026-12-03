@@ -26113,7 +26113,7 @@ function createServer(ctx) {
     "graveward_check_packages",
     {
       title: "Check npm packages",
-      description: "Check npm packages before adding them as dependencies. Returns a verdict per package (PHANTOM, CURSED, CHANGELING = BLOCK; DECEASED, ABANDONED, ZOMBIE = WARN; ALIVE, DORMANT, UNKNOWN = ALLOW), the evidence and a successor when one exists. Call this before every npm install, pnpm add, yarn add or bun add.",
+      description: "Check npm packages before adding them as dependencies. Returns a verdict per package (PHANTOM, CURSED, CHANGELING = BLOCK; DECEASED, ABANDONED, ZOMBIE = WARN; ALIVE, DORMANT, UNKNOWN = ALLOW; a CHANGELING is WARN, not BLOCK, when its download count is unavailable), the evidence and a successor when one exists. Call this before every npm install, pnpm add, yarn add or bun add.",
       inputSchema: {
         specs: external_exports.array(external_exports.string().min(1).max(MAX_SPEC_LENGTH)).min(1).max(MAX_SPECS).describe('Package names or specs, e.g. ["lodash", "request@^2.0.0", "@scope/pkg"].')
       }

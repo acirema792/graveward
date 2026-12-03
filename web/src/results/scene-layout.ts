@@ -5,7 +5,12 @@ export const PER_LINE = 7;
 /** Keep stone bodies and their soil mounds inside the frame. */
 export const EDGE = 64;
 export const LINE_PITCH = 92;
-export const SKY = 190;
+/** Lowest the front baseline may sit: leaves room for the moon above the fence. */
+export const MIN_BASELINE = 220;
+/** Clear sky kept above the tallest stone (also room for a candle's smoke or a tooltip arrow). */
+export const TOP_MARGIN = 44;
+/** Ground kept under the front baseline for the soil mound and a two-line label. */
+export const BOTTOM_PAD = 70;
 export const STONE_BASE_HEIGHT = 44;
 export const STONE_HEIGHT_STEP = 14;
 
@@ -64,7 +69,19 @@ export function layoutScene(stones: Stone[]): SceneLayout {
     const inRow = stones.filter((s) => s.row === row);
     for (let i = 0; i < inRow.length; i += PER_LINE) lines.push(inRow.slice(i, i + PER_LINE));
   }
-  const height = Math.max(420, SKY + 210 + Math.max(0, lines.length - 1) * LINE_PITCH);
+  const scaleOf = (k: number) => sizeFor(lines[k].length) * Math.max(0.52, 1 - k * 0.07);
+  // The sky is only as tall as the tallest stone needs, so a finished dig puts the stones
+  // near the middle of the screen instead of at the bottom of a big empty sky.
+  const reach = lines.reduce(
+    (m, line, k) =>
+      Math.max(
+        m,
+        k * LINE_PITCH + Math.max(...line.map((s) => stoneDrawnHeight(s.height))) * scaleOf(k)
+      ),
+    0
+  );
+  const baseline = Math.max(MIN_BASELINE, reach + TOP_MARGIN);
+  const height = baseline + BOTTOM_PAD;
   const placed: PlacedStone[] = [];
   lines.forEach((line, k) => {
     const slot = (SCENE_WIDTH - 2 * EDGE) / Math.max(line.length, 6);
@@ -76,8 +93,8 @@ export function layoutScene(stones: Stone[]): SceneLayout {
       placed.push({
         stone,
         x: start + slot * (slotIndex + 0.5) + jitter,
-        y: height - 50 - k * LINE_PITCH,
-        scale: sizeFor(line.length) * Math.max(0.52, 1 - k * 0.07),
+        y: baseline - k * LINE_PITCH,
+        scale: scaleOf(k),
         line: k,
         drawnHeight: stoneDrawnHeight(stone.height),
       });

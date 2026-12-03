@@ -67,6 +67,18 @@ export const PRECEDENCE: PrecedenceRule[] = [
     }),
   },
   {
+    id: 'lookalike-no-downloads',
+    verdict: 'CHANGELING',
+    action: 'WARN',
+    when: 'The name is a look-alike of a popular package, but the npm download count could not be fetched, so the obscurity test cannot run. Warned, not blocked, and not waved through.',
+    trigger: (f) => ({
+      ...f,
+      name: 'expresss',
+      weeklyDownloads: undefined,
+      sourceErrors: [...f.sourceErrors, { source: 'npm-downloads', error: 'timeout' }],
+    }),
+  },
+  {
     id: 'deceased',
     verdict: 'DECEASED',
     action: 'WARN',
@@ -105,7 +117,10 @@ export const PRECEDENCE: PrecedenceRule[] = [
     verdict: 'UNKNOWN',
     action: 'ALLOW',
     when: 'The package exists and none of the rules above matched, but a data source (for example OSV) failed to answer. “No negative evidence” cannot be claimed without that answer, so the package is not called DORMANT or ALIVE. The error is the evidence.',
-    trigger: (f) => ({ ...f, sourceErrors: [{ source: 'osv', error: 'timeout' }] }),
+    trigger: (f) => ({
+      ...f,
+      sourceErrors: [...f.sourceErrors, { source: 'osv', error: 'timeout' }],
+    }),
   },
   {
     id: 'dormant',

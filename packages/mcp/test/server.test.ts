@@ -40,6 +40,17 @@ describe('graveward MCP server', () => {
     }
   });
 
+  it('describes every action a verdict can carry, including the CHANGELING WARN case', async () => {
+    const { client, close } = await connect();
+    try {
+      const { tools } = await client.listTools();
+      const check = tools.find((t) => t.name === 'graveward_check_packages');
+      expect(check?.description).toMatch(/CHANGELING[^.;]*WARN[^.;]*download count/i);
+    } finally {
+      await close();
+    }
+  });
+
   it('reports invalid arguments as a tool error, not a protocol error', async () => {
     const { client, close } = await connect();
     try {
