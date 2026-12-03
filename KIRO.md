@@ -61,7 +61,7 @@ we ran a probe hook in a real Kiro session: the shell tool arrives as `tool_name
 
 ## Property-based testing
 
-The design's correctness properties became fast-check suites (17+ test files; 100 runs by default, 40–300 where set
+The design's correctness properties became fast-check suites (19 test files; 100 runs by default, 40–300 where set
 explicitly). What is actually property-tested: the three parsers never throw on arbitrary strings; every package named
 in an install command is either parsed or reported as skipped; specs round-trip through format/parse; a registry 404 is
 PHANTOM unless a malicious advisory exists; any malicious advisory yields CURSED/BLOCK regardless of other facts;
@@ -106,8 +106,8 @@ held-out set. Details and how to rerun: [BENCHMARK.md](BENCHMARK.md).
 
 ## Our own guard, on our own repo
 
-The dogfooded guard flags this repo's dev dependency `vitest@1.x` as **ZOMBIE** (GHSA-5xrq-8626-4rwp, fixed only in
-vitest 3.2.6+). Upgrading two major versions a day before the deadline risked the test suite, so we left it and say so
+The dogfooded guard flags this repo's dev dependency `vitest@1.x` as **ZOMBIE** (GHSA-5xrq-8626-4rwp) and suggests
+4.1.11 — not 3.2.6, which has an advisory of its own — and flags the web app's `vite@^5.4` the same way (suggests 6.4.5). Upgrading two major versions a day before the deadline risked the test suite, so we left it and say so
 here: dev-only, not shipped in any bundle.
 
 ## What we would do differently

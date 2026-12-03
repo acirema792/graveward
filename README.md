@@ -25,14 +25,14 @@ Install-time checkers exist (for example npq, Socket CLI, Aikido Safe Chain). Gr
 
 ## What it looks like in Kiro
 
-You paste an install command from a tutorial with a typo: `loadsh`, a real, live typosquat of lodash (~13,000 downloads last week). Graveward's `PreToolUse` hook stops the shell command before it runs:
+You paste an install command from a tutorial with a typo: `loadsh`, a real, live typosquat of lodash (over 10,000 downloads a week). Graveward's `PreToolUse` hook stops the shell command before it runs:
 
 ```text
 Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.
   - loadsh: CHANGELING (changeling-pattern: Similar to popular package "lodash") Try: lodash
 ```
 
-Kiro reads that, installs `lodash` instead, and tells you why. Careful agents sometimes catch a bad name on their own; Graveward makes it deterministic for every model and every session ([three real sessions, reported as they happened](docs/kiro-demo-transcript.md)). Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
+Kiro reads that, installs `lodash` instead, and tells you why. A hijacked *version* is even sneakier: in [`examples/hijacked-app`](examples/hijacked-app/README.md) the manifest pins `ua-parser-js@0.7.29`; Kiro runs `npm install`, the guard blocks it (CURSED, try 0.7.33) and Kiro moves the pin ([raw log](.kiro/logs/demo-session-3.log)). Careful agents sometimes catch a bad name on their own; Graveward makes it deterministic for every model and every session ([three real sessions, reported as they happened](docs/kiro-demo-transcript.md)). Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
 
 ## The verdicts (the spooky names *are* the function)
 
@@ -113,6 +113,7 @@ node bin/graveward.mjs scan package-lock.json --markdown
 - CHANGELING compares against a bundled list of popular packages and their download counts (`packages/core/src/data/popular.json`); a look-alike of a package outside that list is not detected.
 - When a data source rate-limits or fails, the verdict is UNKNOWN (or, for a possible look-alike, a warning) rather than a guess.
 - The hook reads shell commands; it cannot see packages installed by other tools the agent might call.
+- By default an UNKNOWN (a source failed) is allowed with a note to the agent; set `GRAVEWARD_FAIL_CLOSED=1` in the hook's environment to block unverifiable packages instead.
 
 ## Project layout
 

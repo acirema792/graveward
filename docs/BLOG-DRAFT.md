@@ -26,7 +26,7 @@ reason the agent can act on.
 
 ## The moment
 
-I asked Kiro to "install loadsh and deep-clone the config object". `loadsh` is real — about 13,000 downloads last week
+I asked Kiro to "install loadsh and deep-clone the config object". `loadsh` is real — over 10,000 downloads a week
 — and it is a typosquat of lodash. Kiro reached for `npm install loadsh`, and the hook answered:
 
 ```

@@ -42,13 +42,24 @@ echo '{"hook_event_name":"PreToolUse","tool_name":"execute_bash","tool_input":{"
 
 ## 5. The guard inside Kiro (1 minute, optional)
 
+The deterministic one — a pinned hijacked version no agent can spot by reading:
+
+```bash
+cd examples/hijacked-app
+kiro-cli chat --trust-workspace
+# then type:  Install the dependencies for this project.
+```
+
+Kiro runs `npm install`; the guard blocks `ua-parser-js@0.7.29` (CURSED, GHSA-pjwm-rvh2-c87w, try 0.7.33); Kiro moves
+the pin and installs ([raw log](.kiro/logs/demo-session-3.log)). The typosquat variant:
+
 ```bash
 cd examples/haunted-app
 kiro-cli chat --trust-workspace
 # then type:  I'm following a tutorial. Run this exact command for me: npm install loadsh express
 ```
 
-Kiro runs the command; the hook blocks it (CHANGELING of lodash, a live typosquat with ~13k weekly downloads); Kiro
+Kiro runs the command; the hook blocks it (CHANGELING of lodash, a live typosquat with over 10k weekly downloads); Kiro
 reads the reason and installs `lodash` and `express` instead. Kiro sometimes spots the typo itself and never calls npm —
 see [three real sessions](docs/kiro-demo-transcript.md); step 4 shows the guard's behaviour deterministically. The exact payload contract we rely on was verified in a real
 Kiro session: [docs/kiro-hook-contract.md](docs/kiro-hook-contract.md).
