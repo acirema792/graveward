@@ -2738,14 +2738,25 @@ var thresholds = {
 
 // packages/core/src/rules/changeling.ts
 function isChangelingCandidate(specName, popularPackages) {
+  return findLookalike(specName, popularPackages) !== null;
+}
+function findLookalike(specName, popularPackages) {
   if (specName.startsWith("@") || popularPackages.some((p) => p.name === specName)) {
-    return false;
+    return null;
   }
   const maxDistance = specName.length <= thresholds.changelingShortNameMax ? thresholds.changelingMaxDistanceShort : thresholds.changelingMaxDistanceLong;
   const folded = normalizeName(specName);
-  return popularPackages.some(
-    (p) => levenshteinDistance(specName, p.name) <= maxDistance || normalizeName(p.name) === folded
-  );
+  let best = null;
+  let bestDistance = Infinity;
+  for (const p of popularPackages) {
+    const distance = levenshteinDistance(specName, p.name);
+    const matches = distance <= maxDistance || normalizeName(p.name) === folded;
+    if (matches && distance < bestDistance) {
+      best = p.name;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
 function detectChangeling(specName, specDownloads, popularPackages) {
   if (!specDownloads) {
@@ -2866,6 +2877,18 @@ function extractFixedVersion(advisories, version, latest) {
 }
 
 // packages/core/src/rules/classify.ts
+function lookalikeSuccessor(name, popularPackages) {
+  const imitated = popularPackages ? findLookalike(name, popularPackages) : null;
+  if (!imitated) return {};
+  return {
+    successor: {
+      kind: "package",
+      value: imitated,
+      sourceUrl: "https://registry.npmjs.org/" + imitated,
+      reason: "imitated package"
+    }
+  };
+}
 function classify(spec, facts, popularPackages) {
   const evidence = [];
   let verdict = "UNKNOWN";
@@ -2879,7 +2902,12 @@ function classify(spec, facts, popularPackages) {
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl
     });
-    return { verdict, action: "BLOCK", evidence };
+    return {
+      verdict,
+      action: "BLOCK",
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages)
+    };
   }
   if (facts.isSecurityHolding && facts.latestVersion) {
     verdict = "CURSED";
@@ -2888,7 +2916,12 @@ function classify(spec, facts, popularPackages) {
       detail: `Latest version ${facts.latestVersion} matches security-holding pattern`,
       sourceUrl: "https://registry.npmjs.org/" + facts.name
     });
-    return { verdict, action: "BLOCK", evidence };
+    return {
+      verdict,
+      action: "BLOCK",
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages)
+    };
   }
   if (!facts.registryOk) {
     verdict = "PHANTOM";
@@ -2984,8 +3017,7 @@ function classify(spec, facts, popularPackages) {
     evidence.push({
       kind: "repo-archived",
       detail: "Source repository is archived",
-      sourceUrl: "https://github.com"
-      // Generic URL, scorecard URL unknown
+      sourceUrl: facts.repoUrl ?? "https://github.com"
     });
     return { verdict, action: "WARN", evidence };
   }
@@ -3144,6 +3176,7 @@ async function gatherFacts(spec, dataSource, popularPackages = []) {
   }
   const repoUrl = registry ? extractRepoUrl(registry) : void 0;
   if (repoUrl) {
+    facts.repoUrl = repoUrl;
     const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError2(scorecard)) {
       facts.sourceErrors.push({ source: "deps-dev-scorecard", error: scorecard.error });

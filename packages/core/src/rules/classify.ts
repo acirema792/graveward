@@ -6,13 +6,30 @@
 
 import { CheckResult, Evidence, Facts, Spec, Verdict } from '../types.js';
 import { thresholds } from './thresholds.js';
-import { detectChangeling } from './changeling.js';
+import { detectChangeling, findLookalike } from './changeling.js';
 import { extractFixedVersion, extractSuccessorFromMessage } from './successor.js';
 
 export interface ClassifyOptions {
   spec: Spec;
   facts: Facts;
   popular?: Array<{ name: string; weeklyDownloads: number }>;
+}
+
+/** CURSED names that imitate a popular package point at it; the real package is the way out. */
+function lookalikeSuccessor(
+  name: string,
+  popularPackages?: Array<{ name: string; weeklyDownloads: number }>
+): Pick<CheckResult, 'successor'> {
+  const imitated = popularPackages ? findLookalike(name, popularPackages) : null;
+  if (!imitated) return {};
+  return {
+    successor: {
+      kind: 'package',
+      value: imitated,
+      sourceUrl: 'https://registry.npmjs.org/' + imitated,
+      reason: 'imitated package',
+    },
+  };
 }
 
 /**
@@ -44,7 +61,12 @@ export function classify(
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl,
     });
-    return { verdict, action: 'BLOCK', evidence };
+    return {
+      verdict,
+      action: 'BLOCK',
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages),
+    };
   }
 
   // Rule 2: Security-holding package
@@ -55,7 +77,12 @@ export function classify(
       detail: `Latest version ${facts.latestVersion} matches security-holding pattern`,
       sourceUrl: 'https://registry.npmjs.org/' + facts.name,
     });
-    return { verdict, action: 'BLOCK', evidence };
+    return {
+      verdict,
+      action: 'BLOCK',
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages),
+    };
   }
 
   // Rule 3: Registry 404 (name does not exist)
@@ -167,7 +194,7 @@ export function classify(
     evidence.push({
       kind: 'repo-archived',
       detail: 'Source repository is archived',
-      sourceUrl: 'https://github.com', // Generic URL, scorecard URL unknown
+      sourceUrl: facts.repoUrl ?? 'https://github.com',
     });
     return { verdict, action: 'WARN', evidence };
   }
