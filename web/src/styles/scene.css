@@ -229,3 +229,34 @@ html[data-reduced-motion='false'] .stone.is-active .lantern {
   font-size: 1rem;
   color: var(--ink-dim);
 }
+
+/* First-load preview: the recorded scene above the input. */
+.preview {
+  margin: 0 0 22px;
+}
+.preview-caption {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+}
+.preview-label {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--lantern);
+}
+
+/* A minority of UNKNOWN packages: one muted line under the summary, no red box. */
+.quiet-list {
+  margin: -6px 0 12px;
+}
+.quiet-note {
+  margin: 2px 0;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+}
+.hero-head {
+  margin-bottom: 14px;
+}
+.preview + .hero {
+  margin-top: 20px;
+}

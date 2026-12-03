@@ -1,8 +1,10 @@
 import type { Stone } from './stone-model';
 
 export const SCENE_WIDTH = 1000;
-export const PER_LINE = 11;
-export const LINE_PITCH = 66;
+export const PER_LINE = 7;
+/** Keep stone bodies and their soil mounds inside the frame. */
+export const EDGE = 64;
+export const LINE_PITCH = 92;
 export const SKY = 190;
 export const STONE_BASE_HEIGHT = 44;
 export const STONE_HEIGHT_STEP = 14;
@@ -41,9 +43,13 @@ export function centreOut(n: number): number[] {
   return order;
 }
 
-/** Sparse lines get bigger stones so a small project still fills the churchyard. */
+/**
+ * Sparse lines get bigger stones so a small project still fills the churchyard. Every size is
+ * 1.5x what it was before round 1 (2.25 / 1.95 / 1.5), and PER_LINE is lowered (11 to 7) so the
+ * larger stones still fit their slots.
+ */
 function sizeFor(count: number): number {
-  return count <= 5 ? 1.5 : count <= 8 ? 1.3 : 1;
+  return count <= 5 ? 2.25 : count <= 8 ? 1.95 : 1.5;
 }
 
 /**
@@ -61,12 +67,12 @@ export function layoutScene(stones: Stone[]): SceneLayout {
   const height = Math.max(420, SKY + 210 + Math.max(0, lines.length - 1) * LINE_PITCH);
   const placed: PlacedStone[] = [];
   lines.forEach((line, k) => {
-    const slot = SCENE_WIDTH / Math.max(line.length, 6);
+    const slot = (SCENE_WIDTH - 2 * EDGE) / Math.max(line.length, 6);
     const start = (SCENE_WIDTH - slot * line.length) / 2;
     const order = centreOut(line.length);
     line.forEach((stone, i) => {
       const slotIndex = order[i];
-      const jitter = (stone.jitter - 0.5) * slot * 0.3;
+      const jitter = (stone.jitter - 0.5) * slot * 0.15;
       placed.push({
         stone,
         x: start + slot * (slotIndex + 0.5) + jitter,
