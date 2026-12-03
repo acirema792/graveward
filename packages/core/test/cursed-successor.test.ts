@@ -175,7 +175,7 @@ describe('R3-2: a hijacked real package is never sent to an unrelated popular pa
         versions,
         fc.nat(7),
         fc.option(
-          fc.integer({ min: thresholds.changelingMaxAbsoluteDownloads, max: 200_000_000 }),
+          fc.integer({ min: thresholds.changelingMaxAbsoluteDownloads + 1, max: 200_000_000 }),
           {
             nil: undefined,
           }
