@@ -285,7 +285,7 @@ describe('Feature: graveward-web, Property 14: Sample data stays inert until act
     expect(never).not.toHaveBeenCalled();
   });
 
-  it('activating a sample fills the box with its text and starts the Dig at once (F10)', async () => {
+  it('a sample click loads the sample and starts the Dig at once (F10)', async () => {
     for (const s of SAMPLES.filter((x) => x.text !== null)) {
       vi.mocked(never).mockClear();
       render(<GraveyardPage deps={deps} />);

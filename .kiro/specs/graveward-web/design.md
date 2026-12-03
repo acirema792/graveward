@@ -360,7 +360,7 @@ Generator: random groupings of `{source, error}` across the four source names wi
 
 ### Property 14: Sample data stays inert until activated
 
-_For any_ initial app load, the input box is empty and no sample text is present; loading any sample fills the input, reports detection, and leaves the Dig un-started until the user triggers it.
+_For any_ initial app load, the input box is empty and no sample text is present; clicking any sample fills the input with its text and starts the Dig at once, without a further user action.
 
 **Validates: Requirements 7.2, 7.3**
 
