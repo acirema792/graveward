@@ -3,3 +3,4 @@
 2026-12-03 11:47 -05 L1 (S3, live-only) found by using the deployed site: npm downloads API rate-limit -> 4/7 UNKNOWN in Hijack week sample; sent to Kiro (Sonnet 5.5) run 12
 2026-12-03 12:08 -05 round1 audit 6.8 (15 findings). L1 APPROVED+committed. F2,F14 done by human.
 2026-12-03 13:15 -05 verifier batch: F8,F13,F3,F11,F7 APPROVE; F9 REJECT (wrapper bypass) -> attempt 2; F10 ESCALATE -> operator approved, spec update
+2026-12-03 14:02 -05 round 1 closed: 16 findings fixed+verified (F9 needed 2 attempts), 1 deferred; merged main: 590 tests, 54/54, 41/41, 0 false blocks
