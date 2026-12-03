@@ -1,6 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { CheckResult, DepTree } from '../engine';
-import { layoutScene, BOTTOM_PAD, SCENE_WIDTH, type PlacedStone } from '../results/scene-layout';
+import {
+  layoutScene,
+  BOTTOM_PAD,
+  MOON,
+  SCENE_WIDTH,
+  type PlacedStone,
+} from '../results/scene-layout';
 import { stoneLabel } from '../results/stone-label';
 import { rankCap } from '../results/rank-cap';
 import { fogDensity } from '../results/summary';
@@ -88,11 +94,11 @@ function Backdrop({ height }: { height: number }) {
           style={{ animationDelay: `${(i % 9) * 0.7}s` }}
         />
       ))}
-      <circle cx="838" cy="82" r="120" fill="url(#gw-moon-glow)" />
-      <circle className="moon" cx="838" cy="82" r="38" />
-      <circle className="moon-crater" cx="826" cy="72" r="7" />
-      <circle className="moon-crater" cx="850" cy="94" r="5" />
-      <circle className="moon-crater" cx="848" cy="68" r="3" />
+      <circle cx={MOON.cx} cy={MOON.cy} r={MOON.glow} fill="url(#gw-moon-glow)" />
+      <circle className="moon" cx={MOON.cx} cy={MOON.cy} r={MOON.r} />
+      <circle className="moon-crater" cx={MOON.cx - 10} cy={MOON.cy - 8} r={5.5} />
+      <circle className="moon-crater" cx={MOON.cx + 9} cy={MOON.cy + 9} r={4} />
+      <circle className="moon-crater" cx={MOON.cx + 8} cy={MOON.cy - 11} r={2.4} />
       <path
         className="tree"
         d="M 96 190 C 98 150 92 120 84 96 C 74 90 60 88 48 78 M 84 96 C 90 80 88 66 100 52 M 92 120 C 108 112 122 104 136 86 M 100 52 C 110 46 120 46 128 38 M 136 86 C 148 84 158 78 166 66 M 84 96 C 76 80 62 74 56 58"
