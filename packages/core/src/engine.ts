@@ -10,33 +10,92 @@ import { parsePackageLock } from './parse/package-lock.js';
 import { parseSpec } from './parse/npm-spec.js';
 import { DataSource } from './sources/datasource.js';
 import { classify } from './rules/classify.js';
-import { detectChangeling } from './rules/changeling.js';
-import { thresholds } from './rules/thresholds.js';
 import { gatherFacts } from './facts.js';
 import { loadSuccessors, loadPopularPackages } from './data/loader.js';
 import { CheckResult, Spec } from './types.js';
 
+/** Optional controls shared by `check`, `scanFile` and `scanCommand`. All fields are optional. */
+export interface CheckOptions {
+  /** Called after each spec is fully classified (real completions, not a timer). */
+  onProgress?: (done: number, total: number) => void;
+  /** Aborting stops starting new specs and rejects with the signal's reason. */
+  signal?: AbortSignal;
+  /** Specs examined in parallel. Default 1 (sequential). Results keep input order. */
+  concurrency?: number;
+}
+
+/**
+ * Gather facts, classify and attach a successor for each spec.
+ * Results are returned in input order regardless of concurrency.
+ */
+export async function checkSpecs(
+  specs: Spec[],
+  dataSource: DataSource,
+  options: CheckOptions = {}
+): Promise<CheckResult[]> {
+  const { onProgress, signal } = options;
+  const limit = Math.max(1, Math.floor(options.concurrency ?? 1));
+  const successors = await loadSuccessors();
+  const popularPackages = await loadPopularPackages();
+  const results: CheckResult[] = new Array(specs.length);
+  let next = 0;
+  let done = 0;
+
+  async function worker(): Promise<void> {
+    while (next < specs.length) {
+      signal?.throwIfAborted();
+      const i = next++;
+      const spec = specs[i];
+      const facts = await gatherFacts(spec, dataSource);
+      signal?.throwIfAborted();
+      const classification = classify(spec, facts, popularPackages);
+
+      // Look up a curated successor if the classifier did not provide one
+      let successor = classification.successor;
+      if (!successor && successors.has(spec.name)) {
+        const s = successors.get(spec.name)!;
+        successor = {
+          kind: s.kind,
+          value: s.value,
+          sourceUrl: s.sourceUrl,
+          reason: s.reason || 'curated successor',
+        };
+      }
+
+      results[i] = {
+        spec,
+        verdict: classification.verdict,
+        action: classification.action,
+        evidence: classification.evidence,
+        successor,
+      };
+      done++;
+      onProgress?.(done, specs.length);
+    }
+  }
+
+  await Promise.all(Array.from({ length: Math.min(limit, specs.length) }, () => worker()));
+  return results;
+}
+
 /**
  * Check a list of spec strings from an install command.
  */
-export async function check(specs: string[], dataSource: DataSource): Promise<CheckResult[]> {
-  const results: CheckResult[] = [];
+export async function check(
+  specs: string[],
+  dataSource: DataSource,
+  options: CheckOptions = {}
+): Promise<CheckResult[]> {
   const uniqueSpecs = [...new Set(specs)];
+  const valid: Spec[] = [];
+  const invalid = new Map<number, CheckResult>();
 
-  // Load data files
-  const successors = await loadSuccessors();
-  const popularPackages = await loadPopularPackages();
-
-  for (const specStr of uniqueSpecs) {
+  uniqueSpecs.forEach((specStr, index) => {
     const parsed = parseSpec(specStr);
     if (!parsed) {
-      // Invalid spec, skip with UNKNOWN
-      results.push({
-        spec: {
-          rawSpec: specStr,
-          name: specStr,
-          source: 'command',
-        },
+      // Invalid spec: report UNKNOWN in its original position
+      invalid.set(index, {
+        spec: { rawSpec: specStr, name: specStr, source: 'command' },
         verdict: 'UNKNOWN',
         action: 'ALLOW',
         evidence: [
@@ -47,47 +106,18 @@ export async function check(specs: string[], dataSource: DataSource): Promise<Ch
           },
         ],
       });
-      continue;
+      return;
     }
+    valid.push({ rawSpec: specStr, name: parsed.name, range: parsed.range, source: 'command' });
+  });
 
-    const spec: Spec = {
-      rawSpec: specStr,
-      name: parsed.name,
-      range: parsed.range,
-      source: 'command',
-    };
-
-    // Gather facts
-    const facts = await gatherFacts(spec, dataSource);
-
-    // Classify
-    const classification = classify(spec, facts, popularPackages);
-
-    // Look up successor if not already provided
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name)!;
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || 'curated successor',
-      };
-    }
-
-    // Attach successor to evidence
-    const checkResult: CheckResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor,
-    };
-
-    results.push(checkResult);
+  const checked = await checkSpecs(valid, dataSource, options);
+  const merged: CheckResult[] = [];
+  let k = 0;
+  for (let i = 0; i < uniqueSpecs.length; i++) {
+    merged.push(invalid.get(i) ?? checked[k++]);
   }
-
-  return results;
+  return merged;
 }
 
 /**
@@ -96,112 +126,31 @@ export async function check(specs: string[], dataSource: DataSource): Promise<Ch
 export async function scanFile(
   text: string,
   dataSource: DataSource,
-  fileType: 'package.json' | 'package-lock.json' = 'package.json'
+  fileType: 'package.json' | 'package-lock.json' = 'package.json',
+  options: CheckOptions = {}
 ): Promise<CheckResult[]> {
-  const results: CheckResult[] = [];
-  let specs: Spec[] = [];
-
-  if (fileType === 'package.json') {
-    const parseResult = parsePackageJson(text);
-    if (parseResult.error) {
-      console.error(`Error parsing package.json: ${parseResult.error}`);
-      return [];
-    }
-    specs = parseResult.specs;
-  } else if (fileType === 'package-lock.json') {
-    const parseResult = parsePackageLock(text);
-    if (parseResult.error) {
-      console.error(`Error parsing package-lock.json: ${parseResult.error}`);
-      return [];
-    }
-    specs = parseResult.specs;
-  }
-
-  if (specs.length === 0) {
+  const parseResult = fileType === 'package.json' ? parsePackageJson(text) : parsePackageLock(text);
+  if (parseResult.error) {
+    console.error(`Error parsing ${fileType}: ${parseResult.error}`);
     return [];
   }
-
-  // Load data files
-  const successors = await loadSuccessors();
-  const popularPackages = await loadPopularPackages();
-
-  for (const spec of specs) {
-    // Gather facts
-    const facts = await gatherFacts(spec, dataSource);
-
-    // Classify
-    const classification = classify(spec, facts, popularPackages);
-
-    // Look up successor if not already provided
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name)!;
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || 'curated successor',
-      };
-    }
-
-    const checkResult: CheckResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor,
-    };
-
-    results.push(checkResult);
+  if (parseResult.specs.length === 0) {
+    return [];
   }
-
-  return results;
+  return checkSpecs(parseResult.specs, dataSource, options);
 }
 
 /**
  * Scan an install command.
  */
-export async function scanCommand(command: string, dataSource: DataSource): Promise<CheckResult[]> {
+export async function scanCommand(
+  command: string,
+  dataSource: DataSource,
+  options: CheckOptions = {}
+): Promise<CheckResult[]> {
   const parseResult = parseInstallCommand(command);
-  const results: CheckResult[] = [];
-
   if (parseResult.specs.length === 0) {
     return [];
   }
-
-  // Load data files
-  const successors = await loadSuccessors();
-  const popularPackages = await loadPopularPackages();
-
-  for (const spec of parseResult.specs) {
-    // Gather facts
-    const facts = await gatherFacts(spec, dataSource);
-
-    // Classify
-    const classification = classify(spec, facts, popularPackages);
-
-    // Look up successor if not already provided
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name)!;
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || 'curated successor',
-      };
-    }
-
-    const checkResult: CheckResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor,
-    };
-
-    results.push(checkResult);
-  }
-
-  return results;
+  return checkSpecs(parseResult.specs, dataSource, options);
 }

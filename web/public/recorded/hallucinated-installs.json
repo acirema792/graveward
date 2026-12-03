@@ -1,0 +1,110 @@
+{
+  "sampleId": "hallucinated-installs",
+  "title": "An agent's hallucinated installs",
+  "recordedAt": "2026-12-03",
+  "input": "npm install nodemailer-pro react-dom-utils-extra express-jwt-auth-middleware-pro lodahs expresss zod",
+  "results": [
+    {
+      "spec": {
+        "rawSpec": "nodemailer-pro",
+        "name": "nodemailer-pro",
+        "source": "command"
+      },
+      "verdict": "UNKNOWN",
+      "action": "ALLOW",
+      "evidence": [
+        {
+          "kind": "source-error",
+          "detail": "npm-downloads: HTTP 404",
+          "sourceUrl": ""
+        }
+      ]
+    },
+    {
+      "spec": {
+        "rawSpec": "react-dom-utils-extra",
+        "name": "react-dom-utils-extra",
+        "source": "command"
+      },
+      "verdict": "UNKNOWN",
+      "action": "ALLOW",
+      "evidence": [
+        {
+          "kind": "source-error",
+          "detail": "npm-downloads: HTTP 404",
+          "sourceUrl": ""
+        }
+      ]
+    },
+    {
+      "spec": {
+        "rawSpec": "express-jwt-auth-middleware-pro",
+        "name": "express-jwt-auth-middleware-pro",
+        "source": "command"
+      },
+      "verdict": "UNKNOWN",
+      "action": "ALLOW",
+      "evidence": [
+        {
+          "kind": "source-error",
+          "detail": "npm-downloads: HTTP 404",
+          "sourceUrl": ""
+        }
+      ]
+    },
+    {
+      "spec": {
+        "rawSpec": "lodahs",
+        "name": "lodahs",
+        "source": "command"
+      },
+      "verdict": "CURSED",
+      "action": "BLOCK",
+      "evidence": [
+        {
+          "kind": "malicious-advisory",
+          "detail": "MAL-2025-25502: https://osv.dev/vulnerability/MAL-2025-25502",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-25502"
+        }
+      ]
+    },
+    {
+      "spec": {
+        "rawSpec": "expresss",
+        "name": "expresss",
+        "source": "command"
+      },
+      "verdict": "CHANGELING",
+      "action": "BLOCK",
+      "evidence": [
+        {
+          "kind": "changeling-pattern",
+          "detail": "Similar to popular package \"express\"",
+          "sourceUrl": "https://registry.npmjs.org/express"
+        }
+      ],
+      "successor": {
+        "kind": "package",
+        "value": "express",
+        "sourceUrl": "https://registry.npmjs.org/express",
+        "reason": "imitated package"
+      }
+    },
+    {
+      "spec": {
+        "rawSpec": "zod",
+        "name": "zod",
+        "source": "command"
+      },
+      "verdict": "ALIVE",
+      "action": "ALLOW",
+      "evidence": [
+        {
+          "kind": "maintained",
+          "detail": "No negative indicators found",
+          "sourceUrl": "https://registry.npmjs.org/zod"
+        }
+      ]
+    }
+  ]
+}

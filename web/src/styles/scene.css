@@ -1,0 +1,231 @@
+/* The graveyard scene: engraved SVG stones, one fog layer, optional motion. */
+.scene {
+  margin-top: 4px;
+}
+.scene-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+.scene-hint {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  max-width: 70ch;
+}
+.scene-more {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--lantern);
+}
+
+.scene-stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(#0c0f17, #0a0c12 60%, #07080b);
+  box-shadow: var(--shadow);
+}
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Backdrop */
+.star {
+  fill: var(--moon);
+  opacity: 0.7;
+}
+.moon {
+  fill: var(--moon);
+}
+.moon-crater {
+  fill: #cfcabb;
+  opacity: 0.7;
+}
+.tree {
+  fill: none;
+  stroke: #232938;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.fence {
+  fill: none;
+  stroke: #20263a;
+  stroke-width: 2.2;
+}
+.hatch-line {
+  stroke: #2b3347;
+  stroke-width: 1;
+}
+.slab-base {
+  fill: var(--stone);
+}
+.slab-line {
+  stroke: rgba(232, 228, 216, 0.1);
+  stroke-width: 1;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 280px;
+  padding: 8px 12px;
+  background: rgba(10, 12, 18, 0.96);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  pointer-events: none;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+}
+.tooltip-name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.tooltip-verdict {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--v-ink);
+}
+.tooltip-epitaph {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--moon);
+}
+
+/* Fog: two soft gradient layers over the whole scene. Density = share of non-ALIVE packages. */
+.fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(var(--fog-density, 0) * 0.95);
+  background-repeat: repeat-x;
+  background-size: 100% 100%;
+}
+.fog-a {
+  background-image:
+    radial-gradient(ellipse 34% 20% at 18% 82%, rgba(190, 200, 220, 0.34), transparent 72%),
+    radial-gradient(ellipse 40% 24% at 66% 70%, rgba(190, 200, 220, 0.26), transparent 74%),
+    linear-gradient(to top, rgba(190, 200, 220, 0.18), transparent 38%);
+}
+.fog-b {
+  background-image:
+    radial-gradient(ellipse 30% 16% at 40% 52%, rgba(190, 200, 220, 0.2), transparent 72%),
+    radial-gradient(ellipse 36% 18% at 86% 40%, rgba(190, 200, 220, 0.18), transparent 74%);
+}
+
+/* Motion only when the user has not asked for reduced motion (system setting or the toggle). */
+html[data-reduced-motion='false'] .fog-a {
+  animation: drift 95s linear infinite;
+}
+html[data-reduced-motion='false'] .fog-b {
+  animation: drift 150s linear infinite reverse;
+}
+html[data-reduced-motion='false'] .star {
+  animation: twinkle 5s ease-in-out infinite;
+}
+html[data-reduced-motion='false'] .art-ghost {
+  animation: float 4.5s ease-in-out infinite;
+}
+html[data-reduced-motion='false'] .art-rune {
+  animation: pulse 2.8s ease-in-out infinite;
+}
+html[data-reduced-motion='false'] .stone.is-active .lantern {
+  animation: flicker 2.2s ease-in-out infinite;
+}
+@keyframes drift {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: 100%;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.82;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.75;
+  }
+}
+
+/* Under 640 px the graveyard is a vertical list of stones. */
+.stone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.stone-row {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--v);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.stone-row .badge {
+  justify-self: start;
+}
+.stone-row-name {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+.stone-row-epitaph {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink-dim);
+}

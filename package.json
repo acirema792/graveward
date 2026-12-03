@@ -9,7 +9,8 @@
   "workspaces": [
     "packages/core",
     "packages/cli",
-    "packages/mcp"
+    "packages/mcp",
+    "web"
   ],
   "scripts": {
     "test": "vitest --run",

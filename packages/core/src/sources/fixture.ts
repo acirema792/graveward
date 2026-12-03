@@ -4,7 +4,7 @@
  * Missing fixtures return SourceError so tests can deliberately exercise UNKNOWN.
  */
 
-import { createHash } from 'crypto';
+import { sha1Hex } from './sha1.js';
 import { DataSource, SourceError } from './datasource.js';
 import {
   DepsDevVersions,
@@ -131,7 +131,7 @@ export class FixtureDataSource implements DataSource {
  * Uses SHA-1 to match the documentation: keyed by sha1(url).
  */
 function hashUrl(url: string): string {
-  return createHash('sha1').update(url).digest('hex');
+  return sha1Hex(url);
 }
 
 /**

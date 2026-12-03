@@ -1,0 +1,188 @@
+{
+  "sampleId": "express-2019",
+  "title": "A 2019 Express app",
+  "recordedAt": "2026-12-03",
+  "input": "{\n  \"name\": \"my-express-app\",\n  \"version\": \"1.0.0\",\n  \"dependencies\": {\n    \"bluebird\": \"^3.5.3\",\n    \"express\": \"4.16.0\",\n    \"left-pad\": \"^1.3.0\",\n    \"lodash\": \"4.17.15\",\n    \"moment\": \"^2.24.0\",\n    \"node-uuid\": \"^1.4.8\",\n    \"request\": \"^2.88.0\"\n  }\n}",
+  "results": [
+    {
+      "spec": {
+        "rawSpec": "bluebird@^3.5.3",
+        "name": "bluebird",
+        "range": "^3.5.3",
+        "source": "command"
+      },
+      "verdict": "DORMANT",
+      "action": "ALLOW",
+      "evidence": [
+        {
+          "kind": "no-recent-activity",
+          "detail": "No release for 85 months (finished package)",
+          "sourceUrl": "https://registry.npmjs.org/bluebird"
+        }
+      ]
+    },
+    {
+      "spec": {
+        "rawSpec": "express@4.16.0",
+        "name": "express",
+        "range": "4.16.0",
+        "source": "command"
+      },
+      "verdict": "ZOMBIE",
+      "action": "WARN",
+      "evidence": [
+        {
+          "kind": "advisory",
+          "detail": "GHSA-qw6h-vgh9-j6wx: https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx"
+        },
+        {
+          "kind": "advisory",
+          "detail": "GHSA-rv95-896h-c2vc: https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc"
+        }
+      ],
+      "successor": {
+        "kind": "version",
+        "value": "5.3.0",
+        "sourceUrl": "https://registry.npmjs.org/5.3.0",
+        "reason": "latest version"
+      }
+    },
+    {
+      "spec": {
+        "rawSpec": "left-pad@^1.3.0",
+        "name": "left-pad",
+        "range": "^1.3.0",
+        "source": "command"
+      },
+      "verdict": "DECEASED",
+      "action": "WARN",
+      "evidence": [
+        {
+          "kind": "deprecated-latest",
+          "detail": "use String.prototype.padStart()",
+          "sourceUrl": "https://registry.npmjs.org/left-pad"
+        }
+      ],
+      "successor": {
+        "kind": "package",
+        "value": "pad-start",
+        "sourceUrl": "https://registry.npmjs.org/pad-start",
+        "reason": "left-pad is deprecated, use string padding methods or pad-start"
+      }
+    },
+    {
+      "spec": {
+        "rawSpec": "lodash@4.17.15",
+        "name": "lodash",
+        "range": "4.17.15",
+        "source": "command"
+      },
+      "verdict": "ZOMBIE",
+      "action": "WARN",
+      "evidence": [
+        {
+          "kind": "advisory",
+          "detail": "GHSA-29mw-wpgm-hmr9: https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9"
+        },
+        {
+          "kind": "advisory",
+          "detail": "GHSA-35jh-r3h4-6jhm: https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm"
+        },
+        {
+          "kind": "advisory",
+          "detail": "GHSA-p6mc-m468-83gw: https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw"
+        },
+        {
+          "kind": "advisory",
+          "detail": "GHSA-r5fr-rjxr-66jc: https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc"
+        },
+        {
+          "kind": "advisory",
+          "detail": "GHSA-xxjr-mmjv-4gpg: https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg"
+        }
+      ],
+      "successor": {
+        "kind": "version",
+        "value": "4.18.1",
+        "sourceUrl": "https://registry.npmjs.org/4.18.1",
+        "reason": "latest version"
+      }
+    },
+    {
+      "spec": {
+        "rawSpec": "moment@^2.24.0",
+        "name": "moment",
+        "range": "^2.24.0",
+        "source": "command"
+      },
+      "verdict": "ALIVE",
+      "action": "ALLOW",
+      "evidence": [
+        {
+          "kind": "maintained",
+          "detail": "No negative indicators found",
+          "sourceUrl": "https://registry.npmjs.org/moment"
+        }
+      ],
+      "successor": {
+        "kind": "package",
+        "value": "date-fns",
+        "sourceUrl": "https://registry.npmjs.org/date-fns",
+        "reason": "moment is deprecated, use date-fns or dayjs"
+      }
+    },
+    {
+      "spec": {
+        "rawSpec": "node-uuid@^1.4.8",
+        "name": "node-uuid",
+        "range": "^1.4.8",
+        "source": "command"
+      },
+      "verdict": "DECEASED",
+      "action": "WARN",
+      "evidence": [
+        {
+          "kind": "deprecated-latest",
+          "detail": "Use uuid module instead",
+          "sourceUrl": "https://registry.npmjs.org/node-uuid"
+        }
+      ],
+      "successor": {
+        "kind": "package",
+        "value": "uuid",
+        "sourceUrl": "https://registry.npmjs.org/uuid",
+        "reason": "node-uuid is deprecated, use uuid"
+      }
+    },
+    {
+      "spec": {
+        "rawSpec": "request@^2.88.0",
+        "name": "request",
+        "range": "^2.88.0",
+        "source": "command"
+      },
+      "verdict": "DECEASED",
+      "action": "WARN",
+      "evidence": [
+        {
+          "kind": "deprecated-latest",
+          "detail": "request has been deprecated, see https://github.com/request/request/issues/3142",
+          "sourceUrl": "https://registry.npmjs.org/request"
+        }
+      ],
+      "successor": {
+        "kind": "package",
+        "value": "node-fetch",
+        "sourceUrl": "https://registry.npmjs.org/node-fetch",
+        "reason": "request is deprecated, use node-fetch or undici"
+      }
+    }
+  ]
+}

@@ -215,6 +215,28 @@ describe('parsePackageLock', () => {
       expect(result.specs[0].name).toBe('valid');
     });
 
+    it('reads names from the install path when entries omit `name` (real v2/v3 lockfiles)', () => {
+      const lock = {
+        lockfileVersion: 3,
+        packages: {
+          '': { name: 'app', dependencies: { lodash: '^4' } },
+          'node_modules/lodash': {
+            version: '4.17.21',
+            resolved: 'https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz',
+          },
+          'node_modules/@babel/core': { version: '7.0.0' },
+          'node_modules/a/node_modules/b': { version: '1.0.0' },
+          'packages/workspace-dir': { version: '1.0.0' },
+        },
+      };
+      const result = parsePackageLock(JSON.stringify(lock));
+      expect(result.specs.map((s) => s.rawSpec).sort()).toEqual([
+        '@babel/core@7.0.0',
+        'b@1.0.0',
+        'lodash@4.17.21',
+      ]);
+    });
+
     it('handles scoped packages', () => {
       const lock = {
         lockfileVersion: 2,

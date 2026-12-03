@@ -1,0 +1,118 @@
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(3, 4, 7, 0.66);
+}
+.drawer {
+  width: min(520px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--panel);
+  border-left: 3px solid var(--v);
+  padding: 22px 24px 40px;
+  box-shadow: var(--shadow);
+}
+.drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.drawer-kicker {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.drawer-title {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  word-break: break-all;
+  margin: 2px 0 0;
+}
+.drawer-verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.drawer-blurb {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 10px 0 18px;
+}
+.drawer h3 {
+  font-size: 1.2rem;
+  margin-top: 22px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.dep-path {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.evidence li {
+  background: #0d1017;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.drawer dl {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+.drawer dt {
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-top: 2px;
+}
+.drawer dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.evidence-value {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+.successor {
+  background: rgba(123, 196, 127, 0.07);
+  border: 1px solid #2f4a33;
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.successor-value {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--alive);
+}
+
+@media (max-width: 639px) {
+  .drawer {
+    padding: 16px;
+  }
+  .drawer dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .drawer dd {
+    margin-bottom: 8px;
+  }
+}

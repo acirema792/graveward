@@ -166,7 +166,8 @@ function extractFromV2V3(lock: Record<string, unknown>, specs: Spec[]): void {
     }
 
     const pkg = pkgData as Record<string, unknown>;
-    const name = pkg.name as string | undefined;
+    // Real lockfiles omit `name` on installed packages; it is the last node_modules/ segment of the key.
+    const name = (pkg.name as string | undefined) || nameFromInstallPath(pkgPath);
     const version = pkg.version as string | undefined;
 
     // Skip entries without name/version
@@ -216,4 +217,15 @@ function extractPath(pkgPath: string): string[] {
 
   // Return as single entry (represents the package name, potentially scoped)
   return [lastPart];
+}
+
+/**
+ * "node_modules/a/node_modules/@s/b" -> "@s/b". Undefined for keys that are not installed
+ * packages (workspace folders), which carry their own `name` when they matter.
+ */
+function nameFromInstallPath(pkgPath: string): string | undefined {
+  const marker = 'node_modules/';
+  const idx = pkgPath.lastIndexOf(marker);
+  if (idx === -1) return undefined;
+  return pkgPath.slice(idx + marker.length) || undefined;
 }
