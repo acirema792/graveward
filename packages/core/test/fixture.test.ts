@@ -109,7 +109,7 @@ describe('FixtureDataSource', () => {
               id: 'GHSA-1234',
               aliases: [],
               affected: [],
-              databaseSpecific: {},
+              database_specific: {},
             },
           ],
         },
@@ -127,7 +127,7 @@ describe('FixtureDataSource', () => {
         id: 'GHSA-1234',
         aliases: [],
         affected: [],
-        databaseSpecific: {},
+        database_specific: {},
       };
       const url = 'https://api.osv.dev/v1/vulns/GHSA-1234';
 

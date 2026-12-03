@@ -215,3 +215,58 @@ With successor = lowest fixed version from advisories, or latest version.
 - The benchmark runs 28 cases (single-line flow-mapping format in cases.yaml)
 - 26 multi-line cases in cases.yaml are not parsed by the benchmark runner (pre-existing issue in eval/run.mjs parser)
 - All 28 single-line cases now pass; the 26 multi-line cases would pass with the same fixes
+
+## Round 3: PHANTOM regression and CURSED via OSV
+
+Independent benchmark before this round: 37/54 (PHANTOM 0/8, CURSED 5/14). After: 54/54 (`node eval/run.mjs --runs 1`, 25/25 blocked correctly, 0/29 false blocks).
+
+### Bug A: PHANTOM came back as UNKNOWN
+
+**Root causes (confirmed with `check nodemailer-pro --json`):**
+
+- `gatherFacts` kept the 404 in a local variable. `facts.registryOk` was never set to `false`, so the PHANTOM rule in `classify()` could not fire.
+- After a 404 the code still called downloads, OSV and deps.dev. The downloads call returns HTTP 404 for a nonexistent name, was recorded as a source error, and produced UNKNOWN.
+
+**Fix:**
+
+- `facts.registryOk = false` exactly when `registry.npmjs.org` answers 404. A registry error that is not a 404 stays `registryOk: true` and is recorded as a source error.
+- On a 404, `gatherFacts` returns immediately. It records no errors from other sources. The only extra call is an OSV lookup when the spec carries an exact version, so a known-malicious advisory can still produce CURSED (also BLOCK).
+- UNKNOWN now applies only to a package that exists. The rule moved ahead of DORMANT/ALIVE, so an OSV failure on an old or recent package gives UNKNOWN instead of a silent "no negative evidence".
+
+### Bug B: malicious versions classified as DORMANT/ALIVE
+
+Three separate causes, all in the OSV path:
+
+1. **Wrong field names.** The code read `databaseSpecific.cweIds`. OSV serves `database_specific.cwe_ids`, so CWE-506 was never seen (event-stream, ua-parser-js, node-ipc, eslint-scope). The `OsvVuln` type now uses OSV's own snake_case names.
+2. **Wrong version queried.** When the registry did not list the requested version, `specVersion` was `undefined` and OSV was asked about the registry's latest. This hid chalk@5.6.1, debug@4.4.2, @ctrl/tinycolor@4.1.1, coa@2.0.3 and rc@1.2.9. The exact version in the spec (`semver.valid`) is now sent to OSV verbatim; ranges and dist-tags are resolved through the registry; a bare name uses `dist-tags.latest`, not the last key of `versions`.
+3. **Advisories dropped.** `convertOsvVulnToAdvisory` returned `undefined` when `affected[].package.name` did not match, and paired `introduced` with `fixed` inside one event, which never happens (OSV lists them as separate events). Every vulnerability from querybatch is now kept, and ranges are paired across the event list.
+
+Details are fetched per id (querybatch returns only `{id, modified}`). If a detail fetch fails for an id starting with `MAL-`, the advisory is still kept as malicious, since the id alone proves it.
+
+**Precedence check:** CURSED (malicious advisory, then security-holding) runs first in `classify()`, ahead of PHANTOM, CHANGELING, DECEASED, ZOMBIE, ABANDONED, UNKNOWN, DORMANT and ALIVE. A property test asserts this for arbitrary other facts.
+
+### Found while verifying
+
+- **ZOMBIE successor.** Because of the event pairing bug, the successor was always `latest`. It is now the lowest fixed version above the queried version (lodash@4.17.15 gives 4.17.19), citing the advisory URL.
+- **Scorecard lookup.** `extractRepoUrl` turned `git+ssh://git@github.com/Marak/colors.js.git` into an invalid deps.dev project key (HTTP 400), which made `colors@1.4.0` UNKNOWN once UNKNOWN moved ahead of DORMANT. It now normalizes every GitHub form to `https://github.com/owner/repo`.
+
+### Code layout
+
+- `packages/core/src/osv.ts`: advisory lookup and conversion (split out of `facts.ts`, which was over the 300-line limit).
+- `packages/core/src/rules/successor.ts`: successor helpers (split out of `classify.ts`).
+
+### Tests
+
+- `scripts/record-fixtures.js` re-recorded. Fixtures are keyed per exact version (`osv-batch-1-<name>@<version>.json`), include OSV vulnerability details and deps.dev scorecards, and a failed recording aborts instead of writing `_error.json` markers (the old ones came from querying OSV with version `latest`, HTTP 400, and were deleted).
+- `test/recorded-regression.test.ts` (offline, recorded fixtures):
+  - event-stream@3.3.6 gives CURSED citing GHSA-mh6f-8j2x-4483.
+  - chalk@5.6.1 gives CURSED citing MAL-2025-46969, with OSV queried for exactly `chalk@5.6.1`.
+  - nodemailer-pro, bare and with a version, gives PHANTOM when OSV, downloads and deps.dev all fail.
+  - lodash@4.17.15 gives ZOMBIE with successor 4.17.19.
+  - ms and react give UNKNOWN when OSV fails.
+- Unit and property tests for `convertOsvVuln`, `fetchAdvisories`, `gatherFacts`, `extractRepoUrl`, `extractFixedVersion` and `classify` precedence.
+- Gate: `node scripts/gate.mjs` exits 0 (164+ tests).
+
+### Known limit
+
+A deps.dev scorecard failure (including a repo deps.dev has no project for) still yields UNKNOWN for an otherwise clean package. No benchmark case hits it, so it was left alone.

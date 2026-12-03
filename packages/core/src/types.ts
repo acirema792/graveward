@@ -47,11 +47,12 @@ export interface Advisory {
 
 export interface Facts {
   name: string;
-  registryOk: boolean; // false ⇒ 404 ⇒ PHANTOM
+  registryOk: boolean; // false only when registry.npmjs.org answered 404 ⇒ PHANTOM (a registry error is a sourceError, not a 404)
   timeCreated?: string; // npm registry time.created
   latestVersion?: string;
   latestDeprecated?: string; // deprecation message at latest
-  specVersion?: string; // resolved from range via semver
+  specVersion?: string; // resolved from range via semver (undefined if the version is not on the registry)
+  queriedVersion?: string; // exact version string sent to OSV (may be an unpublished version)
   specVersionDeprecated?: string;
   isSecurityHolding: boolean; // latest matches security-holding pattern
   weeklyDownloads?: number;
@@ -117,27 +118,30 @@ export interface NpmRegistryDoc {
   >;
 }
 
+// querybatch returns only {id, modified} per vulnerability; details need GET /v1/vulns/{id}.
 export interface OsvBatchResult {
-  results: Array<{ vulns: OsvVuln[] }>;
+  results: Array<{ vulns?: Array<{ id: string; modified?: string }> }>;
 }
 
+// Raw OSV record as returned by GET /v1/vulns/{id}. Field names are OSV's own (snake_case).
 export interface OsvVuln {
   id: string;
-  aliases: string[];
-  affected: Array<{
-    package: { name: string };
-    ranges: Array<{
+  aliases?: string[];
+  affected?: Array<{
+    package?: { name: string; ecosystem?: string };
+    ranges?: Array<{
       type: string;
       events: Array<{
-        introduced: string;
-        fixed: string;
+        introduced?: string;
+        fixed?: string;
+        last_affected?: string;
       }>;
     }>;
+    versions?: string[];
   }>;
-  databaseSpecific?: {
-    cweIds?: string[];
+  database_specific?: {
+    cwe_ids?: string[];
   };
-  sourceUrl?: string;
 }
 
 export type SourceError = {

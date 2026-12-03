@@ -1,0 +1,11 @@
+{
+  "projectKey": {
+    "id": "github.com/react/react"
+  },
+  "openIssuesCount": 1597,
+  "starsCount": 252826,
+  "forksCount": 51804,
+  "license": "MIT",
+  "description": "The library for web and native user interfaces.",
+  "homepage": "https://react.dev"
+}

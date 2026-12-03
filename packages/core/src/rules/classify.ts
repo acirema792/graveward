@@ -7,6 +7,7 @@
 import { CheckResult, Evidence, Facts, Spec, Verdict } from '../types.js';
 import { thresholds } from './thresholds.js';
 import { detectChangeling } from './changeling.js';
+import { extractFixedVersion, extractSuccessorFromMessage } from './successor.js';
 
 export interface ClassifyOptions {
   spec: Spec;
@@ -153,7 +154,10 @@ export function classify(
       verdict,
       action: 'WARN',
       evidence,
-      successor: extractFixedVersion(facts.advisories, facts.latestVersion),
+      successor: extractFixedVersion(facts.advisories, facts.queriedVersion, {
+        name: facts.name,
+        version: facts.latestVersion,
+      }),
     };
   }
 
@@ -168,27 +172,8 @@ export function classify(
     return { verdict, action: 'WARN', evidence };
   }
 
-  // Rule 9: Dormant or ALIVE based on release age (no negative evidence)
-  if (facts.lastPublishAt) {
-    const publishDate = new Date(facts.lastPublishAt);
-    const now = new Date();
-    const monthsAgo =
-      (now.getFullYear() - publishDate.getFullYear()) * 12 +
-      (now.getMonth() - publishDate.getMonth());
-
-    // Rule 9a: DORMANT - no negative evidence AND last release > 24 months
-    if (monthsAgo >= thresholds.dormancyMonths) {
-      verdict = 'DORMANT';
-      evidence.push({
-        kind: 'no-recent-activity',
-        detail: `No release for ${monthsAgo} months (finished package)`,
-        sourceUrl: 'https://registry.npmjs.org/' + facts.name,
-      });
-      return { verdict, action: 'ALLOW', evidence };
-    }
-  }
-
-  // Rule 10: UNKNOWN - data source failed (e.g., OSV query failed for ALIVE package)
+  // Rule 9: UNKNOWN - a data source failed, so "no negative evidence" cannot be claimed.
+  // Sits after every rule that has positive evidence and before DORMANT/ALIVE.
   if (facts.sourceErrors && facts.sourceErrors.length > 0) {
     verdict = 'UNKNOWN';
     for (const err of facts.sourceErrors) {
@@ -201,6 +186,26 @@ export function classify(
     return { verdict, action: 'ALLOW', evidence };
   }
 
+  // Rule 10: Dormant or ALIVE based on release age (no negative evidence)
+  if (facts.lastPublishAt) {
+    const publishDate = new Date(facts.lastPublishAt);
+    const now = new Date();
+    const monthsAgo =
+      (now.getFullYear() - publishDate.getFullYear()) * 12 +
+      (now.getMonth() - publishDate.getMonth());
+
+    // Rule 10a: DORMANT - no negative evidence AND last release > 24 months
+    if (monthsAgo >= thresholds.dormancyMonths) {
+      verdict = 'DORMANT';
+      evidence.push({
+        kind: 'no-recent-activity',
+        detail: `No release for ${monthsAgo} months (finished package)`,
+        sourceUrl: 'https://registry.npmjs.org/' + facts.name,
+      });
+      return { verdict, action: 'ALLOW', evidence };
+    }
+  }
+
   // Rule 11: ALIVE - maintained, no problems
   verdict = 'ALIVE';
   evidence.push({
@@ -210,93 +215,4 @@ export function classify(
   });
 
   return { verdict, action: 'ALLOW', evidence };
-}
-
-/**
- * Extract a successor package name from a deprecation message.
- * Heuristic: looks for "use X instead" or "see Y".
- */
-function extractSuccessorFromMessage(msg: string):
-  | {
-      kind: 'package' | 'version';
-      value: string;
-      sourceUrl: string;
-      reason: string;
-    }
-  | undefined {
-  // Simple heuristic: "use <name> instead"
-  const useMatch = msg.match(/use\s+(@?[\w\-\/]+)\s+instead/i);
-  if (useMatch) {
-    return {
-      kind: 'package',
-      value: useMatch[1],
-      sourceUrl: `https://registry.npmjs.org/${useMatch[1]}`,
-      reason: 'deprecation message',
-    };
-  }
-  return undefined;
-}
-
-/**
- * Extract the lowest fixed version from advisories, or latest.
- * For ZOMBIE verdicts, we want to suggest the minimum version that fixes the issue.
- */
-function extractFixedVersion(
-  advisories: { fixedRanges: { introduced: string; fixed: string }[] }[],
-  latestVersion?: string
-):
-  | {
-      kind: 'version';
-      value: string;
-      sourceUrl: string;
-      reason: string;
-    }
-  | undefined {
-  // Collect all fixed versions from advisories
-  const fixedVersions: string[] = [];
-  for (const advisory of advisories) {
-    if (advisory.fixedRanges && advisory.fixedRanges.length > 0) {
-      for (const range of advisory.fixedRanges) {
-        if (range.fixed) {
-          fixedVersions.push(range.fixed);
-        }
-      }
-    }
-  }
-
-  // If no fixed ranges, use latest
-  if (fixedVersions.length === 0 && latestVersion) {
-    return {
-      kind: 'version',
-      value: latestVersion,
-      sourceUrl: 'https://registry.npmjs.org/' + latestVersion,
-      reason: 'latest version',
-    };
-  }
-
-  // Sort by semver and return lowest fixed version
-  if (fixedVersions.length > 0) {
-    // Simple semver sort (numeric comparison of major.minor.patch)
-    fixedVersions.sort((a, b) => {
-      const aParts = a.split('.').map(Number);
-      const bParts = b.split('.').map(Number);
-      for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
-        const aNum = aParts[i] || 0;
-        const bNum = bParts[i] || 0;
-        if (aNum !== bNum) {
-          return aNum - bNum;
-        }
-      }
-      return 0;
-    });
-
-    return {
-      kind: 'version',
-      value: fixedVersions[0],
-      sourceUrl: 'https://registry.npmjs.org/' + fixedVersions[0],
-      reason: 'fixed version from advisory',
-    };
-  }
-
-  return undefined;
 }

@@ -83,10 +83,13 @@ export class FixtureDataSource implements DataSource {
   async osvQueryBatch(
     queries: { name: string; version: string }[]
   ): Promise<OsvBatchResult | SourceError> {
-    // For batch queries, use a deterministic key based on query count and first package
-    const key =
-      queries.length > 0 ? `osv-batch-${queries.length}-${queries[0].name}` : `osv-batch-0`;
-    const fixture = this.fixtures.get(key);
+    // Deterministic key per first query. `osv-batch-1-<name>@<version>` is tried first (what
+    // scripts/record-fixtures.js writes); `osv-batch-1-<name>` is the version-less fallback.
+    const first = queries[0];
+    const fixture = first
+      ? (this.fixtures.get(`osv-batch-${queries.length}-${first.name}@${first.version}`) ??
+        this.fixtures.get(`osv-batch-${queries.length}-${first.name}`))
+      : this.fixtures.get('osv-batch-0');
 
     if (fixture === undefined) {
       return {

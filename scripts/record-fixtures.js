@@ -2,10 +2,9 @@
 // Record HTTP fixtures for testing
 // Fetches real endpoints for specific packages and saves them to test/fixtures/
 
-import { writeFileSync, mkdirSync } from 'fs';
+import { writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { createHash } from 'crypto';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -14,14 +13,20 @@ const FIXTURES_DIR = join(__dirname, '..', 'packages', 'core', 'test', 'fixtures
 // Ensure fixtures directory exists
 mkdirSync(FIXTURES_DIR, { recursive: true });
 
-const PACKAGES = ['event-stream@3.3.6', 'request', 'ms', 'react', 'nodemailer-pro', 'loadsh'];
+// name or name@exactVersion. Bare names are queried in OSV at their registry `latest`.
+const PACKAGES = [
+  'event-stream@3.3.6',
+  'chalk@5.6.1',
+  'lodash@4.17.15',
+  'request',
+  'ms',
+  'react',
+  'nodemailer-pro',
+  'loadsh',
+];
 
-/**
- * Hash URL to create fixture key
- */
-function hashUrl(url) {
-  return createHash('sha1').update(url).digest('hex');
-}
+// Filesystem-safe form of a package name (@scope/name -> @scope__name)
+const safe = (name) => name.replace('/', '__');
 
 /**
  * Encode package name for URLs
@@ -75,21 +80,12 @@ async function fetchWithRetry(url, maxRetries = 2) {
  * Record a single fixture
  */
 async function recordFixture(key, url) {
-  try {
-    console.log(`Fetching ${key} from ${url}`);
-    const data = await fetchWithRetry(url);
-    const fixtureKey = key.startsWith('http') ? hashUrl(key) : key;
-
-    const outputPath = join(FIXTURES_DIR, `${fixtureKey}.json`);
-    writeFileSync(outputPath, JSON.stringify(data, null, 2));
-    console.log(`  Saved to ${outputPath}`);
-  } catch (error) {
-    console.error(`  Error: ${error.message}`);
-    // Save error marker
-    const fixtureKey = key.startsWith('http') ? hashUrl(key) : key;
-    const outputPath = join(FIXTURES_DIR, `${fixtureKey}_error.json`);
-    writeFileSync(outputPath, JSON.stringify({ error: error.message }, null, 2));
-  }
+  console.log(`Fetching ${key} from ${url}`);
+  const data = await fetchWithRetry(url);
+  const outputPath = join(FIXTURES_DIR, `${key}.json`);
+  writeFileSync(outputPath, JSON.stringify(data, null, 2));
+  console.log(`  Saved to ${outputPath}`);
+  return data;
 }
 
 /**
@@ -98,97 +94,90 @@ async function recordFixture(key, url) {
 async function main() {
   console.log('Recording fixtures for testing...\n');
 
+  // Remove error markers left by earlier recordings; a failed recording now aborts instead.
+  for (const f of readdirSync(FIXTURES_DIR)) {
+    if (f.endsWith('_error.json')) unlinkSync(join(FIXTURES_DIR, f));
+  }
+
   for (const rawSpec of PACKAGES) {
-    const [name, version] = rawSpec.split('@');
+    const at = rawSpec.lastIndexOf('@');
+    const [name, pinned] = at > 0 ? [rawSpec.slice(0, at), rawSpec.slice(at + 1)] : [rawSpec];
     const encodedName = encodePackageName(name);
+    const file = safe(name);
 
     // deps.dev package versions
     await recordFixture(
-      `deps-dev-versions-${name}`,
+      `deps-dev-versions-${file}`,
       `https://api.deps.dev/v3/systems/npm/packages/${encodedName}`
     );
 
-    // npm registry metadata
-    await recordFixture(`npm-registry-${name}`, `https://registry.npmjs.org/${encodedName}`);
+    // npm registry metadata ("NOT_FOUND" when the name does not exist)
+    const registry = await recordFixture(
+      `npm-registry-${file}`,
+      `https://registry.npmjs.org/${encodedName}`
+    );
 
-    // npm weekly downloads
+    // npm weekly downloads ("NOT_FOUND" for nonexistent names)
     await recordFixture(
-      `npm-downloads-${name}`,
+      `npm-downloads-${file}`,
       `https://api.npmjs.org/downloads/point/last-week/${encodedName}`
     );
 
-    // OSV batch query (per OSV API contract: {"queries":[{"package":{"name":"...","ecosystem":"npm"},"version":"..."}]})
-    const osvQueryUrl = 'https://api.osv.dev/v1/querybatch';
-    const body = {
-      queries: [
-        {
-          package: { name, ecosystem: 'npm' },
-          version: version || 'latest',
-        },
-      ],
-    };
-
-    try {
-      console.log(`Fetching osv-${name} (POST)`);
-      const response = await fetch(osvQueryUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        timeout: 10000,
-      });
-
-      let data;
-      if (response.status === 404) {
-        data = 'NOT_FOUND';
-      } else if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      } else {
-        data = await response.json();
-      }
-
-      const outputPath = join(FIXTURES_DIR, `osv-batch-1-${name}.json`);
-      writeFileSync(outputPath, JSON.stringify(data, null, 2));
-      console.log(`  Saved to ${outputPath}`);
-
-      // Also fetch full vuln details if there are any
-      if (data && data.results) {
-        for (let i = 0; i < data.results.length; i++) {
-          const batch = data.results[i];
-          if (batch && batch.vulns) {
-            for (let j = 0; j < batch.vulns.length; j++) {
-              const vuln = batch.vulns[j];
-              if (vuln.id) {
-                try {
-                  const vulnResponse = await fetch(`https://api.osv.dev/v1/vulns/${vuln.id}`, {
-                    timeout: 10000,
-                  });
-                  if (vulnResponse.ok) {
-                    const vulnDetail = await vulnResponse.json();
-                    const detailOutputPath = join(
-                      FIXTURES_DIR,
-                      `osv-vuln-${vuln.id}.json`
-                    );
-                    writeFileSync(detailOutputPath, JSON.stringify(vulnDetail, null, 2));
-                    console.log(`  Also saved vuln detail: ${detailOutputPath}`);
-                  }
-                } catch (err) {
-                  console.error(`    Error fetching vuln ${vuln.id}: ${err.message}`);
-                }
-              }
-            }
-          }
-        }
-      }
-    } catch (error) {
-      console.error(`  Error: ${error.message}`);
-      const outputPath = join(FIXTURES_DIR, `osv-batch-1-${name}_error.json`);
-      writeFileSync(outputPath, JSON.stringify({ error: error.message }, null, 2));
+    // deps.dev scorecard of the source repo, when it is on GitHub
+    const repoUrl = githubRepo(registry);
+    if (repoUrl) {
+      const projectKey = repoUrl
+        .replace(/^https?:\/\//, '')
+        .split('/')
+        .join('%2F');
+      await recordFixture(
+        `deps-dev-project-${file}`,
+        `https://api.deps.dev/v3/projects/${projectKey}`
+      );
     }
 
+    // OSV needs a concrete version: the pinned one (even if unpublished) or registry latest
+    const version =
+      pinned ?? (registry !== 'NOT_FOUND' ? registry['dist-tags']?.latest : undefined);
+    if (!version) {
+      console.log('');
+      continue;
+    }
+    console.log(`Fetching osv ${name}@${version} (POST)`);
+    const response = await fetch('https://api.osv.dev/v1/querybatch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ queries: [{ package: { name, ecosystem: 'npm' }, version }] }),
+    });
+    if (!response.ok) throw new Error(`OSV querybatch ${name}@${version}: HTTP ${response.status}`);
+    const batch = await response.json();
+    writeFileSync(
+      join(FIXTURES_DIR, `osv-batch-1-${file}@${version}.json`),
+      JSON.stringify(batch, null, 2)
+    );
+
+    // querybatch returns only {id, modified}; record each vulnerability's details too
+    for (const vuln of batch.results?.[0]?.vulns ?? []) {
+      await recordFixture(`osv-vuln-${vuln.id}`, `https://api.osv.dev/v1/vulns/${vuln.id}`);
+    }
     console.log('');
   }
 
   console.log('Fixtures recorded!');
 }
 
-main().catch(console.error);
+/** github.com/owner/repo URL from a registry document, or undefined. */
+function githubRepo(registry) {
+  const raw =
+    typeof registry?.repository === 'string' ? registry.repository : registry?.repository?.url;
+  if (!raw || !raw.includes('github.com')) return undefined;
+  return raw
+    .replace(/^git\+/, '')
+    .replace(/^git:/, 'https:')
+    .replace(/\.git$/, '');
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
