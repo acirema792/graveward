@@ -110,6 +110,23 @@ The dogfooded guard flags this repo's dev dependency `vitest@1.x` as **ZOMBIE** 
 4.1.11 — not 3.2.6, which has an advisory of its own — and flags the web app's `vite@^5.4` the same way (suggests 6.4.5). Upgrading two major versions a day before the deadline risked the test suite, so we left it and say so
 here: dev-only, not shipped in any bundle.
 
+## The audit loop (how the last day was spent)
+
+After the first working build we ran three rounds of an **audit → fix → verify** loop (`loop/`): a fresh, read-only
+auditor agent scored the repo against the five Kiroween criteria each round, Kiro fixed one finding per commit in up
+to four parallel worktree sessions, and a *separate* verifier agent — default verdict REJECT — re-ran the tests, the
+gate and both benchmarks itself before anything was merged.
+
+| Round | Independent score | Findings fixed | Rejected by the verifier, then redone |
+|---|---|---|---|
+| 1 | 6.8 | 16 | F9 (heredoc fix opened `timeout`/`nice`/`env` bypasses) |
+| 2 | 7.7 | 11 | — |
+| 3 | 8.0 | 9 | R3-2 (new property test flaky at the download cap), R3-flake (fix silently cut random coverage 13×) |
+
+Twice Kiro itself **refused** to change a test expectation that the fix contradicted and asked instead
+(`.kiro/logs/r1-blocked.md`); the operator decisions are recorded in `loop/STATE.md`. Audit reports:
+`loop/audits/round-{1,2,3}.md`; every attempt: `loop/ledger.json`.
+
 ## What we would do differently
 
 - Write the done-means-done gate **before** the first implementation run, not after.
