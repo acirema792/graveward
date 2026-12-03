@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T17:04:18.883Z",
+  "generatedAt": "2026-12-03T19:16:08.321Z",
   "trees": [
     {
       "pkg": "next",
@@ -7,10 +7,9 @@
       "role": "control",
       "packages": 51,
       "checked": 51,
-      "seconds": 52.5,
+      "seconds": 25.4,
       "counts": {
-        "ALIVE": 48,
-        "UNKNOWN": 1,
+        "ALIVE": 49,
         "DORMANT": 2
       },
       "blocks": [],
@@ -22,11 +21,10 @@
       "role": "control",
       "packages": 77,
       "checked": 77,
-      "seconds": 104.2,
+      "seconds": 41.5,
       "counts": {
-        "ALIVE": 43,
-        "UNKNOWN": 5,
-        "DORMANT": 27,
+        "ALIVE": 46,
+        "DORMANT": 29,
         "ZOMBIE": 2
       },
       "blocks": [],
@@ -41,10 +39,9 @@
       "role": "control",
       "packages": 64,
       "checked": 64,
-      "seconds": 84.6,
+      "seconds": 38.8,
       "counts": {
-        "ALIVE": 54,
-        "UNKNOWN": 8,
+        "ALIVE": 62,
         "DORMANT": 2
       },
       "blocks": [],
@@ -56,11 +53,10 @@
       "role": "control",
       "packages": 68,
       "checked": 68,
-      "seconds": 95.3,
+      "seconds": 34.6,
       "counts": {
-        "ALIVE": 34,
-        "DORMANT": 26,
-        "UNKNOWN": 8
+        "ALIVE": 41,
+        "DORMANT": 27
       },
       "blocks": [],
       "warns": []
@@ -71,11 +67,10 @@
       "role": "control",
       "packages": 48,
       "checked": 48,
-      "seconds": 74.9,
+      "seconds": 28.7,
       "counts": {
-        "ALIVE": 27,
-        "UNKNOWN": 10,
-        "DORMANT": 11
+        "ALIVE": 35,
+        "DORMANT": 13
       },
       "blocks": [],
       "warns": []

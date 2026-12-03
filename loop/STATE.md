@@ -10,6 +10,7 @@ Code freeze: Fri 2026-12-04 10:00 EST
 - Round-1 leftovers for round 2: F10 spec Req 7.2 + Property 14 title still say the Dig waits for the user; F5 evidence says '1–2 edits' even when matched by name folding; F7 task 10.1 says ~500 popular names (actual 129); bare wrapped installs (timeout 60 npm i) not scanned against package.json; osv.ts drops ranges without a fixed event.
 
 ## Watch list
+- L2 (S2, found by the real-world control): CLI truncates piped stdout at 64 KiB (`check … --json | wc -c` = 65536 vs 92867 to a file); process.exit(code) at packages/cli/src/main.ts:57 before the pipe drains. react-scripts tree (1,209 packages) therefore yields no JSON. Queue for round 2.
 - Real-world control rerun on merged main (react-scripts included) running.
 
 ## Waiting on a human (Escalations)
