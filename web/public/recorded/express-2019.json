@@ -44,8 +44,8 @@
       ],
       "successor": {
         "kind": "version",
-        "value": "4.19.2",
-        "sourceUrl": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc",
+        "value": "4.20.0",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx",
         "reason": "fixed version from advisory"
       }
     },
@@ -67,9 +67,9 @@
       ],
       "successor": {
         "kind": "package",
-        "value": "pad-start",
-        "sourceUrl": "https://registry.npmjs.org/pad-start",
-        "reason": "left-pad is deprecated, use string padding methods or pad-start"
+        "value": "String.prototype.padStart() (built-in)",
+        "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+        "reason": "left-pad is deprecated; String.prototype.padStart() ships in every supported Node.js and browser"
       }
     },
     {
@@ -110,8 +110,8 @@
       ],
       "successor": {
         "kind": "version",
-        "value": "4.17.19",
-        "sourceUrl": "https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw",
+        "value": "4.18.1",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc",
         "reason": "fixed version from advisory"
       }
     },

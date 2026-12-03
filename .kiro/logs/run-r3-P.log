@@ -1,0 +1,79 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Core isn't built yet; build first (dist is generated).
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+R3-6 is fixed and committed. `node scripts/gate.mjs` exited 0, and I re-ran `npm run bundle` and `npm run bundle:power` before committing.
+
+**Commit:** `5df8455` ("R3-6: hook sees quoted command words, -- before the runner package, and glued redirections")
+
+**What changed:**
+- **(a) Quoted command word:** `shell.ts` now removes quotes and backslashes from the command word before matching, so `'npm'`, `"npm"`, `n"pm"` and `\npm` are all npm. A quoted string containing spaces, such as `"npm i x"`, is still treated as one command name and not as npm.
+- **(b) `--`:** in `install-command.ts`, `parseRunner` now takes the token after `--` as the package for npx, `npm exec`, `npm x`, `pnpm dlx`, `yarn dlx` and `bunx`. Previously it stopped at `--`.
+- **(c) Redirections:** the tokenizer in `install-command.ts` now drops `>log`, `>>out`, `2>&1`, `&>out` and `2>/dev/null`. It also drops the target word of a spaced redirection such as `> out.txt`.
+
+**Tests:** the new `packages/cli/test/hook-quoting.test.ts` has 20 cases. Seventeen are phantom cases that expect exit 2: your listed cases plus a few extra variants. Three are the `lodash>log`, `express 2>&1` and `express>>out.txt` cases, which expect exit 0. Fourteen of the 20 failed before the fix. The other six already passed, including `2>&1`. No existing test was changed, skipped or loosened.
+
+**Files (5):**
+- `packages/core/src/parse/shell.ts`
+- `packages/core/src/parse/install-command.ts`
+- `packages/cli/test/hook-quoting.test.ts`
+- `bin/graveward.mjs`
+- `power/graveward/bin/graveward.mjs`
+
+**Not committed:** the untracked `.kiro/logs/prompt-r3-P.txt` and `.kiro/logs/run-r3-P.log`. I didn't create them or touch them.
+
+real	10m20.000s
+user	3m6.885s
+sys	0m40.190s
+EXIT 0

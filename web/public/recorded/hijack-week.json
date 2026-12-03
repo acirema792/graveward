@@ -19,7 +19,13 @@
           "detail": "MAL-2025-46969: https://osv.dev/vulnerability/MAL-2025-46969",
           "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46969"
         }
-      ]
+      ],
+      "successor": {
+        "kind": "version",
+        "value": "5.6.2",
+        "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46969",
+        "reason": "nearest clean version"
+      }
     },
     {
       "spec": {
@@ -36,7 +42,13 @@
           "detail": "GHSA-4x49-vf9v-38px: https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px",
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px"
         }
-      ]
+      ],
+      "successor": {
+        "kind": "version",
+        "value": "4.4.3",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px",
+        "reason": "fixed version from advisory"
+      }
     },
     {
       "spec": {
@@ -53,7 +65,13 @@
           "detail": "MAL-2025-47141: https://osv.dev/vulnerability/MAL-2025-47141",
           "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-47141"
         }
-      ]
+      ],
+      "successor": {
+        "kind": "version",
+        "value": "4.2.0",
+        "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-47141",
+        "reason": "nearest clean version"
+      }
     },
     {
       "spec": {

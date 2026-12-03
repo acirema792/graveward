@@ -1,0 +1,54 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Core's dist is not built (a build artifact). I'll build it, as the gate does, then rerun.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+25/25. Now the gate 3 times.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The flake is fixed and committed as `9e64596` with the requested message.
+
+In `web/test/engine-integration.test.ts`, the generator is now `fc.oneof` over one fixed arbitrary per PRECEDENCE row, plus the existing random arbitrary. Each fixed arbitrary applies that row's own `trigger` to the clean `base` facts, so no earlier row can match. That includes DORMANT. The property and the "every row is reached" assertion are unchanged. I didn't touch the engine, the rows, `eval/`, `scripts/gate.mjs` or `.kiro/logs/`.
+
+- **Targeted test:** `npx vitest --run web/test/engine-integration.test.ts` passed 25 of 25 runs.
+- **Gate:** `node scripts/gate.mjs` passed 3 of 3 runs.
+
+The first 25 runs all failed before any test ran, because `graveward-core` had no built `dist`. I ran `npm run build --workspaces --if-present`, which is the gate's own build step, and the 25 passes above are from after that build. I deleted my temporary logs from `/tmp`. The two files in `.kiro/logs/` are untracked and I left them alone.
+
+real	9m59.824s
+user	5m50.726s
+sys	1m23.150s
+EXIT 0

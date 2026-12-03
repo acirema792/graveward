@@ -138,6 +138,60 @@
    "finding": "R2-11w",
    "action": "e6afb0d approved",
    "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-1",
+   "action": "recorded samples re-recorded on final engine",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-2",
+   "action": "fffe26c REJECTED (flaky new property test, off-by-one at download cap); 216217b fixed generator; approved",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-3",
+   "action": "54446c3 approved",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-4",
+   "action": "docs refreshed by human",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-5",
+   "action": "raw-logged deterministic Kiro session (hijacked ua-parser-js pin) by human",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-6",
+   "action": "5df8455 approved",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-7a",
+   "action": "c512358 approved",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-7b",
+   "action": "0b99e84 approved",
+   "outcome": "success"
+  },
+  {
+   "round": 3,
+   "finding": "R3-4w",
+   "action": "82cae81 approved",
+   "outcome": "success"
   }
  ]
 }

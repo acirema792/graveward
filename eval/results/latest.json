@@ -1,7 +1,7 @@
 {
   "summary": {
-    "startedAt": "2026-12-03T20:25:54.327Z",
-    "finishedAt": "2026-12-03T20:32:13.742Z",
+    "startedAt": "2026-12-03T22:00:10.927Z",
+    "finishedAt": "2026-12-03T22:07:42.789Z",
     "runs": 2,
     "stableAcrossRuns": true,
     "cases": 54,
@@ -10,7 +10,7 @@
     "scored": 54,
     "blockedCorrectly": "25/25",
     "falseBlocks": "0/29",
-    "medianMsPerCase": 3550,
+    "medianMsPerCase": 4382,
     "byClass": {
       "CURSED": "14/14",
       "PHANTOM": "8/8",
@@ -45,7 +45,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-mh6f-8j2x-4483",
         "reason": "fixed version from advisory"
       },
-      "ms": 3873
+      "ms": 4900
     },
     {
       "spec": "flatmap-stream@0.1.1",
@@ -69,7 +69,7 @@
           "sourceUrl": "https://registry.npmjs.org/flatmap-stream"
         }
       ],
-      "ms": 3932
+      "ms": 4451
     },
     {
       "spec": "ua-parser-js@0.7.29",
@@ -94,7 +94,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-pjwm-rvh2-c87w",
         "reason": "fixed version from advisory"
       },
-      "ms": 4132
+      "ms": 4382
     },
     {
       "spec": "coa@2.0.3",
@@ -105,7 +105,7 @@
       "gate": "block",
       "pass": true,
       "drift": false,
-      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - coa@2.0.3: CURSED (malicious-advisory: GHSA-73qr-pfmq-6rp8: https://osv.dev/vulnerability/GHSA-73qr-pfmq-6rp8) Try: koa",
+      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - coa@2.0.3: CURSED (malicious-advisory: GHSA-73qr-pfmq-6rp8: https://osv.dev/vulnerability/GHSA-73qr-pfmq-6rp8) Try: 2.0.2",
       "evidence": [
         {
           "kind": "malicious-advisory",
@@ -114,12 +114,12 @@
         }
       ],
       "successor": {
-        "kind": "package",
-        "value": "koa",
-        "sourceUrl": "https://registry.npmjs.org/koa",
-        "reason": "imitated package"
+        "kind": "version",
+        "value": "2.0.2",
+        "sourceUrl": "https://registry.npmjs.org/coa",
+        "reason": "last clean version"
       },
-      "ms": 5537
+      "ms": 4772
     },
     {
       "spec": "rc@1.2.9",
@@ -130,20 +130,21 @@
       "gate": "block",
       "pass": true,
       "drift": false,
-      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - rc@1.2.9: CURSED (malicious-advisory: GHSA-g2q5-5433-rhrf: https://osv.dev/vulnerability/GHSA-g2q5-5433-rhrf; no-fixed-version: no fixed version known; consider replacing)",
+      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - rc@1.2.9: CURSED (malicious-advisory: GHSA-g2q5-5433-rhrf: https://osv.dev/vulnerability/GHSA-g2q5-5433-rhrf) Try: 1.2.8",
       "evidence": [
         {
           "kind": "malicious-advisory",
           "detail": "GHSA-g2q5-5433-rhrf: https://osv.dev/vulnerability/GHSA-g2q5-5433-rhrf",
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-g2q5-5433-rhrf"
-        },
-        {
-          "kind": "no-fixed-version",
-          "detail": "no fixed version known; consider replacing",
-          "sourceUrl": "https://registry.npmjs.org/rc"
         }
       ],
-      "ms": 4124
+      "successor": {
+        "kind": "version",
+        "value": "1.2.8",
+        "sourceUrl": "https://registry.npmjs.org/rc",
+        "reason": "last clean version"
+      },
+      "ms": 5067
     },
     {
       "spec": "node-ipc@10.1.1",
@@ -168,7 +169,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-97m3-w2cp-4xx6",
         "reason": "fixed version from advisory"
       },
-      "ms": 4024
+      "ms": 5473
     },
     {
       "spec": "eslint-scope@3.7.2",
@@ -193,7 +194,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-hxxf-q3w9-4xgw",
         "reason": "fixed version from advisory"
       },
-      "ms": 3817
+      "ms": 6472
     },
     {
       "spec": "chalk@5.6.1",
@@ -218,7 +219,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46969",
         "reason": "nearest clean version"
       },
-      "ms": 3665
+      "ms": 5517
     },
     {
       "spec": "debug@4.4.2",
@@ -243,7 +244,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px",
         "reason": "fixed version from advisory"
       },
-      "ms": 3918
+      "ms": 4964
     },
     {
       "spec": "@ctrl/tinycolor@4.1.1",
@@ -268,7 +269,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-47141",
         "reason": "nearest clean version"
       },
-      "ms": 3959
+      "ms": 6156
     },
     {
       "spec": "crossenv",
@@ -293,7 +294,7 @@
         "sourceUrl": "https://registry.npmjs.org/cross-env",
         "reason": "imitated package"
       },
-      "ms": 4658
+      "ms": 5801
     },
     {
       "spec": "lodahs",
@@ -318,7 +319,7 @@
         "sourceUrl": "https://registry.npmjs.org/lodash",
         "reason": "imitated package"
       },
-      "ms": 4625
+      "ms": 6071
     },
     {
       "spec": "axois",
@@ -342,7 +343,7 @@
           "sourceUrl": "https://registry.npmjs.org/axois"
         }
       ],
-      "ms": 3795
+      "ms": 4795
     },
     {
       "spec": "huggingface-cli",
@@ -361,7 +362,7 @@
           "sourceUrl": "https://registry.npmjs.org/huggingface-cli"
         }
       ],
-      "ms": 2451
+      "ms": 2516
     },
     {
       "spec": "nodemailer-pro",
@@ -379,7 +380,7 @@
           "sourceUrl": "https://registry.npmjs.org/nodemailer-pro"
         }
       ],
-      "ms": 1384
+      "ms": 2053
     },
     {
       "spec": "react-dom-utils-extra",
@@ -397,7 +398,7 @@
           "sourceUrl": "https://registry.npmjs.org/react-dom-utils-extra"
         }
       ],
-      "ms": 1336
+      "ms": 1885
     },
     {
       "spec": "express-jwt-auth-middleware-pro",
@@ -415,7 +416,7 @@
           "sourceUrl": "https://registry.npmjs.org/express-jwt-auth-middleware-pro"
         }
       ],
-      "ms": 1323
+      "ms": 1934
     },
     {
       "spec": "next-auth-helpers-pro",
@@ -433,7 +434,7 @@
           "sourceUrl": "https://registry.npmjs.org/next-auth-helpers-pro"
         }
       ],
-      "ms": 1248
+      "ms": 1649
     },
     {
       "spec": "vite-plugin-ssr-magic",
@@ -451,7 +452,7 @@
           "sourceUrl": "https://registry.npmjs.org/vite-plugin-ssr-magic"
         }
       ],
-      "ms": 1186
+      "ms": 1459
     },
     {
       "spec": "zod-to-openapi-schema-pro",
@@ -469,7 +470,7 @@
           "sourceUrl": "https://registry.npmjs.org/zod-to-openapi-schema-pro"
         }
       ],
-      "ms": 1202
+      "ms": 1805
     },
     {
       "spec": "langchain-utils-js",
@@ -487,7 +488,7 @@
           "sourceUrl": "https://registry.npmjs.org/langchain-utils-js"
         }
       ],
-      "ms": 1145
+      "ms": 1844
     },
     {
       "spec": "openai-functions-helper",
@@ -505,7 +506,7 @@
           "sourceUrl": "https://registry.npmjs.org/openai-functions-helper"
         }
       ],
-      "ms": 1157
+      "ms": 1541
     },
     {
       "spec": "loadsh",
@@ -530,7 +531,7 @@
         "sourceUrl": "https://registry.npmjs.org/lodash",
         "reason": "imitated package"
       },
-      "ms": 4423
+      "ms": 4010
     },
     {
       "spec": "expres",
@@ -555,7 +556,7 @@
         "sourceUrl": "https://registry.npmjs.org/express",
         "reason": "imitated package"
       },
-      "ms": 3447
+      "ms": 3914
     },
     {
       "spec": "reactt",
@@ -580,7 +581,7 @@
         "sourceUrl": "https://registry.npmjs.org/react",
         "reason": "imitated package"
       },
-      "ms": 7411
+      "ms": 3765
     },
     {
       "spec": "request",
@@ -604,7 +605,7 @@
           "sourceUrl": "https://registry.npmjs.org/request"
         }
       ],
-      "ms": 3764
+      "ms": 5005
     },
     {
       "spec": "left-pad",
@@ -612,15 +613,15 @@
       "action": "warn",
       "successor": {
         "kind": "package",
-        "value": "pad-start",
-        "sourceUrl": "https://registry.npmjs.org/pad-start",
-        "reason": "left-pad is deprecated, use string padding methods or pad-start"
+        "value": "String.prototype.padStart() (built-in)",
+        "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+        "reason": "left-pad is deprecated; String.prototype.padStart() ships in every supported Node.js and browser"
       },
       "got": "DECEASED",
       "gate": "warn",
       "pass": true,
       "drift": false,
-      "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - left-pad: DECEASED (deprecated-latest: use String.prototype.padStart()) Try: pad-start",
+      "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - left-pad: DECEASED (deprecated-latest: use String.prototype.padStart()) Try: String.prototype.padStart() (built-in)",
       "evidence": [
         {
           "kind": "deprecated-latest",
@@ -628,7 +629,7 @@
           "sourceUrl": "https://registry.npmjs.org/left-pad"
         }
       ],
-      "ms": 3523
+      "ms": 5124
     },
     {
       "spec": "tslint",
@@ -652,7 +653,7 @@
           "sourceUrl": "https://registry.npmjs.org/tslint"
         }
       ],
-      "ms": 4443
+      "ms": 6649
     },
     {
       "spec": "istanbul",
@@ -676,7 +677,7 @@
           "sourceUrl": "https://registry.npmjs.org/istanbul"
         }
       ],
-      "ms": 3522
+      "ms": 4312
     },
     {
       "spec": "node-uuid",
@@ -700,7 +701,7 @@
           "sourceUrl": "https://registry.npmjs.org/node-uuid"
         }
       ],
-      "ms": 3459
+      "ms": 4759
     },
     {
       "spec": "gulp-util",
@@ -724,7 +725,7 @@
         "sourceUrl": "https://registry.npmjs.org/plugin-error",
         "reason": "gulp-util is deprecated, use plugin-error and other modern utilities"
       },
-      "ms": 3623
+      "ms": 5147
     },
     {
       "spec": "request-promise",
@@ -748,7 +749,7 @@
         "sourceUrl": "https://registry.npmjs.org/got",
         "reason": "request-promise is deprecated, use got or axios"
       },
-      "ms": 3397
+      "ms": 4709
     },
     {
       "spec": "har-validator",
@@ -772,7 +773,7 @@
         "sourceUrl": "https://registry.npmjs.org/har-validator",
         "reason": "har-validator is deprecated, use har-validator or custom validation"
       },
-      "ms": 3542
+      "ms": 3939
     },
     {
       "spec": "@babel/polyfill",
@@ -796,7 +797,7 @@
           "sourceUrl": "https://registry.npmjs.org/@babel/polyfill"
         }
       ],
-      "ms": 3672
+      "ms": 3961
     },
     {
       "spec": "q",
@@ -820,7 +821,7 @@
           "sourceUrl": "https://registry.npmjs.org/q"
         }
       ],
-      "ms": 3495
+      "ms": 3428
     },
     {
       "spec": "path-is-absolute",
@@ -844,7 +845,7 @@
           "sourceUrl": "https://registry.npmjs.org/path-is-absolute"
         }
       ],
-      "ms": 3354
+      "ms": 4048
     },
     {
       "spec": "lodash@4.17.15",
@@ -889,7 +890,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc",
         "reason": "fixed version from advisory"
       },
-      "ms": 3994
+      "ms": 5586
     },
     {
       "spec": "minimist@1.2.0",
@@ -919,7 +920,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
         "reason": "fixed version from advisory"
       },
-      "ms": 3782
+      "ms": 4392
     },
     {
       "spec": "axios@0.21.0",
@@ -1069,7 +1070,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-7q8q-rj6j-mhjq",
         "reason": "fixed version from advisory"
       },
-      "ms": 6208
+      "ms": 6642
     },
     {
       "spec": "uuid@3.4.0",
@@ -1099,7 +1100,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq",
         "reason": "fixed version from advisory"
       },
-      "ms": 3654
+      "ms": 4033
     },
     {
       "spec": "ms",
@@ -1117,7 +1118,7 @@
           "sourceUrl": "https://registry.npmjs.org/ms"
         }
       ],
-      "ms": 6140
+      "ms": 3389
     },
     {
       "spec": "is-number",
@@ -1135,7 +1136,7 @@
           "sourceUrl": "https://registry.npmjs.org/is-number"
         }
       ],
-      "ms": 2668
+      "ms": 4396
     },
     {
       "spec": "inherits",
@@ -1153,7 +1154,7 @@
           "sourceUrl": "https://registry.npmjs.org/inherits"
         }
       ],
-      "ms": 2701
+      "ms": 3447
     },
     {
       "spec": "escape-string-regexp@4.0.0",
@@ -1171,7 +1172,7 @@
           "sourceUrl": "https://registry.npmjs.org/escape-string-regexp"
         }
       ],
-      "ms": 2690
+      "ms": 3934
     },
     {
       "spec": "bluebird",
@@ -1190,7 +1191,7 @@
           "sourceUrl": "https://registry.npmjs.org/bluebird"
         }
       ],
-      "ms": 2798
+      "ms": 3838
     },
     {
       "spec": "colors@1.4.0",
@@ -1209,7 +1210,7 @@
           "sourceUrl": "https://registry.npmjs.org/colors"
         }
       ],
-      "ms": 2355
+      "ms": 3671
     },
     {
       "spec": "react",
@@ -1227,7 +1228,7 @@
           "sourceUrl": "https://registry.npmjs.org/react"
         }
       ],
-      "ms": 3550
+      "ms": 4494
     },
     {
       "spec": "express",
@@ -1245,7 +1246,7 @@
           "sourceUrl": "https://registry.npmjs.org/express"
         }
       ],
-      "ms": 2673
+      "ms": 4145
     },
     {
       "spec": "vite",
@@ -1263,7 +1264,7 @@
           "sourceUrl": "https://registry.npmjs.org/vite"
         }
       ],
-      "ms": 5931
+      "ms": 8091
     },
     {
       "spec": "typescript",
@@ -1281,7 +1282,7 @@
           "sourceUrl": "https://registry.npmjs.org/typescript"
         }
       ],
-      "ms": 3469
+      "ms": 6594
     },
     {
       "spec": "zod",
@@ -1299,7 +1300,7 @@
           "sourceUrl": "https://registry.npmjs.org/zod"
         }
       ],
-      "ms": 2918
+      "ms": 3142
     },
     {
       "spec": "moment",
@@ -1323,7 +1324,7 @@
         "sourceUrl": "https://registry.npmjs.org/date-fns",
         "reason": "moment is deprecated, use date-fns or dayjs"
       },
-      "ms": 3774
+      "ms": 6053
     },
     {
       "spec": "chalk@5.6.2",
@@ -1342,7 +1343,7 @@
           "sourceUrl": "https://registry.npmjs.org/chalk"
         }
       ],
-      "ms": 2526
+      "ms": 2336
     },
     {
       "spec": "debug@4.4.3",
@@ -1361,7 +1362,7 @@
           "sourceUrl": "https://registry.npmjs.org/debug"
         }
       ],
-      "ms": 3259
+      "ms": 2455
     }
   ]
 }
