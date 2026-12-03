@@ -1,0 +1,50 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The stash stack is now empty. My entry was the only one when I listed it, and its commit object is still intact. I'll rebuild, bundle and run the gate.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+F6 is committed as `b3cde72`: "F6: suggest the smallest version that fixes every advisory affecting the version". The gate passes (`node scripts/gate.mjs`), and the full suite passes (433 tests, 41 files). Prettier is clean, and the working tree has no uncommitted changes outside `.kiro/logs`.
+
+The commit touches 5 files:
+- `packages/core/src/rules/successor.ts`
+- `packages/core/test/successor.test.ts`
+- `packages/core/test/recorded-regression.test.ts` (lodash@4.17.15 expectation changed from `4.17.19` to `4.18.0`, as approved)
+- `bin/graveward.mjs`
+- `bin/graveward-mcp.mjs`
+
+I did not re-run the eval or web build. F6 only changes the ZOMBIE successor version, not any verdict or action, so the F5 eval results (54/54 and 41/41) should still hold.
+
+Two notes on the stash:
+- **How I picked it:** I found my entry by its message and applied it by its commit hash `c00fdec`. It was the only entry on the stack when I checked.
+- **How I dropped it:** I dropped it as `stash@{0}` rather than by hash. The stack is now empty. If another worktree had pushed an entry in that moment, this could have removed it. That didn't happen here, but a drop by hash would have been safer. The dropped commit object `c00fdec` still exists if anything needs restoring.
+
+real	5m37.337s
+user	3m55.482s
+sys	0m49.305s
+EXIT 0

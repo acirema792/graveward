@@ -1,0 +1,174 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by reading the steering and constraint files.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Core isn't built yet; the gate builds first. I'll build and rerun to get a baseline.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+F10 and F3 are both fixed and committed in that order. Neither was blocked, so I wrote no `.kiro/logs/r1-blocked.md`. Each one passed `node scripts/gate.mjs` (exit 0) and `npm run build -w web`. I didn't run `npm run bundle` because neither change touched core or cli. I also didn't run the eval or holdout tripwires from `gate.yaml`, since nothing near the engine changed.
+
+**F10 — `a06a074`** (9 files)
+- `web/src/components/recorded-preview.tsx` (new)
+- `web/src/components/graveyard-scene.tsx`
+- `web/src/components/results-view.tsx`
+- `web/src/pages/graveyard.tsx`
+- `web/src/results/recorded.ts`
+- `web/src/results/scene-layout.ts`
+- `web/src/styles/scene.css`
+- `web/test/first-load.test.tsx` (new)
+- `web/test/components.test.tsx`
+
+What changed:
+- **First-load scene:** a scene built from the bundled Hijack week recording now sits between the title and the input. It is labelled "Recorded Dec 3, 2026 — click a stone", and clicking a stone opens the autopsy. At 1280x800 the moon, fence and a row of stones are visible without scrolling. I checked this with a Chrome screenshot. The input stays empty.
+- **Sample click:** it now fills the box and starts the Dig in one click, and the existing scroll-to-results behaviour still applies. "Your own repo" still only fills the box, because you type the URL yourself. Say so if you want it to dig on "Use this repo" too.
+- **Larger stones:** every stone size is now 1.5x its old value (2.25, 1.95, 1.5). To keep them from overlapping or clipping at the edges, I lowered stones per line from 11 to 7, added an edge margin and reduced jitter. Row spacing goes from 66 to 92. Stone name labels stay about 14 units tall and are cut at 13 characters, while the accessible name and the tooltip carry the full name.
+- **UNKNOWN notice:** when a minority of packages are UNKNOWN, it is now a muted line directly under the summary, with no red box and no `role=alert`. When most packages failed, the red alert stays.
+- **Motion:** the reduced-motion handling and the motion toggle are untouched.
+
+**One existing test changed.** The "Property 14" test in `components.test.tsx` asserted that a sample click does not dig. F10 reverses that, so I rewrote it. It now asserts that nothing is pre-filled or dug on load, and that a sample click fills the box and calls the engine once. I removed no other assertion.
+
+**Tradeoffs:**
+- The bigger stones make large projects (up to the 150-stone cap) draw a taller scene, and the ledger remains the quick view.
+- Below 640 px the first-load preview is the vertical stone list, which pushes the input down the page.
+
+**F3 — `bbf12f7`** (3 files)
+- `web/src/ward/snippets.ts`
+- `web/src/pages/ward-your-agent.tsx`
+- `web/test/ward-snippets.test.ts` (new)
+
+The MCP config now runs `node .kiro/graveward-mcp.mjs`. A new snippet on the Ward page fetches it with `curl -fsSL https://raw.githubusercontent.com/acirema792/graveward/main/bin/graveward-mcp.mjs -o .kiro/graveward-mcp.mjs`. The new test checks three things for the MCP and hook snippets:
+- The file the config runs is the file the curl line saves.
+- That file's source path exists in the repo's `bin/`.
+- For MCP, the saved name matches the `bin/` name.
+
+I removed the temporary screenshot and preview files. The only untracked files left are the two `.kiro/logs/*-r1-C.*` files that were already there before I started.
+
+real	19m29.542s
+user	5m40.793s
+sys	1m13.246s
+EXIT 0

@@ -1,0 +1,233 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now install-command.ts edits.
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the hook.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The test uses the committed bin, so I need to bundle first.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Good. Bundle, then gate.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the CLI.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+All three findings are fixed and committed. For each one I wrote the failing tests first, and `node scripts/gate.mjs` exited 0 with the final `bin/` bundled. Nothing was blocked, so I didn't write `.kiro/logs/r1-blocked.md`.
+
+| Finding | Commit | Files |
+|---|---|---|
+| F8 | `261c947` | `types.ts`, `engine.ts`, `parse/install-command.ts`, `parse/npm-spec.ts`, `cli/src/hook.ts`, `test/install-command-exec.test.ts`, `cli/test/hook-bypass.test.ts`, `bin/*` ×2 |
+| F9 | `975e064` | `parse/shell.ts` (new), `parse/install-command.ts`, `index.ts`, `cli/src/hook.ts`, `test/install-command-position.test.ts`, `cli/test/hook-position.test.ts`, `bin/*` ×2 |
+| F13 | `fa573ac` | `cli/src/main.ts`, `parse/package-json.ts`, `test/package-json-skipped.test.ts`, `cli/test/scan-process.test.ts`, `bin/*` ×2 |
+
+Core files are under `packages/core/src` and `packages/core/test`. Each commit touches 8 or 9 files, within the limit of 10. I changed no existing test and edited nothing under `eval/`, `scripts/gate.mjs` or `.kiro/logs/`.
+
+I checked the F8 and F9 cases you listed through the bundled hook against the live registry. `npx loadsh`, `npm i lodash@npm:loadsh`, `FOO=1 npm install loadsh` and `sudo npm i -g loadsh` exit 2. The README heredoc, `echo "npm install loadsh"` and `npx -y create-vite@latest` exit 0. The last one is checked as `create-vite` and passes. For F13, `scan` on `{}` prints "0 dependencies" and exits 0, and a missing file exits 1 with a clear message.
+
+**Decisions**
+- **Local `npx` bins (F8):** the existing test `hook-process.test.ts` runs `npx vitest --run` and expects no network request. That contradicts "`npx <pkg>` is an install", and I couldn't change the test. The hook now skips an unversioned `npx <name>` when `node_modules/.bin/<name>` exists in the start directory, since npx runs a local binary without downloading anything. A pinned version, an alias, or any real install is still checked. The parser marks these specs with `Spec.runner`, and the hook takes a `hasLocalBin` option.
+- **Amended commit:** I first committed F8 with a stale `bin/`, so that test failed once I bundled. I amended the F8 commit instead of adding a fix commit. Bundle before running the gate, because the gate doesn't check that `bin/` is current.
+- **F9 scope:** the parser now also looks inside `sh -c`, `bash -c`, `eval` and `$(...)`, so those bypasses stay blocked. `findBareInstallDirs` in the hook now sees the command with heredoc bodies stripped.
+- **F13 scope:** `package.json` that is empty or not a JSON object is now an error. Skipped dependencies print as `[SKIP] …` lines, or as table rows with `--markdown`. With `--json`, stdout stays a plain array and the skipped lines go to stderr.
+
+**Known gaps**
+- **F8 aliases in manifests:** alias resolution applies to commands only. A `name: "npm:real@x"` entry in a `package.json` that a bare install reads is still not resolved.
+- **F13 in `scanFile`:** `scanFile` in core still swallows parse errors, which affects the web and MCP callers. Only the CLI was fixed.
+
+While I worked, the installed hook blocked three of my shell calls. Each had a heredoc body containing install words, which is the F9 bug. I made those edits with the file tools instead. Nothing was installed.
+
+real	21m29.867s
+user	10m49.131s
+sys	2m11.052s
+EXIT 0

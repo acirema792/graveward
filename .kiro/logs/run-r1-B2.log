@@ -1,0 +1,88 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by reading the current state of the repo and the loop constraints.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the wrapper-aware prefix stripping in `shell.ts`.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Adding the regression tests: hook-level exit codes (as the verifier measured) plus parser-level cases.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Core parser tests pass. The hook tests import `graveward-core`, which is probably a stale `dist`, so I'll rebuild and rerun.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Stale `dist` it was. Next: the bundle, the gate, and a check of the bundled binary against the verifier's exact payloads.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The Prettier warnings are in files I didn't touch. I'll commit only my four files.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Commit `7c80695` fixes F9: the hook again blocks installs run through wrapper commands, and the heredoc, echo and `git commit` false positives stay fixed. The gate passes and `npm run bundle` is done. A run of the bundled `bin/graveward.mjs` on the verifier's payloads gave the expected exit codes:
+
+- **Blocked (exit 2):** `timeout 60 npm i loadsh`, `nice npm i loadsh`, `nice -n 10 npm i loadsh` and `/usr/bin/env npm i loadsh`.
+- **Allowed (exit 0):** `echo "npm i loadsh"` and `git commit -m "npm i loadsh"`.
+
+The commit sits on top of F13 (`fa573ac`), not directly on `975e064`. F13 was already `HEAD`, and `975e064` is in its history.
+
+**The fix** is in `packages/core/src/parse/shell.ts`, in how the text before the package manager is skipped:
+- **Wrappers:** it now skips `sudo`, `env`, `command`, `exec`, `nohup`, `nice`, `time`, `timeout` and `xargs`. Each wrapper is recognised by basename, so `/usr/bin/env` works. Each has its own option table, including options that take a value (`sudo -u user`, `nice -n 10`, `env -u NAME`, `timeout -k 5`). `timeout` also skips its DURATION word.
+- **`command -v npm`:** it only looks the name up, so it is not treated as an install.
+- **Wrapped non-installs:** `timeout 60 echo "npm i loadsh"` still goes through the echo and printf handling and exits 0.
+- **Package manager by path:** `/usr/local/bin/npm` and `./node_modules/.bin/pnpm` were already accepted by basename in 975e064. I added tests that pin it.
+- **`npx`:** I left `npx` out of the wrapper list, as you said, because it stays an install under F8.
+
+**Tests:**
+- **Hook-level:** 12 wrapped payloads exit 2, including all 8 you listed. Six mentions exit 0, including heredoc bodies and `echo`, `printf` and `git commit -m` arguments.
+- **Parser-level:** 22 new cases cover the wrappers, plus 5 cases for wrapped non-installs.
+- **Nothing existing was changed.** I didn't skip, delete or loosen any test.
+
+**Other notes:**
+- `graveward-core` resolves to `dist`, so the hook tests failed until I rebuilt it. The gate rebuilds first, so this only affects running `vitest` alone.
+- Bare wrapped installs (`timeout 60 npm i` with no package names) are still not checked against `package.json`, because `bare-install.ts` requires the package manager to be the first word. Main behaved the same way, so I left it. It could be a separate finding.
+- `prettier --check .` warns on 11 files I didn't touch, such as `loop/*.md` and `KIRO.md`. The untracked `.kiro/logs/*` files are protected paths, so I left them alone.
+
+real	8m6.936s
+user	4m16.464s
+sys	0m50.450s
+EXIT 0

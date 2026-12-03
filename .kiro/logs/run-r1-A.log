@@ -1,0 +1,108 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by reading the constraints and looking at the repo.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+I committed F15 (a) and (b). F5, F6 and F15 (c) are blocked and not done. The gate passed (exit 0) before the F15 commit. I didn't run the eval suites.
+
+| Finding | Status | Commit | Files |
+|---|---|---|---|
+| F5 | Blocked, not started | none | none |
+| F6 | Blocked, not started | none | none |
+| F15 (a)+(b) | Done | `dff86f1` | `packages/core/src/facts.ts`, `rules/changeling.ts`, `rules/classify.ts`, `types.ts`, `packages/core/test/cursed-abandoned-evidence.test.ts`, `bin/graveward.mjs`, `bin/graveward-mcp.mjs` |
+| F15 (c) | Blocked, not done | none | none |
+
+- **F15 (a):** a CURSED name that looks like a popular package now gets that package as its successor. I added `findLookalike()` in `changeling.ts` for this. It matches names only and doesn't use download counts.
+- **F15 (b):** ABANDONED evidence now links the repository URL. `gatherFacts` stores it as `facts.repoUrl`. It falls back to `https://github.com` only if the URL is unknown.
+- **F5:** it requires CHANGELING/WARN when the downloads lookup fails. The existing test `downloads-scope.test.ts › "a candidate whose downloads are unavailable is UNKNOWN…"` expects UNKNOWN/ALLOW for exactly that case. A trial edit to the classifier also changed a second test, "stays CHANGELING on the deprecation text", from BLOCK to WARN. I reverted the trial edit.
+- **F6:** the "smallest version ≥ every advisory's fix" rule contradicts two tests in `successor.test.ts`. One expects 4.17.19 where the rule gives 4.17.21, and the other expects 4.17.9 where it gives 4.17.100. I confirmed this with a trial edit and reverted it.
+- **F15 (c):** GHSA-5xrq-8626-4rwp is fixed only in vitest 3.2.6 and 4.1.0, two major versions above the installed 1.6.1. The upgrade touches the root, core, cli and mcp `package.json` files plus the lockfile. That is 5 files, and F15 had already used 7 of its 10.
+
+`.kiro/logs/r1-blocked.md` records each reason and what a human needs to decide. Because it sits in the protected `.kiro/logs/` directory, I left it untracked. The two existing log files there are still untracked as well.
+
+Decisions for you:
+- **F5 and F6:** approve changing the contradicting test expectations, and I'll implement them.
+- **F15 (c):** run the vitest upgrade as its own finding.
+
+real	11m20.741s
+user	4m34.476s
+sys	0m55.772s
+EXIT 0

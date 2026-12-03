@@ -1,0 +1,61 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by checking the repo state and the commit you mentioned.
+[tool] Inspect repo status, recent commit, and spec sample wording
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The spec says a sample click never starts the dig. Next I'll read the Property 14 test and the gate-related scripts.
+[tool] Find Property 14 test, design text, and gate definition
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The test at line 51 is titled differently from what I expected. I'll search the whole repo for a Property 14 reference and read the test.
+[tool] Search for Property 14 references and read first-load test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The earlier grep failed on a zsh glob error, so I'll rerun it. I'll also read the gate script and the a06a074 test diff.
+[tool] Locate Property 14 references, read gate script and test diff
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The Property 14 test lives in `web/test/components.test.tsx`, and its `it` title still describes the old wording. I have what I need, so I'll make the spec edits now.
+[tool] Replace in File
+[tool] Replace in File
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Pending
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+Requirements, design, and the test title are edited. Next I'll run the web build and the gate.
+[tool] Run web build and quality gate
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Build and gate both pass. Next I'll check the diff and stage only the four intended files.
+[tool] Review changes, commit the spec and test title edits
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Committed as `bbe732f` "F10: spec — a sample click starts the dig". `npm run build -w web` and `node scripts/gate.mjs` both pass.
+
+Changes:
+- **requirements.md, 7.3:** a sample click loads the sample and starts the Dig at once. The input stays empty on first load and samples are never pre-filled.
+- **design.md, Property 14:** the body now says a click fills the input and starts the Dig without a further action.
+- **components.test.tsx:** the Property 14 test title now reads "a sample click loads the sample and starts the Dig at once (F10)". The assertions are unchanged.
+
+The Property 14 heading ("Sample data stays inert until activated") is still accurate, so I left it alone.
+
+Two spec lines still conflict with the new behaviour. I did not change them because you asked for no other expectation changes:
+- **design.md, line 215** (Samples section, Req 7.2): "never auto-starts the Dig". This contradicts the new behaviour and should be updated.
+- **requirements.md, 7.2:** "input SHALL remain fully editable before the Dig is triggered". This is still true, but it now only applies after the user has edited the input, since the Dig starts on click.
+
+The untracked `.kiro/logs/` files were already there before my change, so I did not stage or commit them.
+
+real	4m29.376s
+user	3m11.960s
+sys	0m34.782s
+EXIT 0
