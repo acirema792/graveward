@@ -1,6 +1,6 @@
 // Graveward Core Engine public API
 
-export { check, scanFile, scanCommand } from './engine.js';
+export { check, checkSpecs, scanFile, scanCommand, type CheckOptions } from './engine.js';
 
 export type {
   Verdict,
@@ -18,11 +18,12 @@ export { Successor } from './data/loader.js';
 export { parseInstallCommand } from './parse/install-command.js';
 export { parsePackageJson } from './parse/package-json.js';
 export { parsePackageLock } from './parse/package-lock.js';
+export { buildDepTree, type DepTree, type DepInfo } from './parse/dep-graph.js';
 export { parseSpec, formatSpec } from './parse/npm-spec.js';
 
 export { DataSource, SourceError } from './sources/datasource.js';
 export { FixtureDataSource } from './sources/fixture.js';
-export { LiveHttpDataSource } from './sources/live-http.js';
+export { LiveHttpDataSource, type LiveHttpOptions } from './sources/live-http.js';
 
 export { classify } from './rules/classify.js';
 export { detectChangeling, type PopularPackage } from './rules/changeling.js';

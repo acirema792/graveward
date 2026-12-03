@@ -1,0 +1,87 @@
+.prose {
+  max-width: 820px;
+}
+.prose h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+.prose h2 {
+  font-size: 1.6rem;
+  margin-top: 2em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.prose .lede {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--moon);
+}
+.prose li {
+  margin-bottom: 6px;
+}
+.prose .mono {
+  color: var(--lantern);
+}
+
+.snippet {
+  margin: 18px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.snippet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: var(--panel-raised);
+  border-bottom: 1px solid var(--line);
+}
+.snippet-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+.snippet-file {
+  color: var(--ink-dim);
+  margin-right: auto;
+}
+.snippet pre {
+  margin: 0;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.copy-status {
+  font-size: 0.82rem;
+  color: var(--lantern);
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.legend li {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.plain-table caption {
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .legend li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

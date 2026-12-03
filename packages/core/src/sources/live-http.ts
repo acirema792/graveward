@@ -67,9 +67,36 @@ class ConcurrencyQueue {
   }
 }
 
+export interface LiveHttpOptions {
+  /** Aborting cancels in-flight requests and skips retries (used by the web Dig's cancel). */
+  signal?: AbortSignal;
+}
+
 export class LiveHttpDataSource implements DataSource {
   private cache = new Map<string, unknown>();
   private concurrencyQueue = new ConcurrencyQueue(CONCURRENCY_LIMIT);
+  private signal?: AbortSignal;
+
+  constructor(options: LiveHttpOptions = {}) {
+    this.signal = options.signal;
+  }
+
+  /** Wait before a retry; resolves at once when the data source has been aborted. */
+  private backoff(ms: number): Promise<void> {
+    return new Promise<void>((resolve) => {
+      const signal = this.signal;
+      if (signal?.aborted) return resolve();
+      const onAbort = () => {
+        clearTimeout(handle);
+        resolve();
+      };
+      const handle = setTimeout(() => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      }, ms);
+      signal?.addEventListener('abort', onAbort, { once: true });
+    });
+  }
 
   async depsDevPackageVersions(name: string): Promise<DepsDevVersions | SourceError> {
     const url = `https://api.deps.dev/v3/systems/npm/packages/${encodePackageName(name)}`;
@@ -172,7 +199,7 @@ export class LiveHttpDataSource implements DataSource {
         if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -192,7 +219,7 @@ export class LiveHttpDataSource implements DataSource {
         return data as T;
       } catch (error) {
         const msg = error instanceof Error ? error.message : 'unknown error';
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: 'source-error',
             source: 'http',
@@ -201,7 +228,7 @@ export class LiveHttpDataSource implements DataSource {
         }
         // Retry on timeout/network error
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
+        await this.backoff(delayMs);
       }
     }
 
@@ -238,7 +265,7 @@ export class LiveHttpDataSource implements DataSource {
         if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -258,7 +285,7 @@ export class LiveHttpDataSource implements DataSource {
         return data as T;
       } catch (error) {
         const msg = error instanceof Error ? error.message : 'unknown error';
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: 'source-error',
             source: 'http',
@@ -267,7 +294,7 @@ export class LiveHttpDataSource implements DataSource {
         }
         // Retry on timeout/network error
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
+        await this.backoff(delayMs);
       }
     }
 
@@ -295,7 +322,7 @@ export class LiveHttpDataSource implements DataSource {
         if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -314,7 +341,7 @@ export class LiveHttpDataSource implements DataSource {
         return data as T;
       } catch (error) {
         const msg = error instanceof Error ? error.message : 'unknown error';
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: 'source-error',
             source: 'http',
@@ -323,7 +350,7 @@ export class LiveHttpDataSource implements DataSource {
         }
         // Retry on timeout/network error
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
+        await this.backoff(delayMs);
       }
     }
 
@@ -340,11 +367,18 @@ export class LiveHttpDataSource implements DataSource {
   private async fetchWithTimeout(url: string, init?: RequestInit): Promise<Response> {
     const controller = new AbortController();
     const timeoutHandle = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const onOuterAbort = () => controller.abort();
+    if (this.signal?.aborted) {
+      clearTimeout(timeoutHandle);
+      throw new Error('aborted');
+    }
+    this.signal?.addEventListener('abort', onOuterAbort, { once: true });
 
     try {
       return await fetch(url, { ...init, signal: controller.signal });
     } finally {
       clearTimeout(timeoutHandle);
+      this.signal?.removeEventListener('abort', onOuterAbort);
     }
   }
 }

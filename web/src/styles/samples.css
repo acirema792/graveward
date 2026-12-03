@@ -1,0 +1,74 @@
+/* Samples */
+.samples {
+  margin: 22px 0 8px;
+}
+.samples-title {
+  margin: 0 0 10px;
+  color: var(--ink-dim);
+}
+.sample-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sample {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px dashed #4a5268;
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.sample:hover:not(:disabled) {
+  border-style: solid;
+  border-color: var(--lantern);
+}
+.sample:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sample-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--night);
+  background: var(--ink-dim);
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+.sample-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.repo-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.repo-prompt label {
+  color: var(--ink-dim);
+}
+.repo-prompt input {
+  flex: 1 1 280px;
+  background: #090b10;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+}
+.demo-link {
+  margin: 6px 0 0;
+}
