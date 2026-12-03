@@ -3596,7 +3596,7 @@ async function gatherFacts(spec, dataSource, popularPackages = []) {
     const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError2(scorecard)) {
       facts.sourceErrors.push({ source: "deps-dev-scorecard", error: scorecard.error });
-    } else {
+    } else if (scorecard !== "NOT_FOUND") {
       facts.repoArchived = Array.isArray(scorecard.checks) && scorecard.checks.some(
         (c) => c.name === "Maintained" && c.reason?.toLowerCase().includes("archived")
       );
@@ -4567,7 +4567,7 @@ var LiveHttpDataSource = class {
   async depsDevProjectScorecard(repoUrl) {
     const projectKey = repoUrl.replace(/^https?:\/\//, "").split("/").join("%2F");
     const url = `https://api.deps.dev/v3/projects/${projectKey}`;
-    return this.fetchJson(url);
+    return this.fetchJsonWithStatus(url);
   }
   async npmRegistryMetadata(name) {
     const url = `https://registry.npmjs.org/${encodePackageName2(name)}`;

@@ -35,8 +35,10 @@ export interface DataSource {
   /**
    * Fetch project scorecard from deps.dev (via github.com URL).
    * GET https://api.deps.dev/v3/projects/{github.com%2Fowner%2Frepo}
+   * Returns 'NOT_FOUND' for 404 (deps.dev does not know the repo: no scorecard, not a failure),
+   * SourceError on other errors.
    */
-  depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError>;
+  depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError | 'NOT_FOUND'>;
 
   /**
    * Fetch package metadata from npm registry.
