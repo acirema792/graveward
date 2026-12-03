@@ -236,13 +236,13 @@ var require_semver = __commonJS({
     var { safeRe: re, t } = require_re();
     var parseOptions = require_parse_options();
     var { compareIdentifiers } = require_identifiers();
-    var isPrereleaseIdentifier = (prerelease, identifier) => {
+    var isPrereleaseIdentifier = (prerelease2, identifier) => {
       const identifiers = identifier.split(".");
-      if (identifiers.length > prerelease.length) {
+      if (identifiers.length > prerelease2.length) {
         return false;
       }
       for (let i = 0; i < identifiers.length; i++) {
-        if (compareIdentifiers(prerelease[i], identifiers[i]) !== 0) {
+        if (compareIdentifiers(prerelease2[i], identifiers[i]) !== 0) {
           return false;
         }
       }
@@ -490,17 +490,17 @@ var require_semver = __commonJS({
               }
             }
             if (identifier) {
-              let prerelease = [identifier, base];
+              let prerelease2 = [identifier, base];
               if (identifierBase === false) {
-                prerelease = [identifier];
+                prerelease2 = [identifier];
               }
               if (isPrereleaseIdentifier(this.prerelease, identifier)) {
                 const prereleaseBase = this.prerelease[identifier.split(".").length];
                 if (isNaN(prereleaseBase)) {
-                  this.prerelease = prerelease;
+                  this.prerelease = prerelease2;
                 }
               } else {
-                this.prerelease = prerelease;
+                this.prerelease = prerelease2;
               }
             }
             break;
@@ -670,11 +670,11 @@ var require_prerelease = __commonJS({
   "node_modules/semver/functions/prerelease.js"(exports, module) {
     "use strict";
     var parse = require_parse();
-    var prerelease = (version, options) => {
+    var prerelease2 = (version, options) => {
       const parsed = parse(version, options);
       return parsed && parsed.prerelease.length ? parsed.prerelease : null;
     };
-    module.exports = prerelease;
+    module.exports = prerelease2;
   }
 });
 
@@ -757,8 +757,8 @@ var require_lt = __commonJS({
   "node_modules/semver/functions/lt.js"(exports, module) {
     "use strict";
     var compare2 = require_compare();
-    var lt = (a, b, loose) => compare2(a, b, loose) < 0;
-    module.exports = lt;
+    var lt2 = (a, b, loose) => compare2(a, b, loose) < 0;
+    module.exports = lt2;
   }
 });
 
@@ -787,8 +787,8 @@ var require_gte = __commonJS({
   "node_modules/semver/functions/gte.js"(exports, module) {
     "use strict";
     var compare2 = require_compare();
-    var gte = (a, b, loose) => compare2(a, b, loose) >= 0;
-    module.exports = gte;
+    var gte2 = (a, b, loose) => compare2(a, b, loose) >= 0;
+    module.exports = gte2;
   }
 });
 
@@ -809,8 +809,8 @@ var require_cmp = __commonJS({
     var eq = require_eq();
     var neq = require_neq();
     var gt2 = require_gt();
-    var gte = require_gte();
-    var lt = require_lt();
+    var gte2 = require_gte();
+    var lt2 = require_lt();
     var lte2 = require_lte();
     var cmp = (a, op, b, loose) => {
       switch (op) {
@@ -839,9 +839,9 @@ var require_cmp = __commonJS({
         case ">":
           return gt2(a, b, loose);
         case ">=":
-          return gte(a, b, loose);
+          return gte2(a, b, loose);
         case "<":
-          return lt(a, b, loose);
+          return lt2(a, b, loose);
         case "<=":
           return lte2(a, b, loose);
         default:
@@ -890,9 +890,9 @@ var require_coerce = __commonJS({
       const major = match[2];
       const minor = match[3] || "0";
       const patch = match[4] || "0";
-      const prerelease = options.includePrerelease && match[5] ? `-${match[5]}` : "";
+      const prerelease2 = options.includePrerelease && match[5] ? `-${match[5]}` : "";
       const build = options.includePrerelease && match[6] ? `+${match[6]}` : "";
-      return parse(`${major}.${minor}.${patch}${prerelease}${build}`, options);
+      return parse(`${major}.${minor}.${patch}${prerelease2}${build}`, options);
     };
     module.exports = coerce2;
   }
@@ -1836,9 +1836,9 @@ var require_outside = __commonJS({
     var Range = require_range();
     var satisfies = require_satisfies();
     var gt2 = require_gt();
-    var lt = require_lt();
+    var lt2 = require_lt();
     var lte2 = require_lte();
-    var gte = require_gte();
+    var gte2 = require_gte();
     var outside = (version, range, hilo, options) => {
       version = new SemVer(version, options);
       range = new Range(range, options);
@@ -1847,13 +1847,13 @@ var require_outside = __commonJS({
         case ">":
           gtfn = gt2;
           ltefn = lte2;
-          ltfn = lt;
+          ltfn = lt2;
           comp = ">";
           ecomp = ">=";
           break;
         case "<":
-          gtfn = lt;
-          ltefn = gte;
+          gtfn = lt2;
+          ltefn = gte2;
           ltfn = gt2;
           comp = "<";
           ecomp = "<=";
@@ -2032,12 +2032,12 @@ var require_subset = __commonJS({
         }
       }
       const eqSet = /* @__PURE__ */ new Set();
-      let gt2, lt;
+      let gt2, lt2;
       for (const c of sub) {
         if (c.operator === ">" || c.operator === ">=") {
           gt2 = higherGT(gt2, c, options);
         } else if (c.operator === "<" || c.operator === "<=") {
-          lt = lowerLT(lt, c, options);
+          lt2 = lowerLT(lt2, c, options);
         } else {
           eqSet.add(c.semver);
         }
@@ -2046,11 +2046,11 @@ var require_subset = __commonJS({
         return null;
       }
       let gtltComp;
-      if (gt2 && lt) {
-        gtltComp = compare2(gt2.semver, lt.semver, options);
+      if (gt2 && lt2) {
+        gtltComp = compare2(gt2.semver, lt2.semver, options);
         if (gtltComp > 0) {
           return null;
-        } else if (gtltComp === 0 && (gt2.operator !== ">=" || lt.operator !== "<=")) {
+        } else if (gtltComp === 0 && (gt2.operator !== ">=" || lt2.operator !== "<=")) {
           return null;
         }
       }
@@ -2058,7 +2058,7 @@ var require_subset = __commonJS({
         if (gt2 && !satisfies(eq, String(gt2), options)) {
           return null;
         }
-        if (lt && !satisfies(eq, String(lt), options)) {
+        if (lt2 && !satisfies(eq, String(lt2), options)) {
           return null;
         }
         for (const c of dom) {
@@ -2070,9 +2070,9 @@ var require_subset = __commonJS({
       }
       let higher, lower;
       let hasDomLT, hasDomGT;
-      let needDomLTPre = lt && !options.includePrerelease && lt.semver.prerelease.length ? lt.semver : false;
+      let needDomLTPre = lt2 && !options.includePrerelease && lt2.semver.prerelease.length ? lt2.semver : false;
       let needDomGTPre = gt2 && !options.includePrerelease && gt2.semver.prerelease.length ? gt2.semver : false;
-      if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt.operator === "<" && needDomLTPre.prerelease[0] === 0) {
+      if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt2.operator === "<" && needDomLTPre.prerelease[0] === 0) {
         needDomLTPre = false;
       }
       for (const c of dom) {
@@ -2093,29 +2093,29 @@ var require_subset = __commonJS({
             return false;
           }
         }
-        if (lt) {
+        if (lt2) {
           if (needDomLTPre) {
             if (c.semver.prerelease && c.semver.prerelease.length && c.semver.major === needDomLTPre.major && c.semver.minor === needDomLTPre.minor && c.semver.patch === needDomLTPre.patch) {
               needDomLTPre = false;
             }
           }
           if (c.operator === "<" || c.operator === "<=") {
-            lower = lowerLT(lt, c, options);
-            if (lower === c && lower !== lt) {
+            lower = lowerLT(lt2, c, options);
+            if (lower === c && lower !== lt2) {
               return false;
             }
-          } else if (lt.operator === "<=" && !c.test(lt.semver)) {
+          } else if (lt2.operator === "<=" && !c.test(lt2.semver)) {
             return false;
           }
         }
-        if (!c.operator && (lt || gt2) && gtltComp !== 0) {
+        if (!c.operator && (lt2 || gt2) && gtltComp !== 0) {
           return false;
         }
       }
-      if (gt2 && hasDomLT && !lt && gtltComp !== 0) {
+      if (gt2 && hasDomLT && !lt2 && gtltComp !== 0) {
         return false;
       }
-      if (lt && hasDomGT && !gt2 && gtltComp !== 0) {
+      if (lt2 && hasDomGT && !gt2 && gtltComp !== 0) {
         return false;
       }
       if (needDomGTPre || needDomLTPre) {
@@ -2157,7 +2157,7 @@ var require_semver2 = __commonJS({
     var major = require_major();
     var minor = require_minor();
     var patch = require_patch();
-    var prerelease = require_prerelease();
+    var prerelease2 = require_prerelease();
     var compare2 = require_compare();
     var rcompare = require_rcompare();
     var compareLoose = require_compare_loose();
@@ -2165,10 +2165,10 @@ var require_semver2 = __commonJS({
     var sort = require_sort();
     var rsort = require_rsort();
     var gt2 = require_gt();
-    var lt = require_lt();
+    var lt2 = require_lt();
     var eq = require_eq();
     var neq = require_neq();
-    var gte = require_gte();
+    var gte2 = require_gte();
     var lte2 = require_lte();
     var cmp = require_cmp();
     var coerce2 = require_coerce();
@@ -2196,7 +2196,7 @@ var require_semver2 = __commonJS({
       major,
       minor,
       patch,
-      prerelease,
+      prerelease: prerelease2,
       compare: compare2,
       rcompare,
       compareLoose,
@@ -2204,10 +2204,10 @@ var require_semver2 = __commonJS({
       sort,
       rsort,
       gt: gt2,
-      lt,
+      lt: lt2,
       eq,
       neq,
-      gte,
+      gte: gte2,
       lte: lte2,
       cmp,
       coerce: coerce2,
@@ -3063,8 +3063,42 @@ function extractSuccessorFromMessage(msg) {
   }
   return void 0;
 }
-function extractFixedVersion(advisories, version, latest) {
+var NO_FIXED_VERSION = "no fixed version known; consider replacing";
+function lowerBound(introduced) {
+  return (0, import_semver.valid)(introduced) ?? (0, import_semver.coerce)(introduced)?.version ?? "0.0.0";
+}
+function isAffectedBy(advisory, version) {
+  if (advisory.affectedVersions?.includes(version)) return true;
+  const ranges = advisory.affectedRanges ?? advisory.fixedRanges;
+  return ranges.some((r) => {
+    if (!(0, import_semver.gte)(version, lowerBound(r.introduced))) return false;
+    const fixed = "fixed" in r && r.fixed !== void 0 ? (0, import_semver.valid)(r.fixed) : null;
+    if (fixed) return (0, import_semver.lt)(version, fixed);
+    const last = "lastAffected" in r && r.lastAffected ? (0, import_semver.valid)(r.lastAffected) : null;
+    return last ? (0, import_semver.lte)(version, last) : true;
+  });
+}
+function nearestCleanVersion(advisories, version, catalog) {
+  const stable = (0, import_semver.prerelease)(version) === null;
+  const candidates = catalog.filter((c) => !c.deprecated && (0, import_semver.valid)(c.version) && (0, import_semver.gt)(c.version, version)).filter((c) => !stable || (0, import_semver.prerelease)(c.version) === null).filter((c) => !advisories.some((a) => isAffectedBy(a, c.version))).map((c) => c.version);
+  return candidates.sort(import_semver.compare)[0];
+}
+function extractFixedVersion(advisories, version, latest, catalog) {
   const v = version ? (0, import_semver.valid)(version) : null;
+  if (v && catalog && catalog.length > 0) {
+    const clean = nearestCleanVersion(advisories, v, catalog);
+    if (!clean) return void 0;
+    const hits = advisories.filter((a) => isAffectedBy(a, v));
+    const fixOf = (a) => a.fixedRanges.map((r) => (0, import_semver.valid)(r.fixed)).filter((f) => !!f && (0, import_semver.lte)(f, clean));
+    const credited = hits.filter((a) => fixOf(a).length > 0).sort((a, b) => (0, import_semver.compare)(fixOf(b).sort(import_semver.compare).pop(), fixOf(a).sort(import_semver.compare).pop()))[0];
+    const source = credited ?? hits[0];
+    return {
+      kind: "version",
+      value: clean,
+      sourceUrl: source?.sourceUrl ?? `https://registry.npmjs.org/${latest.name}`,
+      reason: credited ? "fixed version from advisory" : source ? "nearest clean version" : "nearest non-deprecated version"
+    };
+  }
   const all = [];
   for (const advisory of advisories) {
     for (const range of advisory.fixedRanges) {
@@ -3101,7 +3135,7 @@ function extractFixedVersion(advisories, version, latest) {
       reason: "fixed version from advisory"
     };
   }
-  if (latest.version) {
+  if (latest.version && (0, import_semver.valid)(latest.version) && (!v || (0, import_semver.gt)(latest.version, v))) {
     return {
       kind: "version",
       value: latest.version,
@@ -3125,6 +3159,30 @@ function lookalikeSuccessor(name, popularPackages) {
     }
   };
 }
+function allAdvisories(facts) {
+  const byId = new Map(facts.advisories.map((a) => [a.id, a]));
+  for (const a of facts.packageAdvisories ?? []) if (!byId.has(a.id)) byId.set(a.id, a);
+  return [...byId.values()];
+}
+function versionSuccessor(facts) {
+  const successor = extractFixedVersion(
+    allAdvisories(facts),
+    facts.queriedVersion,
+    {
+      name: facts.name,
+      version: facts.latestVersion
+    },
+    facts.versionCatalog
+  );
+  if (successor || !facts.versionCatalog?.length) return { successor };
+  return {
+    note: {
+      kind: "no-fixed-version",
+      detail: NO_FIXED_VERSION,
+      sourceUrl: "https://registry.npmjs.org/" + facts.name
+    }
+  };
+}
 function classify(spec, facts, popularPackages) {
   const evidence = [];
   let verdict = "UNKNOWN";
@@ -3138,11 +3196,15 @@ function classify(spec, facts, popularPackages) {
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl
     });
+    const lookalike2 = lookalikeSuccessor(facts.name, popularPackages);
+    const { successor, note } = lookalike2.successor ? {} : versionSuccessor(facts);
+    if (note) evidence.push(note);
     return {
       verdict,
       action: "BLOCK",
       evidence,
-      ...lookalikeSuccessor(facts.name, popularPackages)
+      ...lookalike2,
+      ...successor && { successor }
     };
   }
   if (facts.isSecurityHolding && facts.latestVersion) {
@@ -3259,15 +3321,9 @@ function classify(spec, facts, popularPackages) {
         });
       }
     }
-    return {
-      verdict,
-      action: "WARN",
-      evidence,
-      successor: extractFixedVersion(facts.advisories, facts.queriedVersion, {
-        name: facts.name,
-        version: facts.latestVersion
-      })
-    };
+    const { successor, note } = versionSuccessor(facts);
+    if (note) evidence.push(note);
+    return { verdict, action: "WARN", evidence, successor };
   }
   if (facts.repoArchived) {
     verdict = "ABANDONED";
@@ -3343,22 +3399,44 @@ async function fetchAdvisories(name, version, dataSource) {
   }
   return { advisories, sourceErrors };
 }
+async function fetchPackageAdvisories(name, dataSource) {
+  const result = await dataSource.osvPackageVulns(name);
+  if (isSourceError(result)) {
+    return { advisories: [], sourceErrors: [{ source: "osv", error: result.error }] };
+  }
+  return {
+    advisories: result.vulns.map((vuln) => convertOsvVuln(vuln, name)),
+    sourceErrors: []
+  };
+}
 function convertOsvVuln(vuln, packageName) {
   const aliases = vuln.aliases ?? [];
   const cweIds = vuln.database_specific?.cwe_ids ?? [];
   const isMalicious = vuln.id.startsWith("MAL-") || aliases.some((a) => a.startsWith("MAL-")) || cweIds.includes("CWE-506");
   const fixedRanges = [];
+  const affectedRanges = [];
+  const affectedVersions = [];
   for (const affected of vuln.affected ?? []) {
     if (affected.package?.name !== packageName) continue;
+    affectedVersions.push(...affected.versions ?? []);
     for (const range of affected.ranges ?? []) {
       let introduced;
       for (const event of range.events ?? []) {
-        if (event.introduced !== void 0) introduced = event.introduced;
+        if (event.introduced !== void 0) {
+          if (introduced !== void 0 && range.type !== "GIT") affectedRanges.push({ introduced });
+          introduced = event.introduced;
+        }
         if (event.fixed !== void 0 && introduced !== void 0) {
           fixedRanges.push({ introduced, fixed: event.fixed });
+          if (range.type !== "GIT") affectedRanges.push({ introduced, fixed: event.fixed });
+          introduced = void 0;
+        } else if (event.last_affected !== void 0 && introduced !== void 0) {
+          if (range.type !== "GIT")
+            affectedRanges.push({ introduced, lastAffected: event.last_affected });
           introduced = void 0;
         }
       }
+      if (introduced !== void 0 && range.type !== "GIT") affectedRanges.push({ introduced });
     }
   }
   return {
@@ -3367,6 +3445,8 @@ function convertOsvVuln(vuln, packageName) {
     cweIds,
     isMalicious,
     fixedRanges,
+    affectedRanges,
+    affectedVersions,
     sourceUrl: `https://osv.dev/vulnerability/${vuln.id}`
   };
 }
@@ -3409,6 +3489,11 @@ async function gatherFacts(spec, dataSource, popularPackages = []) {
       facts.lastPublishAt = registry.time?.created;
     }
     facts.timeCreated = registry.time?.created;
+    facts.versionCatalog = Object.entries(registry.versions ?? {}).map(([version, v]) => ({
+      version,
+      // any: a packument version entry is untyped JSON; only `deprecated` is read
+      deprecated: Boolean(v?.deprecated)
+    }));
     const tagged = spec.range ? registry["dist-tags"]?.[spec.range] : void 0;
     facts.specVersion = tagged ?? (!spec.range || spec.range === "*" ? latestVersion : resolveSpecVersion(spec.range, Object.keys(registry.versions || {})));
     if (facts.specVersion) {
@@ -3430,6 +3515,9 @@ async function gatherFacts(spec, dataSource, popularPackages = []) {
     const lookup = await fetchAdvisories(spec.name, versionToQuery, dataSource);
     facts.advisories = lookup.advisories;
     facts.sourceErrors.push(...lookup.sourceErrors);
+    if (registry && (facts.advisories.length > 0 || facts.specVersionDeprecated)) {
+      facts.packageAdvisories = (await fetchPackageAdvisories(spec.name, dataSource)).advisories;
+    }
   }
   const repoUrl = registry ? extractRepoUrl(registry) : void 0;
   if (repoUrl) {
@@ -4286,6 +4374,13 @@ var FixtureDataSource = class {
     }
     return fixture;
   }
+  async osvPackageVulns(name) {
+    const fixture = this.fixtures.get(`osv-query-${name}`);
+    if (fixture === void 0) {
+      return { kind: "source-error", source: "osv-query", error: `No fixture for ${name}` };
+    }
+    return fixture;
+  }
   async osvVulnDetail(id) {
     const url = `https://api.osv.dev/v1/vulns/${id}`;
     return this.loadFixture(url);
@@ -4423,6 +4518,26 @@ var LiveHttpDataSource = class {
     }));
     const body = { queries: osvQueries };
     return this.postJson(url, body);
+  }
+  async osvPackageVulns(name) {
+    const url = "https://api.osv.dev/v1/query";
+    const vulns = [];
+    let pageToken;
+    for (let page = 0; page < 20; page++) {
+      const body = {
+        package: { name, ecosystem: "npm" },
+        ...pageToken && { page_token: pageToken }
+      };
+      const result = await this.postJson(
+        url,
+        body
+      );
+      if ("kind" in result) return result;
+      vulns.push(...result.vulns ?? []);
+      pageToken = result.next_page_token;
+      if (!pageToken) break;
+    }
+    return { vulns };
   }
   async osvVulnDetail(id) {
     const url = `https://api.osv.dev/v1/vulns/${id}`;
