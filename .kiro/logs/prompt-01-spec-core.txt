@@ -1,0 +1,20 @@
+Create a feature spec named "graveward-core" (requirements.md in EARS notation, design.md with correctness properties for property-based testing, tasks.md) for the Graveward engine, CLI and Kiro hook described in the steering docs (product.md, tech.md, structure.md). Do not write implementation code yet; only the three spec documents under .kiro/specs/graveward-core/.
+
+Scope of this spec:
+1. Input parsing in packages/core: (a) install commands typed by an agent: npm install/i/add, pnpm add/install, yarn add, bun add, with flags (-D, --save-dev, -E, -g, --registry ...) and specs like name, name@version, name@range, @scope/name@tag; ignore local paths, git URLs, tarball URLs and file: specs (report them as skipped, not errors); handle chained commands ("cd app && npm i x y"); (b) package.json (dependencies, devDependencies, optionalDependencies, peerDependencies); (c) package-lock.json v1, v2 and v3 including transitive packages and the dependency path from the root.
+2. Facts gathering through an injected DataSource (deps.dev v3, registry.npmjs.org, api.npmjs.org downloads, OSV querybatch + vulns/{id}), with timeouts, retries, concurrency limit, caching, and UNKNOWN on failure.
+3. Classification: pure classify(spec, facts, thresholds) with verdict precedence CURSED > PHANTOM > CHANGELING > DECEASED > ABANDONED > ZOMBIE > DORMANT > ALIVE, UNKNOWN when facts are missing. Rules:
+   - CURSED: OSV advisory affecting this exact version whose id or alias starts with "MAL-" or whose database_specific.cwe_ids contains "CWE-506"; OR the latest version is a npm security holding version matching /^0\.0\.\d+-security$/.
+   - PHANTOM: registry returns 404 for the name.
+   - CHANGELING: name not in the bundled popular list, Damerau-Levenshtein distance <= 1 (names of 4-5 chars) or <= 2 (6+ chars) from a popular name, or the same after removing separators/digits, and weekly downloads below 1% of that popular package (popular downloads stored in the bundled list); OR the deprecation message contains the word "typosquat". Evidence must name the package it imitates.
+   - DECEASED: the latest version carries a npm deprecated message.
+   - ABANDONED: source repo archived (Scorecard Maintained reason contains "archived") and none of the above.
+   - ZOMBIE: package not deprecated at latest, but this version is deprecated or has non-malicious OSV advisories; suggest the lowest fixed version from OSV ranges or the latest.
+   - DORMANT: last release older than 24 months, no negative evidence. Never accused.
+   - ALIVE otherwise.
+   Every verdict carries evidence items {kind, detail, sourceUrl} and a recommended action BLOCK/WARN/ALLOW per product.md, plus a successor suggestion where known (from the deprecation text, a curated successors.json with a source URL per entry, or OSV fixed version).
+   All thresholds live in one thresholds.ts.
+4. CLI packages/cli with bin "graveward": `check <specs...>`, `scan <file>` (package.json or package-lock.json), `hook` (reads the Kiro PreToolUse JSON from stdin: {hook_event_name, cwd, tool_name, tool_input:{command}}; when the shell command installs packages, classify them; exit 0 to allow; for BLOCK verdicts exit code 2 and print to stderr a short message the agent can act on, e.g. "Graveward blocked install: nodemailer-pro is PHANTOM (does not exist on npm; likely a hallucinated name). Use nodemailer instead."; WARN verdicts allow but print a warning). Output formats text, --json, --markdown. Exit codes: 0 clean, 1 warnings with --strict, 2 blocked, 3 internal error.
+5. Property-based tests (fast-check) for: parsers never throw on arbitrary strings; every package named in an install command is either parsed or reported skipped; classify is total and deterministic; precedence holds (adding a malicious advisory to any facts always yields CURSED); DORMANT/ALIVE never produce BLOCK; hook decision exit code is 2 iff some verdict action is BLOCK.
+
+Keep the design small enough to implement in a few hours. Use the requirements-first workflow.
