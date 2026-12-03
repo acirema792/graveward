@@ -60,11 +60,16 @@ we ran a probe hook in a real Kiro session: the shell tool arrives as `tool_name
 
 ## Property-based testing
 
-The design's correctness properties became fast-check suites (17 test files; 100 runs by default, 40–300 where set explicitly): parsers never throw on arbitrary
-strings; every package named in an install command is either parsed or reported as skipped; `classify` is total
-and deterministic; adding a malicious advisory to any facts always yields CURSED; DORMANT/ALIVE never produce
-BLOCK; the hook exits 2 iff some verdict is BLOCK. The web spec adds properties for input detection, ledger/summary
-count agreement and URL-hash round-trips.
+The design's correctness properties became fast-check suites (17+ test files; 100 runs by default, 40–300 where set
+explicitly). What is actually property-tested: the three parsers never throw on arbitrary strings; every package named
+in an install command is either parsed or reported as skipped; specs round-trip through format/parse; a registry 404 is
+PHANTOM unless a malicious advisory exists; any malicious advisory yields CURSED/BLOCK regardless of other facts;
+"malicious" holds iff an id/alias starts with MAL- or CWE-506 is listed; a suggested fixed version is above the queried
+version, outside every advisory range and fixes every advisory containing it; any bare-install form blocks a manifest
+with a phantom dependency; non-install commands never touch the network. The web spec adds input detection is total,
+summary counts equal ledger rows, URL-hash decoding never throws, and the recorded-fallback offer appears iff more than
+half the packages had a failing source. Some properties the design lists (e.g. "classify is deterministic", "the hook
+exits 2 iff a verdict blocks") are covered by example tests, not properties.
 
 ## Steering
 
@@ -97,6 +102,12 @@ The design system is `fileMatch`-scoped so engine sessions don't pay for it in c
 
 Score history (live data): 25/54 → 43/54 → 37/54 (free credits ran out mid-fix) → **54/54**, then **41/41** on the
 held-out set. Details and how to rerun: [BENCHMARK.md](BENCHMARK.md).
+
+## Our own guard, on our own repo
+
+The dogfooded guard flags this repo's dev dependency `vitest@1.x` as **ZOMBIE** (GHSA-5xrq-8626-4rwp, fixed only in
+vitest 3.2.6+). Upgrading two major versions a day before the deadline risked the test suite, so we left it and say so
+here: dev-only, not shipped in any bundle.
 
 ## What we would do differently
 

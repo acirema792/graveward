@@ -9,7 +9,7 @@ Open **https://acirema792.github.io/graveward/**.
 - Click the sample **"Hijack week, Sept 2025"**. It digs live against npm, OSV and deps.dev, then draws one
   headstone per package. The three versions hijacked in September 2025 stand in **chains with red runes (CURSED)**.
 - Click the **chalk** stone. The **autopsy drawer** shows the evidence with its source (OSV `MAL-2025-46969`) and the
-  **resurrection path** (the clean version).
+  **resurrection path**.
 - Click **"A 2019 Express app"**: crosses (deprecated), zombie hands (vulnerable versions), candles (old but fine).
   The fog thickens with every problem. Switch to **Ledger** for the accessible table; **Copy Markdown** gives a PR comment.
 - Open **Rules of the coroner**: the exact precedence and thresholds, generated from the engine's code.
@@ -49,7 +49,8 @@ kiro-cli chat --trust-workspace
 ```
 
 Kiro runs the command; the hook blocks it (CHANGELING of lodash, a live typosquat with ~13k weekly downloads); Kiro
-reads the reason and installs `lodash` and `express` instead ([recorded session](docs/kiro-demo-transcript.md)). The exact payload contract we rely on was verified in a real
+reads the reason and installs `lodash` and `express` instead. Kiro sometimes spots the typo itself and never calls npm —
+see [three real sessions](docs/kiro-demo-transcript.md); step 4 shows the guard's behaviour deterministically. The exact payload contract we rely on was verified in a real
 Kiro session: [docs/kiro-hook-contract.md](docs/kiro-hook-contract.md).
 
 ## Where each judging criterion is answered

@@ -32,7 +32,7 @@ Graveward blocked 1 package(s). Do not install them. Use the suggested successor
   - loadsh: CHANGELING (changeling-pattern: Similar to popular package "lodash") Try: lodash
 ```
 
-Kiro reads that, installs `lodash` instead, and tells you why ([real session transcript](docs/kiro-demo-transcript.md)). Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
+Kiro reads that, installs `lodash` instead, and tells you why. Careful agents sometimes catch a bad name on their own; Graveward makes it deterministic for every model and every session ([three real sessions, reported as they happened](docs/kiro-demo-transcript.md)). Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
 
 ## The verdicts (the spooky names *are* the function)
 
@@ -55,7 +55,7 @@ Kiro reads that, installs `lodash` instead, and tells you why ([real session tra
 | Check | Result |
 |---|---|
 | Benchmark: 54 real packages, expected verdicts **committed before any code existed** ([`884dc3c`](https://github.com/acirema792/graveward/commit/884dc3c)) | **54/54** verdict *and* gate decision |
-| Held-out set: 41 packages, **committed by SHA-256 only** before the fixes, never shown to Kiro | **41/41** |
+| Held-out set: 41 packages, **committed by SHA-256 only** before the classifier fixes and hidden from Kiro until revealed in [`d4ce319`](https://github.com/acirema792/graveward/commit/d4ce319) (later fixes could see it) | **41/41** |
 | Dangerous installs blocked (phantom, cursed, look-alike) | **41/41** across both sets |
 | False blocks on packages that should pass | **0/54** across both sets |
 | Real-world control: every package in the full dependency trees of next, eslint, vite, express, fastify | **0 blocks in 308 packages** |
@@ -128,7 +128,7 @@ bin/           committed single-file bundles of the CLI and the MCP server
 examples/      haunted-app: a Kiro workspace guarded by Graveward
 ```
 
-Development: `npm install && npm run build && node scripts/gate.mjs`. After changing `packages/`, run `npm run bundle` and commit `bin/`.
+Development: `npm install && npm run build --workspaces --if-present && node scripts/gate.mjs`. After changing `packages/`, run `npm run bundle` and commit `bin/`.
 
 ## License
 

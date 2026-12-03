@@ -59,7 +59,7 @@ The benchmark was run after every Kiro implementation run. It is the reason the 
 ## Reproduce
 
 ```bash
-npm install && npm run build
+npm install && npm run build --workspaces --if-present
 node eval/run.mjs --runs 2                                                   # visible set, twice
 node eval/run.mjs --runs 2 --cases eval/holdout.yaml --out eval/results/holdout
 shasum -a 256 -c eval/HOLDOUT.sha256                                         # held-out file is unedited

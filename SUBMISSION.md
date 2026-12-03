@@ -43,7 +43,7 @@ Kiro CLI (V3, headless) wrote the specs and the code. We wrote steering (product
 - Our own guard hook blocked Kiro once — on a heredoc that merely mentioned "npm install". We fixed the false positive and kept the story.
 
 ### Accomplishments that we're proud of
-54/54 on cases written before the code; 41/41 on a held-out set committed by hash only and never shown to Kiro; 41/41 dangerous installs blocked and 0 false blocks across both; 0 blocks across 308 packages of real dependency trees (next, eslint, vite, express, fastify). And a costume that is the interface, not decoration.
+54/54 on cases written before the code; 41/41 on a held-out set committed by hash only and hidden from Kiro until after the classifier fixes; 41/41 dangerous installs blocked and 0 false blocks across both; 0 blocks across 308 packages of real dependency trees (next, eslint, vite, express, fastify). And a costume that is the interface, not decoration.
 
 ### What we learned
 A spec says what done means; it does not prove it. The biggest gains came from an independent referee and a gate that tests the built artifact, and from verifying Kiro's hook contract in a real session instead of assuming it.
@@ -60,7 +60,7 @@ See KIRO.md for the full version with evidence. Summary:
 - **MCP:** our own server (`graveward_check_packages`, `graveward_scan_manifest`, `graveward_suggest_replacement`) registered in `.kiro/settings/mcp.json`.
 - **Custom agents:** `dependency-warden` (checks every dependency via MCP, guard attached) and a read-only `judge-auditor`.
 - **Powers:** `power/graveward` bundles the MCP server, a dependency-choosing skill and steering.
-- **Property-based testing:** the design's correctness properties became fast-check suites (parsers never throw, classify is total, a malicious advisory always wins, the hook blocks iff a verdict blocks).
+- **Property-based testing:** the design's correctness properties became fast-check suites (parsers never throw, every named package is parsed or skipped, a malicious advisory always wins, a suggested version fixes every advisory, any bare install with a phantom dependency is blocked).
 - **Experimentation:** model choice per job, parallel Kiro sessions in worktrees, and a held-out benchmark so Kiro could not overfit the visible cases.
 
 ## Testing instructions (private field)
