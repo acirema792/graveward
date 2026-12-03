@@ -5,7 +5,61 @@
    "round": 1,
    "finding": "L1",
    "action": "kiro run 12: downloads only for changeling candidates; downloads failure never forces UNKNOWN",
-   "outcome": "pending"
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F2",
+   "action": "human wrote .kiro/settings/mcp.json (Kiro refused by permission rule)",
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F14",
+   "action": "repo homepage + topics set via gh",
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F8",
+   "action": "261c947 approved",
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F13",
+   "action": "fa573ac approved",
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F3",
+   "action": "bbf12f7 approved",
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F11",
+   "action": "a72ae1b approved",
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F7",
+   "action": "225ffc5 approved (10.1 wording to fix)",
+   "outcome": "success"
+  },
+  {
+   "round": 1,
+   "finding": "F9",
+   "action": "975e064 REJECTED: wrapper commands (timeout/nice//usr/bin/env) bypass; attempt 2 launched",
+   "outcome": "failure"
+  },
+  {
+   "round": 1,
+   "finding": "F10",
+   "action": "a06a074 changed Property 14 test without spec; operator approved behaviour, spec update launched",
+   "outcome": "escalated"
   }
  ]
 }
