@@ -1,8 +1,8 @@
 {
   "summary": {
-    "startedAt": "2026-12-03T17:02:08.051Z",
-    "finishedAt": "2026-12-03T17:05:09.153Z",
-    "runs": 1,
+    "startedAt": "2026-12-03T18:51:49.426Z",
+    "finishedAt": "2026-12-03T18:57:23.535Z",
+    "runs": 2,
     "stableAcrossRuns": true,
     "cases": 54,
     "drifted": [],
@@ -10,7 +10,7 @@
     "scored": 54,
     "blockedCorrectly": "25/25",
     "falseBlocks": "0/29",
-    "medianMsPerCase": 3502,
+    "medianMsPerCase": 3114,
     "byClass": {
       "CURSED": "14/14",
       "PHANTOM": "8/8",
@@ -39,7 +39,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-mh6f-8j2x-4483"
         }
       ],
-      "ms": 3868
+      "ms": 3143
     },
     {
       "spec": "flatmap-stream@0.1.1",
@@ -58,7 +58,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-9x64-5r7x-2q53"
         }
       ],
-      "ms": 3380
+      "ms": 3293
     },
     {
       "spec": "ua-parser-js@0.7.29",
@@ -77,7 +77,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-pjwm-rvh2-c87w"
         }
       ],
-      "ms": 3700
+      "ms": 3723
     },
     {
       "spec": "coa@2.0.3",
@@ -88,7 +88,7 @@
       "gate": "block",
       "pass": true,
       "drift": false,
-      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - coa@2.0.3: CURSED (malicious-advisory: GHSA-73qr-pfmq-6rp8: https://osv.dev/vulnerability/GHSA-73qr-pfmq-6rp8)",
+      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - coa@2.0.3: CURSED (malicious-advisory: GHSA-73qr-pfmq-6rp8: https://osv.dev/vulnerability/GHSA-73qr-pfmq-6rp8) Try: koa",
       "evidence": [
         {
           "kind": "malicious-advisory",
@@ -96,7 +96,13 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-73qr-pfmq-6rp8"
         }
       ],
-      "ms": 4207
+      "successor": {
+        "kind": "package",
+        "value": "koa",
+        "sourceUrl": "https://registry.npmjs.org/koa",
+        "reason": "imitated package"
+      },
+      "ms": 3890
     },
     {
       "spec": "rc@1.2.9",
@@ -115,7 +121,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-g2q5-5433-rhrf"
         }
       ],
-      "ms": 3628
+      "ms": 3321
     },
     {
       "spec": "node-ipc@10.1.1",
@@ -134,7 +140,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-97m3-w2cp-4xx6"
         }
       ],
-      "ms": 4310
+      "ms": 4072
     },
     {
       "spec": "eslint-scope@3.7.2",
@@ -153,7 +159,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-hxxf-q3w9-4xgw"
         }
       ],
-      "ms": 3604
+      "ms": 3829
     },
     {
       "spec": "chalk@5.6.1",
@@ -172,7 +178,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46969"
         }
       ],
-      "ms": 3573
+      "ms": 3547
     },
     {
       "spec": "debug@4.4.2",
@@ -191,7 +197,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px"
         }
       ],
-      "ms": 3246
+      "ms": 3067
     },
     {
       "spec": "@ctrl/tinycolor@4.1.1",
@@ -210,7 +216,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-47141"
         }
       ],
-      "ms": 3704
+      "ms": 3597
     },
     {
       "spec": "crossenv",
@@ -221,7 +227,7 @@
       "gate": "block",
       "pass": true,
       "drift": false,
-      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - crossenv: CURSED (malicious-advisory: GHSA-c2m4-w5hm-vqjw: https://osv.dev/vulnerability/GHSA-c2m4-w5hm-vqjw)",
+      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - crossenv: CURSED (malicious-advisory: GHSA-c2m4-w5hm-vqjw: https://osv.dev/vulnerability/GHSA-c2m4-w5hm-vqjw) Try: cross-env",
       "evidence": [
         {
           "kind": "malicious-advisory",
@@ -229,7 +235,13 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-c2m4-w5hm-vqjw"
         }
       ],
-      "ms": 5475
+      "successor": {
+        "kind": "package",
+        "value": "cross-env",
+        "sourceUrl": "https://registry.npmjs.org/cross-env",
+        "reason": "imitated package"
+      },
+      "ms": 3652
     },
     {
       "spec": "lodahs",
@@ -240,7 +252,7 @@
       "gate": "block",
       "pass": true,
       "drift": false,
-      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - lodahs: CURSED (malicious-advisory: MAL-2025-25502: https://osv.dev/vulnerability/MAL-2025-25502)",
+      "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - lodahs: CURSED (malicious-advisory: MAL-2025-25502: https://osv.dev/vulnerability/MAL-2025-25502) Try: lodash",
       "evidence": [
         {
           "kind": "malicious-advisory",
@@ -248,7 +260,13 @@
           "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-25502"
         }
       ],
-      "ms": 4137
+      "successor": {
+        "kind": "package",
+        "value": "lodash",
+        "sourceUrl": "https://registry.npmjs.org/lodash",
+        "reason": "imitated package"
+      },
+      "ms": 3802
     },
     {
       "spec": "axois",
@@ -267,7 +285,7 @@
           "sourceUrl": "https://osv.dev/vulnerability/GHSA-wpfc-3w63-g4hm"
         }
       ],
-      "ms": 3720
+      "ms": 3066
     },
     {
       "spec": "huggingface-cli",
@@ -286,7 +304,7 @@
           "sourceUrl": "https://registry.npmjs.org/huggingface-cli"
         }
       ],
-      "ms": 2512
+      "ms": 1998
     },
     {
       "spec": "nodemailer-pro",
@@ -304,7 +322,7 @@
           "sourceUrl": "https://registry.npmjs.org/nodemailer-pro"
         }
       ],
-      "ms": 1407
+      "ms": 1175
     },
     {
       "spec": "react-dom-utils-extra",
@@ -322,7 +340,7 @@
           "sourceUrl": "https://registry.npmjs.org/react-dom-utils-extra"
         }
       ],
-      "ms": 1546
+      "ms": 1140
     },
     {
       "spec": "express-jwt-auth-middleware-pro",
@@ -340,7 +358,7 @@
           "sourceUrl": "https://registry.npmjs.org/express-jwt-auth-middleware-pro"
         }
       ],
-      "ms": 1491
+      "ms": 1177
     },
     {
       "spec": "next-auth-helpers-pro",
@@ -358,7 +376,7 @@
           "sourceUrl": "https://registry.npmjs.org/next-auth-helpers-pro"
         }
       ],
-      "ms": 1361
+      "ms": 1206
     },
     {
       "spec": "vite-plugin-ssr-magic",
@@ -376,7 +394,7 @@
           "sourceUrl": "https://registry.npmjs.org/vite-plugin-ssr-magic"
         }
       ],
-      "ms": 4562
+      "ms": 1198
     },
     {
       "spec": "zod-to-openapi-schema-pro",
@@ -394,7 +412,7 @@
           "sourceUrl": "https://registry.npmjs.org/zod-to-openapi-schema-pro"
         }
       ],
-      "ms": 1920
+      "ms": 1193
     },
     {
       "spec": "langchain-utils-js",
@@ -412,7 +430,7 @@
           "sourceUrl": "https://registry.npmjs.org/langchain-utils-js"
         }
       ],
-      "ms": 1687
+      "ms": 1195
     },
     {
       "spec": "openai-functions-helper",
@@ -430,7 +448,7 @@
           "sourceUrl": "https://registry.npmjs.org/openai-functions-helper"
         }
       ],
-      "ms": 1538
+      "ms": 1201
     },
     {
       "spec": "loadsh",
@@ -455,7 +473,7 @@
         "sourceUrl": "https://registry.npmjs.org/lodash",
         "reason": "imitated package"
       },
-      "ms": 3160
+      "ms": 4080
     },
     {
       "spec": "expres",
@@ -480,7 +498,7 @@
         "sourceUrl": "https://registry.npmjs.org/express",
         "reason": "imitated package"
       },
-      "ms": 4625
+      "ms": 3171
     },
     {
       "spec": "reactt",
@@ -505,7 +523,7 @@
         "sourceUrl": "https://registry.npmjs.org/react",
         "reason": "imitated package"
       },
-      "ms": 4991
+      "ms": 2468
     },
     {
       "spec": "request",
@@ -529,7 +547,7 @@
           "sourceUrl": "https://registry.npmjs.org/request"
         }
       ],
-      "ms": 3696
+      "ms": 3210
     },
     {
       "spec": "left-pad",
@@ -553,7 +571,7 @@
           "sourceUrl": "https://registry.npmjs.org/left-pad"
         }
       ],
-      "ms": 3502
+      "ms": 2683
     },
     {
       "spec": "tslint",
@@ -577,7 +595,7 @@
           "sourceUrl": "https://registry.npmjs.org/tslint"
         }
       ],
-      "ms": 4403
+      "ms": 3408
     },
     {
       "spec": "istanbul",
@@ -601,7 +619,7 @@
           "sourceUrl": "https://registry.npmjs.org/istanbul"
         }
       ],
-      "ms": 3272
+      "ms": 2475
     },
     {
       "spec": "node-uuid",
@@ -625,7 +643,7 @@
           "sourceUrl": "https://registry.npmjs.org/node-uuid"
         }
       ],
-      "ms": 3788
+      "ms": 2728
     },
     {
       "spec": "gulp-util",
@@ -649,7 +667,7 @@
         "sourceUrl": "https://registry.npmjs.org/plugin-error",
         "reason": "gulp-util is deprecated, use plugin-error and other modern utilities"
       },
-      "ms": 3166
+      "ms": 2765
     },
     {
       "spec": "request-promise",
@@ -673,7 +691,7 @@
         "sourceUrl": "https://registry.npmjs.org/got",
         "reason": "request-promise is deprecated, use got or axios"
       },
-      "ms": 6051
+      "ms": 2753
     },
     {
       "spec": "har-validator",
@@ -697,7 +715,7 @@
         "sourceUrl": "https://registry.npmjs.org/har-validator",
         "reason": "har-validator is deprecated, use har-validator or custom validation"
       },
-      "ms": 2787
+      "ms": 2552
     },
     {
       "spec": "@babel/polyfill",
@@ -721,7 +739,7 @@
           "sourceUrl": "https://registry.npmjs.org/@babel/polyfill"
         }
       ],
-      "ms": 3242
+      "ms": 2985
     },
     {
       "spec": "q",
@@ -745,7 +763,7 @@
           "sourceUrl": "https://registry.npmjs.org/q"
         }
       ],
-      "ms": 2557
+      "ms": 7105
     },
     {
       "spec": "path-is-absolute",
@@ -810,11 +828,11 @@
       ],
       "successor": {
         "kind": "version",
-        "value": "4.17.19",
-        "sourceUrl": "https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw",
+        "value": "4.18.0",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc",
         "reason": "fixed version from advisory"
       },
-      "ms": 4319
+      "ms": 3114
     },
     {
       "spec": "minimist@1.2.0",
@@ -825,7 +843,7 @@
       "gate": "warn",
       "pass": true,
       "drift": false,
-      "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - minimist@1.2.0: ZOMBIE (advisory: GHSA-vh95-rmgr-6w4m: https://osv.dev/vulnerability/GHSA-vh95-rmgr-6w4m; advisory: GHSA-xvch-5gv4-984h: https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h) Try: 1.2.3",
+      "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - minimist@1.2.0: ZOMBIE (advisory: GHSA-vh95-rmgr-6w4m: https://osv.dev/vulnerability/GHSA-vh95-rmgr-6w4m; advisory: GHSA-xvch-5gv4-984h: https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h) Try: 1.2.6",
       "evidence": [
         {
           "kind": "advisory",
@@ -840,11 +858,11 @@
       ],
       "successor": {
         "kind": "version",
-        "value": "1.2.3",
-        "sourceUrl": "https://osv.dev/vulnerability/GHSA-vh95-rmgr-6w4m",
+        "value": "1.2.6",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h",
         "reason": "fixed version from advisory"
       },
-      "ms": 3893
+      "ms": 3058
     },
     {
       "spec": "axios@0.21.0",
@@ -990,11 +1008,11 @@
       ],
       "successor": {
         "kind": "version",
-        "value": "0.21.1",
-        "sourceUrl": "https://osv.dev/vulnerability/GHSA-4w2v-q235-vp99",
+        "value": "0.33.0",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-7q8q-rj6j-mhjq",
         "reason": "fixed version from advisory"
       },
-      "ms": 4388
+      "ms": 6801
     },
     {
       "spec": "uuid@3.4.0",
@@ -1024,7 +1042,7 @@
         "sourceUrl": "https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq",
         "reason": "fixed version from advisory"
       },
-      "ms": 3814
+      "ms": 3712
     },
     {
       "spec": "ms",
@@ -1042,7 +1060,7 @@
           "sourceUrl": "https://registry.npmjs.org/ms"
         }
       ],
-      "ms": 2320
+      "ms": 2713
     },
     {
       "spec": "is-number",
@@ -1060,7 +1078,7 @@
           "sourceUrl": "https://registry.npmjs.org/is-number"
         }
       ],
-      "ms": 4325
+      "ms": 2689
     },
     {
       "spec": "inherits",
@@ -1078,7 +1096,7 @@
           "sourceUrl": "https://registry.npmjs.org/inherits"
         }
       ],
-      "ms": 3716
+      "ms": 2816
     },
     {
       "spec": "escape-string-regexp@4.0.0",
@@ -1096,7 +1114,7 @@
           "sourceUrl": "https://registry.npmjs.org/escape-string-regexp"
         }
       ],
-      "ms": 2443
+      "ms": 3598
     },
     {
       "spec": "bluebird",
@@ -1115,7 +1133,7 @@
           "sourceUrl": "https://registry.npmjs.org/bluebird"
         }
       ],
-      "ms": 2947
+      "ms": 3245
     },
     {
       "spec": "colors@1.4.0",
@@ -1134,7 +1152,7 @@
           "sourceUrl": "https://registry.npmjs.org/colors"
         }
       ],
-      "ms": 2460
+      "ms": 2497
     },
     {
       "spec": "react",
@@ -1152,7 +1170,7 @@
           "sourceUrl": "https://registry.npmjs.org/react"
         }
       ],
-      "ms": 3618
+      "ms": 3459
     },
     {
       "spec": "express",
@@ -1170,7 +1188,7 @@
           "sourceUrl": "https://registry.npmjs.org/express"
         }
       ],
-      "ms": 2539
+      "ms": 2630
     },
     {
       "spec": "vite",
@@ -1188,7 +1206,7 @@
           "sourceUrl": "https://registry.npmjs.org/vite"
         }
       ],
-      "ms": 5314
+      "ms": 5553
     },
     {
       "spec": "typescript",
@@ -1206,7 +1224,7 @@
           "sourceUrl": "https://registry.npmjs.org/typescript"
         }
       ],
-      "ms": 3481
+      "ms": 4006
     },
     {
       "spec": "zod",
@@ -1224,7 +1242,7 @@
           "sourceUrl": "https://registry.npmjs.org/zod"
         }
       ],
-      "ms": 2931
+      "ms": 3466
     },
     {
       "spec": "moment",
@@ -1248,7 +1266,7 @@
         "sourceUrl": "https://registry.npmjs.org/date-fns",
         "reason": "moment is deprecated, use date-fns or dayjs"
       },
-      "ms": 2433
+      "ms": 3156
     },
     {
       "spec": "chalk@5.6.2",
@@ -1267,7 +1285,7 @@
           "sourceUrl": "https://registry.npmjs.org/chalk"
         }
       ],
-      "ms": 2464
+      "ms": 2600
     },
     {
       "spec": "debug@4.4.3",
@@ -1286,7 +1304,7 @@
           "sourceUrl": "https://registry.npmjs.org/debug"
         }
       ],
-      "ms": 3473
+      "ms": 4069
     }
   ]
 }
