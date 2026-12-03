@@ -4901,7 +4901,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) {
     printUsage();
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const command = args[0];
   switch (command) {
@@ -4926,7 +4926,8 @@ async function main() {
   }
 }
 function finish(code) {
-  process.exit(code);
+  process.exitCode = code;
+  process.stdout.write("", () => process.stderr.write("", () => process.exit(code)));
 }
 function printUsage() {
   console.log(`
@@ -4966,21 +4967,21 @@ function outputResults(results) {
 async function handleCheck(specs) {
   if (specs.length === 0) {
     console.error("Error: check command requires at least one spec");
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const actualSpecs = specs.filter((s) => !s.startsWith("-"));
   if (actualSpecs.length === 0) {
     console.error("Error: check command requires at least one package spec");
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const results = await check(actualSpecs, createDataSource());
   outputResults(results);
-  finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
 }
 async function handleScan(args) {
   if (args.length === 0) {
     console.error("Error: scan command requires a file path");
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
   const filePath = args[0];
   let content;
@@ -5003,7 +5004,7 @@ async function handleScan(args) {
   const results = parsed.specs.length ? await checkSpecs(parsed.specs, createDataSource()) : [];
   outputResults(results);
   outputSkipped(parsed.skipped, results.length);
-  finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
 }
 function outputSkipped(skipped, checked) {
   const json = process.argv.includes("--json");

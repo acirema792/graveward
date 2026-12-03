@@ -26,7 +26,7 @@ async function main() {
 
   if (args.length === 0) {
     printUsage();
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   const command = args[0];
@@ -53,8 +53,14 @@ async function main() {
   }
 }
 
-function finish(code: number): never {
-  process.exit(code);
+/**
+ * Exit with `code` once stdout and stderr have flushed. Calling process.exit() straight after a
+ * large console.log cuts a piped stdout at the pipe buffer (64 KiB), so wait for both streams.
+ * Callers must `return finish(...)`: this does not stop the code after it.
+ */
+function finish(code: number): void {
+  process.exitCode = code;
+  process.stdout.write('', () => process.stderr.write('', () => process.exit(code)));
 }
 
 function printUsage() {
@@ -97,7 +103,7 @@ function outputResults(results: CheckResult[]) {
 async function handleCheck(specs: string[]) {
   if (specs.length === 0) {
     console.error('Error: check command requires at least one spec');
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   // Filter out flags from specs
@@ -105,18 +111,18 @@ async function handleCheck(specs: string[]) {
 
   if (actualSpecs.length === 0) {
     console.error('Error: check command requires at least one package spec');
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   const results = await check(actualSpecs, createDataSource());
   outputResults(results);
-  finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
 }
 
 async function handleScan(args: string[]) {
   if (args.length === 0) {
     console.error('Error: scan command requires a file path');
-    finish(EXIT_ERROR);
+    return finish(EXIT_ERROR);
   }
 
   const filePath = args[0];
@@ -142,7 +148,7 @@ async function handleScan(args: string[]) {
   const results = parsed.specs.length ? await checkSpecs(parsed.specs, createDataSource()) : [];
   outputResults(results);
   outputSkipped(parsed.skipped, results.length);
-  finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
+  return finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
 }
 
 /**
