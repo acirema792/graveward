@@ -149,8 +149,15 @@ describe('Rules of the coroner stay in step with classify()', () => {
     );
     // One targeted arbitrary per PRECEDENCE row (that row's trigger on clean facts, so no earlier
     // row matches), mixed with the random arbitrary: every row is generated, not left to chance.
-    const arbTargeted = PRECEDENCE.map((r) => fc.constant(r.trigger(base)));
-    const arbAny: fc.Arbitrary<Facts> = fc.oneof(...arbTargeted, arbFacts);
+    // Weights: random facts 120, each row target 1, so ~91% of the runs are random facts.
+    const arbTargeted = PRECEDENCE.map((r) => ({
+      arbitrary: fc.constant(r.trigger(base)),
+      weight: 1,
+    }));
+    const arbAny: fc.Arbitrary<Facts> = fc.oneof(
+      { arbitrary: arbFacts, weight: 120 },
+      ...arbTargeted
+    );
     const reached = new Set<string>();
     fc.assert(
       fc.property(arbAny, (f) => {
