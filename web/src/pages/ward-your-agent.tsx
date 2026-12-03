@@ -17,20 +17,24 @@ export function WardYourAgentPage() {
       </h1>
       <p className="lede">
         Your agent decides to add a package at the one moment no scanner is watching. Put Graveward
-        at that door. The fastest way is the Kiro Power, which bundles everything; the three manual
-        steps below give the same result.
+        at that door. Two pieces do it: the Kiro Power gives the agent the MCP tools, a skill and a
+        steering file, and a hook that you add yourself stops the install commands in the shell.
       </p>
 
-      <h2>1. One install: the Kiro Power</h2>
-      <p>Bundles the MCP server, the guard hook and a steering file.</p>
+      <h2>1. Install the Kiro Power</h2>
+      <p>
+        The Power gives you the MCP tools (the agent can check a name before it chooses a
+        dependency), the skill and the steering file. It does not install the hook. A Power cannot
+        install a hook, so step 2 adds it separately.
+      </p>
       <Snippet title="Install the Power" code={POWER_COMMAND} copyLabel="Copy command" />
 
-      <h2>2. Or by hand: the guard hook</h2>
+      <h2>2. Add the guard hook yourself</h2>
       <p>
-        Fetch the single-file CLI into your project, then add a hook that runs it before every shell
-        command. It reads the command Kiro is about to run; if it is an install, it checks each
-        package and exits with code 2 to block, and the agent reads the reason and picks something
-        else.
+        Fetch the single-file CLI into your project, then add the hook below. It runs the CLI before
+        every shell command and reads the command Kiro is about to run. If it is an install, it
+        checks each package and exits with code 2 to block, and the agent reads the reason and picks
+        something else.
       </p>
       <Snippet
         title="Fetch the CLI"
@@ -40,10 +44,11 @@ export function WardYourAgentPage() {
       />
       <Snippet title="The hook" file={HOOK_FILE} code={HOOK_JSON} copyLabel="Copy hook JSON" />
 
-      <h2>3. Let the agent ask first: the MCP server</h2>
+      <h2>3. Without the Power: the MCP server by hand</h2>
       <p>
-        With the MCP server the agent can check a name before it chooses a dependency, which is
-        better than being stopped after. It talks over stdio and needs no key.
+        Skip this if you installed the Power. Otherwise the MCP server lets the agent check a name
+        before it chooses a dependency, which is better than being stopped after. It talks over
+        stdio and needs no key.
       </p>
       <Snippet
         title="Fetch the MCP server"
