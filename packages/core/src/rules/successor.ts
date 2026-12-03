@@ -30,10 +30,18 @@ export function extractSuccessorFromMessage(msg: string): Successor | undefined 
   return undefined;
 }
 
+interface Fix {
+  advisory: Advisory;
+  introduced: string;
+  fixed: string;
+}
+
 /**
- * The lowest fixed version, from the OSV ranges, that moves `version` out of the advisories.
- * Only ranges that contain `version` (introduced <= version < fixed) count; if the version is
- * unknown or no range contains it, any fix above `version` counts. Falls back to `latest`.
+ * The smallest fixed version, from the OSV ranges, that is at or above the fix of every advisory
+ * containing `version` (introduced <= version < fixed). Within one advisory the lowest containing
+ * fix counts. If the suggestion still falls inside another advisory's range, it moves up to that
+ * range's fix, so it never lands in a range listed in the evidence. If the version is unknown or
+ * no range contains it, the lowest fix above `version` is used. Falls back to `latest`.
  */
 export function extractFixedVersion(
   advisories: Advisory[],
@@ -41,27 +49,42 @@ export function extractFixedVersion(
   latest: { name: string; version?: string }
 ): Successor | undefined {
   const v = version ? valid(version) : null;
-  const candidates: { fixed: string; sourceUrl: string }[] = [];
-  const containing: typeof candidates = [];
+  const all: Fix[] = [];
   for (const advisory of advisories) {
     for (const range of advisory.fixedRanges) {
       const fixed = valid(range.fixed);
-      if (!fixed) continue;
-      const entry = { fixed, sourceUrl: advisory.sourceUrl };
-      if (v && !gt(fixed, v)) continue; // fix is not above the version in question
-      candidates.push(entry);
-      const introduced = coerce(range.introduced)?.version ?? '0.0.0';
-      if (v && lte(introduced, v)) containing.push(entry);
+      if (fixed) {
+        all.push({ advisory, introduced: coerce(range.introduced)?.version ?? '0.0.0', fixed });
+      }
     }
   }
+  const above = v ? all.filter((f) => gt(f.fixed, v)) : all; // fix is above the version in question
+  const containing = v ? above.filter((f) => lte(f.introduced, v)) : [];
 
-  const pool = containing.length > 0 ? containing : candidates;
-  if (pool.length > 0) {
-    const best = pool.reduce((a, b) => (compare(b.fixed, a.fixed) < 0 ? b : a));
+  let best: Fix | undefined;
+  if (containing.length > 0) {
+    const perAdvisory = new Map<Advisory, Fix>();
+    for (const f of containing) {
+      const current = perAdvisory.get(f.advisory);
+      if (!current || compare(f.fixed, current.fixed) < 0) perAdvisory.set(f.advisory, f);
+    }
+    best = [...perAdvisory.values()].reduce((a, b) => (compare(b.fixed, a.fixed) > 0 ? b : a));
+  } else if (above.length > 0) {
+    best = above.reduce((a, b) => (compare(b.fixed, a.fixed) < 0 ? b : a));
+  }
+  // Each step strictly raises the version and only fixed values are visited, so this ends.
+  while (best) {
+    const at = best.fixed;
+    const hit = all.find((f) => lte(f.introduced, at) && gt(f.fixed, at));
+    if (!hit) break;
+    best = hit;
+  }
+
+  if (best) {
     return {
       kind: 'version',
       value: best.fixed,
-      sourceUrl: best.sourceUrl,
+      sourceUrl: best.advisory.sourceUrl,
       reason: 'fixed version from advisory',
     };
   }

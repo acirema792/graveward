@@ -24192,26 +24192,39 @@ function extractSuccessorFromMessage(msg) {
 }
 function extractFixedVersion(advisories, version2, latest) {
   const v = version2 ? (0, import_semver.valid)(version2) : null;
-  const candidates = [];
-  const containing = [];
+  const all = [];
   for (const advisory of advisories) {
     for (const range of advisory.fixedRanges) {
       const fixed = (0, import_semver.valid)(range.fixed);
-      if (!fixed) continue;
-      const entry = { fixed, sourceUrl: advisory.sourceUrl };
-      if (v && !(0, import_semver.gt)(fixed, v)) continue;
-      candidates.push(entry);
-      const introduced = (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0";
-      if (v && (0, import_semver.lte)(introduced, v)) containing.push(entry);
+      if (fixed) {
+        all.push({ advisory, introduced: (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0", fixed });
+      }
     }
   }
-  const pool = containing.length > 0 ? containing : candidates;
-  if (pool.length > 0) {
-    const best = pool.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+  const above = v ? all.filter((f) => (0, import_semver.gt)(f.fixed, v)) : all;
+  const containing = v ? above.filter((f) => (0, import_semver.lte)(f.introduced, v)) : [];
+  let best;
+  if (containing.length > 0) {
+    const perAdvisory = /* @__PURE__ */ new Map();
+    for (const f of containing) {
+      const current = perAdvisory.get(f.advisory);
+      if (!current || (0, import_semver.compare)(f.fixed, current.fixed) < 0) perAdvisory.set(f.advisory, f);
+    }
+    best = [...perAdvisory.values()].reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) > 0 ? b : a);
+  } else if (above.length > 0) {
+    best = above.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+  }
+  while (best) {
+    const at = best.fixed;
+    const hit = all.find((f) => (0, import_semver.lte)(f.introduced, at) && (0, import_semver.gt)(f.fixed, at));
+    if (!hit) break;
+    best = hit;
+  }
+  if (best) {
     return {
       kind: "version",
       value: best.fixed,
-      sourceUrl: best.sourceUrl,
+      sourceUrl: best.advisory.sourceUrl,
       reason: "fixed version from advisory"
     };
   }

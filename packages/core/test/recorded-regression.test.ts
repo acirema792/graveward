@@ -80,7 +80,7 @@ describe('regression: recorded fixtures (offline)', () => {
     const [r] = await check(['lodash@4.17.15'], ds);
     expect(r.verdict).toBe('ZOMBIE');
     expect(r.action).toBe('WARN');
-    expect(r.successor).toMatchObject({ kind: 'version', value: '4.17.19' });
+    expect(r.successor).toMatchObject({ kind: 'version', value: '4.18.0' });
   });
 
   it('an existing package whose OSV lookup fails is UNKNOWN, not DORMANT/ALIVE', async () => {
