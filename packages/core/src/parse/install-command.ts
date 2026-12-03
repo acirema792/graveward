@@ -6,6 +6,7 @@
  */
 
 import { ParseResult, Spec } from '../types.js';
+import { findManagerCalls } from './shell.js';
 import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
 
 export function parseInstallCommand(command: string): ParseResult {
@@ -82,52 +83,11 @@ export function parseInstallCommand(command: string): ParseResult {
 }
 
 /**
- * Extract install commands from input (handles chained commands).
+ * Extract the package manager calls from input: only commands in command position, so words in
+ * a heredoc body or in the arguments of echo are ignored.
  */
 function extractInstallCommands(input: string): string[] {
-  const commands: string[] = [];
-  const managerPatterns =
-    /(?<![\w./-])(?:(?:npm\s+(?:i|install|add|exec|x)|pnpm\s+(?:add|install|dlx)|yarn\s+(?:add|dlx)|bun\s+(?:add|x))(?![\w-])|(?:npx|bunx)(?![\w-]))/gi;
-
-  let match;
-  while ((match = managerPatterns.exec(input)) !== null) {
-    // Extract from the manager start to the next logical boundary (;, &&, ||)
-    let endIdx = match.index + match[0].length;
-    let depth = 0;
-    let inQuote = false;
-    let quoteChar = '';
-
-    while (endIdx < input.length) {
-      const char = input[endIdx];
-
-      // Handle quotes
-      if ((char === '"' || char === "'" || char === '`') && input[endIdx - 1] !== '\\') {
-        if (!inQuote) {
-          inQuote = true;
-          quoteChar = char;
-        } else if (char === quoteChar) {
-          inQuote = false;
-        }
-      }
-
-      // If not in quote, check for command terminators
-      if (!inQuote) {
-        if (
-          char === ';' ||
-          (char === '&' && input[endIdx + 1] === '&') ||
-          (char === '|' && input[endIdx + 1] === '|')
-        ) {
-          break;
-        }
-      }
-
-      endIdx++;
-    }
-
-    commands.push(input.substring(match.index, endIdx).trim());
-  }
-
-  return commands;
+  return findManagerCalls(input);
 }
 
 interface CommandParse {

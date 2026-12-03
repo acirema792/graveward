@@ -16,6 +16,7 @@ export type {
 export { Successor } from './data/loader.js';
 
 export { parseInstallCommand } from './parse/install-command.js';
+export { stripHeredocs } from './parse/shell.js';
 export { parsePackageJson } from './parse/package-json.js';
 export { parsePackageLock } from './parse/package-lock.js';
 export { buildDepTree, type DepTree, type DepInfo } from './parse/dep-graph.js';

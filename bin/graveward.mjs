@@ -2241,6 +2241,139 @@ var require_semver2 = __commonJS({
 // packages/cli/src/main.ts
 import { readFile as readFile2 } from "node:fs/promises";
 
+// packages/core/src/parse/shell.ts
+var MAX_DEPTH = 4;
+function outsideQuotes(line, idx) {
+  let quote = "";
+  for (let i = 0; i < idx; i++) {
+    const ch = line[i];
+    if (quote) {
+      if (ch === "\\" && quote === '"') i++;
+      else if (ch === quote) quote = "";
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === "\\") {
+      i++;
+    }
+  }
+  return !quote;
+}
+function stripHeredocs(command) {
+  const lines = command.split("\n");
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    out.push(line);
+    let next = i + 1;
+    const marker = /(?<!<)<<(?!<)(-?)\s*(?:'([^']+)'|"([^"]+)"|\\?([A-Za-z_][\w.-]*))/g;
+    let m;
+    while ((m = marker.exec(line)) !== null) {
+      if (!outsideQuotes(line, m.index)) continue;
+      const dash = m[1] === "-";
+      const delimiter = m[2] ?? m[3] ?? m[4];
+      let end = -1;
+      for (let k = next; k < lines.length; k++) {
+        const text = lines[k].replace(/\r$/, "");
+        if ((dash ? text.replace(/^\t+/, "") : text) === delimiter) {
+          end = k;
+          break;
+        }
+      }
+      if (end !== -1) next = end + 1;
+    }
+    i = next;
+  }
+  return out.join("\n");
+}
+function splitCommands(input) {
+  const parts = [];
+  let current = "";
+  let quote = "";
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (quote) {
+      if (ch === "\\" && quote === '"') {
+        current += ch + (input[++i] ?? "");
+        continue;
+      }
+      if (ch === quote) quote = "";
+      current += ch;
+      continue;
+    }
+    if (ch === "\\") {
+      current += ch + (input[++i] ?? "");
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === "&" && (input[i - 1] === ">" || input[i - 1] === "<" || input[i + 1] === ">")) {
+      current += ch;
+      continue;
+    }
+    if (";\n|&()`".includes(ch)) {
+      parts.push(current);
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  parts.push(current);
+  return parts.map((p) => p.trim()).filter(Boolean);
+}
+function unquotedWords(text) {
+  const out = [];
+  const re = /"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/g;
+  let m;
+  while ((m = re.exec(text)) !== null) out.push(m[1] ?? m[2] ?? m[3]);
+  return out;
+}
+var KEYWORD = /^(?:then|do|else|elif|if|while|until|time|nohup|command|exec|!|\{)(?=\s)\s*/;
+var ASSIGNMENT = /^[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s*/;
+var WRAPPER = /^(?:sudo|env)(?=\s)\s*/;
+var WRAPPER_FLAG_VALUE = /^-[ugUCDhprtT]\s+\S+\s*/;
+var WRAPPER_FLAG = /^--?[A-Za-z][\w-]*(?:=\S*)?\s*/;
+function stripLeading(command) {
+  let rest = command;
+  let wrapped = false;
+  for (; ; ) {
+    let m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
+    if (!m && (m = WRAPPER.exec(rest))) wrapped = true;
+    if (!m && wrapped) m = WRAPPER_FLAG_VALUE.exec(rest) ?? WRAPPER_FLAG.exec(rest);
+    if (!m) return rest;
+    rest = rest.slice(m[0].length);
+  }
+}
+var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?=\s|$)/;
+var SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
+function findManagerCalls(input, depth = 0) {
+  if (depth > MAX_DEPTH) return [];
+  const found = [];
+  for (const part of splitCommands(stripHeredocs(input))) {
+    const command = stripLeading(part);
+    const runner = RUNNER.exec(command);
+    if (runner) {
+      found.push(runner[1] + command.slice(runner[0].length));
+    } else if (SHELL.test(command)) {
+      const words2 = unquotedWords(command);
+      const flag = words2.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
+      if (flag !== -1 && words2[flag + 1] !== void 0) {
+        found.push(...findManagerCalls(words2[flag + 1], depth + 1));
+      }
+    } else if (/^eval(?=\s)/.test(command)) {
+      found.push(...findManagerCalls(unquotedWords(command).slice(1).join(" "), depth + 1));
+    } else if (/^(?:echo|printf)(?=\s)/.test(command)) {
+      for (const sub of command.matchAll(/\$\(([^()]*)\)|`([^`]*)`/g)) {
+        found.push(...findManagerCalls(sub[1] ?? sub[2], depth + 1));
+      }
+    }
+  }
+  return found;
+}
+
 // packages/core/src/parse/npm-spec.ts
 function parseSpec(rawSpec) {
   if (!rawSpec || typeof rawSpec !== "string") {
@@ -2378,34 +2511,7 @@ function parseInstallCommand(command) {
   }
 }
 function extractInstallCommands(input) {
-  const commands = [];
-  const managerPatterns = /(?<![\w./-])(?:(?:npm\s+(?:i|install|add|exec|x)|pnpm\s+(?:add|install|dlx)|yarn\s+(?:add|dlx)|bun\s+(?:add|x))(?![\w-])|(?:npx|bunx)(?![\w-]))/gi;
-  let match;
-  while ((match = managerPatterns.exec(input)) !== null) {
-    let endIdx = match.index + match[0].length;
-    let depth = 0;
-    let inQuote = false;
-    let quoteChar = "";
-    while (endIdx < input.length) {
-      const char = input[endIdx];
-      if ((char === '"' || char === "'" || char === "`") && input[endIdx - 1] !== "\\") {
-        if (!inQuote) {
-          inQuote = true;
-          quoteChar = char;
-        } else if (char === quoteChar) {
-          inQuote = false;
-        }
-      }
-      if (!inQuote) {
-        if (char === ";" || char === "&" && input[endIdx + 1] === "&" || char === "|" && input[endIdx + 1] === "|") {
-          break;
-        }
-      }
-      endIdx++;
-    }
-    commands.push(input.substring(match.index, endIdx).trim());
-  }
-  return commands;
+  return findManagerCalls(input);
 }
 function runnerPrefixLength(tokens) {
   const [a, b] = tokens;
@@ -4609,7 +4715,7 @@ async function decideHook(input, makeDataSource, options = {}) {
     const notes = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
     const readManifest = options.readManifest ?? readManifestFromDisk;
-    for (const dir of findBareInstallDirs(command, startDir)) {
+    for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === void 0) continue;
       const parsed = parsePackageJson(text);

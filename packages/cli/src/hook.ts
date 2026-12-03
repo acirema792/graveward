@@ -22,6 +22,7 @@ import {
   checkSpecs,
   parseInstallCommand,
   parsePackageJson,
+  stripHeredocs,
 } from 'graveward-core';
 import { findBareInstallDirs } from './bare-install.js';
 
@@ -153,7 +154,7 @@ export async function decideHook(
     const seen = new Set(specs.map((s) => s.rawSpec));
 
     const readManifest = options.readManifest ?? readManifestFromDisk;
-    for (const dir of findBareInstallDirs(command, startDir)) {
+    for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === undefined) continue; // no package.json: nothing to install
       const parsed = parsePackageJson(text);
