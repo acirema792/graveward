@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "graveward": {
+      "command": "node",
+      "args": ["bin/graveward-mcp.mjs"],
+      "disabled": false
+    }
+  }
+}
