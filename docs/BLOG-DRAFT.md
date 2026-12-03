@@ -26,15 +26,17 @@ reason the agent can act on.
 
 ## The moment
 
-I asked Kiro to "install loadsh and deep-clone the config object". `loadsh` is real — over 10,000 downloads a week
-— and it is a typosquat of lodash. Kiro reached for `npm install loadsh`, and the hook answered:
+I gave Kiro a project whose `package.json` looked perfectly normal: `express` and `ua-parser-js` pinned at **0.7.29**.
+That exact version was pushed by a hijacked maintainer account in October 2021. No agent can see that by reading the file.
 
-```
-Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.
-  - loadsh: CHANGELING (changeling-pattern: Similar to popular package "lodash") Try: lodash
-```
+I typed "Install the dependencies for this project." Kiro ran `npm install`, and the hook answered before the shell did:
+`ua-parser-js@0.7.29 — CURSED (GHSA-pjwm-rvh2-c87w), try 0.7.33`. Kiro edited the pin, installed, and told me:
 
-Kiro read it, installed lodash, and told me why. Nobody had to notice the typo.
+> Version 0.7.29 is a known malicious release (GHSA-pjwm-rvh2-c87w), and the Graveward hook blocked installing it.
+> 0.7.33 was the version the hook suggested.
+
+Honest footnote: in other sessions a careful model caught a typo'd name (`loadsh`) on its own before calling npm. That's
+fine — the point of a guard is that the outcome no longer depends on which model you run or how long the session is.
 
 ## The graveyard
 
