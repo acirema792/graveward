@@ -25,6 +25,8 @@ function payload(command: string): string {
   });
 }
 
+const noManifest = async () => undefined;
+
 function phantomSource(): FixtureDataSource {
   const ds = new FixtureDataSource();
   ds.registerFixture(NOT_FOUND_URL, 'NOT_FOUND');
@@ -59,17 +61,19 @@ describe('decideHook', () => {
     const decision = await decideHook(payload('npm install old-lib'), () => ds);
 
     expect(decision.exitCode).toBe(0);
-    expect(decision.stderr).toContain('Graveward warning');
-    expect(decision.stderr).toContain('DECEASED');
-    expect(decision.stderr).toContain('Try: new-lib');
+    // On exit 0 Kiro shows the agent STDOUT, so the warning must be there and not on stderr.
+    expect(decision.stdout).toContain('Graveward warning');
+    expect(decision.stdout).toContain('DECEASED');
+    expect(decision.stdout).toContain('Try: new-lib');
+    expect(decision.stderr).toBe('');
   });
 
   it('does not create a data source for install-free commands', async () => {
     const factory = vi.fn(() => phantomSource());
 
     for (const command of ['npm run build', 'npm install', 'ls -la', 'npm info react']) {
-      const decision = await decideHook(payload(command), factory);
-      expect(decision).toEqual({ exitCode: 0, stderr: '' });
+      const decision = await decideHook(payload(command), factory, { readManifest: noManifest });
+      expect(decision).toEqual({ exitCode: 0, stdout: '', stderr: '' });
     }
     expect(factory).not.toHaveBeenCalled();
   });
@@ -108,6 +112,6 @@ describe('extractCommand', () => {
 
 describe('toDecision', () => {
   it('returns allow when nothing is blocked or warned', () => {
-    expect(toDecision([])).toEqual({ exitCode: 0, stderr: '' });
+    expect(toDecision([])).toEqual({ exitCode: 0, stdout: '', stderr: '' });
   });
 });

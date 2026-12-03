@@ -46,9 +46,11 @@ describe('hook decision properties', () => {
           fc.pre(parseInstallCommand(command).specs.length === 0);
 
           const input = JSON.stringify({ tool_name: 'execute_bash', tool_input: { command } });
-          const decision = await decideHook(input, () => forbidden);
+          const decision = await decideHook(input, () => forbidden, {
+            readManifest: async () => undefined, // bare installs find no package.json
+          });
 
-          expect(decision).toEqual({ exitCode: 0, stderr: '' });
+          expect(decision).toEqual({ exitCode: 0, stdout: '', stderr: '' });
         }
       ),
       { numRuns: 300 }

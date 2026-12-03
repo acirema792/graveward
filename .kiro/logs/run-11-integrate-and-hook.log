@@ -1,0 +1,313 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by looking at the repo state and running the gate.
+[tool] Run Command
+[tool] status: InProgress
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now edit the table: UNKNOWN before DORMANT, with accurate wording.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed
+The existing guard hook false-positived on prose inside my heredoc (it contains the text "npm install"). The command didn't run, so I'll write the files with the file tool instead.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now update the existing hook tests for the new output channel.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Fix the docs on the output channel, then record.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The old hallucinated-installs screenshot shows PHANTOM packages as UNKNOWN, so it needs retaking. I'll check how the app can be driven from headless Chrome.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The live run now shows CURSED 1, PHANTOM 3, CHANGELING 1, ALIVE 1. Next is the autopsy drawer.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+The gate passes (`node scripts/gate.mjs` exits 0), `npm run build -w web` succeeds, and both live hook checks behave as specified. Both eval runs pass in full. I didn't edit or run prettier on `eval/`. The only changes there are the result files the runs write.
+
+**Eval summaries**
+
+Main set, `node eval/run.mjs --runs 1`:
+```
+{
+  "startedAt": "2026-12-03T16:25:03.977Z",
+  "finishedAt": "2026-12-03T16:29:22.104Z",
+  "runs": 1,
+  "stableAcrossRuns": true,
+  "cases": 54,
+  "drifted": [],
+  "passed": 54,
+  "scored": 54,
+  "blockedCorrectly": "25/25",
+  "falseBlocks": "0/29",
+  "medianMsPerCase": 4635,
+  "byClass": {
+    "CURSED": "14/14",
+    "PHANTOM": "8/8",
+    "CHANGELING": "3/3",
+    "DECEASED": "11/11",
+    "ZOMBIE": "4/4",
+    "DORMANT": "6/6",
+    "ALIVE": "8/8"
+  }
+}
+```
+Holdout, `node eval/run.mjs --runs 1 --cases eval/holdout.yaml --out eval/results/holdout`:
+```
+{
+  "startedAt": "2026-12-03T16:29:26.927Z",
+  "finishedAt": "2026-12-03T16:32:20.203Z",
+  "runs": 1,
+  "stableAcrossRuns": true,
+  "cases": 41,
+  "drifted": [],
+  "passed": 41,
+  "scored": 41,
+  "blockedCorrectly": "16/16",
+  "falseBlocks": "0/25",
+  "medianMsPerCase": 4243,
+  "byClass": {
+    "CURSED": "9/9",
+    "PHANTOM": "5/5",
+    "CHANGELING": "2/2",
+    "DECEASED": "6/6",
+    "ZOMBIE": "5/5",
+    "DORMANT": "6/6",
+    "ALIVE": "8/8"
+  }
+}
+```
+
+**Live hook checks** (run against the rebuilt `bin/graveward.mjs`)
+- `npm install loadsh` exits 2. Stderr says `loadsh: CHANGELING (… "lodash") Try: lodash`.
+- `npm install request` exits 0. Stdout says `request: DECEASED … Try: the built-in fetch (Node >= 18), or undici`, and stderr is empty.
+
+**What changed**
+1. **Rules page:** UNKNOWN now sits before DORMANT in the PRECEDENCE table. The page text explains that UNKNOWN means a source failed for a package that exists, so a clean DORMANT or ALIVE can't be claimed. The DORMANT and ALIVE rows now say every source answered. I changed no engine code.
+2. **Loader and bundles:**
+   - `loader.test.ts` now tests `loadSuccessors` and `loadPopularPackages`.
+   - I removed the unused `__GRAVEWARD_DATA__` define and the data-reading code from `scripts/bundle.mjs`. The JSON imports bundle fine.
+   - I rebuilt both bundles. `check request --json` from `/tmp` works, and the MCP bundle answers `graveward_suggest_replacement` from `/tmp`.
+3. **Output channel:** BLOCK exits 2 with the message on stderr. WARN exits 0 with the warning on stdout. ALLOW prints nothing. If a command both blocks and warns, the warnings are appended to the stderr message. `main.ts` now flushes both streams before it exits.
+4. **Bare installs:**
+   - The new `packages/cli/src/bare-install.ts` finds bare installs. They cover `npm install|i|ci`, `pnpm install|i`, `yarn` and `yarn install`, and `bun install|i`.
+   - It follows `cd <dir> &&` prefixes and `--prefix`/`--cwd`/`--dir`. The start directory is `tool_input.cwd`, then the payload `cwd`, then the process cwd.
+   - It reads `package.json` there and applies the same rules to its dependencies, and allows if there's no `package.json`. An invalid `package.json` fails open with a note on stderr.
+   - Tests use temp dirs with a phantom dependency, including an end-to-end run of the bundled CLI.
+5. **Successor for request:** `successors.json` now says "the built-in fetch (Node >= 18), or undici", sourced to the Node docs. I updated the MCP tests to match.
+6. **Recorded data and screenshots:**
+   - The recorded files are re-recorded. Hijack week shows CURSED for chalk@5.6.1, debug@4.4.2 and @ctrl/tinycolor@4.1.1.
+   - I retook the hallucinated-installs and autopsy-drawer screenshots live in Chrome. The old ones showed PHANTOM as UNKNOWN and the old node-fetch successor.
+   - I added `graveyard-hijack-week.png` and updated the screenshots README.
+   - The express-2019 and mobile-ledger screenshots were already right, so I left them.
+
+**Things to know**
+- The existing guard hook false-positived on a heredoc of mine that contained the words "npm install". I wrote those files with the file tool instead. `parseInstallCommand` can't tell prose from a real command.
+- The recorded `request` successor has `kind: "package"`, but built-in fetch isn't a package. The type only allows `package` or `version`.
+- `.kiro/specs/graveward-agent-integrations/{design,tasks}.md` still describe the old `__GRAVEWARD_DATA__` approach. I left those historical specs alone.
+- Prettier still flags `KIRO.md` and `examples/haunted-app/*`. I didn't touch those files.
+
+real	21m25.500s
+user	7m53.520s
+sys	1m46.812s
+EXIT 0

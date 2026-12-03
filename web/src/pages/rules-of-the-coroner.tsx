@@ -12,7 +12,9 @@ export function RulesPage() {
       <p className="lede">
         Code decides, never a model. Verdicts come from fixed rules over registry and advisory data,
         and every verdict carries its evidence. When signals are weak the answer is DORMANT or
-        UNKNOWN, not “dead”.
+        UNKNOWN, not “dead”. UNKNOWN is not a verdict on the package: it means a data source failed
+        for a package that exists, so a clean bill of health (DORMANT or ALIVE) cannot be given. It
+        is checked after every rule that has positive evidence, and before DORMANT and ALIVE.
       </p>
 
       <h2>Precedence</h2>

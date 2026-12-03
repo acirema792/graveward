@@ -46,8 +46,14 @@ needs `bin/graveward.mjs`, placed the same way as above. Create `.kiro/hooks/gra
 }
 ```
 
-Exit code 2 blocks the command. The reason goes to stderr, which the agent reads. A WARN exits 0 with a
-note on stderr.
+Exit code 2 blocks the command. The reason goes to stderr, which Kiro sends to the agent on a non-zero
+exit. A WARN exits 0 with the warning on stdout, because on exit 0 Kiro puts stdout (not stderr) into the
+agent's context. An ALLOW prints nothing.
+
+The hook also covers bare installs (`npm install`, `npm i`, `npm ci`, `pnpm install`, `pnpm i`, `yarn`,
+`yarn install`, `bun install`). It reads the `package.json` in the directory the command runs in (the
+tool call's `cwd`, else the hook's, plus any `cd <dir> &&` prefix) and applies the same rules to its
+dependencies. No `package.json` means allow.
 
 ## 3. Check it works
 

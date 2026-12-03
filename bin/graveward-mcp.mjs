@@ -5,9 +5,6 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-};
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
@@ -32,19 +29,10 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// <define:__GRAVEWARD_DATA__>
-var define_GRAVEWARD_DATA_default;
-var init_define_GRAVEWARD_DATA = __esm({
-  "<define:__GRAVEWARD_DATA__>"() {
-    define_GRAVEWARD_DATA_default = { "successors.json": '{\n  "request": {\n    "kind": "package",\n    "value": "node-fetch",\n    "sourceUrl": "https://registry.npmjs.org/node-fetch",\n    "reason": "request is deprecated, use node-fetch or undici"\n  },\n  "request-promise": {\n    "kind": "package",\n    "value": "got",\n    "sourceUrl": "https://registry.npmjs.org/got",\n    "reason": "request-promise is deprecated, use got or axios"\n  },\n  "left-pad": {\n    "kind": "package",\n    "value": "pad-start",\n    "sourceUrl": "https://registry.npmjs.org/pad-start",\n    "reason": "left-pad is deprecated, use string padding methods or pad-start"\n  },\n  "tslint": {\n    "kind": "package",\n    "value": "eslint",\n    "sourceUrl": "https://registry.npmjs.org/eslint",\n    "reason": "tslint is deprecated, use eslint with typescript-eslint plugin"\n  },\n  "istanbul": {\n    "kind": "package",\n    "value": "nyc",\n    "sourceUrl": "https://registry.npmjs.org/nyc",\n    "reason": "istanbul is deprecated, use nyc"\n  },\n  "node-uuid": {\n    "kind": "package",\n    "value": "uuid",\n    "sourceUrl": "https://registry.npmjs.org/uuid",\n    "reason": "node-uuid is deprecated, use uuid"\n  },\n  "q": {\n    "kind": "package",\n    "value": "bluebird",\n    "sourceUrl": "https://registry.npmjs.org/bluebird",\n    "reason": "q is deprecated, use native promises or bluebird"\n  },\n  "path-is-absolute": {\n    "kind": "package",\n    "value": "path",\n    "sourceUrl": "https://registry.npmjs.org/path",\n    "reason": "path-is-absolute is deprecated, use path.isAbsolute (Node.js built-in)"\n  },\n  "@babel/polyfill": {\n    "kind": "package",\n    "value": "core-js",\n    "sourceUrl": "https://registry.npmjs.org/core-js",\n    "reason": "@babel/polyfill is deprecated, use core-js directly"\n  },\n  "moment": {\n    "kind": "package",\n    "value": "date-fns",\n    "sourceUrl": "https://registry.npmjs.org/date-fns",\n    "reason": "moment is deprecated, use date-fns or dayjs"\n  },\n  "node-sass": {\n    "kind": "package",\n    "value": "sass",\n    "sourceUrl": "https://registry.npmjs.org/sass",\n    "reason": "node-sass is deprecated, use sass (Dart Sass)"\n  },\n  "gulp-util": {\n    "kind": "package",\n    "value": "plugin-error",\n    "sourceUrl": "https://registry.npmjs.org/plugin-error",\n    "reason": "gulp-util is deprecated, use plugin-error and other modern utilities"\n  },\n  "har-validator": {\n    "kind": "package",\n    "value": "har-validator",\n    "sourceUrl": "https://registry.npmjs.org/har-validator",\n    "reason": "har-validator is deprecated, use har-validator or custom validation"\n  }\n}\n', "popular.json": '[\n  {\n    "name": "debug",\n    "weeklyDownloads": 917811988\n  },\n  {\n    "name": "chalk",\n    "weeklyDownloads": 625789446\n  },\n  {\n    "name": "ajv",\n    "weeklyDownloads": 512535748\n  },\n  {\n    "name": "zod",\n    "weeklyDownloads": 434677044\n  },\n  {\n    "name": "typescript",\n    "weeklyDownloads": 423733324\n  },\n  {\n    "name": "postcss",\n    "weeklyDownloads": 416018037\n  },\n  {\n    "name": "uuid",\n    "weeklyDownloads": 371232931\n  },\n  {\n    "name": "undici",\n    "weeklyDownloads": 333581874\n  },\n  {\n    "name": "node-fetch",\n    "weeklyDownloads": 286995410\n  },\n  {\n    "name": "vite",\n    "weeklyDownloads": 275756940\n  },\n  {\n    "name": "react",\n    "weeklyDownloads": 257515717\n  },\n  {\n    "name": "react-dom",\n    "weeklyDownloads": 243426623\n  },\n  {\n    "name": "eslint",\n    "weeklyDownloads": 199823257\n  },\n  {\n    "name": "express",\n    "weeklyDownloads": 198912592\n  },\n  {\n    "name": "lodash",\n    "weeklyDownloads": 197356363\n  },\n  {\n    "name": "prettier",\n    "weeklyDownloads": 182158652\n  },\n  {\n    "name": "tailwindcss",\n    "weeklyDownloads": 175744813\n  },\n  {\n    "name": "axios",\n    "weeklyDownloads": 139000967\n  },\n  {\n    "name": "date-fns",\n    "weeklyDownloads": 114737763\n  },\n  {\n    "name": "dayjs",\n    "weeklyDownloads": 109565194\n  },\n  {\n    "name": "immer",\n    "weeklyDownloads": 91472691\n  },\n  {\n    "name": "zustand",\n    "weeklyDownloads": 90077836\n  },\n  {\n    "name": "@tanstack/react-query",\n    "weeklyDownloads": 85964535\n  },\n  {\n    "name": "next",\n    "weeklyDownloads": 83174296\n  },\n  {\n    "name": "react-router",\n    "weeklyDownloads": 77453688\n  },\n  {\n    "name": "webpack",\n    "weeklyDownloads": 71190540\n  },\n  {\n    "name": "framer-motion",\n    "weeklyDownloads": 68814924\n  },\n  {\n    "name": "react-hook-form",\n    "weeklyDownloads": 61603586\n  },\n  {\n    "name": "jest",\n    "weeklyDownloads": 58131887\n  },\n  {\n    "name": "moment",\n    "weeklyDownloads": 48824526\n  },\n  {\n    "name": "cross-env",\n    "weeklyDownloads": 35543296\n  },\n  {\n    "name": "joi",\n    "weeklyDownloads": 31622718\n  },\n  {\n    "name": "vue",\n    "weeklyDownloads": 26111119\n  },\n  {\n    "name": "cssnano",\n    "weeklyDownloads": 22570424\n  },\n  {\n    "name": "yup",\n    "weeklyDownloads": 15174806\n  },\n  {\n    "name": "request",\n    "weeklyDownloads": 13018920\n  },\n  {\n    "name": "svelte",\n    "weeklyDownloads": 9937458\n  },\n  {\n    "name": "ky",\n    "weeklyDownloads": 9506951\n  },\n  {\n    "name": "angular",\n    "weeklyDownloads": 602402\n  },\n  {\n    "name": "babel",\n    "weeklyDownloads": 142973\n  },\n  {\n    "name": "got",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cli-color",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ansi-styles",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "picocolors",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "pino",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "bunyan",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "winston",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "loglevel",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "dotenv",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "configstore",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "envinfo",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "execa",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "listr",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ora",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "meow",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "yargs",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "commander",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cac",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "clipanion",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "clap",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "semver",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "nanoid",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cuid",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "shortid",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "underscore",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ramda",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "lodash-es",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "luxon",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "timeago",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "koa",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "fastify",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "hapi",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "sveltekit",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "preact",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "solid-js",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "nuxt",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "remix",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "astro",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "parcel",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "esbuild",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "rollup",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "swc",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "terser",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "vitest",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cypress",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "playwright",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "playwright-core",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "stylelint",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "lint-staged",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "husky",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "gitmoji",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "commitlint",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "conventional-changelog",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "standard-version",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "nodemon",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "pm2",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "forever",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "supervisor",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "mocha",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "jasmine",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "tape",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ava",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "sinon",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "proxyquire",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "rewire",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "mockery",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "chai",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "expect",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "should",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "assert",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "power-assert",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "superagent",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "marked",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "gray-matter",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "remark",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "unified",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "rehype",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cheerio",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "jsdom",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "puppeteer",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "crawlee",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "pdfkit",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "docx",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "xlsx",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "csv",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "json5",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "crypto-js",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "lodash-fp",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "polka",\n    "weeklyDownloads": 0\n  }\n]\n' };
-  }
-});
-
 // node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
   "node_modules/ajv/dist/compile/codegen/code.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = exports.stringify = exports.strConcat = exports.addCodeArg = exports.str = exports._ = exports.nil = exports._Code = exports.Name = exports.IDENTIFIER = exports._CodeOrName = void 0;
     var _CodeOrName = class {
@@ -199,7 +187,6 @@ var require_code = __commonJS({
 var require_scope = __commonJS({
   "node_modules/ajv/dist/compile/codegen/scope.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ValueScope = exports.ValueScopeName = exports.Scope = exports.varKinds = exports.UsedValueState = void 0;
     var code_1 = require_code();
@@ -345,7 +332,6 @@ var require_scope = __commonJS({
 var require_codegen = __commonJS({
   "node_modules/ajv/dist/compile/codegen/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.or = exports.and = exports.not = exports.CodeGen = exports.operators = exports.varKinds = exports.ValueScopeName = exports.ValueScope = exports.Scope = exports.Name = exports.regexpCode = exports.stringify = exports.getProperty = exports.nil = exports.strConcat = exports.str = exports._ = void 0;
     var code_1 = require_code();
@@ -1066,7 +1052,6 @@ var require_codegen = __commonJS({
 var require_util = __commonJS({
   "node_modules/ajv/dist/compile/util.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.checkStrictMode = exports.getErrorPath = exports.Type = exports.useFunc = exports.setEvaluated = exports.evaluatedPropsToName = exports.mergeEvaluated = exports.eachItem = exports.unescapeJsonPointer = exports.escapeJsonPointer = exports.escapeFragment = exports.unescapeFragment = exports.schemaRefOrVal = exports.schemaHasRulesButRef = exports.schemaHasRules = exports.checkUnknownRules = exports.alwaysValidSchema = exports.toHash = void 0;
     var codegen_1 = require_codegen();
@@ -1234,7 +1219,6 @@ var require_util = __commonJS({
 var require_names = __commonJS({
   "node_modules/ajv/dist/compile/names.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var names = {
@@ -1274,7 +1258,6 @@ var require_names = __commonJS({
 var require_errors = __commonJS({
   "node_modules/ajv/dist/compile/errors.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.extendErrors = exports.resetErrorsCount = exports.reportExtraError = exports.reportError = exports.keyword$DataError = exports.keywordError = void 0;
     var codegen_1 = require_codegen();
@@ -1397,7 +1380,6 @@ var require_errors = __commonJS({
 var require_boolSchema = __commonJS({
   "node_modules/ajv/dist/compile/validate/boolSchema.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.boolOrEmptySchema = exports.topBoolOrEmptySchema = void 0;
     var errors_1 = require_errors();
@@ -1418,13 +1400,13 @@ var require_boolSchema = __commonJS({
       }
     }
     exports.topBoolOrEmptySchema = topBoolOrEmptySchema;
-    function boolOrEmptySchema(it, valid) {
+    function boolOrEmptySchema(it, valid3) {
       const { gen, schema } = it;
       if (schema === false) {
-        gen.var(valid, false);
+        gen.var(valid3, false);
         falseSchemaError(it);
       } else {
-        gen.var(valid, true);
+        gen.var(valid3, true);
       }
     }
     exports.boolOrEmptySchema = boolOrEmptySchema;
@@ -1449,7 +1431,6 @@ var require_boolSchema = __commonJS({
 var require_rules = __commonJS({
   "node_modules/ajv/dist/compile/rules.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRules = exports.isJSONType = void 0;
     var _jsonTypes = ["string", "number", "integer", "boolean", "null", "object", "array"];
@@ -1481,7 +1462,6 @@ var require_rules = __commonJS({
 var require_applicability = __commonJS({
   "node_modules/ajv/dist/compile/validate/applicability.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = void 0;
     function schemaHasRulesForType({ schema, self }, type) {
@@ -1505,7 +1485,6 @@ var require_applicability = __commonJS({
 var require_dataType = __commonJS({
   "node_modules/ajv/dist/compile/validate/dataType.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.reportTypeError = exports.checkDataTypes = exports.checkDataType = exports.coerceAndCheckDataType = exports.getJSONTypes = exports.getSchemaTypes = exports.DataType = void 0;
     var rules_1 = require_rules();
@@ -1690,7 +1669,6 @@ var require_dataType = __commonJS({
 var require_defaults = __commonJS({
   "node_modules/ajv/dist/compile/validate/defaults.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.assignDefaults = void 0;
     var codegen_1 = require_codegen();
@@ -1728,7 +1706,6 @@ var require_defaults = __commonJS({
 var require_code2 = __commonJS({
   "node_modules/ajv/dist/vocabularies/code.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = exports.schemaProperties = exports.allSchemaProperties = exports.noPropertyInData = exports.propertyInData = exports.isOwnProperty = exports.hasPropFunc = exports.reportMissingProp = exports.checkMissingProp = exports.checkReportMissingProp = void 0;
     var codegen_1 = require_codegen();
@@ -1810,15 +1787,15 @@ var require_code2 = __commonJS({
     exports.usePattern = usePattern;
     function validateArray(cxt) {
       const { gen, data, keyword, it } = cxt;
-      const valid = gen.name("valid");
+      const valid3 = gen.name("valid");
       if (it.allErrors) {
         const validArr = gen.let("valid", true);
         validateItems(() => gen.assign(validArr, false));
         return validArr;
       }
-      gen.var(valid, true);
+      gen.var(valid3, true);
       validateItems(() => gen.break());
-      return valid;
+      return valid3;
       function validateItems(notValid) {
         const len = gen.const("len", (0, codegen_1._)`${data}.length`);
         gen.forRange("i", 0, len, (i) => {
@@ -1826,8 +1803,8 @@ var require_code2 = __commonJS({
             keyword,
             dataProp: i,
             dataPropType: util_1.Type.Num
-          }, valid);
-          gen.if((0, codegen_1.not)(valid), notValid);
+          }, valid3);
+          gen.if((0, codegen_1.not)(valid3), notValid);
         });
       }
     }
@@ -1839,7 +1816,7 @@ var require_code2 = __commonJS({
       const alwaysValid = schema.some((sch) => (0, util_1.alwaysValidSchema)(it, sch));
       if (alwaysValid && !it.opts.unevaluated)
         return;
-      const valid = gen.let("valid", false);
+      const valid3 = gen.let("valid", false);
       const schValid = gen.name("_valid");
       gen.block(() => schema.forEach((_sch, i) => {
         const schCxt = cxt.subschema({
@@ -1847,12 +1824,12 @@ var require_code2 = __commonJS({
           schemaProp: i,
           compositeRule: true
         }, schValid);
-        gen.assign(valid, (0, codegen_1._)`${valid} || ${schValid}`);
+        gen.assign(valid3, (0, codegen_1._)`${valid3} || ${schValid}`);
         const merged = cxt.mergeValidEvaluated(schCxt, schValid);
         if (!merged)
-          gen.if((0, codegen_1.not)(valid));
+          gen.if((0, codegen_1.not)(valid3));
       }));
-      cxt.result(valid, () => cxt.reset(), () => cxt.error(true));
+      cxt.result(valid3, () => cxt.reset(), () => cxt.error(true));
     }
     exports.validateUnion = validateUnion;
   }
@@ -1862,7 +1839,6 @@ var require_code2 = __commonJS({
 var require_keyword = __commonJS({
   "node_modules/ajv/dist/compile/validate/keyword.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateKeywordUsage = exports.validSchemaType = exports.funcKeywordCode = exports.macroKeywordCode = void 0;
     var codegen_1 = require_codegen();
@@ -1875,15 +1851,15 @@ var require_keyword = __commonJS({
       const schemaRef = useKeyword(gen, keyword, macroSchema);
       if (it.opts.validateSchema !== false)
         it.self.validateSchema(macroSchema, true);
-      const valid = gen.name("valid");
+      const valid3 = gen.name("valid");
       cxt.subschema({
         schema: macroSchema,
         schemaPath: codegen_1.nil,
         errSchemaPath: `${it.errSchemaPath}/${keyword}`,
         topSchemaRef: schemaRef,
         compositeRule: true
-      }, valid);
-      cxt.pass(valid, () => cxt.error(true));
+      }, valid3);
+      cxt.pass(valid3, () => cxt.error(true));
     }
     exports.macroKeywordCode = macroKeywordCode;
     function funcKeywordCode(cxt, def) {
@@ -1892,9 +1868,9 @@ var require_keyword = __commonJS({
       checkAsyncKeyword(it, def);
       const validate = !$data && def.compile ? def.compile.call(it.self, schema, parentSchema, it) : def.validate;
       const validateRef = useKeyword(gen, keyword, validate);
-      const valid = gen.let("valid");
-      cxt.block$data(valid, validateKeyword);
-      cxt.ok((_a = def.valid) !== null && _a !== void 0 ? _a : valid);
+      const valid3 = gen.let("valid");
+      cxt.block$data(valid3, validateKeyword);
+      cxt.ok((_a = def.valid) !== null && _a !== void 0 ? _a : valid3);
       function validateKeyword() {
         if (def.errors === false) {
           assignValid();
@@ -1910,7 +1886,7 @@ var require_keyword = __commonJS({
       }
       function validateAsync() {
         const ruleErrs = gen.let("ruleErrs", null);
-        gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
+        gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid3, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
         return ruleErrs;
       }
       function validateSync() {
@@ -1922,11 +1898,11 @@ var require_keyword = __commonJS({
       function assignValid(_await = def.async ? (0, codegen_1._)`await ` : codegen_1.nil) {
         const passCxt = it.opts.passContext ? names_1.default.this : names_1.default.self;
         const passSchema = !("compile" in def && !$data || def.schema === false);
-        gen.assign(valid, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
+        gen.assign(valid3, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
       }
       function reportErrs(errors) {
         var _a2;
-        gen.if((0, codegen_1.not)((_a2 = def.valid) !== null && _a2 !== void 0 ? _a2 : valid), errors);
+        gen.if((0, codegen_1.not)((_a2 = def.valid) !== null && _a2 !== void 0 ? _a2 : valid3), errors);
       }
     }
     exports.funcKeywordCode = funcKeywordCode;
@@ -1963,8 +1939,8 @@ var require_keyword = __commonJS({
         throw new Error(`parent schema must have dependencies of ${keyword}: ${deps.join(",")}`);
       }
       if (def.validateSchema) {
-        const valid = def.validateSchema(schema[keyword]);
-        if (!valid) {
+        const valid3 = def.validateSchema(schema[keyword]);
+        if (!valid3) {
           const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self.errorsText(def.validateSchema.errors);
           if (opts.validateSchema === "log")
             self.logger.error(msg);
@@ -1981,7 +1957,6 @@ var require_keyword = __commonJS({
 var require_subschema = __commonJS({
   "node_modules/ajv/dist/compile/validate/subschema.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = void 0;
     var codegen_1 = require_codegen();
@@ -2065,7 +2040,6 @@ var require_subschema = __commonJS({
 var require_fast_deep_equal = __commonJS({
   "node_modules/fast-deep-equal/index.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     module.exports = function equal(a, b) {
       if (a === b) return true;
       if (a && b && typeof a == "object" && typeof b == "object") {
@@ -2101,7 +2075,6 @@ var require_fast_deep_equal = __commonJS({
 var require_json_schema_traverse = __commonJS({
   "node_modules/json-schema-traverse/index.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var traverse = module.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
         cb = opts;
@@ -2190,7 +2163,6 @@ var require_json_schema_traverse = __commonJS({
 var require_resolve = __commonJS({
   "node_modules/ajv/dist/compile/resolve.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getSchemaRefs = exports.resolveUrl = exports.normalizeId = exports._getFullPath = exports.getFullPath = exports.inlineRef = void 0;
     var util_1 = require_util();
@@ -2347,7 +2319,6 @@ var require_resolve = __commonJS({
 var require_validate = __commonJS({
   "node_modules/ajv/dist/compile/validate/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getData = exports.KeywordCxt = exports.validateFunctionCode = void 0;
     var boolSchema_1 = require_boolSchema();
@@ -2429,15 +2400,15 @@ var require_validate = __commonJS({
       const schId = typeof schema == "object" && schema[opts.schemaId];
       return schId && (opts.code.source || opts.code.process) ? (0, codegen_1._)`/*# sourceURL=${schId} */` : codegen_1.nil;
     }
-    function subschemaCode(it, valid) {
+    function subschemaCode(it, valid3) {
       if (isSchemaObj(it)) {
         checkKeywords(it);
         if (schemaCxtHasRules(it)) {
-          subSchemaObjCode(it, valid);
+          subSchemaObjCode(it, valid3);
           return;
         }
       }
-      (0, boolSchema_1.boolOrEmptySchema)(it, valid);
+      (0, boolSchema_1.boolOrEmptySchema)(it, valid3);
     }
     function schemaCxtHasRules({ schema, self }) {
       if (typeof schema == "boolean")
@@ -2450,7 +2421,7 @@ var require_validate = __commonJS({
     function isSchemaObj(it) {
       return typeof it.schema != "boolean";
     }
-    function subSchemaObjCode(it, valid) {
+    function subSchemaObjCode(it, valid3) {
       const { schema, gen, opts } = it;
       if (opts.$comment && schema.$comment)
         commentKeyword(it);
@@ -2458,7 +2429,7 @@ var require_validate = __commonJS({
       checkAsyncSchema(it);
       const errsCount = gen.const("_errs", names_1.default.errors);
       typeAndKeywords(it, errsCount);
-      gen.var(valid, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
+      gen.var(valid3, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
     }
     function checkKeywords(it) {
       (0, util_1.checkUnknownRules)(it);
@@ -2725,24 +2696,24 @@ var require_validate = __commonJS({
         else
           this.params = obj;
       }
-      block$data(valid, codeBlock, $dataValid = codegen_1.nil) {
+      block$data(valid3, codeBlock, $dataValid = codegen_1.nil) {
         this.gen.block(() => {
-          this.check$data(valid, $dataValid);
+          this.check$data(valid3, $dataValid);
           codeBlock();
         });
       }
-      check$data(valid = codegen_1.nil, $dataValid = codegen_1.nil) {
+      check$data(valid3 = codegen_1.nil, $dataValid = codegen_1.nil) {
         if (!this.$data)
           return;
         const { gen, schemaCode, schemaType, def } = this;
         gen.if((0, codegen_1.or)((0, codegen_1._)`${schemaCode} === undefined`, $dataValid));
-        if (valid !== codegen_1.nil)
-          gen.assign(valid, true);
+        if (valid3 !== codegen_1.nil)
+          gen.assign(valid3, true);
         if (schemaType.length || def.validateSchema) {
           gen.elseIf(this.invalid$data());
           this.$dataError();
-          if (valid !== codegen_1.nil)
-            gen.assign(valid, false);
+          if (valid3 !== codegen_1.nil)
+            gen.assign(valid3, false);
         }
         gen.else();
       }
@@ -2766,12 +2737,12 @@ var require_validate = __commonJS({
           return codegen_1.nil;
         }
       }
-      subschema(appl, valid) {
+      subschema(appl, valid3) {
         const subschema = (0, subschema_1.getSubschema)(this.it, appl);
         (0, subschema_1.extendSubschemaData)(subschema, this.it, appl);
         (0, subschema_1.extendSubschemaMode)(subschema, appl);
         const nextContext = { ...this.it, ...subschema, items: void 0, props: void 0 };
-        subschemaCode(nextContext, valid);
+        subschemaCode(nextContext, valid3);
         return nextContext;
       }
       mergeEvaluated(schemaCxt, toName) {
@@ -2785,10 +2756,10 @@ var require_validate = __commonJS({
           it.items = util_1.mergeEvaluated.items(gen, schemaCxt.items, it.items, toName);
         }
       }
-      mergeValidEvaluated(schemaCxt, valid) {
+      mergeValidEvaluated(schemaCxt, valid3) {
         const { it, gen } = this;
         if (it.opts.unevaluated && (it.props !== true || it.items !== true)) {
-          gen.if(valid, () => this.mergeEvaluated(schemaCxt, codegen_1.Name));
+          gen.if(valid3, () => this.mergeEvaluated(schemaCxt, codegen_1.Name));
           return true;
         }
       }
@@ -2856,7 +2827,6 @@ var require_validate = __commonJS({
 var require_validation_error = __commonJS({
   "node_modules/ajv/dist/runtime/validation_error.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var ValidationError = class extends Error {
       constructor(errors) {
@@ -2873,7 +2843,6 @@ var require_validation_error = __commonJS({
 var require_ref_error = __commonJS({
   "node_modules/ajv/dist/compile/ref_error.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var resolve_1 = require_resolve();
     var MissingRefError = class extends Error {
@@ -2891,7 +2860,6 @@ var require_ref_error = __commonJS({
 var require_compile = __commonJS({
   "node_modules/ajv/dist/compile/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveSchema = exports.getCompilingSchema = exports.resolveRef = exports.compileSchema = exports.SchemaEnv = void 0;
     var codegen_1 = require_codegen();
@@ -3012,7 +2980,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve4.call(this, root, ref);
+      let _sch = resolve3.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a = root.localRefs) === null || _a === void 0 ? void 0 : _a[ref];
         const { schemaId } = this.opts;
@@ -3039,7 +3007,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve4(root, ref) {
+    function resolve3(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -3135,7 +3103,6 @@ var require_data = __commonJS({
 var require_utils = __commonJS({
   "node_modules/fast-uri/lib/utils.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
     var isPort = RegExp.prototype.test.bind(/^\d*$/u);
@@ -3670,7 +3637,6 @@ var require_utils = __commonJS({
 var require_schemes = __commonJS({
   "node_modules/fast-uri/lib/schemes.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var { isUUID } = require_utils();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
     var supportedSchemeNames = (
@@ -3882,7 +3848,6 @@ var require_schemes = __commonJS({
 var require_fast_uri = __commonJS({
   "node_modules/fast-uri/index.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
     var { SCHEMES, getSchemeHandler } = require_schemes();
     var VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
@@ -3906,7 +3871,7 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve4(baseURI, relativeURI, options) {
+    function resolve3(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
@@ -4297,7 +4262,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve: resolve4,
+      resolve: resolve3,
       resolveComponent,
       equal,
       serialize,
@@ -4313,7 +4278,6 @@ var require_fast_uri = __commonJS({
 var require_uri = __commonJS({
   "node_modules/ajv/dist/runtime/uri.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var uri = require_fast_uri();
     uri.code = 'require("ajv/dist/runtime/uri").default';
@@ -4325,7 +4289,6 @@ var require_uri = __commonJS({
 var require_core = __commonJS({
   "node_modules/ajv/dist/core.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = void 0;
     var validate_1 = require_validate();
@@ -4486,10 +4449,10 @@ var require_core = __commonJS({
         } else {
           v = this.compile(schemaKeyRef);
         }
-        const valid = v(data);
+        const valid3 = v(data);
         if (!("$async" in v))
           this.errors = v.errors;
-        return valid;
+        return valid3;
       }
       compile(schema, _meta) {
         const sch = this._addSchema(schema, _meta);
@@ -4586,15 +4549,15 @@ var require_core = __commonJS({
           this.errors = null;
           return true;
         }
-        const valid = this.validate($schema, schema);
-        if (!valid && throwOrLogError) {
+        const valid3 = this.validate($schema, schema);
+        if (!valid3 && throwOrLogError) {
           const message = "schema is invalid: " + this.errorsText();
           if (this.opts.validateSchema === "log")
             this.logger.error(message);
           else
             throw new Error(message);
         }
-        return valid;
+        return valid3;
       }
       // Get compiled schema by `key` or `ref`.
       // (`key` that was passed to `addSchema` or full schema reference - `schema.$id` or resolved id)
@@ -4937,7 +4900,6 @@ var require_core = __commonJS({
 var require_id = __commonJS({
   "node_modules/ajv/dist/vocabularies/core/id.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var def = {
       keyword: "id",
@@ -4953,7 +4915,6 @@ var require_id = __commonJS({
 var require_ref = __commonJS({
   "node_modules/ajv/dist/vocabularies/core/ref.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.callRef = exports.getValidate = void 0;
     var ref_error_1 = require_ref_error();
@@ -4989,16 +4950,16 @@ var require_ref = __commonJS({
         }
         function inlineRefSchema(sch) {
           const schName = gen.scopeValue("schema", opts.code.source === true ? { ref: sch, code: (0, codegen_1.stringify)(sch) } : { ref: sch });
-          const valid = gen.name("valid");
+          const valid3 = gen.name("valid");
           const schCxt = cxt.subschema({
             schema: sch,
             dataTypes: [],
             schemaPath: codegen_1.nil,
             topSchemaRef: schName,
             errSchemaPath: $ref
-          }, valid);
+          }, valid3);
           cxt.mergeEvaluated(schCxt);
-          cxt.ok(valid);
+          cxt.ok(valid3);
         }
       }
     };
@@ -5018,19 +4979,19 @@ var require_ref = __commonJS({
       function callAsyncRef() {
         if (!env.$async)
           throw new Error("async schema referenced by sync schema");
-        const valid = gen.let("valid");
+        const valid3 = gen.let("valid");
         gen.try(() => {
           gen.code((0, codegen_1._)`await ${(0, code_1.callValidateCode)(cxt, v, passCxt)}`);
           addEvaluatedFrom(v);
           if (!allErrors)
-            gen.assign(valid, true);
+            gen.assign(valid3, true);
         }, (e) => {
           gen.if((0, codegen_1._)`!(${e} instanceof ${it.ValidationError})`, () => gen.throw(e));
           addErrorsFrom(e);
           if (!allErrors)
-            gen.assign(valid, false);
+            gen.assign(valid3, false);
         });
-        cxt.ok(valid);
+        cxt.ok(valid3);
       }
       function callSyncRef() {
         cxt.result((0, code_1.callValidateCode)(cxt, v, passCxt), () => addEvaluatedFrom(v), () => addErrorsFrom(v));
@@ -5076,7 +5037,6 @@ var require_ref = __commonJS({
 var require_core2 = __commonJS({
   "node_modules/ajv/dist/vocabularies/core/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var id_1 = require_id();
     var ref_1 = require_ref();
@@ -5098,7 +5058,6 @@ var require_core2 = __commonJS({
 var require_limitNumber = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var ops = codegen_1.operators;
@@ -5131,7 +5090,6 @@ var require_limitNumber = __commonJS({
 var require_multipleOf = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var error3 = {
@@ -5160,7 +5118,6 @@ var require_multipleOf = __commonJS({
 var require_ucs2length = __commonJS({
   "node_modules/ajv/dist/runtime/ucs2length.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     function ucs2length(str) {
       const len = str.length;
@@ -5187,7 +5144,6 @@ var require_ucs2length = __commonJS({
 var require_limitLength = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -5220,7 +5176,6 @@ var require_limitLength = __commonJS({
 var require_pattern = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
     var util_1 = require_util();
@@ -5241,9 +5196,9 @@ var require_pattern = __commonJS({
         if ($data) {
           const { regExp } = it.opts.code;
           const regExpCode = regExp.code === "new RegExp" ? (0, codegen_1._)`new RegExp` : (0, util_1.useFunc)(gen, regExp);
-          const valid = gen.let("valid");
-          gen.try(() => gen.assign(valid, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid, false));
-          cxt.fail$data((0, codegen_1._)`!${valid}`);
+          const valid3 = gen.let("valid");
+          gen.try(() => gen.assign(valid3, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid3, false));
+          cxt.fail$data((0, codegen_1._)`!${valid3}`);
         } else {
           const regExp = (0, code_1.usePattern)(cxt, schema);
           cxt.fail$data((0, codegen_1._)`!${regExp}.test(${data})`);
@@ -5258,7 +5213,6 @@ var require_pattern = __commonJS({
 var require_limitProperties = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var error3 = {
@@ -5288,7 +5242,6 @@ var require_limitProperties = __commonJS({
 var require_required = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/required.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
     var codegen_1 = require_codegen();
@@ -5336,9 +5289,9 @@ var require_required = __commonJS({
         function exitOnErrorMode() {
           const missing = gen.let("missing");
           if (useLoop || $data) {
-            const valid = gen.let("valid", true);
-            cxt.block$data(valid, () => loopUntilMissing(missing, valid));
-            cxt.ok(valid);
+            const valid3 = gen.let("valid", true);
+            cxt.block$data(valid3, () => loopUntilMissing(missing, valid3));
+            cxt.ok(valid3);
           } else {
             gen.if((0, code_1.checkMissingProp)(cxt, schema, missing));
             (0, code_1.reportMissingProp)(cxt, missing);
@@ -5351,11 +5304,11 @@ var require_required = __commonJS({
             gen.if((0, code_1.noPropertyInData)(gen, data, prop, opts.ownProperties), () => cxt.error());
           });
         }
-        function loopUntilMissing(missing, valid) {
+        function loopUntilMissing(missing, valid3) {
           cxt.setParams({ missingProperty: missing });
           gen.forOf(missing, schemaCode, () => {
-            gen.assign(valid, (0, code_1.propertyInData)(gen, data, missing, opts.ownProperties));
-            gen.if((0, codegen_1.not)(valid), () => {
+            gen.assign(valid3, (0, code_1.propertyInData)(gen, data, missing, opts.ownProperties));
+            gen.if((0, codegen_1.not)(valid3), () => {
               cxt.error();
               gen.break();
             });
@@ -5371,7 +5324,6 @@ var require_required = __commonJS({
 var require_limitItems = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var error3 = {
@@ -5401,7 +5353,6 @@ var require_limitItems = __commonJS({
 var require_equal = __commonJS({
   "node_modules/ajv/dist/runtime/equal.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
     equal.code = 'require("ajv/dist/runtime/equal").default';
@@ -5413,7 +5364,6 @@ var require_equal = __commonJS({
 var require_uniqueItems = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var dataType_1 = require_dataType();
     var codegen_1 = require_codegen();
@@ -5433,15 +5383,15 @@ var require_uniqueItems = __commonJS({
         const { gen, data, $data, schema, parentSchema, schemaCode, it } = cxt;
         if (!$data && !schema)
           return;
-        const valid = gen.let("valid");
+        const valid3 = gen.let("valid");
         const itemTypes = parentSchema.items ? (0, dataType_1.getSchemaTypes)(parentSchema.items) : [];
-        cxt.block$data(valid, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
-        cxt.ok(valid);
+        cxt.block$data(valid3, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
+        cxt.ok(valid3);
         function validateUniqueItems() {
           const i = gen.let("i", (0, codegen_1._)`${data}.length`);
           const j = gen.let("j");
           cxt.setParams({ i, j });
-          gen.assign(valid, true);
+          gen.assign(valid3, true);
           gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j));
         }
         function canOptimize() {
@@ -5459,7 +5409,7 @@ var require_uniqueItems = __commonJS({
             gen.if((0, codegen_1._)`typeof ${indices}[${item}] == "number"`, () => {
               gen.assign(j, (0, codegen_1._)`${indices}[${item}]`);
               cxt.error();
-              gen.assign(valid, false).break();
+              gen.assign(valid3, false).break();
             }).code((0, codegen_1._)`${indices}[${item}] = ${i}`);
           });
         }
@@ -5468,7 +5418,7 @@ var require_uniqueItems = __commonJS({
           const outer = gen.name("outer");
           gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j} = ${i}; ${j}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j}])`, () => {
             cxt.error();
-            gen.assign(valid, false).break(outer);
+            gen.assign(valid3, false).break(outer);
           })));
         }
       }
@@ -5481,7 +5431,6 @@ var require_uniqueItems = __commonJS({
 var require_const = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/const.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -5511,7 +5460,6 @@ var require_const = __commonJS({
 var require_enum = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/enum.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -5532,20 +5480,20 @@ var require_enum = __commonJS({
         const useLoop = schema.length >= it.opts.loopEnum;
         let eql;
         const getEql = () => eql !== null && eql !== void 0 ? eql : eql = (0, util_1.useFunc)(gen, equal_1.default);
-        let valid;
+        let valid3;
         if (useLoop || $data) {
-          valid = gen.let("valid");
-          cxt.block$data(valid, loopEnum);
+          valid3 = gen.let("valid");
+          cxt.block$data(valid3, loopEnum);
         } else {
           if (!Array.isArray(schema))
             throw new Error("ajv implementation error");
           const vSchema = gen.const("vSchema", schemaCode);
-          valid = (0, codegen_1.or)(...schema.map((_x, i) => equalCode(vSchema, i)));
+          valid3 = (0, codegen_1.or)(...schema.map((_x, i) => equalCode(vSchema, i)));
         }
-        cxt.pass(valid);
+        cxt.pass(valid3);
         function loopEnum() {
-          gen.assign(valid, false);
-          gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid, true).break()));
+          gen.assign(valid3, false);
+          gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid3, true).break()));
         }
         function equalCode(vSchema, i) {
           const sch = schema[i];
@@ -5561,7 +5509,6 @@ var require_enum = __commonJS({
 var require_validation = __commonJS({
   "node_modules/ajv/dist/vocabularies/validation/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
     var multipleOf_1 = require_multipleOf();
@@ -5600,7 +5547,6 @@ var require_validation = __commonJS({
 var require_additionalItems = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateAdditionalItems = void 0;
     var codegen_1 = require_codegen();
@@ -5633,15 +5579,15 @@ var require_additionalItems = __commonJS({
         cxt.setParams({ len: items.length });
         cxt.pass((0, codegen_1._)`${len} <= ${items.length}`);
       } else if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
-        const valid = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
-        gen.if((0, codegen_1.not)(valid), () => validateItems(valid));
-        cxt.ok(valid);
+        const valid3 = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
+        gen.if((0, codegen_1.not)(valid3), () => validateItems(valid3));
+        cxt.ok(valid3);
       }
-      function validateItems(valid) {
+      function validateItems(valid3) {
         gen.forRange("i", items.length, len, (i) => {
-          cxt.subschema({ keyword, dataProp: i, dataPropType: util_1.Type.Num }, valid);
+          cxt.subschema({ keyword, dataProp: i, dataPropType: util_1.Type.Num }, valid3);
           if (!it.allErrors)
-            gen.if((0, codegen_1.not)(valid), () => gen.break());
+            gen.if((0, codegen_1.not)(valid3), () => gen.break());
         });
       }
     }
@@ -5654,7 +5600,6 @@ var require_additionalItems = __commonJS({
 var require_items = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/items.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateTuple = void 0;
     var codegen_1 = require_codegen();
@@ -5681,7 +5626,7 @@ var require_items = __commonJS({
       if (it.opts.unevaluated && schArr.length && it.items !== true) {
         it.items = util_1.mergeEvaluated.items(gen, schArr.length, it.items);
       }
-      const valid = gen.name("valid");
+      const valid3 = gen.name("valid");
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
       schArr.forEach((sch, i) => {
         if ((0, util_1.alwaysValidSchema)(it, sch))
@@ -5690,8 +5635,8 @@ var require_items = __commonJS({
           keyword,
           schemaProp: i,
           dataProp: i
-        }, valid));
-        cxt.ok(valid);
+        }, valid3));
+        cxt.ok(valid3);
       });
       function checkStrictTuple(sch) {
         const { opts, errSchemaPath } = it;
@@ -5712,7 +5657,6 @@ var require_items = __commonJS({
 var require_prefixItems = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var items_1 = require_items();
     var def = {
@@ -5730,7 +5674,6 @@ var require_prefixItems = __commonJS({
 var require_items2020 = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -5766,7 +5709,6 @@ var require_items2020 = __commonJS({
 var require_contains = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -5811,18 +5753,18 @@ var require_contains = __commonJS({
           return;
         }
         it.items = true;
-        const valid = gen.name("valid");
+        const valid3 = gen.name("valid");
         if (max === void 0 && min === 1) {
-          validateItems(valid, () => gen.if(valid, () => gen.break()));
+          validateItems(valid3, () => gen.if(valid3, () => gen.break()));
         } else if (min === 0) {
-          gen.let(valid, true);
+          gen.let(valid3, true);
           if (max !== void 0)
             gen.if((0, codegen_1._)`${data}.length > 0`, validateItemsWithCount);
         } else {
-          gen.let(valid, false);
+          gen.let(valid3, false);
           validateItemsWithCount();
         }
-        cxt.result(valid, () => cxt.reset());
+        cxt.result(valid3, () => cxt.reset());
         function validateItemsWithCount() {
           const schValid = gen.name("_valid");
           const count = gen.let("count", 0);
@@ -5842,13 +5784,13 @@ var require_contains = __commonJS({
         function checkLimits(count) {
           gen.code((0, codegen_1._)`${count}++`);
           if (max === void 0) {
-            gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid, true).break());
+            gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid3, true).break());
           } else {
-            gen.if((0, codegen_1._)`${count} > ${max}`, () => gen.assign(valid, false).break());
+            gen.if((0, codegen_1._)`${count} > ${max}`, () => gen.assign(valid3, false).break());
             if (min === 1)
-              gen.assign(valid, true);
+              gen.assign(valid3, true);
             else
-              gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid, true));
+              gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid3, true));
           }
         }
       }
@@ -5861,7 +5803,6 @@ var require_contains = __commonJS({
 var require_dependencies = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.validateSchemaDeps = exports.validatePropertyDeps = exports.error = void 0;
     var codegen_1 = require_codegen();
@@ -5931,20 +5872,20 @@ var require_dependencies = __commonJS({
     exports.validatePropertyDeps = validatePropertyDeps;
     function validateSchemaDeps(cxt, schemaDeps = cxt.schema) {
       const { gen, data, keyword, it } = cxt;
-      const valid = gen.name("valid");
+      const valid3 = gen.name("valid");
       for (const prop in schemaDeps) {
         if ((0, util_1.alwaysValidSchema)(it, schemaDeps[prop]))
           continue;
         gen.if(
           (0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties),
           () => {
-            const schCxt = cxt.subschema({ keyword, schemaProp: prop }, valid);
-            cxt.mergeValidEvaluated(schCxt, valid);
+            const schCxt = cxt.subschema({ keyword, schemaProp: prop }, valid3);
+            cxt.mergeValidEvaluated(schCxt, valid3);
           },
-          () => gen.var(valid, true)
+          () => gen.var(valid3, true)
           // TODO var
         );
-        cxt.ok(valid);
+        cxt.ok(valid3);
       }
     }
     exports.validateSchemaDeps = validateSchemaDeps;
@@ -5956,7 +5897,6 @@ var require_dependencies = __commonJS({
 var require_propertyNames = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -5973,7 +5913,7 @@ var require_propertyNames = __commonJS({
         const { gen, schema, data, it } = cxt;
         if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
-        const valid = gen.name("valid");
+        const valid3 = gen.name("valid");
         gen.forIn("key", data, (key) => {
           cxt.setParams({ propertyName: key });
           cxt.subschema({
@@ -5982,14 +5922,14 @@ var require_propertyNames = __commonJS({
             dataTypes: ["string"],
             propertyName: key,
             compositeRule: true
-          }, valid);
-          gen.if((0, codegen_1.not)(valid), () => {
+          }, valid3);
+          gen.if((0, codegen_1.not)(valid3), () => {
             cxt.error(true);
             if (!it.allErrors)
               gen.break();
           });
         });
-        cxt.ok(valid);
+        cxt.ok(valid3);
       }
     };
     exports.default = def;
@@ -6000,7 +5940,6 @@ var require_propertyNames = __commonJS({
 var require_additionalProperties = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
     var codegen_1 = require_codegen();
@@ -6068,21 +6007,21 @@ var require_additionalProperties = __commonJS({
             return;
           }
           if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
-            const valid = gen.name("valid");
+            const valid3 = gen.name("valid");
             if (opts.removeAdditional === "failing") {
-              applyAdditionalSchema(key, valid, false);
-              gen.if((0, codegen_1.not)(valid), () => {
+              applyAdditionalSchema(key, valid3, false);
+              gen.if((0, codegen_1.not)(valid3), () => {
                 cxt.reset();
                 deleteAdditional(key);
               });
             } else {
-              applyAdditionalSchema(key, valid);
+              applyAdditionalSchema(key, valid3);
               if (!allErrors)
-                gen.if((0, codegen_1.not)(valid), () => gen.break());
+                gen.if((0, codegen_1.not)(valid3), () => gen.break());
             }
           }
         }
-        function applyAdditionalSchema(key, valid, errors) {
+        function applyAdditionalSchema(key, valid3, errors) {
           const subschema = {
             keyword: "additionalProperties",
             dataProp: key,
@@ -6095,7 +6034,7 @@ var require_additionalProperties = __commonJS({
               allErrors: false
             });
           }
-          cxt.subschema(subschema, valid);
+          cxt.subschema(subschema, valid3);
         }
       }
     };
@@ -6107,7 +6046,6 @@ var require_additionalProperties = __commonJS({
 var require_properties = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var validate_1 = require_validate();
     var code_1 = require_code2();
@@ -6132,7 +6070,7 @@ var require_properties = __commonJS({
         const properties = allProps.filter((p) => !(0, util_1.alwaysValidSchema)(it, schema[p]));
         if (properties.length === 0)
           return;
-        const valid = gen.name("valid");
+        const valid3 = gen.name("valid");
         for (const prop of properties) {
           if (hasDefault(prop)) {
             applyPropertySchema(prop);
@@ -6140,11 +6078,11 @@ var require_properties = __commonJS({
             gen.if((0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties));
             applyPropertySchema(prop);
             if (!it.allErrors)
-              gen.else().var(valid, true);
+              gen.else().var(valid3, true);
             gen.endIf();
           }
           cxt.it.definedProperties.add(prop);
-          cxt.ok(valid);
+          cxt.ok(valid3);
         }
         function hasDefault(prop) {
           return it.opts.useDefaults && !it.compositeRule && schema[prop].default !== void 0;
@@ -6154,7 +6092,7 @@ var require_properties = __commonJS({
             keyword: "properties",
             schemaProp: prop,
             dataProp: prop
-          }, valid);
+          }, valid3);
         }
       }
     };
@@ -6166,7 +6104,6 @@ var require_properties = __commonJS({
 var require_patternProperties = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
     var codegen_1 = require_codegen();
@@ -6185,7 +6122,7 @@ var require_patternProperties = __commonJS({
           return;
         }
         const checkProperties = opts.strictSchema && !opts.allowMatchingProperties && parentSchema.properties;
-        const valid = gen.name("valid");
+        const valid3 = gen.name("valid");
         if (it.props !== true && !(it.props instanceof codegen_1.Name)) {
           it.props = (0, util_2.evaluatedPropsToName)(gen, it.props);
         }
@@ -6198,9 +6135,9 @@ var require_patternProperties = __commonJS({
             if (it.allErrors) {
               validateProperties(pat);
             } else {
-              gen.var(valid, true);
+              gen.var(valid3, true);
               validateProperties(pat);
-              gen.if(valid);
+              gen.if(valid3);
             }
           }
         }
@@ -6221,12 +6158,12 @@ var require_patternProperties = __commonJS({
                   schemaProp: pat,
                   dataProp: key,
                   dataPropType: util_2.Type.Str
-                }, valid);
+                }, valid3);
               }
               if (it.opts.unevaluated && props !== true) {
                 gen.assign((0, codegen_1._)`${props}[${key}]`, true);
               } else if (!alwaysValid && !it.allErrors) {
-                gen.if((0, codegen_1.not)(valid), () => gen.break());
+                gen.if((0, codegen_1.not)(valid3), () => gen.break());
               }
             });
           });
@@ -6241,7 +6178,6 @@ var require_patternProperties = __commonJS({
 var require_not = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/not.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
     var def = {
@@ -6254,14 +6190,14 @@ var require_not = __commonJS({
           cxt.fail();
           return;
         }
-        const valid = gen.name("valid");
+        const valid3 = gen.name("valid");
         cxt.subschema({
           keyword: "not",
           compositeRule: true,
           createErrors: false,
           allErrors: false
-        }, valid);
-        cxt.failResult(valid, () => cxt.reset(), () => cxt.error());
+        }, valid3);
+        cxt.failResult(valid3, () => cxt.reset(), () => cxt.error());
       },
       error: { message: "must NOT be valid" }
     };
@@ -6273,7 +6209,6 @@ var require_not = __commonJS({
 var require_anyOf = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var code_1 = require_code2();
     var def = {
@@ -6291,7 +6226,6 @@ var require_anyOf = __commonJS({
 var require_oneOf = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -6311,12 +6245,12 @@ var require_oneOf = __commonJS({
         if (it.opts.discriminator && parentSchema.discriminator)
           return;
         const schArr = schema;
-        const valid = gen.let("valid", false);
+        const valid3 = gen.let("valid", false);
         const passing = gen.let("passing", null);
         const schValid = gen.name("_valid");
         cxt.setParams({ passing });
         gen.block(validateOneOf);
-        cxt.result(valid, () => cxt.reset(), () => cxt.error(true));
+        cxt.result(valid3, () => cxt.reset(), () => cxt.error(true));
         function validateOneOf() {
           schArr.forEach((sch, i) => {
             let schCxt;
@@ -6330,10 +6264,10 @@ var require_oneOf = __commonJS({
               }, schValid);
             }
             if (i > 0) {
-              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
+              gen.if((0, codegen_1._)`${schValid} && ${valid3}`).assign(valid3, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
             }
             gen.if(schValid, () => {
-              gen.assign(valid, true);
+              gen.assign(valid3, true);
               gen.assign(passing, i);
               if (schCxt)
                 cxt.mergeEvaluated(schCxt, codegen_1.Name);
@@ -6350,7 +6284,6 @@ var require_oneOf = __commonJS({
 var require_allOf = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
     var def = {
@@ -6360,12 +6293,12 @@ var require_allOf = __commonJS({
         const { gen, schema, it } = cxt;
         if (!Array.isArray(schema))
           throw new Error("ajv implementation error");
-        const valid = gen.name("valid");
+        const valid3 = gen.name("valid");
         schema.forEach((sch, i) => {
           if ((0, util_1.alwaysValidSchema)(it, sch))
             return;
-          const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i }, valid);
-          cxt.ok(valid);
+          const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i }, valid3);
+          cxt.ok(valid3);
           cxt.mergeEvaluated(schCxt);
         });
       }
@@ -6378,7 +6311,6 @@ var require_allOf = __commonJS({
 var require_if = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/if.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var util_1 = require_util();
@@ -6400,7 +6332,7 @@ var require_if = __commonJS({
         const hasElse = hasSchema(it, "else");
         if (!hasThen && !hasElse)
           return;
-        const valid = gen.let("valid", true);
+        const valid3 = gen.let("valid", true);
         const schValid = gen.name("_valid");
         validateIf();
         cxt.reset();
@@ -6413,7 +6345,7 @@ var require_if = __commonJS({
         } else {
           gen.if((0, codegen_1.not)(schValid), validateClause("else"));
         }
-        cxt.pass(valid, () => cxt.error(true));
+        cxt.pass(valid3, () => cxt.error(true));
         function validateIf() {
           const schCxt = cxt.subschema({
             keyword: "if",
@@ -6426,8 +6358,8 @@ var require_if = __commonJS({
         function validateClause(keyword, ifClause) {
           return () => {
             const schCxt = cxt.subschema({ keyword }, schValid);
-            gen.assign(valid, schValid);
-            cxt.mergeValidEvaluated(schCxt, valid);
+            gen.assign(valid3, schValid);
+            cxt.mergeValidEvaluated(schCxt, valid3);
             if (ifClause)
               gen.assign(ifClause, (0, codegen_1._)`${keyword}`);
             else
@@ -6448,7 +6380,6 @@ var require_if = __commonJS({
 var require_thenElse = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var util_1 = require_util();
     var def = {
@@ -6467,7 +6398,6 @@ var require_thenElse = __commonJS({
 var require_applicator = __commonJS({
   "node_modules/ajv/dist/vocabularies/applicator/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
     var prefixItems_1 = require_prefixItems();
@@ -6516,7 +6446,6 @@ var require_applicator = __commonJS({
 var require_format = __commonJS({
   "node_modules/ajv/dist/vocabularies/format/format.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var error3 = {
@@ -6607,7 +6536,6 @@ var require_format = __commonJS({
 var require_format2 = __commonJS({
   "node_modules/ajv/dist/vocabularies/format/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var format_1 = require_format();
     var format = [format_1.default];
@@ -6619,7 +6547,6 @@ var require_format2 = __commonJS({
 var require_metadata = __commonJS({
   "node_modules/ajv/dist/vocabularies/metadata.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.contentVocabulary = exports.metadataVocabulary = void 0;
     exports.metadataVocabulary = [
@@ -6643,7 +6570,6 @@ var require_metadata = __commonJS({
 var require_draft7 = __commonJS({
   "node_modules/ajv/dist/vocabularies/draft7.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var core_1 = require_core2();
     var validation_1 = require_validation();
@@ -6666,7 +6592,6 @@ var require_draft7 = __commonJS({
 var require_types = __commonJS({
   "node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DiscrError = void 0;
     var DiscrError;
@@ -6681,7 +6606,6 @@ var require_types = __commonJS({
 var require_discriminator = __commonJS({
   "node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
     var types_1 = require_types();
@@ -6710,16 +6634,16 @@ var require_discriminator = __commonJS({
           throw new Error("discriminator: mapping is not supported");
         if (!oneOf)
           throw new Error("discriminator: requires oneOf keyword");
-        const valid = gen.let("valid", false);
+        const valid3 = gen.let("valid", false);
         const tag = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
         gen.if((0, codegen_1._)`typeof ${tag} == "string"`, () => validateMapping(), () => cxt.error(false, { discrError: types_1.DiscrError.Tag, tag, tagName }));
-        cxt.ok(valid);
+        cxt.ok(valid3);
         function validateMapping() {
           const mapping = getMapping();
           gen.if(false);
           for (const tagValue in mapping) {
             gen.elseIf((0, codegen_1._)`${tag} === ${tagValue}`);
-            gen.assign(valid, applyTagSchema(mapping[tagValue]));
+            gen.assign(valid3, applyTagSchema(mapping[tagValue]));
           }
           gen.else();
           cxt.error(false, { discrError: types_1.DiscrError.Mapping, tag, tagName });
@@ -6944,7 +6868,6 @@ var require_json_schema_draft_07 = __commonJS({
 var require_ajv = __commonJS({
   "node_modules/ajv/dist/ajv.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = exports.Ajv = void 0;
     var core_1 = require_core();
@@ -7015,11 +6938,10 @@ var require_ajv = __commonJS({
 var require_formats = __commonJS({
   "node_modules/ajv-formats/dist/formats.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.formatNames = exports.fastFormats = exports.fullFormats = void 0;
-    function fmtDef(validate, compare) {
-      return { validate, compare };
+    function fmtDef(validate, compare2) {
+      return { validate, compare: compare2 };
     }
     exports.fullFormats = {
       // date: http://tools.ietf.org/html/rfc3339#section-5.6
@@ -7219,7 +7141,6 @@ var require_formats = __commonJS({
 var require_limit = __commonJS({
   "node_modules/ajv-formats/dist/limit.js"(exports) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.formatLimitDefinition = void 0;
     var ajv_1 = require_ajv();
@@ -7292,7 +7213,6 @@ var require_limit = __commonJS({
 var require_dist = __commonJS({
   "node_modules/ajv-formats/dist/index.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     Object.defineProperty(exports, "__esModule", { value: true });
     var formats_1 = require_formats();
     var limit_1 = require_limit();
@@ -7335,7 +7255,6 @@ var require_dist = __commonJS({
 var require_constants = __commonJS({
   "node_modules/semver/internal/constants.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SEMVER_SPEC_VERSION = "2.0.0";
     var MAX_LENGTH = 256;
     var MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER || /* istanbul ignore next */
@@ -7396,7 +7315,6 @@ var require_constants = __commonJS({
 var require_debug = __commonJS({
   "node_modules/semver/internal/debug.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var debug = typeof process === "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...args) => console.error("SEMVER", ...args) : () => {
     };
     module.exports = debug;
@@ -7407,7 +7325,6 @@ var require_debug = __commonJS({
 var require_re = __commonJS({
   "node_modules/semver/internal/re.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var {
       MAX_SAFE_COMPONENT_LENGTH,
       MAX_SAFE_BUILD_LENGTH,
@@ -7496,7 +7413,6 @@ var require_re = __commonJS({
 var require_parse_options = __commonJS({
   "node_modules/semver/internal/parse-options.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var looseOption = Object.freeze({ loose: true });
     var emptyOpts = Object.freeze({});
     var parseOptions = (options) => {
@@ -7516,7 +7432,6 @@ var require_parse_options = __commonJS({
 var require_identifiers = __commonJS({
   "node_modules/semver/internal/identifiers.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var numeric = /^[0-9]+$/;
     var compareIdentifiers = (a, b) => {
       if (typeof a === "number" && typeof b === "number") {
@@ -7542,7 +7457,6 @@ var require_identifiers = __commonJS({
 var require_semver = __commonJS({
   "node_modules/semver/classes/semver.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var debug = require_debug();
     var { MAX_LENGTH, MAX_SAFE_INTEGER } = require_constants();
     var { safeRe: re, t } = require_re();
@@ -7835,7 +7749,6 @@ var require_semver = __commonJS({
 var require_parse = __commonJS({
   "node_modules/semver/functions/parse.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var parse3 = (version2, options, throwErrors = false) => {
       if (version2 instanceof SemVer) {
@@ -7858,13 +7771,12 @@ var require_parse = __commonJS({
 var require_valid = __commonJS({
   "node_modules/semver/functions/valid.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse3 = require_parse();
-    var valid = (version2, options) => {
+    var valid3 = (version2, options) => {
       const v = parse3(version2, options);
       return v ? v.version : null;
     };
-    module.exports = valid;
+    module.exports = valid3;
   }
 });
 
@@ -7872,7 +7784,6 @@ var require_valid = __commonJS({
 var require_clean = __commonJS({
   "node_modules/semver/functions/clean.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse3 = require_parse();
     var clean = (version2, options) => {
       const s = parse3(version2.trim().replace(/^[=v]+/, ""), options);
@@ -7886,7 +7797,6 @@ var require_clean = __commonJS({
 var require_inc = __commonJS({
   "node_modules/semver/functions/inc.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var inc = (version2, release, options, identifier, identifierBase) => {
       if (typeof options === "string") {
@@ -7911,7 +7821,6 @@ var require_inc = __commonJS({
 var require_diff = __commonJS({
   "node_modules/semver/functions/diff.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse3 = require_parse();
     var diff = (version1, version2) => {
       const v1 = parse3(version1, null, true);
@@ -7956,7 +7865,6 @@ var require_diff = __commonJS({
 var require_major = __commonJS({
   "node_modules/semver/functions/major.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var major = (a, loose) => new SemVer(a, loose).major;
     module.exports = major;
@@ -7967,7 +7875,6 @@ var require_major = __commonJS({
 var require_minor = __commonJS({
   "node_modules/semver/functions/minor.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var minor = (a, loose) => new SemVer(a, loose).minor;
     module.exports = minor;
@@ -7978,7 +7885,6 @@ var require_minor = __commonJS({
 var require_patch = __commonJS({
   "node_modules/semver/functions/patch.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var patch = (a, loose) => new SemVer(a, loose).patch;
     module.exports = patch;
@@ -7989,7 +7895,6 @@ var require_patch = __commonJS({
 var require_prerelease = __commonJS({
   "node_modules/semver/functions/prerelease.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse3 = require_parse();
     var prerelease = (version2, options) => {
       const parsed = parse3(version2, options);
@@ -8003,10 +7908,9 @@ var require_prerelease = __commonJS({
 var require_compare = __commonJS({
   "node_modules/semver/functions/compare.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
-    var compare = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
-    module.exports = compare;
+    var compare2 = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
+    module.exports = compare2;
   }
 });
 
@@ -8014,9 +7918,8 @@ var require_compare = __commonJS({
 var require_rcompare = __commonJS({
   "node_modules/semver/functions/rcompare.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var rcompare = (a, b, loose) => compare(b, a, loose);
+    var compare2 = require_compare();
+    var rcompare = (a, b, loose) => compare2(b, a, loose);
     module.exports = rcompare;
   }
 });
@@ -8025,9 +7928,8 @@ var require_rcompare = __commonJS({
 var require_compare_loose = __commonJS({
   "node_modules/semver/functions/compare-loose.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var compareLoose = (a, b) => compare(a, b, true);
+    var compare2 = require_compare();
+    var compareLoose = (a, b) => compare2(a, b, true);
     module.exports = compareLoose;
   }
 });
@@ -8036,7 +7938,6 @@ var require_compare_loose = __commonJS({
 var require_compare_build = __commonJS({
   "node_modules/semver/functions/compare-build.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var compareBuild = (a, b, loose) => {
       const versionA = new SemVer(a, loose);
@@ -8051,7 +7952,6 @@ var require_compare_build = __commonJS({
 var require_sort = __commonJS({
   "node_modules/semver/functions/sort.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var compareBuild = require_compare_build();
     var sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose));
     module.exports = sort;
@@ -8062,7 +7962,6 @@ var require_sort = __commonJS({
 var require_rsort = __commonJS({
   "node_modules/semver/functions/rsort.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var compareBuild = require_compare_build();
     var rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose));
     module.exports = rsort;
@@ -8073,10 +7972,9 @@ var require_rsort = __commonJS({
 var require_gt = __commonJS({
   "node_modules/semver/functions/gt.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var gt = (a, b, loose) => compare(a, b, loose) > 0;
-    module.exports = gt;
+    var compare2 = require_compare();
+    var gt2 = (a, b, loose) => compare2(a, b, loose) > 0;
+    module.exports = gt2;
   }
 });
 
@@ -8084,9 +7982,8 @@ var require_gt = __commonJS({
 var require_lt = __commonJS({
   "node_modules/semver/functions/lt.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var lt = (a, b, loose) => compare(a, b, loose) < 0;
+    var compare2 = require_compare();
+    var lt = (a, b, loose) => compare2(a, b, loose) < 0;
     module.exports = lt;
   }
 });
@@ -8095,9 +7992,8 @@ var require_lt = __commonJS({
 var require_eq = __commonJS({
   "node_modules/semver/functions/eq.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var eq = (a, b, loose) => compare(a, b, loose) === 0;
+    var compare2 = require_compare();
+    var eq = (a, b, loose) => compare2(a, b, loose) === 0;
     module.exports = eq;
   }
 });
@@ -8106,9 +8002,8 @@ var require_eq = __commonJS({
 var require_neq = __commonJS({
   "node_modules/semver/functions/neq.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var neq = (a, b, loose) => compare(a, b, loose) !== 0;
+    var compare2 = require_compare();
+    var neq = (a, b, loose) => compare2(a, b, loose) !== 0;
     module.exports = neq;
   }
 });
@@ -8117,9 +8012,8 @@ var require_neq = __commonJS({
 var require_gte = __commonJS({
   "node_modules/semver/functions/gte.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var gte = (a, b, loose) => compare(a, b, loose) >= 0;
+    var compare2 = require_compare();
+    var gte = (a, b, loose) => compare2(a, b, loose) >= 0;
     module.exports = gte;
   }
 });
@@ -8128,10 +8022,9 @@ var require_gte = __commonJS({
 var require_lte = __commonJS({
   "node_modules/semver/functions/lte.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var lte = (a, b, loose) => compare(a, b, loose) <= 0;
-    module.exports = lte;
+    var compare2 = require_compare();
+    var lte2 = (a, b, loose) => compare2(a, b, loose) <= 0;
+    module.exports = lte2;
   }
 });
 
@@ -8139,13 +8032,12 @@ var require_lte = __commonJS({
 var require_cmp = __commonJS({
   "node_modules/semver/functions/cmp.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var eq = require_eq();
     var neq = require_neq();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var gte = require_gte();
     var lt = require_lt();
-    var lte = require_lte();
+    var lte2 = require_lte();
     var cmp = (a, op, b, loose) => {
       switch (op) {
         case "===":
@@ -8171,13 +8063,13 @@ var require_cmp = __commonJS({
         case "!=":
           return neq(a, b, loose);
         case ">":
-          return gt(a, b, loose);
+          return gt2(a, b, loose);
         case ">=":
           return gte(a, b, loose);
         case "<":
           return lt(a, b, loose);
         case "<=":
-          return lte(a, b, loose);
+          return lte2(a, b, loose);
         default:
           throw new TypeError(`Invalid operator: ${op}`);
       }
@@ -8190,11 +8082,10 @@ var require_cmp = __commonJS({
 var require_coerce = __commonJS({
   "node_modules/semver/functions/coerce.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var parse3 = require_parse();
     var { safeRe: re, t } = require_re();
-    var coerce2 = (version2, options) => {
+    var coerce3 = (version2, options) => {
       if (version2 instanceof SemVer) {
         return version2;
       }
@@ -8229,7 +8120,7 @@ var require_coerce = __commonJS({
       const build = options.includePrerelease && match[6] ? `+${match[6]}` : "";
       return parse3(`${major}.${minor}.${patch}${prerelease}${build}`, options);
     };
-    module.exports = coerce2;
+    module.exports = coerce3;
   }
 });
 
@@ -8237,7 +8128,6 @@ var require_coerce = __commonJS({
 var require_truncate = __commonJS({
   "node_modules/semver/functions/truncate.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse3 = require_parse();
     var constants = require_constants();
     var SemVer = require_semver();
@@ -8279,7 +8169,6 @@ var require_truncate = __commonJS({
 var require_lrucache = __commonJS({
   "node_modules/semver/internal/lrucache.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var LRUCache = class {
       constructor() {
         this.max = 1e3;
@@ -8318,7 +8207,6 @@ var require_lrucache = __commonJS({
 var require_trim_comparator_whitespace = __commonJS({
   "node_modules/semver/internal/trim-comparator-whitespace.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var {
       MAX_LENGTH,
       MAX_SAFE_BUILD_LENGTH,
@@ -8510,7 +8398,6 @@ var require_trim_comparator_whitespace = __commonJS({
 var require_range = __commonJS({
   "node_modules/semver/classes/range.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SPACE_CHARACTERS = /\s+/g;
     var Range = class _Range {
       constructor(range, options) {
@@ -8896,7 +8783,6 @@ var require_range = __commonJS({
 var require_comparator = __commonJS({
   "node_modules/semver/classes/comparator.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var ANY = Symbol("SemVer ANY");
     var Comparator = class _Comparator {
       static get ANY() {
@@ -9010,7 +8896,6 @@ var require_comparator = __commonJS({
 var require_satisfies = __commonJS({
   "node_modules/semver/functions/satisfies.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var satisfies = (version2, range, options) => {
       try {
@@ -9028,7 +8913,6 @@ var require_satisfies = __commonJS({
 var require_to_comparators = __commonJS({
   "node_modules/semver/ranges/to-comparators.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var toComparators = (range, options) => new Range(range, options).set.map((comp) => comp.map((c) => c.value).join(" ").trim().split(" "));
     module.exports = toComparators;
@@ -9039,7 +8923,6 @@ var require_to_comparators = __commonJS({
 var require_max_satisfying = __commonJS({
   "node_modules/semver/ranges/max-satisfying.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Range = require_range();
     var maxSatisfying2 = (versions, range, options) => {
@@ -9069,7 +8952,6 @@ var require_max_satisfying = __commonJS({
 var require_min_satisfying = __commonJS({
   "node_modules/semver/ranges/min-satisfying.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Range = require_range();
     var minSatisfying = (versions, range, options) => {
@@ -9099,10 +8981,9 @@ var require_min_satisfying = __commonJS({
 var require_min_version = __commonJS({
   "node_modules/semver/ranges/min-version.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Range = require_range();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var minVersion = (range, loose) => {
       range = new Range(range, loose);
       let minver = new SemVer("0.0.0");
@@ -9130,7 +9011,7 @@ var require_min_version = __commonJS({
             /* fallthrough */
             case "":
             case ">=":
-              if (!setMin || gt(compver, setMin)) {
+              if (!setMin || gt2(compver, setMin)) {
                 setMin = compver;
               }
               break;
@@ -9142,7 +9023,7 @@ var require_min_version = __commonJS({
               throw new Error(`Unexpected operation: ${comparator.operator}`);
           }
         });
-        if (setMin && (!minver || gt(minver, setMin))) {
+        if (setMin && (!minver || gt2(minver, setMin))) {
           minver = setMin;
         }
       }
@@ -9159,7 +9040,6 @@ var require_min_version = __commonJS({
 var require_valid2 = __commonJS({
   "node_modules/semver/ranges/valid.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var validRange = (range, options) => {
       try {
@@ -9176,15 +9056,14 @@ var require_valid2 = __commonJS({
 var require_outside = __commonJS({
   "node_modules/semver/ranges/outside.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Comparator = require_comparator();
     var { ANY } = Comparator;
     var Range = require_range();
     var satisfies = require_satisfies();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var lt = require_lt();
-    var lte = require_lte();
+    var lte2 = require_lte();
     var gte = require_gte();
     var outside = (version2, range, hilo, options) => {
       version2 = new SemVer(version2, options);
@@ -9192,8 +9071,8 @@ var require_outside = __commonJS({
       let gtfn, ltefn, ltfn, comp, ecomp;
       switch (hilo) {
         case ">":
-          gtfn = gt;
-          ltefn = lte;
+          gtfn = gt2;
+          ltefn = lte2;
           ltfn = lt;
           comp = ">";
           ecomp = ">=";
@@ -9201,7 +9080,7 @@ var require_outside = __commonJS({
         case "<":
           gtfn = lt;
           ltefn = gte;
-          ltfn = gt;
+          ltfn = gt2;
           comp = "<";
           ecomp = "<=";
           break;
@@ -9246,7 +9125,6 @@ var require_outside = __commonJS({
 var require_gtr = __commonJS({
   "node_modules/semver/ranges/gtr.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var outside = require_outside();
     var gtr = (version2, range, options) => outside(version2, range, ">", options);
     module.exports = gtr;
@@ -9257,7 +9135,6 @@ var require_gtr = __commonJS({
 var require_ltr = __commonJS({
   "node_modules/semver/ranges/ltr.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var outside = require_outside();
     var ltr = (version2, range, options) => outside(version2, range, "<", options);
     module.exports = ltr;
@@ -9268,7 +9145,6 @@ var require_ltr = __commonJS({
 var require_intersects = __commonJS({
   "node_modules/semver/ranges/intersects.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var intersects = (r1, r2, options) => {
       r1 = new Range(r1, options);
@@ -9283,14 +9159,13 @@ var require_intersects = __commonJS({
 var require_simplify = __commonJS({
   "node_modules/semver/ranges/simplify.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var satisfies = require_satisfies();
-    var compare = require_compare();
+    var compare2 = require_compare();
     module.exports = (versions, range, options) => {
       const set = [];
       let first = null;
       let prev = null;
-      const v = versions.sort((a, b) => compare(a, b, options));
+      const v = versions.sort((a, b) => compare2(a, b, options));
       for (const version2 of v) {
         const included = satisfies(version2, range, options);
         if (included) {
@@ -9334,12 +9209,11 @@ var require_simplify = __commonJS({
 var require_subset = __commonJS({
   "node_modules/semver/ranges/subset.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var Comparator = require_comparator();
     var { ANY } = Comparator;
     var satisfies = require_satisfies();
-    var compare = require_compare();
+    var compare2 = require_compare();
     var subset = (sub, dom, options = {}) => {
       if (sub === dom) {
         return true;
@@ -9384,10 +9258,10 @@ var require_subset = __commonJS({
         }
       }
       const eqSet = /* @__PURE__ */ new Set();
-      let gt, lt;
+      let gt2, lt;
       for (const c of sub) {
         if (c.operator === ">" || c.operator === ">=") {
-          gt = higherGT(gt, c, options);
+          gt2 = higherGT(gt2, c, options);
         } else if (c.operator === "<" || c.operator === "<=") {
           lt = lowerLT(lt, c, options);
         } else {
@@ -9398,16 +9272,16 @@ var require_subset = __commonJS({
         return null;
       }
       let gtltComp;
-      if (gt && lt) {
-        gtltComp = compare(gt.semver, lt.semver, options);
+      if (gt2 && lt) {
+        gtltComp = compare2(gt2.semver, lt.semver, options);
         if (gtltComp > 0) {
           return null;
-        } else if (gtltComp === 0 && (gt.operator !== ">=" || lt.operator !== "<=")) {
+        } else if (gtltComp === 0 && (gt2.operator !== ">=" || lt.operator !== "<=")) {
           return null;
         }
       }
       for (const eq of eqSet) {
-        if (gt && !satisfies(eq, String(gt), options)) {
+        if (gt2 && !satisfies(eq, String(gt2), options)) {
           return null;
         }
         if (lt && !satisfies(eq, String(lt), options)) {
@@ -9423,25 +9297,25 @@ var require_subset = __commonJS({
       let higher, lower;
       let hasDomLT, hasDomGT;
       let needDomLTPre = lt && !options.includePrerelease && lt.semver.prerelease.length ? lt.semver : false;
-      let needDomGTPre = gt && !options.includePrerelease && gt.semver.prerelease.length ? gt.semver : false;
+      let needDomGTPre = gt2 && !options.includePrerelease && gt2.semver.prerelease.length ? gt2.semver : false;
       if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt.operator === "<" && needDomLTPre.prerelease[0] === 0) {
         needDomLTPre = false;
       }
       for (const c of dom) {
         hasDomGT = hasDomGT || c.operator === ">" || c.operator === ">=";
         hasDomLT = hasDomLT || c.operator === "<" || c.operator === "<=";
-        if (gt) {
+        if (gt2) {
           if (needDomGTPre) {
             if (c.semver.prerelease && c.semver.prerelease.length && c.semver.major === needDomGTPre.major && c.semver.minor === needDomGTPre.minor && c.semver.patch === needDomGTPre.patch) {
               needDomGTPre = false;
             }
           }
           if (c.operator === ">" || c.operator === ">=") {
-            higher = higherGT(gt, c, options);
-            if (higher === c && higher !== gt) {
+            higher = higherGT(gt2, c, options);
+            if (higher === c && higher !== gt2) {
               return false;
             }
-          } else if (gt.operator === ">=" && !c.test(gt.semver)) {
+          } else if (gt2.operator === ">=" && !c.test(gt2.semver)) {
             return false;
           }
         }
@@ -9460,14 +9334,14 @@ var require_subset = __commonJS({
             return false;
           }
         }
-        if (!c.operator && (lt || gt) && gtltComp !== 0) {
+        if (!c.operator && (lt || gt2) && gtltComp !== 0) {
           return false;
         }
       }
-      if (gt && hasDomLT && !lt && gtltComp !== 0) {
+      if (gt2 && hasDomLT && !lt && gtltComp !== 0) {
         return false;
       }
-      if (lt && hasDomGT && !gt && gtltComp !== 0) {
+      if (lt && hasDomGT && !gt2 && gtltComp !== 0) {
         return false;
       }
       if (needDomGTPre || needDomLTPre) {
@@ -9479,14 +9353,14 @@ var require_subset = __commonJS({
       if (!a) {
         return b;
       }
-      const comp = compare(a.semver, b.semver, options);
+      const comp = compare2(a.semver, b.semver, options);
       return comp > 0 ? a : comp < 0 ? b : b.operator === ">" && a.operator === ">=" ? b : a;
     };
     var lowerLT = (a, b, options) => {
       if (!a) {
         return b;
       }
-      const comp = compare(a.semver, b.semver, options);
+      const comp = compare2(a.semver, b.semver, options);
       return comp < 0 ? a : comp > 0 ? b : b.operator === "<" && a.operator === "<=" ? b : a;
     };
     module.exports = subset;
@@ -9497,13 +9371,12 @@ var require_subset = __commonJS({
 var require_semver2 = __commonJS({
   "node_modules/semver/index.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var internalRe = require_re();
     var constants = require_constants();
     var SemVer = require_semver();
     var identifiers = require_identifiers();
     var parse3 = require_parse();
-    var valid = require_valid();
+    var valid3 = require_valid();
     var clean = require_clean();
     var inc = require_inc();
     var diff = require_diff();
@@ -9511,20 +9384,20 @@ var require_semver2 = __commonJS({
     var minor = require_minor();
     var patch = require_patch();
     var prerelease = require_prerelease();
-    var compare = require_compare();
+    var compare2 = require_compare();
     var rcompare = require_rcompare();
     var compareLoose = require_compare_loose();
     var compareBuild = require_compare_build();
     var sort = require_sort();
     var rsort = require_rsort();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var lt = require_lt();
     var eq = require_eq();
     var neq = require_neq();
     var gte = require_gte();
-    var lte = require_lte();
+    var lte2 = require_lte();
     var cmp = require_cmp();
-    var coerce2 = require_coerce();
+    var coerce3 = require_coerce();
     var truncate2 = require_truncate();
     var Comparator = require_comparator();
     var Range = require_range();
@@ -9542,7 +9415,7 @@ var require_semver2 = __commonJS({
     var subset = require_subset();
     module.exports = {
       parse: parse3,
-      valid,
+      valid: valid3,
       clean,
       inc,
       diff,
@@ -9550,20 +9423,20 @@ var require_semver2 = __commonJS({
       minor,
       patch,
       prerelease,
-      compare,
+      compare: compare2,
       rcompare,
       compareLoose,
       compareBuild,
       sort,
       rsort,
-      gt,
+      gt: gt2,
       lt,
       eq,
       neq,
       gte,
-      lte,
+      lte: lte2,
       cmp,
-      coerce: coerce2,
+      coerce: coerce3,
       truncate: truncate2,
       Comparator,
       Range,
@@ -9592,27 +9465,12 @@ var require_semver2 = __commonJS({
 });
 
 // packages/mcp/src/main.ts
-init_define_GRAVEWARD_DATA();
-import { resolve as resolve3 } from "node:path";
+import { resolve as resolve2 } from "node:path";
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
-init_define_GRAVEWARD_DATA();
 import process2 from "node:process";
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v4/classic/external.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v4/core/index.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod/v4/core/core.js
-init_define_GRAVEWARD_DATA();
 var NEVER = Object.freeze({
   status: "aborted"
 });
@@ -9672,12 +9530,6 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// node_modules/zod/v4/core/parse.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v4/core/errors.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
@@ -9731,7 +9583,6 @@ __export(util_exports, {
   stringifyPrimitive: () => stringifyPrimitive,
   unwrapMessage: () => unwrapMessage
 });
-init_define_GRAVEWARD_DATA();
 function assertEqual(val) {
   return val;
 }
@@ -10327,14 +10178,7 @@ var _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeParseAsync = /* @__PURE__ */ _safeParseAsync($ZodRealError);
 
-// node_modules/zod/v4/core/schemas.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v4/core/checks.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod/v4/core/regexes.js
-init_define_GRAVEWARD_DATA();
 var cuid = /^[cC][^\s-]{8,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/;
@@ -10778,7 +10622,6 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
 });
 
 // node_modules/zod/v4/core/doc.js
-init_define_GRAVEWARD_DATA();
 var Doc = class {
   constructor(args = []) {
     this.content = [];
@@ -10815,7 +10658,6 @@ var Doc = class {
 };
 
 // node_modules/zod/v4/core/versions.js
-init_define_GRAVEWARD_DATA();
 var version = {
   major: 4,
   minor: 0,
@@ -12061,7 +11903,6 @@ function handleRefineResult(result, payload, input, inst) {
 }
 
 // node_modules/zod/v4/locales/en.js
-init_define_GRAVEWARD_DATA();
 var parsedType = (data) => {
   const t = typeof data;
   switch (t) {
@@ -12180,7 +12021,6 @@ function en_default() {
 }
 
 // node_modules/zod/v4/core/registries.js
-init_define_GRAVEWARD_DATA();
 var $output = Symbol("ZodOutput");
 var $input = Symbol("ZodInput");
 var $ZodRegistry = class {
@@ -12231,7 +12071,6 @@ function registry() {
 var globalRegistry = /* @__PURE__ */ registry();
 
 // node_modules/zod/v4/core/api.js
-init_define_GRAVEWARD_DATA();
 function _string(Class2, params) {
   return new Class2({
     type: "string",
@@ -12671,7 +12510,6 @@ function _refine(Class2, fn, _params) {
 }
 
 // node_modules/zod/v4/core/to-json-schema.js
-init_define_GRAVEWARD_DATA();
 var JSONSchemaGenerator = class {
   constructor(params) {
     this.counter = 0;
@@ -13438,12 +13276,6 @@ function isTransforming(_schema, _ctx) {
   throw new Error(`Unknown schema type: ${def.type}`);
 }
 
-// node_modules/zod/v4/classic/schemas.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v4/classic/checks.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
@@ -13456,7 +13288,6 @@ __export(iso_exports, {
   duration: () => duration2,
   time: () => time2
 });
-init_define_GRAVEWARD_DATA();
 var ZodISODateTime = /* @__PURE__ */ $constructor("ZodISODateTime", (inst, def) => {
   $ZodISODateTime.init(inst, def);
   ZodStringFormat.init(inst, def);
@@ -13486,11 +13317,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// node_modules/zod/v4/classic/parse.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod/v4/classic/errors.js
-init_define_GRAVEWARD_DATA();
 var initializer2 = (inst, issues) => {
   $ZodError.init(inst, issues);
   inst.name = "ZodError";
@@ -15768,31 +15595,16 @@ var StdioServerTransport = class {
     this.onclose?.();
   }
   send(message) {
-    return new Promise((resolve4) => {
+    return new Promise((resolve3) => {
       const json = serializeMessage(message);
       if (this._stdout.write(json)) {
-        resolve4();
+        resolve3();
       } else {
-        this._stdout.once("drain", resolve4);
+        this._stdout.once("drain", resolve3);
       }
     });
   }
 };
-
-// packages/mcp/src/server.ts
-init_define_GRAVEWARD_DATA();
-
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
-init_define_GRAVEWARD_DATA();
 
 // node_modules/zod/v3/external.js
 var external_exports = {};
@@ -15905,19 +15717,8 @@ __export(external_exports, {
   util: () => util,
   void: () => voidType
 });
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v3/errors.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v3/locales/en.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v3/ZodError.js
-init_define_GRAVEWARD_DATA();
 
 // node_modules/zod/v3/helpers/util.js
-init_define_GRAVEWARD_DATA();
 var util;
 (function(util2) {
   util2.assertEqual = (_) => {
@@ -16282,7 +16083,6 @@ function getErrorMap() {
 }
 
 // node_modules/zod/v3/helpers/parseUtil.js
-init_define_GRAVEWARD_DATA();
 var makeIssue = (params) => {
   const { data, path, errorMaps, issueData } = params;
   const fullPath = [...path, ...issueData.path || []];
@@ -16392,11 +16192,7 @@ var isDirty = (x) => x.status === "dirty";
 var isValid = (x) => x.status === "valid";
 var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-// node_modules/zod/v3/types.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod/v3/helpers/errorUtil.js
-init_define_GRAVEWARD_DATA();
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
@@ -19851,14 +19647,7 @@ var coerce = {
 };
 var NEVER2 = INVALID;
 
-// node_modules/zod/v4/mini/external.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod/v4/mini/parse.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod/v4/mini/schemas.js
-init_define_GRAVEWARD_DATA();
 var ZodMiniType = /* @__PURE__ */ $constructor("ZodMiniType", (inst, def) => {
   if (!inst._zod)
     throw new Error("Uninitialized schema in ZodMiniType.");
@@ -20065,19 +19854,11 @@ function getLiteralValue(schema) {
 }
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
-init_define_GRAVEWARD_DATA();
 function isTerminal(status) {
   return status === "completed" || status === "failed" || status === "cancelled";
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod-to-json-schema/dist/esm/index.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod-to-json-schema/dist/esm/Options.js
-init_define_GRAVEWARD_DATA();
 var ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
 var defaultOptions = {
   name: void 0,
@@ -20112,7 +19893,6 @@ var getDefaultOptions = (options) => typeof options === "string" ? {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/Refs.js
-init_define_GRAVEWARD_DATA();
 var getRefs = (options) => {
   const _options = getDefaultOptions(options);
   const currentPath = _options.name !== void 0 ? [..._options.basePath, _options.definitionPath, _options.name] : _options.basePath;
@@ -20134,7 +19914,6 @@ var getRefs = (options) => {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/errorMessages.js
-init_define_GRAVEWARD_DATA();
 function addErrorMessage(res, key, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
@@ -20151,7 +19930,6 @@ function setResponseValueAndErrors(res, key, value, errorMessage, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
-init_define_GRAVEWARD_DATA();
 var getRelativePath = (pathA, pathB) => {
   let i = 0;
   for (; i < pathA.length && i < pathB.length; i++) {
@@ -20161,14 +19939,7 @@ var getRelativePath = (pathA, pathB) => {
   return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parseDef.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod-to-json-schema/dist/esm/selectParser.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod-to-json-schema/dist/esm/parsers/any.js
-init_define_GRAVEWARD_DATA();
 function parseAnyDef(refs) {
   if (refs.target !== "openAi") {
     return {};
@@ -20185,7 +19956,6 @@ function parseAnyDef(refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/array.js
-init_define_GRAVEWARD_DATA();
 function parseArrayDef(def, refs) {
   const res = {
     type: "array"
@@ -20210,7 +19980,6 @@ function parseArrayDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
-init_define_GRAVEWARD_DATA();
 function parseBigintDef(def, refs) {
   const res = {
     type: "integer",
@@ -20257,7 +20026,6 @@ function parseBigintDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
-init_define_GRAVEWARD_DATA();
 function parseBooleanDef() {
   return {
     type: "boolean"
@@ -20265,19 +20033,16 @@ function parseBooleanDef() {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
-init_define_GRAVEWARD_DATA();
 function parseBrandedDef(_def, refs) {
   return parseDef(_def.type._def, refs);
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
-init_define_GRAVEWARD_DATA();
 var parseCatchDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/date.js
-init_define_GRAVEWARD_DATA();
 function parseDateDef(def, refs, overrideDateStrategy) {
   const strategy = overrideDateStrategy ?? refs.dateStrategy;
   if (Array.isArray(strategy)) {
@@ -20337,7 +20102,6 @@ var integerDateParser = (def, refs) => {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/default.js
-init_define_GRAVEWARD_DATA();
 function parseDefaultDef(_def, refs) {
   return {
     ...parseDef(_def.innerType._def, refs),
@@ -20346,13 +20110,11 @@ function parseDefaultDef(_def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
-init_define_GRAVEWARD_DATA();
 function parseEffectsDef(_def, refs) {
   return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef(refs);
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
-init_define_GRAVEWARD_DATA();
 function parseEnumDef(def) {
   return {
     type: "string",
@@ -20361,7 +20123,6 @@ function parseEnumDef(def) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
-init_define_GRAVEWARD_DATA();
 var isJsonSchema7AllOfType = (type) => {
   if ("type" in type && type.type === "string")
     return false;
@@ -20404,7 +20165,6 @@ function parseIntersectionDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
-init_define_GRAVEWARD_DATA();
 function parseLiteralDef(def, refs) {
   const parsedType2 = typeof def.value;
   if (parsedType2 !== "bigint" && parsedType2 !== "number" && parsedType2 !== "boolean" && parsedType2 !== "string") {
@@ -20424,14 +20184,7 @@ function parseLiteralDef(def, refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/map.js
-init_define_GRAVEWARD_DATA();
-
-// node_modules/zod-to-json-schema/dist/esm/parsers/record.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod-to-json-schema/dist/esm/parsers/string.js
-init_define_GRAVEWARD_DATA();
 var emojiRegex2 = void 0;
 var zodPatterns = {
   /**
@@ -20834,7 +20587,6 @@ function parseMapDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
-init_define_GRAVEWARD_DATA();
 function parseNativeEnumDef(def) {
   const object3 = def.values;
   const actualKeys = Object.keys(def.values).filter((key) => {
@@ -20849,7 +20601,6 @@ function parseNativeEnumDef(def) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/never.js
-init_define_GRAVEWARD_DATA();
 function parseNeverDef(refs) {
   return refs.target === "openAi" ? void 0 : {
     not: parseAnyDef({
@@ -20860,7 +20611,6 @@ function parseNeverDef(refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/null.js
-init_define_GRAVEWARD_DATA();
 function parseNullDef(refs) {
   return refs.target === "openApi3" ? {
     enum: ["null"],
@@ -20870,11 +20620,7 @@ function parseNullDef(refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod-to-json-schema/dist/esm/parsers/union.js
-init_define_GRAVEWARD_DATA();
 var primitiveMappings = {
   ZodString: "string",
   ZodNumber: "number",
@@ -20975,7 +20721,6 @@ function parseNullableDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/number.js
-init_define_GRAVEWARD_DATA();
 function parseNumberDef(def, refs) {
   const res = {
     type: "number"
@@ -21025,7 +20770,6 @@ function parseNumberDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/object.js
-init_define_GRAVEWARD_DATA();
 function parseObjectDef(def, refs) {
   const forceOptionalIntoNullable = refs.target === "openAi";
   const result = {
@@ -21096,7 +20840,6 @@ function safeIsOptional(schema) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
-init_define_GRAVEWARD_DATA();
 var parseOptionalDef = (def, refs) => {
   if (refs.currentPath.toString() === refs.propertyPath?.toString()) {
     return parseDef(def.innerType._def, refs);
@@ -21116,7 +20859,6 @@ var parseOptionalDef = (def, refs) => {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
-init_define_GRAVEWARD_DATA();
 var parsePipelineDef = (def, refs) => {
   if (refs.pipeStrategy === "input") {
     return parseDef(def.in._def, refs);
@@ -21137,13 +20879,11 @@ var parsePipelineDef = (def, refs) => {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
-init_define_GRAVEWARD_DATA();
 function parsePromiseDef(def, refs) {
   return parseDef(def.type._def, refs);
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/set.js
-init_define_GRAVEWARD_DATA();
 function parseSetDef(def, refs) {
   const items = parseDef(def.valueType._def, {
     ...refs,
@@ -21164,7 +20904,6 @@ function parseSetDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
-init_define_GRAVEWARD_DATA();
 function parseTupleDef(def, refs) {
   if (def.rest) {
     return {
@@ -21193,7 +20932,6 @@ function parseTupleDef(def, refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
-init_define_GRAVEWARD_DATA();
 function parseUndefinedDef(refs) {
   return {
     not: parseAnyDef(refs)
@@ -21201,13 +20939,11 @@ function parseUndefinedDef(refs) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
-init_define_GRAVEWARD_DATA();
 function parseUnknownDef(refs) {
   return parseAnyDef(refs);
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
-init_define_GRAVEWARD_DATA();
 var parseReadonlyDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
@@ -21344,11 +21080,7 @@ var addMeta = (def, refs, jsonSchema) => {
   return jsonSchema;
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parseTypes.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
-init_define_GRAVEWARD_DATA();
 var zodToJsonSchema = (schema, options) => {
   const refs = getRefs(options);
   let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name2, schema2]) => ({
@@ -21974,7 +21706,7 @@ var Protocol = class {
           return;
         }
         const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
-        await new Promise((resolve4) => setTimeout(resolve4, pollInterval));
+        await new Promise((resolve3) => setTimeout(resolve3, pollInterval));
         options?.signal?.throwIfAborted();
       }
     } catch (error3) {
@@ -21991,7 +21723,7 @@ var Protocol = class {
    */
   request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
-    return new Promise((resolve4, reject) => {
+    return new Promise((resolve3, reject) => {
       const earlyReject = (error3) => {
         reject(error3);
       };
@@ -22069,7 +21801,7 @@ var Protocol = class {
           if (!parseResult.success) {
             reject(parseResult.error);
           } else {
-            resolve4(parseResult.data);
+            resolve3(parseResult.data);
           }
         } catch (error3) {
           reject(error3);
@@ -22331,12 +22063,12 @@ var Protocol = class {
       }
     } catch {
     }
-    return new Promise((resolve4, reject) => {
+    return new Promise((resolve3, reject) => {
       if (signal.aborted) {
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
         return;
       }
-      const timeoutId = setTimeout(resolve4, interval);
+      const timeoutId = setTimeout(resolve3, interval);
       signal.addEventListener("abort", () => {
         clearTimeout(timeoutId);
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -22430,7 +22162,6 @@ function mergeCapabilities(base, additional) {
 }
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
-init_define_GRAVEWARD_DATA();
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
 function createDefaultAjvInstance() {
@@ -22480,8 +22211,8 @@ var AjvJsonSchemaValidator = class {
   getValidator(schema) {
     const ajvValidator = "$id" in schema && typeof schema.$id === "string" ? this._ajv.getSchema(schema.$id) ?? this._ajv.compile(schema) : this._ajv.compile(schema);
     return (input) => {
-      const valid = ajvValidator(input);
-      if (valid) {
+      const valid3 = ajvValidator(input);
+      if (valid3) {
         return {
           valid: true,
           data: input,
@@ -22499,7 +22230,6 @@ var AjvJsonSchemaValidator = class {
 };
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
-init_define_GRAVEWARD_DATA();
 var ExperimentalServerTasks = class {
   constructor(_server) {
     this._server = _server;
@@ -22713,7 +22443,6 @@ var ExperimentalServerTasks = class {
 };
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
-init_define_GRAVEWARD_DATA();
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -23120,7 +22849,6 @@ var Server = class extends Protocol {
 };
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
-init_define_GRAVEWARD_DATA();
 var COMPLETABLE_SYMBOL = Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
@@ -23134,11 +22862,7 @@ var McpZodTypeKind;
   McpZodTypeKind2["Completable"] = "McpCompletable";
 })(McpZodTypeKind || (McpZodTypeKind = {}));
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/uriTemplate.js
-init_define_GRAVEWARD_DATA();
-
 // node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
-init_define_GRAVEWARD_DATA();
 var TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
 function validateToolName(name) {
   const warnings = [];
@@ -23197,7 +22921,6 @@ function validateAndWarnToolName(name) {
 }
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
-init_define_GRAVEWARD_DATA();
 var ExperimentalMcpServerTasks = class {
   constructor(_mcpServer) {
     this._mcpServer = _mcpServer;
@@ -23211,9 +22934,6 @@ var ExperimentalMcpServerTasks = class {
     return mcpServerInternal._createRegisteredTool(name, config2.title, config2.description, config2.inputSchema, config2.outputSchema, config2.annotations, execution, config2._meta, handler);
   }
 };
-
-// node_modules/zod/index.js
-init_define_GRAVEWARD_DATA();
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
 function toolInputElementCount(value, max) {
@@ -23488,7 +23208,7 @@ var McpServer = class {
     let task = createTaskResult.task;
     const pollInterval = task.pollInterval ?? 5e3;
     while (task.status !== "completed" && task.status !== "failed" && task.status !== "cancelled") {
-      await new Promise((resolve4) => setTimeout(resolve4, pollInterval));
+      await new Promise((resolve3) => setTimeout(resolve3, pollInterval));
       const updatedTask = await extra.taskStore.getTask(taskId);
       if (!updatedTask) {
         throw new McpError(ErrorCode.InternalError, `Task ${taskId} not found during polling`);
@@ -24057,20 +23777,9 @@ var EMPTY_COMPLETION_RESULT = {
 };
 
 // packages/mcp/src/tools.ts
-init_define_GRAVEWARD_DATA();
-import { isAbsolute, relative, resolve as resolve2, basename } from "node:path";
-
-// packages/core/src/index.ts
-init_define_GRAVEWARD_DATA();
-
-// packages/core/src/engine.ts
-init_define_GRAVEWARD_DATA();
-
-// packages/core/src/parse/install-command.ts
-init_define_GRAVEWARD_DATA();
+import { isAbsolute, relative, resolve, basename } from "node:path";
 
 // packages/core/src/parse/npm-spec.ts
-init_define_GRAVEWARD_DATA();
 function parseSpec(rawSpec) {
   if (!rawSpec || typeof rawSpec !== "string") {
     return null;
@@ -24135,7 +23844,6 @@ function isValidScope(scope) {
 }
 
 // packages/core/src/parse/package-json.ts
-init_define_GRAVEWARD_DATA();
 var DEPENDENCY_FIELDS = [
   "dependencies",
   "devDependencies",
@@ -24194,7 +23902,6 @@ function parsePackageJson(text) {
 }
 
 // packages/core/src/parse/package-lock.ts
-init_define_GRAVEWARD_DATA();
 function parsePackageLock(text) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
@@ -24315,7 +24022,7 @@ function extractFromV2V3(lock, specs) {
       continue;
     }
     const pkg = pkgData;
-    const name = pkg.name;
+    const name = pkg.name || nameFromInstallPath(pkgPath);
     const version2 = pkg.version;
     if (!name || !version2 || typeof name !== "string" || typeof version2 !== "string") {
       continue;
@@ -24349,12 +24056,14 @@ function extractPath(pkgPath) {
   }
   return [lastPart];
 }
-
-// packages/core/src/rules/classify.ts
-init_define_GRAVEWARD_DATA();
+function nameFromInstallPath(pkgPath) {
+  const marker = "node_modules/";
+  const idx = pkgPath.lastIndexOf(marker);
+  if (idx === -1) return void 0;
+  return pkgPath.slice(idx + marker.length) || void 0;
+}
 
 // packages/core/src/rules/thresholds.ts
-init_define_GRAVEWARD_DATA();
 var thresholds = {
   // Changeling detection
   changelingMaxDistanceShort: 1,
@@ -24378,7 +24087,6 @@ var thresholds = {
 };
 
 // packages/core/src/rules/changeling.ts
-init_define_GRAVEWARD_DATA();
 function detectChangeling(specName, specDownloads, popularPackages) {
   if (!specDownloads) {
     return null;
@@ -24445,6 +24153,56 @@ function normalizeName(name) {
   normalized = normalized.replace(/-+/g, "-");
   normalized = normalized.replace(/^-+|-+$/g, "");
   return normalized.toLowerCase();
+}
+
+// packages/core/src/rules/successor.ts
+var import_semver = __toESM(require_semver2(), 1);
+function extractSuccessorFromMessage(msg) {
+  const useMatch = msg.match(/use\s+(@?[\w\-/]+)\s+instead/i);
+  if (useMatch) {
+    return {
+      kind: "package",
+      value: useMatch[1],
+      sourceUrl: `https://registry.npmjs.org/${useMatch[1]}`,
+      reason: "deprecation message"
+    };
+  }
+  return void 0;
+}
+function extractFixedVersion(advisories, version2, latest) {
+  const v = version2 ? (0, import_semver.valid)(version2) : null;
+  const candidates = [];
+  const containing = [];
+  for (const advisory of advisories) {
+    for (const range of advisory.fixedRanges) {
+      const fixed = (0, import_semver.valid)(range.fixed);
+      if (!fixed) continue;
+      const entry = { fixed, sourceUrl: advisory.sourceUrl };
+      if (v && !(0, import_semver.gt)(fixed, v)) continue;
+      candidates.push(entry);
+      const introduced = (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0";
+      if (v && (0, import_semver.lte)(introduced, v)) containing.push(entry);
+    }
+  }
+  const pool = containing.length > 0 ? containing : candidates;
+  if (pool.length > 0) {
+    const best = pool.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+    return {
+      kind: "version",
+      value: best.fixed,
+      sourceUrl: best.sourceUrl,
+      reason: "fixed version from advisory"
+    };
+  }
+  if (latest.version) {
+    return {
+      kind: "version",
+      value: latest.version,
+      sourceUrl: `https://registry.npmjs.org/${latest.name}`,
+      reason: "latest version"
+    };
+  }
+  return void 0;
 }
 
 // packages/core/src/rules/classify.ts
@@ -24555,7 +24313,10 @@ function classify(spec, facts, popularPackages) {
       verdict,
       action: "WARN",
       evidence,
-      successor: extractFixedVersion(facts.advisories, facts.latestVersion)
+      successor: extractFixedVersion(facts.advisories, facts.queriedVersion, {
+        name: facts.name,
+        version: facts.latestVersion
+      })
     };
   }
   if (facts.repoArchived) {
@@ -24567,6 +24328,17 @@ function classify(spec, facts, popularPackages) {
       // Generic URL, scorecard URL unknown
     });
     return { verdict, action: "WARN", evidence };
+  }
+  if (facts.sourceErrors && facts.sourceErrors.length > 0) {
+    verdict = "UNKNOWN";
+    for (const err of facts.sourceErrors) {
+      evidence.push({
+        kind: "source-error",
+        detail: `${err.source}: ${err.error}`,
+        sourceUrl: ""
+      });
+    }
+    return { verdict, action: "ALLOW", evidence };
   }
   if (facts.lastPublishAt) {
     const publishDate = new Date(facts.lastPublishAt);
@@ -24582,17 +24354,6 @@ function classify(spec, facts, popularPackages) {
       return { verdict, action: "ALLOW", evidence };
     }
   }
-  if (facts.sourceErrors && facts.sourceErrors.length > 0) {
-    verdict = "UNKNOWN";
-    for (const err of facts.sourceErrors) {
-      evidence.push({
-        kind: "source-error",
-        detail: `${err.source}: ${err.error}`,
-        sourceUrl: ""
-      });
-    }
-    return { verdict, action: "ALLOW", evidence };
-  }
   verdict = "ALIVE";
   evidence.push({
     kind: "maintained",
@@ -24601,63 +24362,70 @@ function classify(spec, facts, popularPackages) {
   });
   return { verdict, action: "ALLOW", evidence };
 }
-function extractSuccessorFromMessage(msg) {
-  const useMatch = msg.match(/use\s+(@?[\w\-\/]+)\s+instead/i);
-  if (useMatch) {
-    return {
-      kind: "package",
-      value: useMatch[1],
-      sourceUrl: `https://registry.npmjs.org/${useMatch[1]}`,
-      reason: "deprecation message"
-    };
+
+// packages/core/src/facts.ts
+var import_semver2 = __toESM(require_semver2(), 1);
+
+// packages/core/src/osv.ts
+async function fetchAdvisories(name, version2, dataSource) {
+  const sourceErrors = [];
+  const batch = await dataSource.osvQueryBatch([{ name, version: version2 }]);
+  if (isSourceError(batch)) {
+    return { advisories: [], sourceErrors: [{ source: "osv", error: batch.error }] };
   }
-  return void 0;
+  const ids = /* @__PURE__ */ new Set();
+  for (const result of batch.results ?? []) {
+    for (const vuln of result.vulns ?? []) {
+      if (vuln.id) ids.add(vuln.id);
+    }
+  }
+  const details = await Promise.all(
+    [...ids].map(async (id) => ({ id, detail: await dataSource.osvVulnDetail(id) }))
+  );
+  const advisories = [];
+  for (const { id, detail } of details) {
+    if (!isSourceError(detail)) {
+      advisories.push(convertOsvVuln(detail, name));
+    } else if (id.startsWith("MAL-")) {
+      advisories.push(convertOsvVuln({ id }, name));
+    } else {
+      sourceErrors.push({ source: "osv", error: `${id}: ${detail.error}` });
+    }
+  }
+  return { advisories, sourceErrors };
 }
-function extractFixedVersion(advisories, latestVersion) {
-  const fixedVersions = [];
-  for (const advisory of advisories) {
-    if (advisory.fixedRanges && advisory.fixedRanges.length > 0) {
-      for (const range of advisory.fixedRanges) {
-        if (range.fixed) {
-          fixedVersions.push(range.fixed);
+function convertOsvVuln(vuln, packageName) {
+  const aliases = vuln.aliases ?? [];
+  const cweIds = vuln.database_specific?.cwe_ids ?? [];
+  const isMalicious = vuln.id.startsWith("MAL-") || aliases.some((a) => a.startsWith("MAL-")) || cweIds.includes("CWE-506");
+  const fixedRanges = [];
+  for (const affected of vuln.affected ?? []) {
+    if (affected.package?.name !== packageName) continue;
+    for (const range of affected.ranges ?? []) {
+      let introduced;
+      for (const event of range.events ?? []) {
+        if (event.introduced !== void 0) introduced = event.introduced;
+        if (event.fixed !== void 0 && introduced !== void 0) {
+          fixedRanges.push({ introduced, fixed: event.fixed });
+          introduced = void 0;
         }
       }
     }
   }
-  if (fixedVersions.length === 0 && latestVersion) {
-    return {
-      kind: "version",
-      value: latestVersion,
-      sourceUrl: "https://registry.npmjs.org/" + latestVersion,
-      reason: "latest version"
-    };
-  }
-  if (fixedVersions.length > 0) {
-    fixedVersions.sort((a, b) => {
-      const aParts = a.split(".").map(Number);
-      const bParts = b.split(".").map(Number);
-      for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
-        const aNum = aParts[i] || 0;
-        const bNum = bParts[i] || 0;
-        if (aNum !== bNum) {
-          return aNum - bNum;
-        }
-      }
-      return 0;
-    });
-    return {
-      kind: "version",
-      value: fixedVersions[0],
-      sourceUrl: "https://registry.npmjs.org/" + fixedVersions[0],
-      reason: "fixed version from advisory"
-    };
-  }
-  return void 0;
+  return {
+    id: vuln.id,
+    aliases,
+    cweIds,
+    isMalicious,
+    fixedRanges,
+    sourceUrl: `https://osv.dev/vulnerability/${vuln.id}`
+  };
+}
+function isSourceError(result) {
+  return result.kind === "source-error";
 }
 
 // packages/core/src/facts.ts
-init_define_GRAVEWARD_DATA();
-var import_semver = __toESM(require_semver2(), 1);
 async function gatherFacts(spec, dataSource) {
   const facts = {
     name: spec.name,
@@ -24666,74 +24434,59 @@ async function gatherFacts(spec, dataSource) {
     advisories: [],
     sourceErrors: []
   };
+  const exactVersion = (0, import_semver2.valid)(spec.range ?? "") ?? void 0;
   const registryResult = await dataSource.npmRegistryMetadata(spec.name);
-  let registryOk = true;
-  let registry2 = null;
   if (registryResult === "NOT_FOUND") {
-    registryOk = false;
     facts.registryOk = false;
-  } else if (isSourceError(registryResult)) {
-    facts.sourceErrors.push({
-      source: "npm-registry",
-      error: registryResult.error
-    });
-    registryOk = false;
+    if (exactVersion) {
+      facts.queriedVersion = exactVersion;
+      facts.advisories = (await fetchAdvisories(spec.name, exactVersion, dataSource)).advisories;
+    }
+    return facts;
+  }
+  let registry2 = null;
+  if (isSourceError2(registryResult)) {
+    facts.sourceErrors.push({ source: "npm-registry", error: registryResult.error });
   } else {
     registry2 = registryResult;
   }
-  let latestVersion;
   if (registry2) {
-    latestVersion = registry2["dist-tags"]?.latest;
+    const latestVersion = registry2["dist-tags"]?.latest;
     facts.latestVersion = latestVersion;
-    if (latestVersion && registry2.versions) {
-      const latestVerInfo = registry2.versions[latestVersion];
-      if (latestVerInfo?.deprecated) {
-        facts.latestDeprecated = latestVerInfo.deprecated;
-      }
-    }
-    if (latestVersion && registry2.time?.[latestVersion]) {
-      facts.lastPublishAt = registry2.time[latestVersion];
-    } else if (registry2.time?.created) {
-      facts.lastPublishAt = registry2.time.created;
-    }
-    const versionsInRegistry = Object.keys(registry2.versions || {});
-    facts.specVersion = resolveSpecVersion(spec.range, versionsInRegistry);
-    if (facts.specVersion && registry2.versions) {
-      const specVerInfo = registry2.versions[facts.specVersion];
-      if (specVerInfo?.deprecated) {
-        facts.specVersionDeprecated = specVerInfo.deprecated;
-      }
-    }
-  }
-  facts.isSecurityHolding = isSecurityHoldingVersion(latestVersion);
-  const downloadsResult = await dataSource.npmWeeklyDownloads(spec.name);
-  if (isSourceError(downloadsResult)) {
-    facts.sourceErrors.push({
-      source: "npm-downloads",
-      error: downloadsResult.error
-    });
-  } else {
-    facts.weeklyDownloads = downloadsResult.downloads;
-  }
-  const versionToQuery = facts.specVersion || facts.latestVersion || spec.range || "latest";
-  const advisoryResults = await fetchAdvisories(spec.name, spec.range, versionToQuery, dataSource);
-  facts.advisories = advisoryResults.advisories;
-  if (advisoryResults.sourceErrors.length > 0) {
-    facts.sourceErrors.push(...advisoryResults.sourceErrors);
-  }
-  let repoUrl;
-  if (registry2) {
-    repoUrl = extractRepoUrl(registry2);
-  }
-  if (repoUrl) {
-    const scorecardResult = await dataSource.depsDevProjectScorecard(repoUrl);
-    if (isSourceError(scorecardResult)) {
-      facts.sourceErrors.push({
-        source: "deps-dev-scorecard",
-        error: scorecardResult.error
-      });
+    if (latestVersion) {
+      facts.latestDeprecated = registry2.versions?.[latestVersion]?.deprecated || void 0;
+      facts.lastPublishAt = registry2.time?.[latestVersion] ?? registry2.time?.created;
     } else {
-      facts.repoArchived = Array.isArray(scorecardResult.checks) && scorecardResult.checks.some(
+      facts.lastPublishAt = registry2.time?.created;
+    }
+    facts.timeCreated = registry2.time?.created;
+    const tagged = spec.range ? registry2["dist-tags"]?.[spec.range] : void 0;
+    facts.specVersion = tagged ?? (!spec.range || spec.range === "*" ? latestVersion : resolveSpecVersion(spec.range, Object.keys(registry2.versions || {})));
+    if (facts.specVersion) {
+      facts.specVersionDeprecated = registry2.versions?.[facts.specVersion]?.deprecated || void 0;
+    }
+  }
+  facts.isSecurityHolding = isSecurityHoldingVersion(facts.latestVersion);
+  const downloads = await dataSource.npmWeeklyDownloads(spec.name);
+  if (isSourceError2(downloads)) {
+    facts.sourceErrors.push({ source: "npm-downloads", error: downloads.error });
+  } else {
+    facts.weeklyDownloads = downloads.downloads;
+  }
+  const versionToQuery = exactVersion ?? facts.specVersion ?? facts.latestVersion;
+  if (versionToQuery) {
+    facts.queriedVersion = versionToQuery;
+    const lookup = await fetchAdvisories(spec.name, versionToQuery, dataSource);
+    facts.advisories = lookup.advisories;
+    facts.sourceErrors.push(...lookup.sourceErrors);
+  }
+  const repoUrl = registry2 ? extractRepoUrl(registry2) : void 0;
+  if (repoUrl) {
+    const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
+    if (isSourceError2(scorecard)) {
+      facts.sourceErrors.push({ source: "deps-dev-scorecard", error: scorecard.error });
+    } else {
+      facts.repoArchived = Array.isArray(scorecard.checks) && scorecard.checks.some(
         (c) => c.name === "Maintained" && c.reason?.toLowerCase().includes("archived")
       );
     }
@@ -24744,29 +24497,19 @@ function resolveSpecVersion(range, availableVersions) {
   if (!range || range === "*") {
     return availableVersions[availableVersions.length - 1];
   }
-  const version2 = (0, import_semver.maxSatisfying)(availableVersions, range);
+  const version2 = (0, import_semver2.maxSatisfying)(availableVersions, range);
   return version2 || void 0;
 }
 function extractRepoUrl(registry2) {
-  if (!registry2.repository) {
+  const repo = registry2?.repository;
+  const raw = typeof repo === "string" ? repo : repo?.url;
+  if (typeof raw !== "string") {
     return void 0;
   }
-  let repoUrl;
-  if (typeof registry2.repository === "string") {
-    repoUrl = registry2.repository;
-  } else if (registry2.repository?.url) {
-    repoUrl = registry2.repository.url;
-  }
-  if (!repoUrl) {
-    return void 0;
-  }
-  repoUrl = repoUrl.replace(/^git\+/, "");
-  repoUrl = repoUrl.replace(/^git:/, "https:");
-  repoUrl = repoUrl.replace(/\.git$/, "");
-  if (repoUrl.includes("github.com")) {
-    return repoUrl;
-  }
-  return void 0;
+  const match = raw.match(
+    /(?:github\.com[:/]+|^github:)([^/\s:]+)\/([^/\s#?]+?)(?:\.git)?(?:[/#?].*)?$/
+  );
+  return match ? `https://github.com/${match[1]}/${match[2]}` : void 0;
 }
 function isSecurityHoldingVersion(version2) {
   if (!version2) {
@@ -24774,132 +24517,676 @@ function isSecurityHoldingVersion(version2) {
   }
   return version2.startsWith("0.0.1-security") || version2.includes("-security");
 }
-async function fetchAdvisories(name, range, versionToQuery, dataSource) {
-  const advisories = [];
-  const sourceErrors = [];
-  const queries = [{ name, version: versionToQuery }];
-  const osvResult = await dataSource.osvQueryBatch(queries);
-  if (isSourceError(osvResult)) {
-    sourceErrors.push({
-      source: "osv",
-      error: osvResult.error
-    });
-    return { advisories, sourceErrors };
-  }
-  const vulnIds = [];
-  for (const batch of osvResult.results || osvResult) {
-    for (const vuln of batch.vulns || []) {
-      if (vuln.id) {
-        vulnIds.push(vuln.id);
-      }
-    }
-  }
-  for (const id of vulnIds) {
-    const vulnResult = await dataSource.osvVulnDetail(id);
-    if (isSourceError(vulnResult)) {
-      sourceErrors.push({
-        source: "osv",
-        error: vulnResult.error
-      });
-      continue;
-    }
-    const vuln = vulnResult;
-    const advisory = convertOsvVulnToAdvisory(vuln, name);
-    if (advisory) {
-      advisories.push(advisory);
-    }
-  }
-  return { advisories, sourceErrors };
-}
-function convertOsvVulnToAdvisory(vuln, packageName) {
-  const affected = vuln.affected?.find((a) => a.package?.name === packageName);
-  if (!affected) {
-    return void 0;
-  }
-  const isMalicious = vuln.id.startsWith("MAL-") || vuln.aliases?.some((a) => a.startsWith("MAL-")) || vuln.databaseSpecific?.cweIds?.includes("CWE-506");
-  const fixedRanges = [];
-  for (const range of affected.ranges || []) {
-    for (const event of range.events || []) {
-      if (event.introduced && event.fixed) {
-        fixedRanges.push({
-          introduced: event.introduced,
-          fixed: event.fixed
-        });
-      }
-    }
-  }
-  return {
-    id: vuln.id,
-    aliases: vuln.aliases || [],
-    cweIds: vuln.databaseSpecific?.cweIds || [],
-    isMalicious,
-    fixedRanges,
-    sourceUrl: vuln.sourceUrl || `https://osv.dev/vulnerability/${vuln.id}`
-  };
-}
-function isSourceError(result) {
+function isSourceError2(result) {
   return result.kind === "source-error";
 }
 
+// packages/core/src/data/successors.json
+var successors_default = {
+  request: {
+    kind: "package",
+    value: "the built-in fetch (Node >= 18), or undici",
+    sourceUrl: "https://nodejs.org/docs/latest/api/globals.html#fetch",
+    reason: "request is deprecated; Node >= 18 ships a global fetch (backed by undici), and undici is its standalone package"
+  },
+  "request-promise": {
+    kind: "package",
+    value: "got",
+    sourceUrl: "https://registry.npmjs.org/got",
+    reason: "request-promise is deprecated, use got or axios"
+  },
+  "left-pad": {
+    kind: "package",
+    value: "pad-start",
+    sourceUrl: "https://registry.npmjs.org/pad-start",
+    reason: "left-pad is deprecated, use string padding methods or pad-start"
+  },
+  tslint: {
+    kind: "package",
+    value: "eslint",
+    sourceUrl: "https://registry.npmjs.org/eslint",
+    reason: "tslint is deprecated, use eslint with typescript-eslint plugin"
+  },
+  istanbul: {
+    kind: "package",
+    value: "nyc",
+    sourceUrl: "https://registry.npmjs.org/nyc",
+    reason: "istanbul is deprecated, use nyc"
+  },
+  "node-uuid": {
+    kind: "package",
+    value: "uuid",
+    sourceUrl: "https://registry.npmjs.org/uuid",
+    reason: "node-uuid is deprecated, use uuid"
+  },
+  q: {
+    kind: "package",
+    value: "bluebird",
+    sourceUrl: "https://registry.npmjs.org/bluebird",
+    reason: "q is deprecated, use native promises or bluebird"
+  },
+  "path-is-absolute": {
+    kind: "package",
+    value: "path",
+    sourceUrl: "https://registry.npmjs.org/path",
+    reason: "path-is-absolute is deprecated, use path.isAbsolute (Node.js built-in)"
+  },
+  "@babel/polyfill": {
+    kind: "package",
+    value: "core-js",
+    sourceUrl: "https://registry.npmjs.org/core-js",
+    reason: "@babel/polyfill is deprecated, use core-js directly"
+  },
+  moment: {
+    kind: "package",
+    value: "date-fns",
+    sourceUrl: "https://registry.npmjs.org/date-fns",
+    reason: "moment is deprecated, use date-fns or dayjs"
+  },
+  "node-sass": {
+    kind: "package",
+    value: "sass",
+    sourceUrl: "https://registry.npmjs.org/sass",
+    reason: "node-sass is deprecated, use sass (Dart Sass)"
+  },
+  "gulp-util": {
+    kind: "package",
+    value: "plugin-error",
+    sourceUrl: "https://registry.npmjs.org/plugin-error",
+    reason: "gulp-util is deprecated, use plugin-error and other modern utilities"
+  },
+  "har-validator": {
+    kind: "package",
+    value: "har-validator",
+    sourceUrl: "https://registry.npmjs.org/har-validator",
+    reason: "har-validator is deprecated, use har-validator or custom validation"
+  }
+};
+
+// packages/core/src/data/popular.json
+var popular_default = [
+  {
+    name: "debug",
+    weeklyDownloads: 917811988
+  },
+  {
+    name: "chalk",
+    weeklyDownloads: 625789446
+  },
+  {
+    name: "ajv",
+    weeklyDownloads: 512535748
+  },
+  {
+    name: "zod",
+    weeklyDownloads: 434677044
+  },
+  {
+    name: "typescript",
+    weeklyDownloads: 423733324
+  },
+  {
+    name: "postcss",
+    weeklyDownloads: 416018037
+  },
+  {
+    name: "uuid",
+    weeklyDownloads: 371232931
+  },
+  {
+    name: "undici",
+    weeklyDownloads: 333581874
+  },
+  {
+    name: "node-fetch",
+    weeklyDownloads: 286995410
+  },
+  {
+    name: "vite",
+    weeklyDownloads: 275756940
+  },
+  {
+    name: "react",
+    weeklyDownloads: 257515717
+  },
+  {
+    name: "react-dom",
+    weeklyDownloads: 243426623
+  },
+  {
+    name: "eslint",
+    weeklyDownloads: 199823257
+  },
+  {
+    name: "express",
+    weeklyDownloads: 198912592
+  },
+  {
+    name: "lodash",
+    weeklyDownloads: 197356363
+  },
+  {
+    name: "prettier",
+    weeklyDownloads: 182158652
+  },
+  {
+    name: "tailwindcss",
+    weeklyDownloads: 175744813
+  },
+  {
+    name: "axios",
+    weeklyDownloads: 139000967
+  },
+  {
+    name: "date-fns",
+    weeklyDownloads: 114737763
+  },
+  {
+    name: "dayjs",
+    weeklyDownloads: 109565194
+  },
+  {
+    name: "immer",
+    weeklyDownloads: 91472691
+  },
+  {
+    name: "zustand",
+    weeklyDownloads: 90077836
+  },
+  {
+    name: "@tanstack/react-query",
+    weeklyDownloads: 85964535
+  },
+  {
+    name: "next",
+    weeklyDownloads: 83174296
+  },
+  {
+    name: "react-router",
+    weeklyDownloads: 77453688
+  },
+  {
+    name: "webpack",
+    weeklyDownloads: 71190540
+  },
+  {
+    name: "framer-motion",
+    weeklyDownloads: 68814924
+  },
+  {
+    name: "react-hook-form",
+    weeklyDownloads: 61603586
+  },
+  {
+    name: "jest",
+    weeklyDownloads: 58131887
+  },
+  {
+    name: "moment",
+    weeklyDownloads: 48824526
+  },
+  {
+    name: "cross-env",
+    weeklyDownloads: 35543296
+  },
+  {
+    name: "joi",
+    weeklyDownloads: 31622718
+  },
+  {
+    name: "vue",
+    weeklyDownloads: 26111119
+  },
+  {
+    name: "cssnano",
+    weeklyDownloads: 22570424
+  },
+  {
+    name: "yup",
+    weeklyDownloads: 15174806
+  },
+  {
+    name: "request",
+    weeklyDownloads: 13018920
+  },
+  {
+    name: "svelte",
+    weeklyDownloads: 9937458
+  },
+  {
+    name: "ky",
+    weeklyDownloads: 9506951
+  },
+  {
+    name: "angular",
+    weeklyDownloads: 602402
+  },
+  {
+    name: "babel",
+    weeklyDownloads: 142973
+  },
+  {
+    name: "got",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cli-color",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ansi-styles",
+    weeklyDownloads: 0
+  },
+  {
+    name: "picocolors",
+    weeklyDownloads: 0
+  },
+  {
+    name: "pino",
+    weeklyDownloads: 0
+  },
+  {
+    name: "bunyan",
+    weeklyDownloads: 0
+  },
+  {
+    name: "winston",
+    weeklyDownloads: 0
+  },
+  {
+    name: "loglevel",
+    weeklyDownloads: 0
+  },
+  {
+    name: "dotenv",
+    weeklyDownloads: 0
+  },
+  {
+    name: "configstore",
+    weeklyDownloads: 0
+  },
+  {
+    name: "envinfo",
+    weeklyDownloads: 0
+  },
+  {
+    name: "execa",
+    weeklyDownloads: 0
+  },
+  {
+    name: "listr",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ora",
+    weeklyDownloads: 0
+  },
+  {
+    name: "meow",
+    weeklyDownloads: 0
+  },
+  {
+    name: "yargs",
+    weeklyDownloads: 0
+  },
+  {
+    name: "commander",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cac",
+    weeklyDownloads: 0
+  },
+  {
+    name: "clipanion",
+    weeklyDownloads: 0
+  },
+  {
+    name: "clap",
+    weeklyDownloads: 0
+  },
+  {
+    name: "semver",
+    weeklyDownloads: 0
+  },
+  {
+    name: "nanoid",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cuid",
+    weeklyDownloads: 0
+  },
+  {
+    name: "shortid",
+    weeklyDownloads: 0
+  },
+  {
+    name: "underscore",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ramda",
+    weeklyDownloads: 0
+  },
+  {
+    name: "lodash-es",
+    weeklyDownloads: 0
+  },
+  {
+    name: "luxon",
+    weeklyDownloads: 0
+  },
+  {
+    name: "timeago",
+    weeklyDownloads: 0
+  },
+  {
+    name: "koa",
+    weeklyDownloads: 0
+  },
+  {
+    name: "fastify",
+    weeklyDownloads: 0
+  },
+  {
+    name: "hapi",
+    weeklyDownloads: 0
+  },
+  {
+    name: "sveltekit",
+    weeklyDownloads: 0
+  },
+  {
+    name: "preact",
+    weeklyDownloads: 0
+  },
+  {
+    name: "solid-js",
+    weeklyDownloads: 0
+  },
+  {
+    name: "nuxt",
+    weeklyDownloads: 0
+  },
+  {
+    name: "remix",
+    weeklyDownloads: 0
+  },
+  {
+    name: "astro",
+    weeklyDownloads: 0
+  },
+  {
+    name: "parcel",
+    weeklyDownloads: 0
+  },
+  {
+    name: "esbuild",
+    weeklyDownloads: 0
+  },
+  {
+    name: "rollup",
+    weeklyDownloads: 0
+  },
+  {
+    name: "swc",
+    weeklyDownloads: 0
+  },
+  {
+    name: "terser",
+    weeklyDownloads: 0
+  },
+  {
+    name: "vitest",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cypress",
+    weeklyDownloads: 0
+  },
+  {
+    name: "playwright",
+    weeklyDownloads: 0
+  },
+  {
+    name: "playwright-core",
+    weeklyDownloads: 0
+  },
+  {
+    name: "stylelint",
+    weeklyDownloads: 0
+  },
+  {
+    name: "lint-staged",
+    weeklyDownloads: 0
+  },
+  {
+    name: "husky",
+    weeklyDownloads: 0
+  },
+  {
+    name: "gitmoji",
+    weeklyDownloads: 0
+  },
+  {
+    name: "commitlint",
+    weeklyDownloads: 0
+  },
+  {
+    name: "conventional-changelog",
+    weeklyDownloads: 0
+  },
+  {
+    name: "standard-version",
+    weeklyDownloads: 0
+  },
+  {
+    name: "nodemon",
+    weeklyDownloads: 0
+  },
+  {
+    name: "pm2",
+    weeklyDownloads: 0
+  },
+  {
+    name: "forever",
+    weeklyDownloads: 0
+  },
+  {
+    name: "supervisor",
+    weeklyDownloads: 0
+  },
+  {
+    name: "mocha",
+    weeklyDownloads: 0
+  },
+  {
+    name: "jasmine",
+    weeklyDownloads: 0
+  },
+  {
+    name: "tape",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ava",
+    weeklyDownloads: 0
+  },
+  {
+    name: "sinon",
+    weeklyDownloads: 0
+  },
+  {
+    name: "proxyquire",
+    weeklyDownloads: 0
+  },
+  {
+    name: "rewire",
+    weeklyDownloads: 0
+  },
+  {
+    name: "mockery",
+    weeklyDownloads: 0
+  },
+  {
+    name: "chai",
+    weeklyDownloads: 0
+  },
+  {
+    name: "expect",
+    weeklyDownloads: 0
+  },
+  {
+    name: "should",
+    weeklyDownloads: 0
+  },
+  {
+    name: "assert",
+    weeklyDownloads: 0
+  },
+  {
+    name: "power-assert",
+    weeklyDownloads: 0
+  },
+  {
+    name: "superagent",
+    weeklyDownloads: 0
+  },
+  {
+    name: "marked",
+    weeklyDownloads: 0
+  },
+  {
+    name: "gray-matter",
+    weeklyDownloads: 0
+  },
+  {
+    name: "remark",
+    weeklyDownloads: 0
+  },
+  {
+    name: "unified",
+    weeklyDownloads: 0
+  },
+  {
+    name: "rehype",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cheerio",
+    weeklyDownloads: 0
+  },
+  {
+    name: "jsdom",
+    weeklyDownloads: 0
+  },
+  {
+    name: "puppeteer",
+    weeklyDownloads: 0
+  },
+  {
+    name: "crawlee",
+    weeklyDownloads: 0
+  },
+  {
+    name: "pdfkit",
+    weeklyDownloads: 0
+  },
+  {
+    name: "docx",
+    weeklyDownloads: 0
+  },
+  {
+    name: "xlsx",
+    weeklyDownloads: 0
+  },
+  {
+    name: "csv",
+    weeklyDownloads: 0
+  },
+  {
+    name: "json5",
+    weeklyDownloads: 0
+  },
+  {
+    name: "crypto-js",
+    weeklyDownloads: 0
+  },
+  {
+    name: "lodash-fp",
+    weeklyDownloads: 0
+  },
+  {
+    name: "polka",
+    weeklyDownloads: 0
+  }
+];
+
 // packages/core/src/data/loader.ts
-init_define_GRAVEWARD_DATA();
-import { readFileSync } from "fs";
-import { dirname, join, resolve } from "path";
-import { fileURLToPath } from "url";
-var __filename = fileURLToPath(import.meta.url);
-var __dirname = dirname(__filename);
-var DATA_DIR = resolve(__dirname, "../../src/data");
 var successorsCache = null;
-var popularCache = null;
-function readDataFile(file) {
-  if (typeof define_GRAVEWARD_DATA_default !== "undefined" && define_GRAVEWARD_DATA_default?.[file] !== void 0) {
-    return define_GRAVEWARD_DATA_default[file];
-  }
-  return readFileSync(join(DATA_DIR, file), "utf8");
-}
 async function loadSuccessors() {
-  if (successorsCache) {
-    return successorsCache;
+  if (!successorsCache) {
+    successorsCache = new Map(
+      Object.entries(successors_default)
+    );
   }
-  try {
-    const content = readDataFile("successors.json");
-    const data = JSON.parse(content);
-    successorsCache = new Map(Object.entries(data));
-    return successorsCache;
-  } catch (error3) {
-    successorsCache = /* @__PURE__ */ new Map();
-    return successorsCache;
-  }
+  return successorsCache;
 }
 async function loadPopularPackages() {
-  if (popularCache) {
-    return popularCache;
-  }
-  try {
-    const content = readDataFile("popular.json");
-    popularCache = JSON.parse(content);
-    return popularCache;
-  } catch (error3) {
-    popularCache = [];
-    return popularCache;
-  }
+  return popular_default;
 }
 
 // packages/core/src/engine.ts
-async function check2(specs, dataSource) {
-  const results = [];
-  const uniqueSpecs = [...new Set(specs)];
+async function checkSpecs(specs, dataSource, options = {}) {
+  const { onProgress, signal } = options;
+  const limit = Math.max(1, Math.floor(options.concurrency ?? 1));
   const successors = await loadSuccessors();
   const popularPackages = await loadPopularPackages();
-  for (const specStr of uniqueSpecs) {
+  const results = new Array(specs.length);
+  let next = 0;
+  let done = 0;
+  async function worker() {
+    while (next < specs.length) {
+      signal?.throwIfAborted();
+      const i = next++;
+      const spec = specs[i];
+      const facts = await gatherFacts(spec, dataSource);
+      signal?.throwIfAborted();
+      const classification = classify(spec, facts, popularPackages);
+      let successor = classification.successor;
+      if (!successor && successors.has(spec.name)) {
+        const s = successors.get(spec.name);
+        successor = {
+          kind: s.kind,
+          value: s.value,
+          sourceUrl: s.sourceUrl,
+          reason: s.reason || "curated successor"
+        };
+      }
+      results[i] = {
+        spec,
+        verdict: classification.verdict,
+        action: classification.action,
+        evidence: classification.evidence,
+        successor
+      };
+      done++;
+      onProgress?.(done, specs.length);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, specs.length) }, () => worker()));
+  return results;
+}
+async function check2(specs, dataSource, options = {}) {
+  const uniqueSpecs = [...new Set(specs)];
+  const valid3 = [];
+  const invalid = /* @__PURE__ */ new Map();
+  uniqueSpecs.forEach((specStr, index) => {
     const parsed = parseSpec(specStr);
     if (!parsed) {
-      results.push({
-        spec: {
-          rawSpec: specStr,
-          name: specStr,
-          source: "command"
-        },
+      invalid.set(index, {
+        spec: { rawSpec: specStr, name: specStr, source: "command" },
         verdict: "UNKNOWN",
         action: "ALLOW",
         evidence: [
@@ -24910,91 +25197,89 @@ async function check2(specs, dataSource) {
           }
         ]
       });
-      continue;
+      return;
     }
-    const spec = {
-      rawSpec: specStr,
-      name: parsed.name,
-      range: parsed.range,
-      source: "command"
-    };
-    const facts = await gatherFacts(spec, dataSource);
-    const classification = classify(spec, facts, popularPackages);
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name);
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || "curated successor"
-      };
-    }
-    const checkResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor
-    };
-    results.push(checkResult);
+    valid3.push({ rawSpec: specStr, name: parsed.name, range: parsed.range, source: "command" });
+  });
+  const checked = await checkSpecs(valid3, dataSource, options);
+  const merged = [];
+  let k = 0;
+  for (let i = 0; i < uniqueSpecs.length; i++) {
+    merged.push(invalid.get(i) ?? checked[k++]);
   }
-  return results;
+  return merged;
 }
-async function scanFile(text, dataSource, fileType = "package.json") {
-  const results = [];
-  let specs = [];
-  if (fileType === "package.json") {
-    const parseResult = parsePackageJson(text);
-    if (parseResult.error) {
-      console.error(`Error parsing package.json: ${parseResult.error}`);
-      return [];
-    }
-    specs = parseResult.specs;
-  } else if (fileType === "package-lock.json") {
-    const parseResult = parsePackageLock(text);
-    if (parseResult.error) {
-      console.error(`Error parsing package-lock.json: ${parseResult.error}`);
-      return [];
-    }
-    specs = parseResult.specs;
-  }
-  if (specs.length === 0) {
+async function scanFile(text, dataSource, fileType = "package.json", options = {}) {
+  const parseResult = fileType === "package.json" ? parsePackageJson(text) : parsePackageLock(text);
+  if (parseResult.error) {
+    console.error(`Error parsing ${fileType}: ${parseResult.error}`);
     return [];
   }
-  const successors = await loadSuccessors();
-  const popularPackages = await loadPopularPackages();
-  for (const spec of specs) {
-    const facts = await gatherFacts(spec, dataSource);
-    const classification = classify(spec, facts, popularPackages);
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name);
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || "curated successor"
-      };
-    }
-    const checkResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor
-    };
-    results.push(checkResult);
+  if (parseResult.specs.length === 0) {
+    return [];
   }
-  return results;
+  return checkSpecs(parseResult.specs, dataSource, options);
 }
 
-// packages/core/src/sources/datasource.ts
-init_define_GRAVEWARD_DATA();
+// packages/core/src/sources/sha1.ts
+function sha1Hex(input) {
+  const bytes = new TextEncoder().encode(input);
+  const bitLen = bytes.length * 8;
+  const paddedLen = (bytes.length + 8 >> 6) + 1 << 6;
+  const data = new Uint8Array(paddedLen);
+  data.set(bytes);
+  data[bytes.length] = 128;
+  const view = new DataView(data.buffer);
+  view.setUint32(paddedLen - 8, Math.floor(bitLen / 4294967296));
+  view.setUint32(paddedLen - 4, bitLen >>> 0);
+  let h0 = 1732584193;
+  let h1 = 4023233417;
+  let h2 = 2562383102;
+  let h3 = 271733878;
+  let h4 = 3285377520;
+  const w = new Uint32Array(80);
+  const rotl = (x, n) => x << n | x >>> 32 - n;
+  for (let off = 0; off < paddedLen; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4);
+    for (let i = 16; i < 80; i++) w[i] = rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+    let a = h0;
+    let b = h1;
+    let c = h2;
+    let d = h3;
+    let e = h4;
+    for (let i = 0; i < 80; i++) {
+      let f;
+      let k;
+      if (i < 20) {
+        f = b & c | ~b & d;
+        k = 1518500249;
+      } else if (i < 40) {
+        f = b ^ c ^ d;
+        k = 1859775393;
+      } else if (i < 60) {
+        f = b & c | b & d | c & d;
+        k = 2400959708;
+      } else {
+        f = b ^ c ^ d;
+        k = 3395469782;
+      }
+      const temp = rotl(a, 5) + f + e + k + w[i] >>> 0;
+      e = d;
+      d = c;
+      c = rotl(b, 30) >>> 0;
+      b = a;
+      a = temp;
+    }
+    h0 = h0 + a >>> 0;
+    h1 = h1 + b >>> 0;
+    h2 = h2 + c >>> 0;
+    h3 = h3 + d >>> 0;
+    h4 = h4 + e >>> 0;
+  }
+  return [h0, h1, h2, h3, h4].map((h) => h.toString(16).padStart(8, "0")).join("");
+}
 
 // packages/core/src/sources/fixture.ts
-init_define_GRAVEWARD_DATA();
-import { createHash } from "crypto";
 var FixtureDataSource = class {
   fixtures = /* @__PURE__ */ new Map();
   constructor(fixtureMap) {
@@ -25041,8 +25326,8 @@ var FixtureDataSource = class {
     return this.loadFixture(url);
   }
   async osvQueryBatch(queries) {
-    const key = queries.length > 0 ? `osv-batch-${queries.length}-${queries[0].name}` : `osv-batch-0`;
-    const fixture = this.fixtures.get(key);
+    const first = queries[0];
+    const fixture = first ? this.fixtures.get(`osv-batch-${queries.length}-${first.name}@${first.version}`) ?? this.fixtures.get(`osv-batch-${queries.length}-${first.name}`) : this.fixtures.get("osv-batch-0");
     if (fixture === void 0) {
       return {
         kind: "source-error",
@@ -25073,7 +25358,7 @@ var FixtureDataSource = class {
   }
 };
 function hashUrl(url) {
-  return createHash("sha1").update(url).digest("hex");
+  return sha1Hex(url);
 }
 function encodePackageName(name) {
   if (name.startsWith("@")) {
@@ -25084,7 +25369,6 @@ function encodePackageName(name) {
 }
 
 // packages/core/src/sources/live-http.ts
-init_define_GRAVEWARD_DATA();
 var TIMEOUT_MS = 8e3;
 var MAX_RETRIES = 2;
 var RETRY_BACKOFF_MS = [250, 1e3];
@@ -25096,10 +25380,10 @@ var ConcurrencyQueue = class {
   activeCount = 0;
   queue = [];
   async run(fn) {
-    return new Promise((resolve4, reject) => {
+    return new Promise((resolve3, reject) => {
       this.queue.push({
         fn,
-        resolve: resolve4,
+        resolve: resolve3,
         reject
       });
       this.process();
@@ -25129,6 +25413,26 @@ var ConcurrencyQueue = class {
 var LiveHttpDataSource = class {
   cache = /* @__PURE__ */ new Map();
   concurrencyQueue = new ConcurrencyQueue(CONCURRENCY_LIMIT);
+  signal;
+  constructor(options = {}) {
+    this.signal = options.signal;
+  }
+  /** Wait before a retry; resolves at once when the data source has been aborted. */
+  backoff(ms) {
+    return new Promise((resolve3) => {
+      const signal = this.signal;
+      if (signal?.aborted) return resolve3();
+      const onAbort = () => {
+        clearTimeout(handle);
+        resolve3();
+      };
+      const handle = setTimeout(() => {
+        signal?.removeEventListener("abort", onAbort);
+        resolve3();
+      }, ms);
+      signal?.addEventListener("abort", onAbort, { once: true });
+    });
+  }
   async depsDevPackageVersions(name) {
     const url = `https://api.deps.dev/v3/systems/npm/packages/${encodePackageName2(name)}`;
     return this.fetchJson(url);
@@ -25205,7 +25509,7 @@ var LiveHttpDataSource = class {
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve4) => setTimeout(resolve4, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -25221,7 +25525,7 @@ var LiveHttpDataSource = class {
         return data;
       } catch (error3) {
         const msg = error3 instanceof Error ? error3.message : "unknown error";
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: "source-error",
             source: "http",
@@ -25229,7 +25533,7 @@ var LiveHttpDataSource = class {
           };
         }
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve4) => setTimeout(resolve4, delayMs));
+        await this.backoff(delayMs);
       }
     }
     return {
@@ -25259,7 +25563,7 @@ var LiveHttpDataSource = class {
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve4) => setTimeout(resolve4, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -25275,7 +25579,7 @@ var LiveHttpDataSource = class {
         return data;
       } catch (error3) {
         const msg = error3 instanceof Error ? error3.message : "unknown error";
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: "source-error",
             source: "http",
@@ -25283,7 +25587,7 @@ var LiveHttpDataSource = class {
           };
         }
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve4) => setTimeout(resolve4, delayMs));
+        await this.backoff(delayMs);
       }
     }
     return {
@@ -25306,7 +25610,7 @@ var LiveHttpDataSource = class {
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve4) => setTimeout(resolve4, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -25321,7 +25625,7 @@ var LiveHttpDataSource = class {
         return data;
       } catch (error3) {
         const msg = error3 instanceof Error ? error3.message : "unknown error";
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: "source-error",
             source: "http",
@@ -25329,7 +25633,7 @@ var LiveHttpDataSource = class {
           };
         }
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve4) => setTimeout(resolve4, delayMs));
+        await this.backoff(delayMs);
       }
     }
     return {
@@ -25344,10 +25648,17 @@ var LiveHttpDataSource = class {
   async fetchWithTimeout(url, init) {
     const controller = new AbortController();
     const timeoutHandle = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const onOuterAbort = () => controller.abort();
+    if (this.signal?.aborted) {
+      clearTimeout(timeoutHandle);
+      throw new Error("aborted");
+    }
+    this.signal?.addEventListener("abort", onOuterAbort, { once: true });
     try {
       return await fetch(url, { ...init, signal: controller.signal });
     } finally {
       clearTimeout(timeoutHandle);
+      this.signal?.removeEventListener("abort", onOuterAbort);
     }
   }
 };
@@ -25360,7 +25671,6 @@ function encodePackageName2(name) {
 }
 
 // packages/mcp/src/format.ts
-init_define_GRAVEWARD_DATA();
 var INSTRUCTION = "Do not install BLOCK packages; prefer the successor.";
 var MAX_EVIDENCE_CHARS = 200;
 var MAX_LISTED_ITEMS = 50;
@@ -25472,7 +25782,7 @@ async function scanManifest(input, ctx) {
   if (typeof path !== "string" || path.trim() === "") {
     return error2("path must be a non-empty string.");
   }
-  const absolute = resolve2(ctx.workspaceRoot, path.trim());
+  const absolute = resolve(ctx.workspaceRoot, path.trim());
   const rel = relative(ctx.workspaceRoot, absolute);
   if (rel === "" || rel.startsWith("..") || isAbsolute(rel)) {
     return error2("path must point inside the workspace.");
@@ -25584,14 +25894,13 @@ function toMcp(result) {
 }
 
 // packages/mcp/src/data-source.ts
-init_define_GRAVEWARD_DATA();
-import { readFileSync as readFileSync2 } from "node:fs";
+import { readFileSync } from "node:fs";
 function createDataSource(env) {
   const mapPath = env.GRAVEWARD_FIXTURE_MAP;
   if (!mapPath) {
     return new LiveHttpDataSource();
   }
-  const map = JSON.parse(readFileSync2(mapPath, "utf8"));
+  const map = JSON.parse(readFileSync(mapPath, "utf8"));
   const dataSource = new FixtureDataSource();
   for (const [key, body] of Object.entries(map)) {
     if (!key.startsWith("_")) {
@@ -25602,7 +25911,6 @@ function createDataSource(env) {
 }
 
 // packages/mcp/src/manifest.ts
-init_define_GRAVEWARD_DATA();
 import { readFile, stat } from "node:fs/promises";
 var MAX_MANIFEST_BYTES = 5 * 1024 * 1024;
 async function readManifest(absolutePath) {
@@ -25620,7 +25928,7 @@ async function readManifest(absolutePath) {
 async function main() {
   const ctx = {
     dataSource: createDataSource(process.env),
-    workspaceRoot: resolve3(process.env.GRAVEWARD_WORKSPACE || process.cwd()),
+    workspaceRoot: resolve2(process.env.GRAVEWARD_WORKSPACE || process.cwd()),
     readManifest
   };
   const server = createServer(ctx);

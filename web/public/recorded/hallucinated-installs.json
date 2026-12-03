@@ -10,13 +10,13 @@
         "name": "nodemailer-pro",
         "source": "command"
       },
-      "verdict": "UNKNOWN",
-      "action": "ALLOW",
+      "verdict": "PHANTOM",
+      "action": "BLOCK",
       "evidence": [
         {
-          "kind": "source-error",
-          "detail": "npm-downloads: HTTP 404",
-          "sourceUrl": ""
+          "kind": "not-found",
+          "detail": "Package not found in npm registry",
+          "sourceUrl": "https://registry.npmjs.org/nodemailer-pro"
         }
       ]
     },
@@ -26,13 +26,13 @@
         "name": "react-dom-utils-extra",
         "source": "command"
       },
-      "verdict": "UNKNOWN",
-      "action": "ALLOW",
+      "verdict": "PHANTOM",
+      "action": "BLOCK",
       "evidence": [
         {
-          "kind": "source-error",
-          "detail": "npm-downloads: HTTP 404",
-          "sourceUrl": ""
+          "kind": "not-found",
+          "detail": "Package not found in npm registry",
+          "sourceUrl": "https://registry.npmjs.org/react-dom-utils-extra"
         }
       ]
     },
@@ -42,13 +42,13 @@
         "name": "express-jwt-auth-middleware-pro",
         "source": "command"
       },
-      "verdict": "UNKNOWN",
-      "action": "ALLOW",
+      "verdict": "PHANTOM",
+      "action": "BLOCK",
       "evidence": [
         {
-          "kind": "source-error",
-          "detail": "npm-downloads: HTTP 404",
-          "sourceUrl": ""
+          "kind": "not-found",
+          "detail": "Package not found in npm registry",
+          "sourceUrl": "https://registry.npmjs.org/express-jwt-auth-middleware-pro"
         }
       ]
     },

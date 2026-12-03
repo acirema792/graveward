@@ -57,3 +57,10 @@ So, for Graveward's hook:
 - matcher `"shell"` catches the agent's shell tool (`tool_name: "execute_bash"`);
 - the command string is `tool_input.command`;
 - exit code 2 + a message on stderr blocks the install, and the agent reads the message and can act on it.
+- on exit 0 Kiro puts the hook's **stdout** into the agent's context, and on a non-zero exit it sends
+  **stderr** (found in a real session: a warning printed to stderr on exit 0 never reached the agent).
+  So BLOCK is exit 2 with the message on stderr, WARN is exit 0 with the message on stdout, and ALLOW
+  prints nothing;
+- the payload also carries a top-level `cwd` and `tool_input.cwd` (null unless the agent sets it). A bare
+  install (`npm install`, `yarn`, ...) has no package names in the command, so the hook scans the
+  `package.json` in `tool_input.cwd`, else the payload `cwd`, after applying any `cd <dir> &&` prefix.

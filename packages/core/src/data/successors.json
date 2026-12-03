@@ -1,9 +1,9 @@
 {
   "request": {
     "kind": "package",
-    "value": "node-fetch",
-    "sourceUrl": "https://registry.npmjs.org/node-fetch",
-    "reason": "request is deprecated, use node-fetch or undici"
+    "value": "the built-in fetch (Node >= 18), or undici",
+    "sourceUrl": "https://nodejs.org/docs/latest/api/globals.html#fetch",
+    "reason": "request is deprecated; Node >= 18 ships a global fetch (backed by undici), and undici is its standalone package"
   },
   "request-promise": {
     "kind": "package",

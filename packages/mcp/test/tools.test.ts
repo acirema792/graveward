@@ -51,7 +51,7 @@ describe('graveward_check_packages', () => {
     expect(result.isError).toBeFalsy();
     expect(result.text).toContain('PHANTOM nodemailer-pro [BLOCK] not-found:');
     expect(result.text).toContain('DECEASED request [WARN]');
-    expect(result.text).toContain('successor: node-fetch');
+    expect(result.text).toContain('successor: the built-in fetch (Node >= 18), or undici');
     expect(result.text).toContain('ALIVE alive-lib [ALLOW]');
     expect(result.text).toContain('Summary: 1 BLOCK, 1 WARN, 1 ALLOW');
     expect(result.text.trim().endsWith(`Instruction: ${INSTRUCTION}`)).toBe(true);
@@ -142,8 +142,8 @@ describe('graveward_suggest_replacement', () => {
     const result = await suggestReplacement({ name: 'request' }, ctx());
 
     expect(result.isError).toBeFalsy();
-    expect(result.text).toContain('successor node-fetch');
-    expect(result.text).toContain('Source: https://registry.npmjs.org/node-fetch');
+    expect(result.text).toContain('successor the built-in fetch (Node >= 18), or undici');
+    expect(result.text).toContain('Source: https://nodejs.org/docs/latest/api/globals.html#fetch');
     expect(result.text).toContain('Provenance: curated successors.json');
   });
 

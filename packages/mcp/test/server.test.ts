@@ -82,7 +82,7 @@ describe('graveward MCP server', () => {
       });
 
       const first = (result.content as Array<{ text: string }>)[0];
-      expect(first.text).toContain('successor node-fetch');
+      expect(first.text).toContain('successor the built-in fetch (Node >= 18), or undici');
     } finally {
       await close();
     }

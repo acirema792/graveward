@@ -11,13 +11,13 @@
         "range": "5.6.1",
         "source": "command"
       },
-      "verdict": "ALIVE",
-      "action": "ALLOW",
+      "verdict": "CURSED",
+      "action": "BLOCK",
       "evidence": [
         {
-          "kind": "maintained",
-          "detail": "No negative indicators found",
-          "sourceUrl": "https://registry.npmjs.org/chalk"
+          "kind": "malicious-advisory",
+          "detail": "MAL-2025-46969: https://osv.dev/vulnerability/MAL-2025-46969",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46969"
         }
       ]
     },
@@ -28,13 +28,13 @@
         "range": "4.4.2",
         "source": "command"
       },
-      "verdict": "ALIVE",
-      "action": "ALLOW",
+      "verdict": "CURSED",
+      "action": "BLOCK",
       "evidence": [
         {
-          "kind": "maintained",
-          "detail": "No negative indicators found",
-          "sourceUrl": "https://registry.npmjs.org/debug"
+          "kind": "malicious-advisory",
+          "detail": "GHSA-4x49-vf9v-38px: https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-4x49-vf9v-38px"
         }
       ]
     },
@@ -45,13 +45,13 @@
         "range": "4.1.1",
         "source": "command"
       },
-      "verdict": "ALIVE",
-      "action": "ALLOW",
+      "verdict": "CURSED",
+      "action": "BLOCK",
       "evidence": [
         {
-          "kind": "maintained",
-          "detail": "No negative indicators found",
-          "sourceUrl": "https://registry.npmjs.org/@ctrl/tinycolor"
+          "kind": "malicious-advisory",
+          "detail": "MAL-2025-47141: https://osv.dev/vulnerability/MAL-2025-47141",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-47141"
         }
       ]
     },

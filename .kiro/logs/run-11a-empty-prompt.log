@@ -1,0 +1,7 @@
+cat: .kiro/logs/prompt-11-integrate-and-hook.txt: No such file or directory
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+
+real	0m9.223s
+user	0m4.919s
+sys	0m1.516s
+EXIT 0

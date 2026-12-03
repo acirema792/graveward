@@ -5,9 +5,6 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-};
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
@@ -28,19 +25,10 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// <define:__GRAVEWARD_DATA__>
-var define_GRAVEWARD_DATA_default;
-var init_define_GRAVEWARD_DATA = __esm({
-  "<define:__GRAVEWARD_DATA__>"() {
-    define_GRAVEWARD_DATA_default = { "successors.json": '{\n  "request": {\n    "kind": "package",\n    "value": "node-fetch",\n    "sourceUrl": "https://registry.npmjs.org/node-fetch",\n    "reason": "request is deprecated, use node-fetch or undici"\n  },\n  "request-promise": {\n    "kind": "package",\n    "value": "got",\n    "sourceUrl": "https://registry.npmjs.org/got",\n    "reason": "request-promise is deprecated, use got or axios"\n  },\n  "left-pad": {\n    "kind": "package",\n    "value": "pad-start",\n    "sourceUrl": "https://registry.npmjs.org/pad-start",\n    "reason": "left-pad is deprecated, use string padding methods or pad-start"\n  },\n  "tslint": {\n    "kind": "package",\n    "value": "eslint",\n    "sourceUrl": "https://registry.npmjs.org/eslint",\n    "reason": "tslint is deprecated, use eslint with typescript-eslint plugin"\n  },\n  "istanbul": {\n    "kind": "package",\n    "value": "nyc",\n    "sourceUrl": "https://registry.npmjs.org/nyc",\n    "reason": "istanbul is deprecated, use nyc"\n  },\n  "node-uuid": {\n    "kind": "package",\n    "value": "uuid",\n    "sourceUrl": "https://registry.npmjs.org/uuid",\n    "reason": "node-uuid is deprecated, use uuid"\n  },\n  "q": {\n    "kind": "package",\n    "value": "bluebird",\n    "sourceUrl": "https://registry.npmjs.org/bluebird",\n    "reason": "q is deprecated, use native promises or bluebird"\n  },\n  "path-is-absolute": {\n    "kind": "package",\n    "value": "path",\n    "sourceUrl": "https://registry.npmjs.org/path",\n    "reason": "path-is-absolute is deprecated, use path.isAbsolute (Node.js built-in)"\n  },\n  "@babel/polyfill": {\n    "kind": "package",\n    "value": "core-js",\n    "sourceUrl": "https://registry.npmjs.org/core-js",\n    "reason": "@babel/polyfill is deprecated, use core-js directly"\n  },\n  "moment": {\n    "kind": "package",\n    "value": "date-fns",\n    "sourceUrl": "https://registry.npmjs.org/date-fns",\n    "reason": "moment is deprecated, use date-fns or dayjs"\n  },\n  "node-sass": {\n    "kind": "package",\n    "value": "sass",\n    "sourceUrl": "https://registry.npmjs.org/sass",\n    "reason": "node-sass is deprecated, use sass (Dart Sass)"\n  },\n  "gulp-util": {\n    "kind": "package",\n    "value": "plugin-error",\n    "sourceUrl": "https://registry.npmjs.org/plugin-error",\n    "reason": "gulp-util is deprecated, use plugin-error and other modern utilities"\n  },\n  "har-validator": {\n    "kind": "package",\n    "value": "har-validator",\n    "sourceUrl": "https://registry.npmjs.org/har-validator",\n    "reason": "har-validator is deprecated, use har-validator or custom validation"\n  }\n}\n', "popular.json": '[\n  {\n    "name": "debug",\n    "weeklyDownloads": 917811988\n  },\n  {\n    "name": "chalk",\n    "weeklyDownloads": 625789446\n  },\n  {\n    "name": "ajv",\n    "weeklyDownloads": 512535748\n  },\n  {\n    "name": "zod",\n    "weeklyDownloads": 434677044\n  },\n  {\n    "name": "typescript",\n    "weeklyDownloads": 423733324\n  },\n  {\n    "name": "postcss",\n    "weeklyDownloads": 416018037\n  },\n  {\n    "name": "uuid",\n    "weeklyDownloads": 371232931\n  },\n  {\n    "name": "undici",\n    "weeklyDownloads": 333581874\n  },\n  {\n    "name": "node-fetch",\n    "weeklyDownloads": 286995410\n  },\n  {\n    "name": "vite",\n    "weeklyDownloads": 275756940\n  },\n  {\n    "name": "react",\n    "weeklyDownloads": 257515717\n  },\n  {\n    "name": "react-dom",\n    "weeklyDownloads": 243426623\n  },\n  {\n    "name": "eslint",\n    "weeklyDownloads": 199823257\n  },\n  {\n    "name": "express",\n    "weeklyDownloads": 198912592\n  },\n  {\n    "name": "lodash",\n    "weeklyDownloads": 197356363\n  },\n  {\n    "name": "prettier",\n    "weeklyDownloads": 182158652\n  },\n  {\n    "name": "tailwindcss",\n    "weeklyDownloads": 175744813\n  },\n  {\n    "name": "axios",\n    "weeklyDownloads": 139000967\n  },\n  {\n    "name": "date-fns",\n    "weeklyDownloads": 114737763\n  },\n  {\n    "name": "dayjs",\n    "weeklyDownloads": 109565194\n  },\n  {\n    "name": "immer",\n    "weeklyDownloads": 91472691\n  },\n  {\n    "name": "zustand",\n    "weeklyDownloads": 90077836\n  },\n  {\n    "name": "@tanstack/react-query",\n    "weeklyDownloads": 85964535\n  },\n  {\n    "name": "next",\n    "weeklyDownloads": 83174296\n  },\n  {\n    "name": "react-router",\n    "weeklyDownloads": 77453688\n  },\n  {\n    "name": "webpack",\n    "weeklyDownloads": 71190540\n  },\n  {\n    "name": "framer-motion",\n    "weeklyDownloads": 68814924\n  },\n  {\n    "name": "react-hook-form",\n    "weeklyDownloads": 61603586\n  },\n  {\n    "name": "jest",\n    "weeklyDownloads": 58131887\n  },\n  {\n    "name": "moment",\n    "weeklyDownloads": 48824526\n  },\n  {\n    "name": "cross-env",\n    "weeklyDownloads": 35543296\n  },\n  {\n    "name": "joi",\n    "weeklyDownloads": 31622718\n  },\n  {\n    "name": "vue",\n    "weeklyDownloads": 26111119\n  },\n  {\n    "name": "cssnano",\n    "weeklyDownloads": 22570424\n  },\n  {\n    "name": "yup",\n    "weeklyDownloads": 15174806\n  },\n  {\n    "name": "request",\n    "weeklyDownloads": 13018920\n  },\n  {\n    "name": "svelte",\n    "weeklyDownloads": 9937458\n  },\n  {\n    "name": "ky",\n    "weeklyDownloads": 9506951\n  },\n  {\n    "name": "angular",\n    "weeklyDownloads": 602402\n  },\n  {\n    "name": "babel",\n    "weeklyDownloads": 142973\n  },\n  {\n    "name": "got",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cli-color",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ansi-styles",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "picocolors",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "pino",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "bunyan",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "winston",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "loglevel",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "dotenv",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "configstore",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "envinfo",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "execa",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "listr",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ora",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "meow",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "yargs",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "commander",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cac",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "clipanion",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "clap",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "semver",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "nanoid",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cuid",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "shortid",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "underscore",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ramda",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "lodash-es",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "luxon",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "timeago",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "koa",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "fastify",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "hapi",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "sveltekit",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "preact",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "solid-js",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "nuxt",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "remix",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "astro",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "parcel",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "esbuild",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "rollup",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "swc",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "terser",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "vitest",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cypress",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "playwright",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "playwright-core",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "stylelint",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "lint-staged",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "husky",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "gitmoji",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "commitlint",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "conventional-changelog",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "standard-version",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "nodemon",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "pm2",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "forever",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "supervisor",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "mocha",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "jasmine",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "tape",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "ava",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "sinon",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "proxyquire",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "rewire",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "mockery",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "chai",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "expect",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "should",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "assert",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "power-assert",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "superagent",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "marked",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "gray-matter",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "remark",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "unified",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "rehype",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "cheerio",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "jsdom",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "puppeteer",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "crawlee",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "pdfkit",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "docx",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "xlsx",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "csv",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "json5",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "crypto-js",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "lodash-fp",\n    "weeklyDownloads": 0\n  },\n  {\n    "name": "polka",\n    "weeklyDownloads": 0\n  }\n]\n' };
-  }
-});
-
 // node_modules/semver/internal/constants.js
 var require_constants = __commonJS({
   "node_modules/semver/internal/constants.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SEMVER_SPEC_VERSION = "2.0.0";
     var MAX_LENGTH = 256;
     var MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER || /* istanbul ignore next */
@@ -101,7 +89,6 @@ var require_constants = __commonJS({
 var require_debug = __commonJS({
   "node_modules/semver/internal/debug.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var debug = typeof process === "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...args) => console.error("SEMVER", ...args) : () => {
     };
     module.exports = debug;
@@ -112,7 +99,6 @@ var require_debug = __commonJS({
 var require_re = __commonJS({
   "node_modules/semver/internal/re.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var {
       MAX_SAFE_COMPONENT_LENGTH,
       MAX_SAFE_BUILD_LENGTH,
@@ -201,7 +187,6 @@ var require_re = __commonJS({
 var require_parse_options = __commonJS({
   "node_modules/semver/internal/parse-options.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var looseOption = Object.freeze({ loose: true });
     var emptyOpts = Object.freeze({});
     var parseOptions = (options) => {
@@ -221,7 +206,6 @@ var require_parse_options = __commonJS({
 var require_identifiers = __commonJS({
   "node_modules/semver/internal/identifiers.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var numeric = /^[0-9]+$/;
     var compareIdentifiers = (a, b) => {
       if (typeof a === "number" && typeof b === "number") {
@@ -247,7 +231,6 @@ var require_identifiers = __commonJS({
 var require_semver = __commonJS({
   "node_modules/semver/classes/semver.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var debug = require_debug();
     var { MAX_LENGTH, MAX_SAFE_INTEGER } = require_constants();
     var { safeRe: re, t } = require_re();
@@ -540,7 +523,6 @@ var require_semver = __commonJS({
 var require_parse = __commonJS({
   "node_modules/semver/functions/parse.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var parse = (version, options, throwErrors = false) => {
       if (version instanceof SemVer) {
@@ -563,13 +545,12 @@ var require_parse = __commonJS({
 var require_valid = __commonJS({
   "node_modules/semver/functions/valid.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse = require_parse();
-    var valid = (version, options) => {
+    var valid3 = (version, options) => {
       const v = parse(version, options);
       return v ? v.version : null;
     };
-    module.exports = valid;
+    module.exports = valid3;
   }
 });
 
@@ -577,7 +558,6 @@ var require_valid = __commonJS({
 var require_clean = __commonJS({
   "node_modules/semver/functions/clean.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse = require_parse();
     var clean = (version, options) => {
       const s = parse(version.trim().replace(/^[=v]+/, ""), options);
@@ -591,7 +571,6 @@ var require_clean = __commonJS({
 var require_inc = __commonJS({
   "node_modules/semver/functions/inc.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var inc = (version, release, options, identifier, identifierBase) => {
       if (typeof options === "string") {
@@ -616,7 +595,6 @@ var require_inc = __commonJS({
 var require_diff = __commonJS({
   "node_modules/semver/functions/diff.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse = require_parse();
     var diff = (version1, version2) => {
       const v1 = parse(version1, null, true);
@@ -661,7 +639,6 @@ var require_diff = __commonJS({
 var require_major = __commonJS({
   "node_modules/semver/functions/major.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var major = (a, loose) => new SemVer(a, loose).major;
     module.exports = major;
@@ -672,7 +649,6 @@ var require_major = __commonJS({
 var require_minor = __commonJS({
   "node_modules/semver/functions/minor.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var minor = (a, loose) => new SemVer(a, loose).minor;
     module.exports = minor;
@@ -683,7 +659,6 @@ var require_minor = __commonJS({
 var require_patch = __commonJS({
   "node_modules/semver/functions/patch.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var patch = (a, loose) => new SemVer(a, loose).patch;
     module.exports = patch;
@@ -694,7 +669,6 @@ var require_patch = __commonJS({
 var require_prerelease = __commonJS({
   "node_modules/semver/functions/prerelease.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse = require_parse();
     var prerelease = (version, options) => {
       const parsed = parse(version, options);
@@ -708,10 +682,9 @@ var require_prerelease = __commonJS({
 var require_compare = __commonJS({
   "node_modules/semver/functions/compare.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
-    var compare = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
-    module.exports = compare;
+    var compare2 = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
+    module.exports = compare2;
   }
 });
 
@@ -719,9 +692,8 @@ var require_compare = __commonJS({
 var require_rcompare = __commonJS({
   "node_modules/semver/functions/rcompare.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var rcompare = (a, b, loose) => compare(b, a, loose);
+    var compare2 = require_compare();
+    var rcompare = (a, b, loose) => compare2(b, a, loose);
     module.exports = rcompare;
   }
 });
@@ -730,9 +702,8 @@ var require_rcompare = __commonJS({
 var require_compare_loose = __commonJS({
   "node_modules/semver/functions/compare-loose.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var compareLoose = (a, b) => compare(a, b, true);
+    var compare2 = require_compare();
+    var compareLoose = (a, b) => compare2(a, b, true);
     module.exports = compareLoose;
   }
 });
@@ -741,7 +712,6 @@ var require_compare_loose = __commonJS({
 var require_compare_build = __commonJS({
   "node_modules/semver/functions/compare-build.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var compareBuild = (a, b, loose) => {
       const versionA = new SemVer(a, loose);
@@ -756,7 +726,6 @@ var require_compare_build = __commonJS({
 var require_sort = __commonJS({
   "node_modules/semver/functions/sort.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var compareBuild = require_compare_build();
     var sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose));
     module.exports = sort;
@@ -767,7 +736,6 @@ var require_sort = __commonJS({
 var require_rsort = __commonJS({
   "node_modules/semver/functions/rsort.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var compareBuild = require_compare_build();
     var rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose));
     module.exports = rsort;
@@ -778,10 +746,9 @@ var require_rsort = __commonJS({
 var require_gt = __commonJS({
   "node_modules/semver/functions/gt.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var gt = (a, b, loose) => compare(a, b, loose) > 0;
-    module.exports = gt;
+    var compare2 = require_compare();
+    var gt2 = (a, b, loose) => compare2(a, b, loose) > 0;
+    module.exports = gt2;
   }
 });
 
@@ -789,9 +756,8 @@ var require_gt = __commonJS({
 var require_lt = __commonJS({
   "node_modules/semver/functions/lt.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var lt = (a, b, loose) => compare(a, b, loose) < 0;
+    var compare2 = require_compare();
+    var lt = (a, b, loose) => compare2(a, b, loose) < 0;
     module.exports = lt;
   }
 });
@@ -800,9 +766,8 @@ var require_lt = __commonJS({
 var require_eq = __commonJS({
   "node_modules/semver/functions/eq.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var eq = (a, b, loose) => compare(a, b, loose) === 0;
+    var compare2 = require_compare();
+    var eq = (a, b, loose) => compare2(a, b, loose) === 0;
     module.exports = eq;
   }
 });
@@ -811,9 +776,8 @@ var require_eq = __commonJS({
 var require_neq = __commonJS({
   "node_modules/semver/functions/neq.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var neq = (a, b, loose) => compare(a, b, loose) !== 0;
+    var compare2 = require_compare();
+    var neq = (a, b, loose) => compare2(a, b, loose) !== 0;
     module.exports = neq;
   }
 });
@@ -822,9 +786,8 @@ var require_neq = __commonJS({
 var require_gte = __commonJS({
   "node_modules/semver/functions/gte.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var gte = (a, b, loose) => compare(a, b, loose) >= 0;
+    var compare2 = require_compare();
+    var gte = (a, b, loose) => compare2(a, b, loose) >= 0;
     module.exports = gte;
   }
 });
@@ -833,10 +796,9 @@ var require_gte = __commonJS({
 var require_lte = __commonJS({
   "node_modules/semver/functions/lte.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
-    var compare = require_compare();
-    var lte = (a, b, loose) => compare(a, b, loose) <= 0;
-    module.exports = lte;
+    var compare2 = require_compare();
+    var lte2 = (a, b, loose) => compare2(a, b, loose) <= 0;
+    module.exports = lte2;
   }
 });
 
@@ -844,13 +806,12 @@ var require_lte = __commonJS({
 var require_cmp = __commonJS({
   "node_modules/semver/functions/cmp.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var eq = require_eq();
     var neq = require_neq();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var gte = require_gte();
     var lt = require_lt();
-    var lte = require_lte();
+    var lte2 = require_lte();
     var cmp = (a, op, b, loose) => {
       switch (op) {
         case "===":
@@ -876,13 +837,13 @@ var require_cmp = __commonJS({
         case "!=":
           return neq(a, b, loose);
         case ">":
-          return gt(a, b, loose);
+          return gt2(a, b, loose);
         case ">=":
           return gte(a, b, loose);
         case "<":
           return lt(a, b, loose);
         case "<=":
-          return lte(a, b, loose);
+          return lte2(a, b, loose);
         default:
           throw new TypeError(`Invalid operator: ${op}`);
       }
@@ -895,11 +856,10 @@ var require_cmp = __commonJS({
 var require_coerce = __commonJS({
   "node_modules/semver/functions/coerce.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var parse = require_parse();
     var { safeRe: re, t } = require_re();
-    var coerce = (version, options) => {
+    var coerce2 = (version, options) => {
       if (version instanceof SemVer) {
         return version;
       }
@@ -934,7 +894,7 @@ var require_coerce = __commonJS({
       const build = options.includePrerelease && match[6] ? `+${match[6]}` : "";
       return parse(`${major}.${minor}.${patch}${prerelease}${build}`, options);
     };
-    module.exports = coerce;
+    module.exports = coerce2;
   }
 });
 
@@ -942,7 +902,6 @@ var require_coerce = __commonJS({
 var require_truncate = __commonJS({
   "node_modules/semver/functions/truncate.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var parse = require_parse();
     var constants = require_constants();
     var SemVer = require_semver();
@@ -984,7 +943,6 @@ var require_truncate = __commonJS({
 var require_lrucache = __commonJS({
   "node_modules/semver/internal/lrucache.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var LRUCache = class {
       constructor() {
         this.max = 1e3;
@@ -1023,7 +981,6 @@ var require_lrucache = __commonJS({
 var require_trim_comparator_whitespace = __commonJS({
   "node_modules/semver/internal/trim-comparator-whitespace.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var {
       MAX_LENGTH,
       MAX_SAFE_BUILD_LENGTH,
@@ -1215,7 +1172,6 @@ var require_trim_comparator_whitespace = __commonJS({
 var require_range = __commonJS({
   "node_modules/semver/classes/range.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SPACE_CHARACTERS = /\s+/g;
     var Range = class _Range {
       constructor(range, options) {
@@ -1601,7 +1557,6 @@ var require_range = __commonJS({
 var require_comparator = __commonJS({
   "node_modules/semver/classes/comparator.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var ANY = Symbol("SemVer ANY");
     var Comparator = class _Comparator {
       static get ANY() {
@@ -1715,7 +1670,6 @@ var require_comparator = __commonJS({
 var require_satisfies = __commonJS({
   "node_modules/semver/functions/satisfies.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var satisfies = (version, range, options) => {
       try {
@@ -1733,7 +1687,6 @@ var require_satisfies = __commonJS({
 var require_to_comparators = __commonJS({
   "node_modules/semver/ranges/to-comparators.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var toComparators = (range, options) => new Range(range, options).set.map((comp) => comp.map((c) => c.value).join(" ").trim().split(" "));
     module.exports = toComparators;
@@ -1744,7 +1697,6 @@ var require_to_comparators = __commonJS({
 var require_max_satisfying = __commonJS({
   "node_modules/semver/ranges/max-satisfying.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Range = require_range();
     var maxSatisfying2 = (versions, range, options) => {
@@ -1774,7 +1726,6 @@ var require_max_satisfying = __commonJS({
 var require_min_satisfying = __commonJS({
   "node_modules/semver/ranges/min-satisfying.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Range = require_range();
     var minSatisfying = (versions, range, options) => {
@@ -1804,10 +1755,9 @@ var require_min_satisfying = __commonJS({
 var require_min_version = __commonJS({
   "node_modules/semver/ranges/min-version.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Range = require_range();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var minVersion = (range, loose) => {
       range = new Range(range, loose);
       let minver = new SemVer("0.0.0");
@@ -1835,7 +1785,7 @@ var require_min_version = __commonJS({
             /* fallthrough */
             case "":
             case ">=":
-              if (!setMin || gt(compver, setMin)) {
+              if (!setMin || gt2(compver, setMin)) {
                 setMin = compver;
               }
               break;
@@ -1847,7 +1797,7 @@ var require_min_version = __commonJS({
               throw new Error(`Unexpected operation: ${comparator.operator}`);
           }
         });
-        if (setMin && (!minver || gt(minver, setMin))) {
+        if (setMin && (!minver || gt2(minver, setMin))) {
           minver = setMin;
         }
       }
@@ -1864,7 +1814,6 @@ var require_min_version = __commonJS({
 var require_valid2 = __commonJS({
   "node_modules/semver/ranges/valid.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var validRange = (range, options) => {
       try {
@@ -1881,15 +1830,14 @@ var require_valid2 = __commonJS({
 var require_outside = __commonJS({
   "node_modules/semver/ranges/outside.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var SemVer = require_semver();
     var Comparator = require_comparator();
     var { ANY } = Comparator;
     var Range = require_range();
     var satisfies = require_satisfies();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var lt = require_lt();
-    var lte = require_lte();
+    var lte2 = require_lte();
     var gte = require_gte();
     var outside = (version, range, hilo, options) => {
       version = new SemVer(version, options);
@@ -1897,8 +1845,8 @@ var require_outside = __commonJS({
       let gtfn, ltefn, ltfn, comp, ecomp;
       switch (hilo) {
         case ">":
-          gtfn = gt;
-          ltefn = lte;
+          gtfn = gt2;
+          ltefn = lte2;
           ltfn = lt;
           comp = ">";
           ecomp = ">=";
@@ -1906,7 +1854,7 @@ var require_outside = __commonJS({
         case "<":
           gtfn = lt;
           ltefn = gte;
-          ltfn = gt;
+          ltfn = gt2;
           comp = "<";
           ecomp = "<=";
           break;
@@ -1951,7 +1899,6 @@ var require_outside = __commonJS({
 var require_gtr = __commonJS({
   "node_modules/semver/ranges/gtr.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var outside = require_outside();
     var gtr = (version, range, options) => outside(version, range, ">", options);
     module.exports = gtr;
@@ -1962,7 +1909,6 @@ var require_gtr = __commonJS({
 var require_ltr = __commonJS({
   "node_modules/semver/ranges/ltr.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var outside = require_outside();
     var ltr = (version, range, options) => outside(version, range, "<", options);
     module.exports = ltr;
@@ -1973,7 +1919,6 @@ var require_ltr = __commonJS({
 var require_intersects = __commonJS({
   "node_modules/semver/ranges/intersects.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var intersects = (r1, r2, options) => {
       r1 = new Range(r1, options);
@@ -1988,14 +1933,13 @@ var require_intersects = __commonJS({
 var require_simplify = __commonJS({
   "node_modules/semver/ranges/simplify.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var satisfies = require_satisfies();
-    var compare = require_compare();
+    var compare2 = require_compare();
     module.exports = (versions, range, options) => {
       const set = [];
       let first = null;
       let prev = null;
-      const v = versions.sort((a, b) => compare(a, b, options));
+      const v = versions.sort((a, b) => compare2(a, b, options));
       for (const version of v) {
         const included = satisfies(version, range, options);
         if (included) {
@@ -2039,12 +1983,11 @@ var require_simplify = __commonJS({
 var require_subset = __commonJS({
   "node_modules/semver/ranges/subset.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var Range = require_range();
     var Comparator = require_comparator();
     var { ANY } = Comparator;
     var satisfies = require_satisfies();
-    var compare = require_compare();
+    var compare2 = require_compare();
     var subset = (sub, dom, options = {}) => {
       if (sub === dom) {
         return true;
@@ -2089,10 +2032,10 @@ var require_subset = __commonJS({
         }
       }
       const eqSet = /* @__PURE__ */ new Set();
-      let gt, lt;
+      let gt2, lt;
       for (const c of sub) {
         if (c.operator === ">" || c.operator === ">=") {
-          gt = higherGT(gt, c, options);
+          gt2 = higherGT(gt2, c, options);
         } else if (c.operator === "<" || c.operator === "<=") {
           lt = lowerLT(lt, c, options);
         } else {
@@ -2103,16 +2046,16 @@ var require_subset = __commonJS({
         return null;
       }
       let gtltComp;
-      if (gt && lt) {
-        gtltComp = compare(gt.semver, lt.semver, options);
+      if (gt2 && lt) {
+        gtltComp = compare2(gt2.semver, lt.semver, options);
         if (gtltComp > 0) {
           return null;
-        } else if (gtltComp === 0 && (gt.operator !== ">=" || lt.operator !== "<=")) {
+        } else if (gtltComp === 0 && (gt2.operator !== ">=" || lt.operator !== "<=")) {
           return null;
         }
       }
       for (const eq of eqSet) {
-        if (gt && !satisfies(eq, String(gt), options)) {
+        if (gt2 && !satisfies(eq, String(gt2), options)) {
           return null;
         }
         if (lt && !satisfies(eq, String(lt), options)) {
@@ -2128,25 +2071,25 @@ var require_subset = __commonJS({
       let higher, lower;
       let hasDomLT, hasDomGT;
       let needDomLTPre = lt && !options.includePrerelease && lt.semver.prerelease.length ? lt.semver : false;
-      let needDomGTPre = gt && !options.includePrerelease && gt.semver.prerelease.length ? gt.semver : false;
+      let needDomGTPre = gt2 && !options.includePrerelease && gt2.semver.prerelease.length ? gt2.semver : false;
       if (needDomLTPre && needDomLTPre.prerelease.length === 1 && lt.operator === "<" && needDomLTPre.prerelease[0] === 0) {
         needDomLTPre = false;
       }
       for (const c of dom) {
         hasDomGT = hasDomGT || c.operator === ">" || c.operator === ">=";
         hasDomLT = hasDomLT || c.operator === "<" || c.operator === "<=";
-        if (gt) {
+        if (gt2) {
           if (needDomGTPre) {
             if (c.semver.prerelease && c.semver.prerelease.length && c.semver.major === needDomGTPre.major && c.semver.minor === needDomGTPre.minor && c.semver.patch === needDomGTPre.patch) {
               needDomGTPre = false;
             }
           }
           if (c.operator === ">" || c.operator === ">=") {
-            higher = higherGT(gt, c, options);
-            if (higher === c && higher !== gt) {
+            higher = higherGT(gt2, c, options);
+            if (higher === c && higher !== gt2) {
               return false;
             }
-          } else if (gt.operator === ">=" && !c.test(gt.semver)) {
+          } else if (gt2.operator === ">=" && !c.test(gt2.semver)) {
             return false;
           }
         }
@@ -2165,14 +2108,14 @@ var require_subset = __commonJS({
             return false;
           }
         }
-        if (!c.operator && (lt || gt) && gtltComp !== 0) {
+        if (!c.operator && (lt || gt2) && gtltComp !== 0) {
           return false;
         }
       }
-      if (gt && hasDomLT && !lt && gtltComp !== 0) {
+      if (gt2 && hasDomLT && !lt && gtltComp !== 0) {
         return false;
       }
-      if (lt && hasDomGT && !gt && gtltComp !== 0) {
+      if (lt && hasDomGT && !gt2 && gtltComp !== 0) {
         return false;
       }
       if (needDomGTPre || needDomLTPre) {
@@ -2184,14 +2127,14 @@ var require_subset = __commonJS({
       if (!a) {
         return b;
       }
-      const comp = compare(a.semver, b.semver, options);
+      const comp = compare2(a.semver, b.semver, options);
       return comp > 0 ? a : comp < 0 ? b : b.operator === ">" && a.operator === ">=" ? b : a;
     };
     var lowerLT = (a, b, options) => {
       if (!a) {
         return b;
       }
-      const comp = compare(a.semver, b.semver, options);
+      const comp = compare2(a.semver, b.semver, options);
       return comp < 0 ? a : comp > 0 ? b : b.operator === "<" && a.operator === "<=" ? b : a;
     };
     module.exports = subset;
@@ -2202,13 +2145,12 @@ var require_subset = __commonJS({
 var require_semver2 = __commonJS({
   "node_modules/semver/index.js"(exports, module) {
     "use strict";
-    init_define_GRAVEWARD_DATA();
     var internalRe = require_re();
     var constants = require_constants();
     var SemVer = require_semver();
     var identifiers = require_identifiers();
     var parse = require_parse();
-    var valid = require_valid();
+    var valid3 = require_valid();
     var clean = require_clean();
     var inc = require_inc();
     var diff = require_diff();
@@ -2216,20 +2158,20 @@ var require_semver2 = __commonJS({
     var minor = require_minor();
     var patch = require_patch();
     var prerelease = require_prerelease();
-    var compare = require_compare();
+    var compare2 = require_compare();
     var rcompare = require_rcompare();
     var compareLoose = require_compare_loose();
     var compareBuild = require_compare_build();
     var sort = require_sort();
     var rsort = require_rsort();
-    var gt = require_gt();
+    var gt2 = require_gt();
     var lt = require_lt();
     var eq = require_eq();
     var neq = require_neq();
     var gte = require_gte();
-    var lte = require_lte();
+    var lte2 = require_lte();
     var cmp = require_cmp();
-    var coerce = require_coerce();
+    var coerce2 = require_coerce();
     var truncate = require_truncate();
     var Comparator = require_comparator();
     var Range = require_range();
@@ -2247,7 +2189,7 @@ var require_semver2 = __commonJS({
     var subset = require_subset();
     module.exports = {
       parse,
-      valid,
+      valid: valid3,
       clean,
       inc,
       diff,
@@ -2255,20 +2197,20 @@ var require_semver2 = __commonJS({
       minor,
       patch,
       prerelease,
-      compare,
+      compare: compare2,
       rcompare,
       compareLoose,
       compareBuild,
       sort,
       rsort,
-      gt,
+      gt: gt2,
       lt,
       eq,
       neq,
       gte,
-      lte,
+      lte: lte2,
       cmp,
-      coerce,
+      coerce: coerce2,
       truncate,
       Comparator,
       Range,
@@ -2297,20 +2239,9 @@ var require_semver2 = __commonJS({
 });
 
 // packages/cli/src/main.ts
-init_define_GRAVEWARD_DATA();
-import { readFile } from "node:fs/promises";
-
-// packages/core/src/index.ts
-init_define_GRAVEWARD_DATA();
-
-// packages/core/src/engine.ts
-init_define_GRAVEWARD_DATA();
-
-// packages/core/src/parse/install-command.ts
-init_define_GRAVEWARD_DATA();
+import { readFile as readFile2 } from "node:fs/promises";
 
 // packages/core/src/parse/npm-spec.ts
-init_define_GRAVEWARD_DATA();
 function parseSpec(rawSpec) {
   if (!rawSpec || typeof rawSpec !== "string") {
     return null;
@@ -2563,7 +2494,6 @@ function classifyToken(token) {
 }
 
 // packages/core/src/parse/package-json.ts
-init_define_GRAVEWARD_DATA();
 var DEPENDENCY_FIELDS = [
   "dependencies",
   "devDependencies",
@@ -2622,7 +2552,6 @@ function parsePackageJson(text) {
 }
 
 // packages/core/src/parse/package-lock.ts
-init_define_GRAVEWARD_DATA();
 function parsePackageLock(text) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
@@ -2743,7 +2672,7 @@ function extractFromV2V3(lock, specs) {
       continue;
     }
     const pkg = pkgData;
-    const name = pkg.name;
+    const name = pkg.name || nameFromInstallPath(pkgPath);
     const version = pkg.version;
     if (!name || !version || typeof name !== "string" || typeof version !== "string") {
       continue;
@@ -2777,12 +2706,14 @@ function extractPath(pkgPath) {
   }
   return [lastPart];
 }
-
-// packages/core/src/rules/classify.ts
-init_define_GRAVEWARD_DATA();
+function nameFromInstallPath(pkgPath) {
+  const marker = "node_modules/";
+  const idx = pkgPath.lastIndexOf(marker);
+  if (idx === -1) return void 0;
+  return pkgPath.slice(idx + marker.length) || void 0;
+}
 
 // packages/core/src/rules/thresholds.ts
-init_define_GRAVEWARD_DATA();
 var thresholds = {
   // Changeling detection
   changelingMaxDistanceShort: 1,
@@ -2806,7 +2737,6 @@ var thresholds = {
 };
 
 // packages/core/src/rules/changeling.ts
-init_define_GRAVEWARD_DATA();
 function detectChangeling(specName, specDownloads, popularPackages) {
   if (!specDownloads) {
     return null;
@@ -2873,6 +2803,56 @@ function normalizeName(name) {
   normalized = normalized.replace(/-+/g, "-");
   normalized = normalized.replace(/^-+|-+$/g, "");
   return normalized.toLowerCase();
+}
+
+// packages/core/src/rules/successor.ts
+var import_semver = __toESM(require_semver2(), 1);
+function extractSuccessorFromMessage(msg) {
+  const useMatch = msg.match(/use\s+(@?[\w\-/]+)\s+instead/i);
+  if (useMatch) {
+    return {
+      kind: "package",
+      value: useMatch[1],
+      sourceUrl: `https://registry.npmjs.org/${useMatch[1]}`,
+      reason: "deprecation message"
+    };
+  }
+  return void 0;
+}
+function extractFixedVersion(advisories, version, latest) {
+  const v = version ? (0, import_semver.valid)(version) : null;
+  const candidates = [];
+  const containing = [];
+  for (const advisory of advisories) {
+    for (const range of advisory.fixedRanges) {
+      const fixed = (0, import_semver.valid)(range.fixed);
+      if (!fixed) continue;
+      const entry = { fixed, sourceUrl: advisory.sourceUrl };
+      if (v && !(0, import_semver.gt)(fixed, v)) continue;
+      candidates.push(entry);
+      const introduced = (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0";
+      if (v && (0, import_semver.lte)(introduced, v)) containing.push(entry);
+    }
+  }
+  const pool = containing.length > 0 ? containing : candidates;
+  if (pool.length > 0) {
+    const best = pool.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+    return {
+      kind: "version",
+      value: best.fixed,
+      sourceUrl: best.sourceUrl,
+      reason: "fixed version from advisory"
+    };
+  }
+  if (latest.version) {
+    return {
+      kind: "version",
+      value: latest.version,
+      sourceUrl: `https://registry.npmjs.org/${latest.name}`,
+      reason: "latest version"
+    };
+  }
+  return void 0;
 }
 
 // packages/core/src/rules/classify.ts
@@ -2983,7 +2963,10 @@ function classify(spec, facts, popularPackages) {
       verdict,
       action: "WARN",
       evidence,
-      successor: extractFixedVersion(facts.advisories, facts.latestVersion)
+      successor: extractFixedVersion(facts.advisories, facts.queriedVersion, {
+        name: facts.name,
+        version: facts.latestVersion
+      })
     };
   }
   if (facts.repoArchived) {
@@ -2995,6 +2978,17 @@ function classify(spec, facts, popularPackages) {
       // Generic URL, scorecard URL unknown
     });
     return { verdict, action: "WARN", evidence };
+  }
+  if (facts.sourceErrors && facts.sourceErrors.length > 0) {
+    verdict = "UNKNOWN";
+    for (const err of facts.sourceErrors) {
+      evidence.push({
+        kind: "source-error",
+        detail: `${err.source}: ${err.error}`,
+        sourceUrl: ""
+      });
+    }
+    return { verdict, action: "ALLOW", evidence };
   }
   if (facts.lastPublishAt) {
     const publishDate = new Date(facts.lastPublishAt);
@@ -3010,17 +3004,6 @@ function classify(spec, facts, popularPackages) {
       return { verdict, action: "ALLOW", evidence };
     }
   }
-  if (facts.sourceErrors && facts.sourceErrors.length > 0) {
-    verdict = "UNKNOWN";
-    for (const err of facts.sourceErrors) {
-      evidence.push({
-        kind: "source-error",
-        detail: `${err.source}: ${err.error}`,
-        sourceUrl: ""
-      });
-    }
-    return { verdict, action: "ALLOW", evidence };
-  }
   verdict = "ALIVE";
   evidence.push({
     kind: "maintained",
@@ -3029,63 +3012,70 @@ function classify(spec, facts, popularPackages) {
   });
   return { verdict, action: "ALLOW", evidence };
 }
-function extractSuccessorFromMessage(msg) {
-  const useMatch = msg.match(/use\s+(@?[\w\-\/]+)\s+instead/i);
-  if (useMatch) {
-    return {
-      kind: "package",
-      value: useMatch[1],
-      sourceUrl: `https://registry.npmjs.org/${useMatch[1]}`,
-      reason: "deprecation message"
-    };
+
+// packages/core/src/facts.ts
+var import_semver2 = __toESM(require_semver2(), 1);
+
+// packages/core/src/osv.ts
+async function fetchAdvisories(name, version, dataSource) {
+  const sourceErrors = [];
+  const batch = await dataSource.osvQueryBatch([{ name, version }]);
+  if (isSourceError(batch)) {
+    return { advisories: [], sourceErrors: [{ source: "osv", error: batch.error }] };
   }
-  return void 0;
+  const ids = /* @__PURE__ */ new Set();
+  for (const result of batch.results ?? []) {
+    for (const vuln of result.vulns ?? []) {
+      if (vuln.id) ids.add(vuln.id);
+    }
+  }
+  const details = await Promise.all(
+    [...ids].map(async (id) => ({ id, detail: await dataSource.osvVulnDetail(id) }))
+  );
+  const advisories = [];
+  for (const { id, detail } of details) {
+    if (!isSourceError(detail)) {
+      advisories.push(convertOsvVuln(detail, name));
+    } else if (id.startsWith("MAL-")) {
+      advisories.push(convertOsvVuln({ id }, name));
+    } else {
+      sourceErrors.push({ source: "osv", error: `${id}: ${detail.error}` });
+    }
+  }
+  return { advisories, sourceErrors };
 }
-function extractFixedVersion(advisories, latestVersion) {
-  const fixedVersions = [];
-  for (const advisory of advisories) {
-    if (advisory.fixedRanges && advisory.fixedRanges.length > 0) {
-      for (const range of advisory.fixedRanges) {
-        if (range.fixed) {
-          fixedVersions.push(range.fixed);
+function convertOsvVuln(vuln, packageName) {
+  const aliases = vuln.aliases ?? [];
+  const cweIds = vuln.database_specific?.cwe_ids ?? [];
+  const isMalicious = vuln.id.startsWith("MAL-") || aliases.some((a) => a.startsWith("MAL-")) || cweIds.includes("CWE-506");
+  const fixedRanges = [];
+  for (const affected of vuln.affected ?? []) {
+    if (affected.package?.name !== packageName) continue;
+    for (const range of affected.ranges ?? []) {
+      let introduced;
+      for (const event of range.events ?? []) {
+        if (event.introduced !== void 0) introduced = event.introduced;
+        if (event.fixed !== void 0 && introduced !== void 0) {
+          fixedRanges.push({ introduced, fixed: event.fixed });
+          introduced = void 0;
         }
       }
     }
   }
-  if (fixedVersions.length === 0 && latestVersion) {
-    return {
-      kind: "version",
-      value: latestVersion,
-      sourceUrl: "https://registry.npmjs.org/" + latestVersion,
-      reason: "latest version"
-    };
-  }
-  if (fixedVersions.length > 0) {
-    fixedVersions.sort((a, b) => {
-      const aParts = a.split(".").map(Number);
-      const bParts = b.split(".").map(Number);
-      for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
-        const aNum = aParts[i] || 0;
-        const bNum = bParts[i] || 0;
-        if (aNum !== bNum) {
-          return aNum - bNum;
-        }
-      }
-      return 0;
-    });
-    return {
-      kind: "version",
-      value: fixedVersions[0],
-      sourceUrl: "https://registry.npmjs.org/" + fixedVersions[0],
-      reason: "fixed version from advisory"
-    };
-  }
-  return void 0;
+  return {
+    id: vuln.id,
+    aliases,
+    cweIds,
+    isMalicious,
+    fixedRanges,
+    sourceUrl: `https://osv.dev/vulnerability/${vuln.id}`
+  };
+}
+function isSourceError(result) {
+  return result.kind === "source-error";
 }
 
 // packages/core/src/facts.ts
-init_define_GRAVEWARD_DATA();
-var import_semver = __toESM(require_semver2(), 1);
 async function gatherFacts(spec, dataSource) {
   const facts = {
     name: spec.name,
@@ -3094,74 +3084,59 @@ async function gatherFacts(spec, dataSource) {
     advisories: [],
     sourceErrors: []
   };
+  const exactVersion = (0, import_semver2.valid)(spec.range ?? "") ?? void 0;
   const registryResult = await dataSource.npmRegistryMetadata(spec.name);
-  let registryOk = true;
-  let registry = null;
   if (registryResult === "NOT_FOUND") {
-    registryOk = false;
     facts.registryOk = false;
-  } else if (isSourceError(registryResult)) {
-    facts.sourceErrors.push({
-      source: "npm-registry",
-      error: registryResult.error
-    });
-    registryOk = false;
+    if (exactVersion) {
+      facts.queriedVersion = exactVersion;
+      facts.advisories = (await fetchAdvisories(spec.name, exactVersion, dataSource)).advisories;
+    }
+    return facts;
+  }
+  let registry = null;
+  if (isSourceError2(registryResult)) {
+    facts.sourceErrors.push({ source: "npm-registry", error: registryResult.error });
   } else {
     registry = registryResult;
   }
-  let latestVersion;
   if (registry) {
-    latestVersion = registry["dist-tags"]?.latest;
+    const latestVersion = registry["dist-tags"]?.latest;
     facts.latestVersion = latestVersion;
-    if (latestVersion && registry.versions) {
-      const latestVerInfo = registry.versions[latestVersion];
-      if (latestVerInfo?.deprecated) {
-        facts.latestDeprecated = latestVerInfo.deprecated;
-      }
-    }
-    if (latestVersion && registry.time?.[latestVersion]) {
-      facts.lastPublishAt = registry.time[latestVersion];
-    } else if (registry.time?.created) {
-      facts.lastPublishAt = registry.time.created;
-    }
-    const versionsInRegistry = Object.keys(registry.versions || {});
-    facts.specVersion = resolveSpecVersion(spec.range, versionsInRegistry);
-    if (facts.specVersion && registry.versions) {
-      const specVerInfo = registry.versions[facts.specVersion];
-      if (specVerInfo?.deprecated) {
-        facts.specVersionDeprecated = specVerInfo.deprecated;
-      }
-    }
-  }
-  facts.isSecurityHolding = isSecurityHoldingVersion(latestVersion);
-  const downloadsResult = await dataSource.npmWeeklyDownloads(spec.name);
-  if (isSourceError(downloadsResult)) {
-    facts.sourceErrors.push({
-      source: "npm-downloads",
-      error: downloadsResult.error
-    });
-  } else {
-    facts.weeklyDownloads = downloadsResult.downloads;
-  }
-  const versionToQuery = facts.specVersion || facts.latestVersion || spec.range || "latest";
-  const advisoryResults = await fetchAdvisories(spec.name, spec.range, versionToQuery, dataSource);
-  facts.advisories = advisoryResults.advisories;
-  if (advisoryResults.sourceErrors.length > 0) {
-    facts.sourceErrors.push(...advisoryResults.sourceErrors);
-  }
-  let repoUrl;
-  if (registry) {
-    repoUrl = extractRepoUrl(registry);
-  }
-  if (repoUrl) {
-    const scorecardResult = await dataSource.depsDevProjectScorecard(repoUrl);
-    if (isSourceError(scorecardResult)) {
-      facts.sourceErrors.push({
-        source: "deps-dev-scorecard",
-        error: scorecardResult.error
-      });
+    if (latestVersion) {
+      facts.latestDeprecated = registry.versions?.[latestVersion]?.deprecated || void 0;
+      facts.lastPublishAt = registry.time?.[latestVersion] ?? registry.time?.created;
     } else {
-      facts.repoArchived = Array.isArray(scorecardResult.checks) && scorecardResult.checks.some(
+      facts.lastPublishAt = registry.time?.created;
+    }
+    facts.timeCreated = registry.time?.created;
+    const tagged = spec.range ? registry["dist-tags"]?.[spec.range] : void 0;
+    facts.specVersion = tagged ?? (!spec.range || spec.range === "*" ? latestVersion : resolveSpecVersion(spec.range, Object.keys(registry.versions || {})));
+    if (facts.specVersion) {
+      facts.specVersionDeprecated = registry.versions?.[facts.specVersion]?.deprecated || void 0;
+    }
+  }
+  facts.isSecurityHolding = isSecurityHoldingVersion(facts.latestVersion);
+  const downloads = await dataSource.npmWeeklyDownloads(spec.name);
+  if (isSourceError2(downloads)) {
+    facts.sourceErrors.push({ source: "npm-downloads", error: downloads.error });
+  } else {
+    facts.weeklyDownloads = downloads.downloads;
+  }
+  const versionToQuery = exactVersion ?? facts.specVersion ?? facts.latestVersion;
+  if (versionToQuery) {
+    facts.queriedVersion = versionToQuery;
+    const lookup = await fetchAdvisories(spec.name, versionToQuery, dataSource);
+    facts.advisories = lookup.advisories;
+    facts.sourceErrors.push(...lookup.sourceErrors);
+  }
+  const repoUrl = registry ? extractRepoUrl(registry) : void 0;
+  if (repoUrl) {
+    const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
+    if (isSourceError2(scorecard)) {
+      facts.sourceErrors.push({ source: "deps-dev-scorecard", error: scorecard.error });
+    } else {
+      facts.repoArchived = Array.isArray(scorecard.checks) && scorecard.checks.some(
         (c) => c.name === "Maintained" && c.reason?.toLowerCase().includes("archived")
       );
     }
@@ -3172,29 +3147,19 @@ function resolveSpecVersion(range, availableVersions) {
   if (!range || range === "*") {
     return availableVersions[availableVersions.length - 1];
   }
-  const version = (0, import_semver.maxSatisfying)(availableVersions, range);
+  const version = (0, import_semver2.maxSatisfying)(availableVersions, range);
   return version || void 0;
 }
 function extractRepoUrl(registry) {
-  if (!registry.repository) {
+  const repo = registry?.repository;
+  const raw = typeof repo === "string" ? repo : repo?.url;
+  if (typeof raw !== "string") {
     return void 0;
   }
-  let repoUrl;
-  if (typeof registry.repository === "string") {
-    repoUrl = registry.repository;
-  } else if (registry.repository?.url) {
-    repoUrl = registry.repository.url;
-  }
-  if (!repoUrl) {
-    return void 0;
-  }
-  repoUrl = repoUrl.replace(/^git\+/, "");
-  repoUrl = repoUrl.replace(/^git:/, "https:");
-  repoUrl = repoUrl.replace(/\.git$/, "");
-  if (repoUrl.includes("github.com")) {
-    return repoUrl;
-  }
-  return void 0;
+  const match = raw.match(
+    /(?:github\.com[:/]+|^github:)([^/\s:]+)\/([^/\s#?]+?)(?:\.git)?(?:[/#?].*)?$/
+  );
+  return match ? `https://github.com/${match[1]}/${match[2]}` : void 0;
 }
 function isSecurityHoldingVersion(version) {
   if (!version) {
@@ -3202,132 +3167,676 @@ function isSecurityHoldingVersion(version) {
   }
   return version.startsWith("0.0.1-security") || version.includes("-security");
 }
-async function fetchAdvisories(name, range, versionToQuery, dataSource) {
-  const advisories = [];
-  const sourceErrors = [];
-  const queries = [{ name, version: versionToQuery }];
-  const osvResult = await dataSource.osvQueryBatch(queries);
-  if (isSourceError(osvResult)) {
-    sourceErrors.push({
-      source: "osv",
-      error: osvResult.error
-    });
-    return { advisories, sourceErrors };
-  }
-  const vulnIds = [];
-  for (const batch of osvResult.results || osvResult) {
-    for (const vuln of batch.vulns || []) {
-      if (vuln.id) {
-        vulnIds.push(vuln.id);
-      }
-    }
-  }
-  for (const id of vulnIds) {
-    const vulnResult = await dataSource.osvVulnDetail(id);
-    if (isSourceError(vulnResult)) {
-      sourceErrors.push({
-        source: "osv",
-        error: vulnResult.error
-      });
-      continue;
-    }
-    const vuln = vulnResult;
-    const advisory = convertOsvVulnToAdvisory(vuln, name);
-    if (advisory) {
-      advisories.push(advisory);
-    }
-  }
-  return { advisories, sourceErrors };
-}
-function convertOsvVulnToAdvisory(vuln, packageName) {
-  const affected = vuln.affected?.find((a) => a.package?.name === packageName);
-  if (!affected) {
-    return void 0;
-  }
-  const isMalicious = vuln.id.startsWith("MAL-") || vuln.aliases?.some((a) => a.startsWith("MAL-")) || vuln.databaseSpecific?.cweIds?.includes("CWE-506");
-  const fixedRanges = [];
-  for (const range of affected.ranges || []) {
-    for (const event of range.events || []) {
-      if (event.introduced && event.fixed) {
-        fixedRanges.push({
-          introduced: event.introduced,
-          fixed: event.fixed
-        });
-      }
-    }
-  }
-  return {
-    id: vuln.id,
-    aliases: vuln.aliases || [],
-    cweIds: vuln.databaseSpecific?.cweIds || [],
-    isMalicious,
-    fixedRanges,
-    sourceUrl: vuln.sourceUrl || `https://osv.dev/vulnerability/${vuln.id}`
-  };
-}
-function isSourceError(result) {
+function isSourceError2(result) {
   return result.kind === "source-error";
 }
 
+// packages/core/src/data/successors.json
+var successors_default = {
+  request: {
+    kind: "package",
+    value: "the built-in fetch (Node >= 18), or undici",
+    sourceUrl: "https://nodejs.org/docs/latest/api/globals.html#fetch",
+    reason: "request is deprecated; Node >= 18 ships a global fetch (backed by undici), and undici is its standalone package"
+  },
+  "request-promise": {
+    kind: "package",
+    value: "got",
+    sourceUrl: "https://registry.npmjs.org/got",
+    reason: "request-promise is deprecated, use got or axios"
+  },
+  "left-pad": {
+    kind: "package",
+    value: "pad-start",
+    sourceUrl: "https://registry.npmjs.org/pad-start",
+    reason: "left-pad is deprecated, use string padding methods or pad-start"
+  },
+  tslint: {
+    kind: "package",
+    value: "eslint",
+    sourceUrl: "https://registry.npmjs.org/eslint",
+    reason: "tslint is deprecated, use eslint with typescript-eslint plugin"
+  },
+  istanbul: {
+    kind: "package",
+    value: "nyc",
+    sourceUrl: "https://registry.npmjs.org/nyc",
+    reason: "istanbul is deprecated, use nyc"
+  },
+  "node-uuid": {
+    kind: "package",
+    value: "uuid",
+    sourceUrl: "https://registry.npmjs.org/uuid",
+    reason: "node-uuid is deprecated, use uuid"
+  },
+  q: {
+    kind: "package",
+    value: "bluebird",
+    sourceUrl: "https://registry.npmjs.org/bluebird",
+    reason: "q is deprecated, use native promises or bluebird"
+  },
+  "path-is-absolute": {
+    kind: "package",
+    value: "path",
+    sourceUrl: "https://registry.npmjs.org/path",
+    reason: "path-is-absolute is deprecated, use path.isAbsolute (Node.js built-in)"
+  },
+  "@babel/polyfill": {
+    kind: "package",
+    value: "core-js",
+    sourceUrl: "https://registry.npmjs.org/core-js",
+    reason: "@babel/polyfill is deprecated, use core-js directly"
+  },
+  moment: {
+    kind: "package",
+    value: "date-fns",
+    sourceUrl: "https://registry.npmjs.org/date-fns",
+    reason: "moment is deprecated, use date-fns or dayjs"
+  },
+  "node-sass": {
+    kind: "package",
+    value: "sass",
+    sourceUrl: "https://registry.npmjs.org/sass",
+    reason: "node-sass is deprecated, use sass (Dart Sass)"
+  },
+  "gulp-util": {
+    kind: "package",
+    value: "plugin-error",
+    sourceUrl: "https://registry.npmjs.org/plugin-error",
+    reason: "gulp-util is deprecated, use plugin-error and other modern utilities"
+  },
+  "har-validator": {
+    kind: "package",
+    value: "har-validator",
+    sourceUrl: "https://registry.npmjs.org/har-validator",
+    reason: "har-validator is deprecated, use har-validator or custom validation"
+  }
+};
+
+// packages/core/src/data/popular.json
+var popular_default = [
+  {
+    name: "debug",
+    weeklyDownloads: 917811988
+  },
+  {
+    name: "chalk",
+    weeklyDownloads: 625789446
+  },
+  {
+    name: "ajv",
+    weeklyDownloads: 512535748
+  },
+  {
+    name: "zod",
+    weeklyDownloads: 434677044
+  },
+  {
+    name: "typescript",
+    weeklyDownloads: 423733324
+  },
+  {
+    name: "postcss",
+    weeklyDownloads: 416018037
+  },
+  {
+    name: "uuid",
+    weeklyDownloads: 371232931
+  },
+  {
+    name: "undici",
+    weeklyDownloads: 333581874
+  },
+  {
+    name: "node-fetch",
+    weeklyDownloads: 286995410
+  },
+  {
+    name: "vite",
+    weeklyDownloads: 275756940
+  },
+  {
+    name: "react",
+    weeklyDownloads: 257515717
+  },
+  {
+    name: "react-dom",
+    weeklyDownloads: 243426623
+  },
+  {
+    name: "eslint",
+    weeklyDownloads: 199823257
+  },
+  {
+    name: "express",
+    weeklyDownloads: 198912592
+  },
+  {
+    name: "lodash",
+    weeklyDownloads: 197356363
+  },
+  {
+    name: "prettier",
+    weeklyDownloads: 182158652
+  },
+  {
+    name: "tailwindcss",
+    weeklyDownloads: 175744813
+  },
+  {
+    name: "axios",
+    weeklyDownloads: 139000967
+  },
+  {
+    name: "date-fns",
+    weeklyDownloads: 114737763
+  },
+  {
+    name: "dayjs",
+    weeklyDownloads: 109565194
+  },
+  {
+    name: "immer",
+    weeklyDownloads: 91472691
+  },
+  {
+    name: "zustand",
+    weeklyDownloads: 90077836
+  },
+  {
+    name: "@tanstack/react-query",
+    weeklyDownloads: 85964535
+  },
+  {
+    name: "next",
+    weeklyDownloads: 83174296
+  },
+  {
+    name: "react-router",
+    weeklyDownloads: 77453688
+  },
+  {
+    name: "webpack",
+    weeklyDownloads: 71190540
+  },
+  {
+    name: "framer-motion",
+    weeklyDownloads: 68814924
+  },
+  {
+    name: "react-hook-form",
+    weeklyDownloads: 61603586
+  },
+  {
+    name: "jest",
+    weeklyDownloads: 58131887
+  },
+  {
+    name: "moment",
+    weeklyDownloads: 48824526
+  },
+  {
+    name: "cross-env",
+    weeklyDownloads: 35543296
+  },
+  {
+    name: "joi",
+    weeklyDownloads: 31622718
+  },
+  {
+    name: "vue",
+    weeklyDownloads: 26111119
+  },
+  {
+    name: "cssnano",
+    weeklyDownloads: 22570424
+  },
+  {
+    name: "yup",
+    weeklyDownloads: 15174806
+  },
+  {
+    name: "request",
+    weeklyDownloads: 13018920
+  },
+  {
+    name: "svelte",
+    weeklyDownloads: 9937458
+  },
+  {
+    name: "ky",
+    weeklyDownloads: 9506951
+  },
+  {
+    name: "angular",
+    weeklyDownloads: 602402
+  },
+  {
+    name: "babel",
+    weeklyDownloads: 142973
+  },
+  {
+    name: "got",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cli-color",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ansi-styles",
+    weeklyDownloads: 0
+  },
+  {
+    name: "picocolors",
+    weeklyDownloads: 0
+  },
+  {
+    name: "pino",
+    weeklyDownloads: 0
+  },
+  {
+    name: "bunyan",
+    weeklyDownloads: 0
+  },
+  {
+    name: "winston",
+    weeklyDownloads: 0
+  },
+  {
+    name: "loglevel",
+    weeklyDownloads: 0
+  },
+  {
+    name: "dotenv",
+    weeklyDownloads: 0
+  },
+  {
+    name: "configstore",
+    weeklyDownloads: 0
+  },
+  {
+    name: "envinfo",
+    weeklyDownloads: 0
+  },
+  {
+    name: "execa",
+    weeklyDownloads: 0
+  },
+  {
+    name: "listr",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ora",
+    weeklyDownloads: 0
+  },
+  {
+    name: "meow",
+    weeklyDownloads: 0
+  },
+  {
+    name: "yargs",
+    weeklyDownloads: 0
+  },
+  {
+    name: "commander",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cac",
+    weeklyDownloads: 0
+  },
+  {
+    name: "clipanion",
+    weeklyDownloads: 0
+  },
+  {
+    name: "clap",
+    weeklyDownloads: 0
+  },
+  {
+    name: "semver",
+    weeklyDownloads: 0
+  },
+  {
+    name: "nanoid",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cuid",
+    weeklyDownloads: 0
+  },
+  {
+    name: "shortid",
+    weeklyDownloads: 0
+  },
+  {
+    name: "underscore",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ramda",
+    weeklyDownloads: 0
+  },
+  {
+    name: "lodash-es",
+    weeklyDownloads: 0
+  },
+  {
+    name: "luxon",
+    weeklyDownloads: 0
+  },
+  {
+    name: "timeago",
+    weeklyDownloads: 0
+  },
+  {
+    name: "koa",
+    weeklyDownloads: 0
+  },
+  {
+    name: "fastify",
+    weeklyDownloads: 0
+  },
+  {
+    name: "hapi",
+    weeklyDownloads: 0
+  },
+  {
+    name: "sveltekit",
+    weeklyDownloads: 0
+  },
+  {
+    name: "preact",
+    weeklyDownloads: 0
+  },
+  {
+    name: "solid-js",
+    weeklyDownloads: 0
+  },
+  {
+    name: "nuxt",
+    weeklyDownloads: 0
+  },
+  {
+    name: "remix",
+    weeklyDownloads: 0
+  },
+  {
+    name: "astro",
+    weeklyDownloads: 0
+  },
+  {
+    name: "parcel",
+    weeklyDownloads: 0
+  },
+  {
+    name: "esbuild",
+    weeklyDownloads: 0
+  },
+  {
+    name: "rollup",
+    weeklyDownloads: 0
+  },
+  {
+    name: "swc",
+    weeklyDownloads: 0
+  },
+  {
+    name: "terser",
+    weeklyDownloads: 0
+  },
+  {
+    name: "vitest",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cypress",
+    weeklyDownloads: 0
+  },
+  {
+    name: "playwright",
+    weeklyDownloads: 0
+  },
+  {
+    name: "playwright-core",
+    weeklyDownloads: 0
+  },
+  {
+    name: "stylelint",
+    weeklyDownloads: 0
+  },
+  {
+    name: "lint-staged",
+    weeklyDownloads: 0
+  },
+  {
+    name: "husky",
+    weeklyDownloads: 0
+  },
+  {
+    name: "gitmoji",
+    weeklyDownloads: 0
+  },
+  {
+    name: "commitlint",
+    weeklyDownloads: 0
+  },
+  {
+    name: "conventional-changelog",
+    weeklyDownloads: 0
+  },
+  {
+    name: "standard-version",
+    weeklyDownloads: 0
+  },
+  {
+    name: "nodemon",
+    weeklyDownloads: 0
+  },
+  {
+    name: "pm2",
+    weeklyDownloads: 0
+  },
+  {
+    name: "forever",
+    weeklyDownloads: 0
+  },
+  {
+    name: "supervisor",
+    weeklyDownloads: 0
+  },
+  {
+    name: "mocha",
+    weeklyDownloads: 0
+  },
+  {
+    name: "jasmine",
+    weeklyDownloads: 0
+  },
+  {
+    name: "tape",
+    weeklyDownloads: 0
+  },
+  {
+    name: "ava",
+    weeklyDownloads: 0
+  },
+  {
+    name: "sinon",
+    weeklyDownloads: 0
+  },
+  {
+    name: "proxyquire",
+    weeklyDownloads: 0
+  },
+  {
+    name: "rewire",
+    weeklyDownloads: 0
+  },
+  {
+    name: "mockery",
+    weeklyDownloads: 0
+  },
+  {
+    name: "chai",
+    weeklyDownloads: 0
+  },
+  {
+    name: "expect",
+    weeklyDownloads: 0
+  },
+  {
+    name: "should",
+    weeklyDownloads: 0
+  },
+  {
+    name: "assert",
+    weeklyDownloads: 0
+  },
+  {
+    name: "power-assert",
+    weeklyDownloads: 0
+  },
+  {
+    name: "superagent",
+    weeklyDownloads: 0
+  },
+  {
+    name: "marked",
+    weeklyDownloads: 0
+  },
+  {
+    name: "gray-matter",
+    weeklyDownloads: 0
+  },
+  {
+    name: "remark",
+    weeklyDownloads: 0
+  },
+  {
+    name: "unified",
+    weeklyDownloads: 0
+  },
+  {
+    name: "rehype",
+    weeklyDownloads: 0
+  },
+  {
+    name: "cheerio",
+    weeklyDownloads: 0
+  },
+  {
+    name: "jsdom",
+    weeklyDownloads: 0
+  },
+  {
+    name: "puppeteer",
+    weeklyDownloads: 0
+  },
+  {
+    name: "crawlee",
+    weeklyDownloads: 0
+  },
+  {
+    name: "pdfkit",
+    weeklyDownloads: 0
+  },
+  {
+    name: "docx",
+    weeklyDownloads: 0
+  },
+  {
+    name: "xlsx",
+    weeklyDownloads: 0
+  },
+  {
+    name: "csv",
+    weeklyDownloads: 0
+  },
+  {
+    name: "json5",
+    weeklyDownloads: 0
+  },
+  {
+    name: "crypto-js",
+    weeklyDownloads: 0
+  },
+  {
+    name: "lodash-fp",
+    weeklyDownloads: 0
+  },
+  {
+    name: "polka",
+    weeklyDownloads: 0
+  }
+];
+
 // packages/core/src/data/loader.ts
-init_define_GRAVEWARD_DATA();
-import { readFileSync } from "fs";
-import { dirname, join, resolve } from "path";
-import { fileURLToPath } from "url";
-var __filename = fileURLToPath(import.meta.url);
-var __dirname = dirname(__filename);
-var DATA_DIR = resolve(__dirname, "../../src/data");
 var successorsCache = null;
-var popularCache = null;
-function readDataFile(file) {
-  if (typeof define_GRAVEWARD_DATA_default !== "undefined" && define_GRAVEWARD_DATA_default?.[file] !== void 0) {
-    return define_GRAVEWARD_DATA_default[file];
-  }
-  return readFileSync(join(DATA_DIR, file), "utf8");
-}
 async function loadSuccessors() {
-  if (successorsCache) {
-    return successorsCache;
+  if (!successorsCache) {
+    successorsCache = new Map(
+      Object.entries(successors_default)
+    );
   }
-  try {
-    const content = readDataFile("successors.json");
-    const data = JSON.parse(content);
-    successorsCache = new Map(Object.entries(data));
-    return successorsCache;
-  } catch (error) {
-    successorsCache = /* @__PURE__ */ new Map();
-    return successorsCache;
-  }
+  return successorsCache;
 }
 async function loadPopularPackages() {
-  if (popularCache) {
-    return popularCache;
-  }
-  try {
-    const content = readDataFile("popular.json");
-    popularCache = JSON.parse(content);
-    return popularCache;
-  } catch (error) {
-    popularCache = [];
-    return popularCache;
-  }
+  return popular_default;
 }
 
 // packages/core/src/engine.ts
-async function check(specs, dataSource) {
-  const results = [];
-  const uniqueSpecs = [...new Set(specs)];
+async function checkSpecs(specs, dataSource, options = {}) {
+  const { onProgress, signal } = options;
+  const limit = Math.max(1, Math.floor(options.concurrency ?? 1));
   const successors = await loadSuccessors();
   const popularPackages = await loadPopularPackages();
-  for (const specStr of uniqueSpecs) {
+  const results = new Array(specs.length);
+  let next = 0;
+  let done = 0;
+  async function worker() {
+    while (next < specs.length) {
+      signal?.throwIfAborted();
+      const i = next++;
+      const spec = specs[i];
+      const facts = await gatherFacts(spec, dataSource);
+      signal?.throwIfAborted();
+      const classification = classify(spec, facts, popularPackages);
+      let successor = classification.successor;
+      if (!successor && successors.has(spec.name)) {
+        const s = successors.get(spec.name);
+        successor = {
+          kind: s.kind,
+          value: s.value,
+          sourceUrl: s.sourceUrl,
+          reason: s.reason || "curated successor"
+        };
+      }
+      results[i] = {
+        spec,
+        verdict: classification.verdict,
+        action: classification.action,
+        evidence: classification.evidence,
+        successor
+      };
+      done++;
+      onProgress?.(done, specs.length);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, specs.length) }, () => worker()));
+  return results;
+}
+async function check(specs, dataSource, options = {}) {
+  const uniqueSpecs = [...new Set(specs)];
+  const valid3 = [];
+  const invalid = /* @__PURE__ */ new Map();
+  uniqueSpecs.forEach((specStr, index) => {
     const parsed = parseSpec(specStr);
     if (!parsed) {
-      results.push({
-        spec: {
-          rawSpec: specStr,
-          name: specStr,
-          source: "command"
-        },
+      invalid.set(index, {
+        spec: { rawSpec: specStr, name: specStr, source: "command" },
         verdict: "UNKNOWN",
         action: "ALLOW",
         evidence: [
@@ -3338,123 +3847,89 @@ async function check(specs, dataSource) {
           }
         ]
       });
-      continue;
+      return;
     }
-    const spec = {
-      rawSpec: specStr,
-      name: parsed.name,
-      range: parsed.range,
-      source: "command"
-    };
-    const facts = await gatherFacts(spec, dataSource);
-    const classification = classify(spec, facts, popularPackages);
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name);
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || "curated successor"
-      };
-    }
-    const checkResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor
-    };
-    results.push(checkResult);
+    valid3.push({ rawSpec: specStr, name: parsed.name, range: parsed.range, source: "command" });
+  });
+  const checked = await checkSpecs(valid3, dataSource, options);
+  const merged = [];
+  let k = 0;
+  for (let i = 0; i < uniqueSpecs.length; i++) {
+    merged.push(invalid.get(i) ?? checked[k++]);
   }
-  return results;
+  return merged;
 }
-async function scanFile(text, dataSource, fileType = "package.json") {
-  const results = [];
-  let specs = [];
-  if (fileType === "package.json") {
-    const parseResult = parsePackageJson(text);
-    if (parseResult.error) {
-      console.error(`Error parsing package.json: ${parseResult.error}`);
-      return [];
-    }
-    specs = parseResult.specs;
-  } else if (fileType === "package-lock.json") {
-    const parseResult = parsePackageLock(text);
-    if (parseResult.error) {
-      console.error(`Error parsing package-lock.json: ${parseResult.error}`);
-      return [];
-    }
-    specs = parseResult.specs;
-  }
-  if (specs.length === 0) {
+async function scanFile(text, dataSource, fileType = "package.json", options = {}) {
+  const parseResult = fileType === "package.json" ? parsePackageJson(text) : parsePackageLock(text);
+  if (parseResult.error) {
+    console.error(`Error parsing ${fileType}: ${parseResult.error}`);
     return [];
   }
-  const successors = await loadSuccessors();
-  const popularPackages = await loadPopularPackages();
-  for (const spec of specs) {
-    const facts = await gatherFacts(spec, dataSource);
-    const classification = classify(spec, facts, popularPackages);
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name);
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || "curated successor"
-      };
-    }
-    const checkResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor
-    };
-    results.push(checkResult);
-  }
-  return results;
-}
-async function scanCommand(command, dataSource) {
-  const parseResult = parseInstallCommand(command);
-  const results = [];
   if (parseResult.specs.length === 0) {
     return [];
   }
-  const successors = await loadSuccessors();
-  const popularPackages = await loadPopularPackages();
-  for (const spec of parseResult.specs) {
-    const facts = await gatherFacts(spec, dataSource);
-    const classification = classify(spec, facts, popularPackages);
-    let successor = classification.successor;
-    if (!successor && successors.has(spec.name)) {
-      const s = successors.get(spec.name);
-      successor = {
-        kind: s.kind,
-        value: s.value,
-        sourceUrl: s.sourceUrl,
-        reason: s.reason || "curated successor"
-      };
-    }
-    const checkResult = {
-      spec,
-      verdict: classification.verdict,
-      action: classification.action,
-      evidence: classification.evidence,
-      successor
-    };
-    results.push(checkResult);
-  }
-  return results;
+  return checkSpecs(parseResult.specs, dataSource, options);
 }
 
-// packages/core/src/sources/datasource.ts
-init_define_GRAVEWARD_DATA();
+// packages/core/src/sources/sha1.ts
+function sha1Hex(input) {
+  const bytes = new TextEncoder().encode(input);
+  const bitLen = bytes.length * 8;
+  const paddedLen = (bytes.length + 8 >> 6) + 1 << 6;
+  const data = new Uint8Array(paddedLen);
+  data.set(bytes);
+  data[bytes.length] = 128;
+  const view = new DataView(data.buffer);
+  view.setUint32(paddedLen - 8, Math.floor(bitLen / 4294967296));
+  view.setUint32(paddedLen - 4, bitLen >>> 0);
+  let h0 = 1732584193;
+  let h1 = 4023233417;
+  let h2 = 2562383102;
+  let h3 = 271733878;
+  let h4 = 3285377520;
+  const w = new Uint32Array(80);
+  const rotl = (x, n) => x << n | x >>> 32 - n;
+  for (let off = 0; off < paddedLen; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4);
+    for (let i = 16; i < 80; i++) w[i] = rotl(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+    let a = h0;
+    let b = h1;
+    let c = h2;
+    let d = h3;
+    let e = h4;
+    for (let i = 0; i < 80; i++) {
+      let f;
+      let k;
+      if (i < 20) {
+        f = b & c | ~b & d;
+        k = 1518500249;
+      } else if (i < 40) {
+        f = b ^ c ^ d;
+        k = 1859775393;
+      } else if (i < 60) {
+        f = b & c | b & d | c & d;
+        k = 2400959708;
+      } else {
+        f = b ^ c ^ d;
+        k = 3395469782;
+      }
+      const temp = rotl(a, 5) + f + e + k + w[i] >>> 0;
+      e = d;
+      d = c;
+      c = rotl(b, 30) >>> 0;
+      b = a;
+      a = temp;
+    }
+    h0 = h0 + a >>> 0;
+    h1 = h1 + b >>> 0;
+    h2 = h2 + c >>> 0;
+    h3 = h3 + d >>> 0;
+    h4 = h4 + e >>> 0;
+  }
+  return [h0, h1, h2, h3, h4].map((h) => h.toString(16).padStart(8, "0")).join("");
+}
 
 // packages/core/src/sources/fixture.ts
-init_define_GRAVEWARD_DATA();
-import { createHash } from "crypto";
 var FixtureDataSource = class {
   fixtures = /* @__PURE__ */ new Map();
   constructor(fixtureMap) {
@@ -3501,8 +3976,8 @@ var FixtureDataSource = class {
     return this.loadFixture(url);
   }
   async osvQueryBatch(queries) {
-    const key = queries.length > 0 ? `osv-batch-${queries.length}-${queries[0].name}` : `osv-batch-0`;
-    const fixture = this.fixtures.get(key);
+    const first = queries[0];
+    const fixture = first ? this.fixtures.get(`osv-batch-${queries.length}-${first.name}@${first.version}`) ?? this.fixtures.get(`osv-batch-${queries.length}-${first.name}`) : this.fixtures.get("osv-batch-0");
     if (fixture === void 0) {
       return {
         kind: "source-error",
@@ -3533,7 +4008,7 @@ var FixtureDataSource = class {
   }
 };
 function hashUrl(url) {
-  return createHash("sha1").update(url).digest("hex");
+  return sha1Hex(url);
 }
 function encodePackageName(name) {
   if (name.startsWith("@")) {
@@ -3544,7 +4019,6 @@ function encodePackageName(name) {
 }
 
 // packages/core/src/sources/live-http.ts
-init_define_GRAVEWARD_DATA();
 var TIMEOUT_MS = 8e3;
 var MAX_RETRIES = 2;
 var RETRY_BACKOFF_MS = [250, 1e3];
@@ -3556,10 +4030,10 @@ var ConcurrencyQueue = class {
   activeCount = 0;
   queue = [];
   async run(fn) {
-    return new Promise((resolve2, reject) => {
+    return new Promise((resolve3, reject) => {
       this.queue.push({
         fn,
-        resolve: resolve2,
+        resolve: resolve3,
         reject
       });
       this.process();
@@ -3589,6 +4063,26 @@ var ConcurrencyQueue = class {
 var LiveHttpDataSource = class {
   cache = /* @__PURE__ */ new Map();
   concurrencyQueue = new ConcurrencyQueue(CONCURRENCY_LIMIT);
+  signal;
+  constructor(options = {}) {
+    this.signal = options.signal;
+  }
+  /** Wait before a retry; resolves at once when the data source has been aborted. */
+  backoff(ms) {
+    return new Promise((resolve3) => {
+      const signal = this.signal;
+      if (signal?.aborted) return resolve3();
+      const onAbort = () => {
+        clearTimeout(handle);
+        resolve3();
+      };
+      const handle = setTimeout(() => {
+        signal?.removeEventListener("abort", onAbort);
+        resolve3();
+      }, ms);
+      signal?.addEventListener("abort", onAbort, { once: true });
+    });
+  }
   async depsDevPackageVersions(name) {
     const url = `https://api.deps.dev/v3/systems/npm/packages/${encodePackageName2(name)}`;
     return this.fetchJson(url);
@@ -3665,7 +4159,7 @@ var LiveHttpDataSource = class {
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve2) => setTimeout(resolve2, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -3681,7 +4175,7 @@ var LiveHttpDataSource = class {
         return data;
       } catch (error) {
         const msg = error instanceof Error ? error.message : "unknown error";
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: "source-error",
             source: "http",
@@ -3689,7 +4183,7 @@ var LiveHttpDataSource = class {
           };
         }
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve2) => setTimeout(resolve2, delayMs));
+        await this.backoff(delayMs);
       }
     }
     return {
@@ -3719,7 +4213,7 @@ var LiveHttpDataSource = class {
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve2) => setTimeout(resolve2, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -3735,7 +4229,7 @@ var LiveHttpDataSource = class {
         return data;
       } catch (error) {
         const msg = error instanceof Error ? error.message : "unknown error";
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: "source-error",
             source: "http",
@@ -3743,7 +4237,7 @@ var LiveHttpDataSource = class {
           };
         }
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve2) => setTimeout(resolve2, delayMs));
+        await this.backoff(delayMs);
       }
     }
     return {
@@ -3766,7 +4260,7 @@ var LiveHttpDataSource = class {
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
             const delayMs = RETRY_BACKOFF_MS[attempt];
-            await new Promise((resolve2) => setTimeout(resolve2, delayMs));
+            await this.backoff(delayMs);
             continue;
           }
         }
@@ -3781,7 +4275,7 @@ var LiveHttpDataSource = class {
         return data;
       } catch (error) {
         const msg = error instanceof Error ? error.message : "unknown error";
-        if (attempt === MAX_RETRIES) {
+        if (attempt === MAX_RETRIES || this.signal?.aborted) {
           return {
             kind: "source-error",
             source: "http",
@@ -3789,7 +4283,7 @@ var LiveHttpDataSource = class {
           };
         }
         const delayMs = RETRY_BACKOFF_MS[attempt];
-        await new Promise((resolve2) => setTimeout(resolve2, delayMs));
+        await this.backoff(delayMs);
       }
     }
     return {
@@ -3804,10 +4298,17 @@ var LiveHttpDataSource = class {
   async fetchWithTimeout(url, init) {
     const controller = new AbortController();
     const timeoutHandle = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    const onOuterAbort = () => controller.abort();
+    if (this.signal?.aborted) {
+      clearTimeout(timeoutHandle);
+      throw new Error("aborted");
+    }
+    this.signal?.addEventListener("abort", onOuterAbort, { once: true });
     try {
       return await fetch(url, { ...init, signal: controller.signal });
     } finally {
       clearTimeout(timeoutHandle);
+      this.signal?.removeEventListener("abort", onOuterAbort);
     }
   }
 };
@@ -3820,15 +4321,14 @@ function encodePackageName2(name) {
 }
 
 // packages/cli/src/data-source.ts
-init_define_GRAVEWARD_DATA();
-import { readFileSync as readFileSync2 } from "node:fs";
+import { readFileSync } from "node:fs";
 var FIXTURE_MAP_ENV = "GRAVEWARD_FIXTURE_MAP";
 function createDataSource(env = process.env) {
   const mapPath = env[FIXTURE_MAP_ENV];
   if (!mapPath) {
     return new LiveHttpDataSource();
   }
-  const map = JSON.parse(readFileSync2(mapPath, "utf8"));
+  const map = JSON.parse(readFileSync(mapPath, "utf8"));
   const dataSource = new FixtureDataSource();
   for (const [key, body] of Object.entries(map)) {
     if (!key.startsWith("_")) {
@@ -3839,8 +4339,125 @@ function createDataSource(env = process.env) {
 }
 
 // packages/cli/src/hook.ts
-init_define_GRAVEWARD_DATA();
-var ALLOW = { exitCode: 0, stderr: "" };
+import { readFile } from "node:fs/promises";
+import { join, resolve as resolve2 } from "node:path";
+
+// packages/cli/src/bare-install.ts
+import { homedir } from "node:os";
+import { isAbsolute, resolve } from "node:path";
+var BARE_SUBCOMMANDS = {
+  npm: ["install", "i", "ci"],
+  pnpm: ["install", "i"],
+  yarn: ["install"],
+  bun: ["install", "i"]
+};
+var VALUE_FLAGS = ["--registry", "--tag", "--cache", "--loglevel"];
+var DIR_FLAGS = ["--prefix", "--cwd", "--dir", "-C"];
+function splitSegments(command) {
+  const segments = [];
+  let current = "";
+  let quote = "";
+  for (let i = 0; i < command.length; i++) {
+    const ch = command[i];
+    if (quote) {
+      if (ch === quote && command[i - 1] !== "\\") quote = "";
+      current += ch;
+      continue;
+    }
+    if ((ch === '"' || ch === "'" || ch === "`") && command[i - 1] !== "\\") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === ";" || ch === "\n" || ch === "|" || ch === "&") {
+      if (ch === "&" && (command[i - 1] === ">" || command[i - 1] === "<")) {
+        current += ch;
+        continue;
+      }
+      if ((ch === "|" || ch === "&") && command[i + 1] === ch) i++;
+      segments.push(current);
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  segments.push(current);
+  return segments.map((s) => s.trim()).filter(Boolean);
+}
+function words(segment) {
+  const out = [];
+  const re = /"([^"]*)"|'([^']*)'|(\S+)/g;
+  let m;
+  while ((m = re.exec(segment)) !== null) {
+    out.push(m[1] ?? m[2] ?? m[3]);
+  }
+  return out;
+}
+function expandHome(dir) {
+  return dir === "~" || dir.startsWith("~/") ? homedir() + dir.slice(1) : dir;
+}
+function cdTarget(tokens, current) {
+  if (tokens[0] !== "cd") return void 0;
+  const args = tokens.slice(1).filter((t) => t !== "--");
+  if (args.length !== 1 || args[0].startsWith("-") || /[$`]/.test(args[0])) return void 0;
+  const dir = expandHome(args[0]);
+  return isAbsolute(dir) ? resolve(dir) : resolve(current, dir);
+}
+function bareInstallDir(tokens, current) {
+  const manager = tokens[0];
+  if (!(manager in BARE_SUBCOMMANDS)) return void 0;
+  if (tokens.some((t) => ["--help", "-h", "--version", "-v"].includes(t))) return void 0;
+  let dir = current;
+  const positionals = [];
+  for (let i = 1; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (/^\d*[<>]/.test(t)) {
+      if (/^\d*>>?$|^\d*<$/.test(t)) i++;
+      continue;
+    }
+    const [flag, inline] = t.split(/=(.*)/s, 2);
+    if (DIR_FLAGS.includes(flag)) {
+      const value = inline ?? tokens[++i];
+      if (value === void 0) return void 0;
+      dir = isAbsolute(value) ? resolve(value) : resolve(dir, value);
+    } else if (VALUE_FLAGS.includes(flag)) {
+      if (inline === void 0) i++;
+    } else if (!t.startsWith("-")) {
+      positionals.push(t);
+    }
+  }
+  if (positionals.length === 0) {
+    return manager === "yarn" ? dir : void 0;
+  }
+  return positionals.length === 1 && BARE_SUBCOMMANDS[manager].includes(positionals[0]) ? dir : void 0;
+}
+function findBareInstallDirs(command, startDir) {
+  const dirs = [];
+  let current = resolve(startDir);
+  for (const segment of splitSegments(command)) {
+    const tokens = words(segment);
+    if (tokens.length === 0) continue;
+    const moved = cdTarget(tokens, current);
+    if (moved) {
+      current = moved;
+      continue;
+    }
+    const dir = bareInstallDir(tokens, current);
+    if (dir && !dirs.includes(dir)) dirs.push(dir);
+  }
+  return dirs;
+}
+
+// packages/cli/src/hook.ts
+var ALLOW = { exitCode: 0, stdout: "", stderr: "" };
+var CONCURRENCY = 8;
+async function readManifestFromDisk(dir) {
+  try {
+    return await readFile(join(dir, "package.json"), "utf8");
+  } catch {
+    return void 0;
+  }
+}
 function extractCommand(payload) {
   if (!payload || typeof payload !== "object") {
     return void 0;
@@ -3857,53 +4474,90 @@ function extractCommand(payload) {
   }
   return void 0;
 }
-async function decideHook(input, makeDataSource) {
+function startDirectory(payload, fallback) {
+  const p = payload ?? {};
+  const base = typeof p.cwd === "string" && p.cwd ? resolve2(p.cwd) : resolve2(fallback);
+  const toolInput = p.tool_input;
+  if (toolInput && typeof toolInput === "object") {
+    const cwd = toolInput.cwd;
+    if (typeof cwd === "string" && cwd) return resolve2(base, cwd);
+  }
+  return base;
+}
+async function decideHook(input, makeDataSource, options = {}) {
   if (!input.trim()) {
-    return { exitCode: 0, stderr: "Graveward error: hook received no input\n" };
+    return failOpen("hook received no input");
   }
   let payload;
   try {
     payload = JSON.parse(input);
   } catch {
-    return { exitCode: 0, stderr: "Graveward error: hook input is not JSON\n" };
+    return failOpen("hook input is not JSON");
   }
   const command = extractCommand(payload);
-  if (!command || parseInstallCommand(command).specs.length === 0) {
+  if (!command) {
     return ALLOW;
   }
   try {
-    const results = await scanCommand(command, makeDataSource());
-    return toDecision(results);
+    const specs = parseInstallCommand(command).specs;
+    const origins = /* @__PURE__ */ new Map();
+    const notes = [];
+    const seen = new Set(specs.map((s) => s.rawSpec));
+    const startDir = startDirectory(payload, options.cwd ?? process.cwd());
+    const readManifest = options.readManifest ?? readManifestFromDisk;
+    for (const dir of findBareInstallDirs(command, startDir)) {
+      const text = await readManifest(dir);
+      if (text === void 0) continue;
+      const parsed = parsePackageJson(text);
+      if (parsed.error) {
+        notes.push(`Graveward error: ${join(dir, "package.json")}: ${parsed.error}
+`);
+        continue;
+      }
+      for (const spec of parsed.specs) {
+        if (seen.has(spec.rawSpec)) continue;
+        seen.add(spec.rawSpec);
+        specs.push(spec);
+        origins.set(spec, join(dir, "package.json"));
+      }
+    }
+    if (specs.length === 0) {
+      return notes.length ? { exitCode: 0, stdout: "", stderr: notes.join("") } : ALLOW;
+    }
+    const results = await checkSpecs(specs, makeDataSource(), { concurrency: CONCURRENCY });
+    const decision = toDecision(results, origins);
+    return notes.length ? { ...decision, stderr: notes.join("") + decision.stderr } : decision;
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return { exitCode: 0, stderr: `Graveward error: ${message}
-` };
+    return failOpen(error instanceof Error ? error.message : String(error));
   }
 }
-function toDecision(results) {
+function failOpen(reason) {
+  return { exitCode: 0, stdout: "", stderr: `Graveward error: ${reason}
+` };
+}
+function toDecision(results, origins = /* @__PURE__ */ new Map()) {
   const blocked = results.filter((r) => r.action === "BLOCK");
   const warned = results.filter((r) => r.action === "WARN");
+  const list = (rs) => rs.map((r) => `  - ${describe(r, origins.get(r.spec))}`).join("\n") + "\n";
+  const warning = "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n" + list(warned);
   if (blocked.length > 0) {
-    const lines = blocked.map(describe);
     return {
       exitCode: 2,
+      stdout: "",
       stderr: `Graveward blocked ${blocked.length} package(s). Do not install them. Use the suggested successor instead, or ask the user.
-` + lines.map((l) => `  - ${l}`).join("\n") + "\n"
+` + list(blocked) + (warned.length > 0 ? warning : "")
     };
   }
   if (warned.length > 0) {
-    const lines = warned.map(describe);
-    return {
-      exitCode: 0,
-      stderr: "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n" + lines.map((l) => `  - ${l}`).join("\n") + "\n"
-    };
+    return { exitCode: 0, stdout: warning, stderr: "" };
   }
   return ALLOW;
 }
-function describe(result) {
+function describe(result, origin) {
   const evidence = result.evidence.map((e) => `${e.kind}: ${e.detail}`).join("; ");
   const successor = result.successor ? ` Try: ${result.successor.value}` : "";
-  return `${result.spec.rawSpec}: ${result.verdict} (${evidence})${successor}`;
+  const from = origin ? ` [declared in ${origin}]` : "";
+  return `${result.spec.rawSpec}: ${result.verdict} (${evidence})${successor}${from}`;
 }
 
 // packages/cli/src/main.ts
@@ -3997,7 +4651,7 @@ async function handleScan(args) {
     finish(EXIT_ERROR);
   }
   const filePath = args[0];
-  const content = await readFile(filePath, "utf8");
+  const content = await readFile2(filePath, "utf8");
   const fileType = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock") ? "package-lock.json" : "package.json";
   const results = await scanFile(content, createDataSource(), fileType);
   outputResults(results);
@@ -4006,10 +4660,10 @@ async function handleScan(args) {
 async function handleHook() {
   const input = await readAllStdin();
   const decision = await decideHook(input, createDataSource);
-  if (decision.stderr) {
-    process.stderr.write(decision.stderr);
-  }
-  finish(decision.exitCode);
+  process.stdout.write(
+    decision.stdout,
+    () => process.stderr.write(decision.stderr, () => finish(decision.exitCode))
+  );
 }
 function printText(results) {
   for (const r of results) {
@@ -4027,11 +4681,11 @@ function printMarkdown(results) {
   }
 }
 function readAllStdin() {
-  return new Promise((resolve2, reject) => {
+  return new Promise((resolve3, reject) => {
     let data = "";
     process.stdin.setEncoding("utf8");
     process.stdin.on("data", (chunk) => data += chunk);
-    process.stdin.on("end", () => resolve2(data));
+    process.stdin.on("end", () => resolve3(data));
     process.stdin.on("error", reject);
   });
 }

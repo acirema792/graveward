@@ -101,24 +101,24 @@ export const PRECEDENCE: PrecedenceRule[] = [
     trigger: (f) => ({ ...f, repoArchived: true }),
   },
   {
-    id: 'dormant',
-    verdict: 'DORMANT',
-    action: 'ALLOW',
-    when: `Last release was ${thresholds.dormancyMonths} or more months ago, with no negative evidence. Finished packages are never accused.`,
-    trigger: (f) => ({ ...f, lastPublishAt: '2010-01-01T00:00:00.000Z' }),
-  },
-  {
     id: 'unknown',
     verdict: 'UNKNOWN',
     action: 'ALLOW',
-    when: 'A data source failed to answer, so no verdict can be given. The error is the evidence.',
+    when: 'The package exists and none of the rules above matched, but a data source (for example OSV) failed to answer. “No negative evidence” cannot be claimed without that answer, so the package is not called DORMANT or ALIVE. The error is the evidence.',
     trigger: (f) => ({ ...f, sourceErrors: [{ source: 'osv', error: 'timeout' }] }),
+  },
+  {
+    id: 'dormant',
+    verdict: 'DORMANT',
+    action: 'ALLOW',
+    when: `Every data source answered, nothing above matched, and the last release was ${thresholds.dormancyMonths} or more months ago. Finished packages are never accused.`,
+    trigger: (f) => ({ ...f, lastPublishAt: '2010-01-01T00:00:00.000Z' }),
   },
   {
     id: 'alive',
     verdict: 'ALIVE',
     action: 'ALLOW',
-    when: 'Nothing above matched: maintained, no known problems.',
+    when: 'Every data source answered and nothing above matched: maintained, no known problems.',
     trigger: (f) => f,
   },
 ];

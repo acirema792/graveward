@@ -128,10 +128,10 @@ async function handleScan(args: string[]) {
 async function handleHook() {
   const input = await readAllStdin();
   const decision = await decideHook(input, createDataSource);
-  if (decision.stderr) {
-    process.stderr.write(decision.stderr);
-  }
-  finish(decision.exitCode);
+  // Exit only after both streams have flushed, so a piped message is never cut off.
+  process.stdout.write(decision.stdout, () =>
+    process.stderr.write(decision.stderr, () => finish(decision.exitCode))
+  );
 }
 
 function printText(results: CheckResult[]) {

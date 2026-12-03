@@ -44,9 +44,9 @@
       ],
       "successor": {
         "kind": "version",
-        "value": "5.3.0",
-        "sourceUrl": "https://registry.npmjs.org/5.3.0",
-        "reason": "latest version"
+        "value": "4.19.2",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc",
+        "reason": "fixed version from advisory"
       }
     },
     {
@@ -110,9 +110,9 @@
       ],
       "successor": {
         "kind": "version",
-        "value": "4.18.1",
-        "sourceUrl": "https://registry.npmjs.org/4.18.1",
-        "reason": "latest version"
+        "value": "4.17.19",
+        "sourceUrl": "https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw",
+        "reason": "fixed version from advisory"
       }
     },
     {
@@ -179,9 +179,9 @@
       ],
       "successor": {
         "kind": "package",
-        "value": "node-fetch",
-        "sourceUrl": "https://registry.npmjs.org/node-fetch",
-        "reason": "request is deprecated, use node-fetch or undici"
+        "value": "the built-in fetch (Node >= 18), or undici",
+        "sourceUrl": "https://nodejs.org/docs/latest/api/globals.html#fetch",
+        "reason": "request is deprecated; Node >= 18 ships a global fetch (backed by undici), and undici is its standalone package"
       }
     }
   ]
