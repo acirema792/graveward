@@ -2288,6 +2288,12 @@ function parseSpec(rawSpec) {
   }
   return { name, range: version };
 }
+function formatSpec(spec) {
+  if (spec.range) {
+    return `${spec.name}@${spec.range}`;
+  }
+  return spec.name;
+}
 function isValidName(name) {
   if (!name) {
     return false;
@@ -2304,6 +2310,14 @@ function isValidScope(scope) {
   const name = scope.substring(1);
   return /^[a-z0-9-]+$/.test(name);
 }
+function resolveAlias(rawSpec) {
+  const outer = parseSpec(rawSpec);
+  if (!outer?.range?.startsWith("npm:")) {
+    return null;
+  }
+  const real = parseSpec(outer.range.slice("npm:".length));
+  return real ? { ...real, alias: outer.name } : null;
+}
 
 // packages/core/src/parse/install-command.ts
 function parseInstallCommand(command) {
@@ -2318,7 +2332,7 @@ function parseInstallCommand(command) {
     const specs = [];
     const skipped = [];
     for (const installCmd of installCommands) {
-      const { manager, tokens } = parseCommand(installCmd);
+      const { manager, tokens, runner } = parseCommand(installCmd);
       if (!manager) {
         continue;
       }
@@ -2326,13 +2340,25 @@ function parseInstallCommand(command) {
         const classified = classifyToken(token);
         if (classified.type === "package") {
           if (classified.value) {
+            const aliased = resolveAlias(classified.value);
+            if (aliased) {
+              specs.push({
+                rawSpec: formatSpec(aliased),
+                name: aliased.name,
+                range: aliased.range,
+                alias: aliased.alias,
+                source: "command"
+              });
+              continue;
+            }
             const parsed = parseSpec(classified.value);
             if (parsed) {
               specs.push({
                 rawSpec: classified.value,
                 name: parsed.name,
                 range: parsed.range,
-                source: "command"
+                source: "command",
+                ...runner ? { runner: true } : {}
               });
             }
           }
@@ -2353,7 +2379,7 @@ function parseInstallCommand(command) {
 }
 function extractInstallCommands(input) {
   const commands = [];
-  const managerPatterns = /(?:npm\s+(?:i|install|add)|pnpm\s+(?:add|install)|yarn\s+add|bun\s+add)/gi;
+  const managerPatterns = /(?<![\w./-])(?:(?:npm\s+(?:i|install|add|exec|x)|pnpm\s+(?:add|install|dlx)|yarn\s+(?:add|dlx)|bun\s+(?:add|x))(?![\w-])|(?:npx|bunx)(?![\w-]))/gi;
   let match;
   while ((match = managerPatterns.exec(input)) !== null) {
     let endIdx = match.index + match[0].length;
@@ -2381,10 +2407,45 @@ function extractInstallCommands(input) {
   }
   return commands;
 }
+function runnerPrefixLength(tokens) {
+  const [a, b] = tokens;
+  if (a === "npx" || a === "bunx") return 1;
+  if (a === "npm" && (b === "exec" || b === "x")) return 2;
+  if ((a === "pnpm" || a === "yarn") && b === "dlx") return 2;
+  if (a === "bun" && b === "x") return 2;
+  return 0;
+}
+var RUNNER_VALUE_FLAGS = ["--registry", "--cache", "--userconfig", "-c", "--call"];
+function parseRunner(tokens) {
+  const prefix = runnerPrefixLength(tokens);
+  if (prefix === 0) return null;
+  const explicit = [];
+  let first;
+  for (let i = prefix; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t === "--") break;
+    if (t === "-p" || t === "--package") {
+      if (i + 1 < tokens.length) explicit.push(tokens[++i]);
+    } else if (t.startsWith("--package=")) {
+      explicit.push(t.slice("--package=".length));
+    } else if (RUNNER_VALUE_FLAGS.includes(t)) {
+      i++;
+    } else if (!t.startsWith("-")) {
+      first = t;
+      break;
+    }
+  }
+  const packages = explicit.length > 0 ? explicit : first ? [first] : [];
+  return { manager: tokens.slice(0, prefix).join(" "), tokens: packages, runner: true };
+}
 function parseCommand(input) {
   const tokens = tokenize(input);
   if (tokens.length === 0) {
     return { manager: null, tokens: [] };
+  }
+  const runner = parseRunner(tokens);
+  if (runner) {
+    return runner;
   }
   let manager = null;
   let packageTokensStart = 0;
@@ -3826,11 +3887,19 @@ async function checkSpecs(specs, dataSource, options = {}) {
           reason: s.reason || "curated successor"
         };
       }
+      const evidence = spec.alias ? [
+        ...classification.evidence,
+        {
+          kind: "alias",
+          detail: `installed as alias "${spec.alias}" via npm:${spec.rawSpec}; the real package is checked`,
+          sourceUrl: ""
+        }
+      ] : classification.evidence;
       results[i] = {
         spec,
         verdict: classification.verdict,
         action: classification.action,
-        evidence: classification.evidence,
+        evidence,
         successor
       };
       done++;
@@ -4351,7 +4420,7 @@ function createDataSource(env = process.env) {
 }
 
 // packages/cli/src/hook.ts
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import { join, resolve as resolve2 } from "node:path";
 
 // packages/cli/src/bare-install.ts
@@ -4470,6 +4539,25 @@ async function readManifestFromDisk(dir) {
     return void 0;
   }
 }
+async function hasLocalBinOnDisk(dir, name) {
+  try {
+    await access(join(dir, "node_modules", ".bin", name));
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function dropLocalRunners(specs, dir, hasLocalBin) {
+  const kept = [];
+  for (const spec of specs) {
+    const local = spec.runner && !spec.range && !spec.alias && await hasLocalBin(dir, binName(spec.name));
+    if (!local) kept.push(spec);
+  }
+  return kept;
+}
+function binName(name) {
+  return name.slice(name.lastIndexOf("/") + 1);
+}
 function extractCommand(payload) {
   if (!payload || typeof payload !== "object") {
     return void 0;
@@ -4511,11 +4599,15 @@ async function decideHook(input, makeDataSource, options = {}) {
     return ALLOW;
   }
   try {
-    const specs = parseInstallCommand(command).specs;
+    const startDir = startDirectory(payload, options.cwd ?? process.cwd());
+    const specs = await dropLocalRunners(
+      parseInstallCommand(command).specs,
+      startDir,
+      options.hasLocalBin ?? hasLocalBinOnDisk
+    );
     const origins = /* @__PURE__ */ new Map();
     const notes = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
-    const startDir = startDirectory(payload, options.cwd ?? process.cwd());
     const readManifest = options.readManifest ?? readManifestFromDisk;
     for (const dir of findBareInstallDirs(command, startDir)) {
       const text = await readManifest(dir);

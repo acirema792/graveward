@@ -13,7 +13,7 @@
  * ...) are checked from the package.json in the directory they run in.
  */
 
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import {
   CheckResult,
@@ -36,6 +36,8 @@ export interface HookOptions {
   cwd?: string;
   /** Read `<dir>/package.json`; undefined when there is none. Default: the file system. */
   readManifest?: (dir: string) => Promise<string | undefined>;
+  /** Is `<dir>/node_modules/.bin/<name>` there? Default: the file system. */
+  hasLocalBin?: (dir: string, name: string) => Promise<boolean>;
 }
 
 const ALLOW: HookDecision = { exitCode: 0, stdout: '', stderr: '' };
@@ -47,6 +49,38 @@ async function readManifestFromDisk(dir: string): Promise<string | undefined> {
   } catch {
     return undefined;
   }
+}
+
+async function hasLocalBinOnDisk(dir: string, name: string): Promise<boolean> {
+  try {
+    await access(join(dir, 'node_modules', '.bin', name));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * `npx <name>` with no version runs a binary already in node_modules/.bin and downloads nothing,
+ * so there is nothing to check. Any version or alias, and every real install, is still checked.
+ */
+async function dropLocalRunners(
+  specs: Spec[],
+  dir: string,
+  hasLocalBin: (dir: string, name: string) => Promise<boolean>
+): Promise<Spec[]> {
+  const kept: Spec[] = [];
+  for (const spec of specs) {
+    const local =
+      spec.runner && !spec.range && !spec.alias && (await hasLocalBin(dir, binName(spec.name)));
+    if (!local) kept.push(spec);
+  }
+  return kept;
+}
+
+/** The bin of `@scope/tool` is usually `tool`. */
+function binName(name: string): string {
+  return name.slice(name.lastIndexOf('/') + 1);
 }
 
 /**
@@ -108,12 +142,16 @@ export async function decideHook(
   }
 
   try {
-    const specs: Spec[] = parseInstallCommand(command).specs;
+    const startDir = startDirectory(payload, options.cwd ?? process.cwd());
+    const specs: Spec[] = await dropLocalRunners(
+      parseInstallCommand(command).specs,
+      startDir,
+      options.hasLocalBin ?? hasLocalBinOnDisk
+    );
     const origins = new Map<Spec, string>();
     const notes: string[] = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
 
-    const startDir = startDirectory(payload, options.cwd ?? process.cwd());
     const readManifest = options.readManifest ?? readManifestFromDisk;
     for (const dir of findBareInstallDirs(command, startDir)) {
       const text = await readManifest(dir);

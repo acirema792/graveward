@@ -62,11 +62,22 @@ export async function checkSpecs(
         };
       }
 
+      const evidence = spec.alias
+        ? [
+            ...classification.evidence,
+            {
+              kind: 'alias',
+              detail: `installed as alias "${spec.alias}" via npm:${spec.rawSpec}; the real package is checked`,
+              sourceUrl: '',
+            },
+          ]
+        : classification.evidence;
+
       results[i] = {
         spec,
         verdict: classification.verdict,
         action: classification.action,
-        evidence: classification.evidence,
+        evidence,
         successor,
       };
       done++;
