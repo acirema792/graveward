@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Scan package.json after the agent edits it",
+      "description": "When the agent saves a package.json, scan its dependencies with Graveward and show the verdicts.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)package\\.json$",
+      "action": { "type": "command", "command": "node bin/graveward.mjs scan package.json" },
+      "timeout": 60
+    }
+  ]
+}
