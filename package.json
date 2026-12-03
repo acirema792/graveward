@@ -1,0 +1,25 @@
+{
+  "name": "graveward-monorepo",
+  "version": "1.0.0",
+  "description": "Graveward: package quality gate for npm",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "vitest --run",
+    "type-check": "tsc -b --noEmit",
+    "lint": "prettier --check .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0",
+    "fast-check": "^3.15.1"
+  }
+}

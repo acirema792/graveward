@@ -13,62 +13,62 @@ npx prettier --check .
 
 ## Tasks
 
-- [ ] 1. Scaffold npm-workspaces monorepo
-  - [ ] 1.1 Root project and TypeScript base
+- [x] 1. Scaffold npm-workspaces monorepo
+  - [x] 1.1 Root project and TypeScript base
     - Create root `package.json` with `"workspaces": ["packages/*"]`, `"type": "module"`, `engines.node >= 20`; create base `tsconfig.json` (`strict: true`, `target: ES2022`, `module: ES2022`, `moduleResolution: bundler/nodenext`).
     - Create `packages/core/package.json` and `packages/cli/package.json` as workspace packages; `graveward` bin in cli.
     - Add Prettier with default config.
     - _Implements Req 13.1 (environment), tech.md (monorepo, ESM, strict)_
-  - [ ] 1.2 Test tooling setup
+  - [x] 1.2 Test tooling setup
     - Install `vitest` and `fast-check` as dev dependencies; add `semver` to `packages/core` dependencies.
     - Add vitest config with `test.include` covering `packages/*/test`; add a trivial smoke test to prove the runner works.
     - _Footer: `npx vitest --run` passes smoke test._
 
-- [ ] 2. Core types and spec-token parser
-  - [ ] 2.1 Define core types (`src/types.ts`)
+- [x] 2. Core types and spec-token parser
+  - [x] 2.1 Define core types (`src/types.ts`)
     - `Verdict`, `Action`, `Evidence`, `Spec`, `ParseResult`, `Advisory`, `Facts`, `Successor`, `CheckResult` per design.
     - _Implements Req 6.14 (evidence shape), design "Components and Interfaces"_
-  - [ ] 2.2 Implement `src/parse/npm-spec.ts`
+  - [x] 2.2 Implement `src/parse/npm-spec.ts`
     - `parseSpec(raw): Spec | skipped` grammar: `name`, `name@version`, `name@range`, `@scope/name@tag`; `format(spec): string` for round-trip.
     - Unit tests for every grammar form, scoped names, tags, ranges; test skipped detection belongs to install-command parser (task 3).
     - _Implements Req 1.2, 4.1_
-  - [ ] 2.3 Property tests for spec round-trip
+  - [x] 2.3 Property tests for spec round-trip
     - **Property 3: Spec round-trip** — `arbitrarySpec` generator; `parseOne(format(spec))` equals `spec` on `{name, range}`.
     - **Validates: Requirements 1.2, 4.1**
-  - [ ] 2.4 Unit tests + validation
+  - [x] 2.4 Unit tests + validation
     - Unit tests for `format` on all Spec variants; `_Footer validation steps_` as defined in Overview.
 
-- [ ] 3. Install-command parser
-  - [ ] 3.1 Implement `src/parse/install-command.ts`
+- [x] 3. Install-command parser
+  - [x] 3.1 Implement `src/parse/install-command.ts`
     - Detect `npm i|install|add`, `pnpm add|install`, `yarn add`, `bun add`; ignore flags `-D`, `--save-dev`, `-E`, `-g`, `--registry <url>`; find install commands inside chained commands (`cd app && npm i x`); unsupported managers → empty result; never throw.
     - Skipped specs: local paths, git URLs, tarball URLs, `file:` references.
     - _Implements Req 1.1, 1.3, 1.4, 1.5, 1.6_
-  - [ ] 3.2 Property tests for install-command parser
+  - [x] 3.2 Property tests for install-command parser
     - **Property 1: Parsers never throw** (install-command instance) — `fc.string()` inputs, assert `ParseResult` returned.
     - **Validates: Requirements 1.6, 4.3**
     - **Property 2: Parsed-or-skipped completeness** — `arbitraryCommand` generator; every token parsed or skipped.
     - **Validates: Requirements 1.1, 1.2, 1.3, 4.2**
-  - [ ] 3.3 Unit tests + validation
+  - [x] 3.3 Unit tests + validation
     - Table tests: each manager, each flag, chained commands, unknown manager, empty input. Footer validation.
 
-- [ ] 4. package.json parser
-  - [ ] 4.1 Implement `src/parse/package-json.ts`
+- [x] 4. package.json parser
+  - [x] 4.1 Implement `src/parse/package-json.ts`
     - Extract specs from `dependencies`, `devDependencies`, `optionalDependencies`, `peerDependencies`; absent/empty fields → no specs; invalid JSON → descriptive `error` naming the failure; never throw.
     - _Implements Req 2.1, 2.2, 2.3, 2.4_
-  - [ ] 4.2 Property test: parser never throws
+  - [x] 4.2 Property test: parser never throws
     - **Property 1: Parsers never throw** (package-json instance) — `fc.string()` incl. invalid JSON, empty.
     - **Validates: Requirements 2.4, 4.3**
-  - [ ] 4.3 Unit tests + validation
+  - [x] 4.3 Unit tests + validation
     - Fixture package.json variants (all fields, some missing, empty, invalid, empty string). Footer validation.
 
-- [ ] 5. package-lock v1/v2/v3 parser
-  - [ ] 5.1 Implement `src/parse/package-lock.ts`
+- [x] 5. package-lock v1/v2/v3 parser
+  - [x] 5.1 Implement `src/parse/package-lock.ts`
     - Extract all package entries including transitives for lockfileVersion 1, 2, 3; v1 `dependencies` layout without `packages`; record dependency path from root for entries with a resolved path; unrecognized version or invalid JSON → descriptive error; never throw.
     - _Implements Req 3.1, 3.2, 3.3, 3.4, 3.5_
-  - [ ] 5.2 Property test: parser never throws
+  - [x] 5.2 Property test: parser never throws
     - **Property 1: Parsers never throw** (package-lock instance) — arbitrary strings, invalid JSON, unknown versions.
     - **Validates: Requirements 3.5, 4.3**
-  - [ ] 5.3 Unit tests + validation
+  - [x] 5.3 Unit tests + validation
     - Recorded v1/v2/v3 lockfile fixtures with transitive chains; assert paths and counts. Footer validation.
 
 - [ ] 6. DataSource interface, fixture implementation, recorded fixtures
@@ -82,14 +82,14 @@ npx prettier --check .
   - [ ] 6.3 Unit tests
     - Fixture DataSource returns bodies for known keys, `SourceError` for missing; offline assertion (no network in test env). Footer validation.
 
-- [ ] 7. Live HTTP DataSource with resilience
-  - [ ] 7.1 Implement `src/sources/live-http.ts`
+- [x] 7. Live HTTP DataSource with resilience
+  - [x] 7.1 Implement `src/sources/live-http.ts`
     - Global-`fetch` only (no Node built-ins); 8 s timeout via `AbortController`; ≤2 retries with backoff on 429/5xx; concurrency limit 8 (promise queue); in-memory URL-keyed cache for successful responses; `@scope/name` → `@scope%2Fname` encoding.
     - _Implements Req 5.1, 5.2, 5.3, 5.5, 13.1, 13.3_
-  - [ ] 7.2 Pure response adapters `src/sources/deps-dev.ts` and `src/sources/osv.ts`
+  - [x] 7.2 Pure response adapters `src/sources/deps-dev.ts` and `src/sources/osv.ts`
     - Map raw deps.dev / npm registry / downloads / OSV shapes to `Facts` fields and `Advisory` (isMalicious from `MAL-`/`CWE-506`, fixedRanges).
     - _Implements Req 5.1 (adapters), supports Req 6.3, 6.10_
-  - [ ] 7.3 Unit tests + validation
+  - [x] 7.3 Unit tests + validation
     - Adapter unit tests on recorded bodies (offline); retry/timeout/concurrency/cache tested with an injected fake fetch (not the fixture DS). Footer validation.
 
 - [ ] 8. Facts gathering module
@@ -99,30 +99,30 @@ npx prettier --check .
   - [ ] 8.2 Unit tests + validation
     - Facts assembly per fixture-backed spec; source failure → `sourceErrors` populated, no crash. Footer validation.
 
-- [ ] 9. Thresholds module
-  - [ ] 9.1 Implement `src/rules/thresholds.ts`
+- [x] 9. Thresholds module
+  - [x] 9.1 Implement `src/rules/thresholds.ts`
     - All numeric cutoffs (changeling distances, short-name length, download ratio, dormancy 24, abandoned 36, security-holding regex, typosquat keyword) in one exported object; no inline literals in rules modules.
     - _Implements Req 8.1, 8.2_
-  - [ ] 9.2 Unit tests
+  - [x] 9.2 Unit tests
     - Thresholds object exported and importable; verify a changed threshold object changes a classifier outcome (test-time override). Footer validation.
 
-- [ ] 10. Changeling detection
-  - [ ] 10.1 Implement `src/rules/changeling.ts` and `src/data/popular.json`
+- [x] 10. Changeling detection
+  - [x] 10.1 Implement `src/rules/changeling.ts` and `src/data/popular.json`
     - Damerau-Levenshtein distance; separator/digit folding; popular-name scan (top ~500 names with weeklyDownloads); match rule: distance ≤ 1 (len 4-5), ≤ 2 (len ≥ 6), or folded equality.
     - _Implements Req 6.6_
-  - [ ] 10.2 Unit tests + validation
+  - [x] 10.2 Unit tests + validation
     - `node-fetchx` vs `nodefetch`, `reaact` vs `react`, scoped names, distance boundary cases, non-popular names. Footer validation.
 
-- [ ] 11. Classifier with precedence
-  - [ ] 11.1 Implement `src/rules/classify.ts`
+- [x] 11. Classifier with precedence
+  - [x] 11.1 Implement `src/rules/classify.ts`
     - Pure `classify(spec, facts, thresholds) → {verdict, evidence}`; precedence CURSED > PHANTOM > CHANGELING > DECEASED > ABANDONED > ZOMBIE > DORMANT > ALIVE; UNKNOWN on missing facts; ≥1 evidence item always; rules 1-10 per design table incl. `typosquat` deprecation keyword (Req 6.7), security-holding regex (Req 6.4), registry 404 (Req 6.5), ZOMBIE fixed-version suggestion (Req 6.10), DORMANT 24 months (Req 6.11).
     - _Implements Req 6.1–6.17_
-  - [ ] 11.2 Property tests for classifier
+  - [x] 11.2 Property tests for classifier
     - **Property 4: Classify totality and determinism** — `arbitraryFacts`; verdict ∈ 9, evidence ≥ 1, identical on re-run.
     - **Validates: Requirements 6.1, 6.14, 6.15, 12.3**
     - **Property 5: Malicious advisory forces CURSED** — inject `MAL-` advisory into generated facts.
     - **Validates: Requirements 6.3, 6.16, 12.4**
-  - [ ] 11.3 Unit tests + validation
+  - [x] 11.3 Unit tests + validation
     - One example per rule row (fixture-backed facts for each verdict incl. UNKNOWN). Footer validation.
 
 - [ ] 12. Actions and successors

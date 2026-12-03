@@ -1,0 +1,67 @@
+/**
+ * DataSource interface: abstraction for all network-dependent operations.
+ * Implementations: live HTTP (packages/core/src/sources/live-http.ts)
+ * and fixture-backed for tests (packages/core/src/sources/fixture.ts).
+ */
+
+import {
+  DepsDevVersions,
+  DepsDevVersionDetail,
+  Scorecard,
+  NpmRegistryDoc,
+  OsvBatchResult,
+  OsvVuln,
+} from '../types.js';
+
+export type SourceError = {
+  kind: 'source-error';
+  source: string;
+  error: string;
+};
+
+export interface DataSource {
+  /**
+   * Fetch package versions from deps.dev v3.
+   * GET https://api.deps.dev/v3/systems/npm/packages/{name}
+   */
+  depsDevPackageVersions(name: string): Promise<DepsDevVersions | SourceError>;
+
+  /**
+   * Fetch version detail from deps.dev v3.
+   * GET https://api.deps.dev/v3/systems/npm/packages/{name}/versions/{version}
+   */
+  depsDevVersionDetail(name: string, version: string): Promise<DepsDevVersionDetail | SourceError>;
+
+  /**
+   * Fetch project scorecard from deps.dev (via github.com URL).
+   * GET https://api.deps.dev/v3/projects/{github.com%2Fowner%2Frepo}
+   */
+  depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError>;
+
+  /**
+   * Fetch package metadata from npm registry.
+   * GET https://registry.npmjs.org/{name}
+   * Returns 'NOT_FOUND' for 404, SourceError on other errors.
+   */
+  npmRegistryMetadata(name: string): Promise<NpmRegistryDoc | SourceError | 'NOT_FOUND'>;
+
+  /**
+   * Fetch weekly download count from npm.
+   * GET https://api.npmjs.org/downloads/point/last-week/{name}
+   */
+  npmWeeklyDownloads(name: string): Promise<{ downloads: number } | SourceError>;
+
+  /**
+   * Query OSV batch for advisories.
+   * POST https://api.osv.dev/v1/querybatch
+   */
+  osvQueryBatch(
+    queries: { name: string; version: string }[]
+  ): Promise<OsvBatchResult[] | SourceError>;
+
+  /**
+   * Fetch vulnerability detail from OSV.
+   * GET https://api.osv.dev/v1/vulns/{id}
+   */
+  osvVulnDetail(id: string): Promise<OsvVuln | SourceError>;
+}

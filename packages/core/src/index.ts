@@ -1,0 +1,30 @@
+// Graveward Core Engine public API
+
+export { check, scanFile, scanCommand } from './engine.js';
+
+export type {
+  Verdict,
+  Action,
+  Evidence,
+  Spec,
+  ParseResult,
+  Advisory,
+  Facts,
+  Successor,
+  CheckResult,
+} from './types.js';
+
+export { parseInstallCommand } from './parse/install-command.js';
+export { parsePackageJson } from './parse/package-json.js';
+export { parsePackageLock } from './parse/package-lock.js';
+export { parseSpec, formatSpec } from './parse/npm-spec.js';
+
+export { DataSource, SourceError } from './sources/datasource.js';
+export { FixtureDataSource } from './sources/fixture.js';
+export { LiveHttpDataSource } from './sources/live-http.js';
+
+export { classify } from './rules/classify.js';
+export { detectChangeling } from './rules/changeling.js';
+export { thresholds } from './rules/thresholds.js';
+
+export const version = '1.0.0';

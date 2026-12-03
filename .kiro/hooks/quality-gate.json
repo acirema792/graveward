@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Done-means-done gate",
+      "description": "On every agent stop: build all workspaces, run the tests, and require the built CLI to return a real verdict for a known package. Replaces the first gate, which could never fail (its fallback type-checked an empty root config).",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "node scripts/gate.mjs" },
+      "timeout": 300
+    }
+  ]
+}

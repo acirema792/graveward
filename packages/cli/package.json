@@ -1,0 +1,25 @@
+{
+  "name": "graveward-cli",
+  "version": "1.0.0",
+  "description": "Graveward CLI: check and scan package dependencies",
+  "type": "module",
+  "bin": {
+    "graveward": "./dist/main.js"
+  },
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest --run",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "graveward-core": "*"
+  },
+  "devDependencies": {
+    "vitest": "^1.1.0"
+  }
+}

@@ -1,0 +1,143 @@
+/**
+ * Fixture-backed DataSource for offline testing.
+ * Reads recorded HTTP bodies from test/fixtures/ keyed by URL hash.
+ * Missing fixtures return SourceError so tests can deliberately exercise UNKNOWN.
+ */
+
+import { createHash } from 'crypto';
+import { DataSource, SourceError } from './datasource.js';
+import {
+  DepsDevVersions,
+  DepsDevVersionDetail,
+  Scorecard,
+  NpmRegistryDoc,
+  OsvBatchResult,
+  OsvVuln,
+} from '../types.js';
+
+export class FixtureDataSource implements DataSource {
+  private fixtures: Map<string, unknown> = new Map();
+
+  constructor(fixtureMap?: Record<string, unknown>) {
+    if (fixtureMap) {
+      for (const [key, value] of Object.entries(fixtureMap)) {
+        this.fixtures.set(key, value);
+      }
+    }
+  }
+
+  /**
+   * Register a fixture for a URL or custom key.
+   */
+  registerFixture(urlOrKey: string, body: unknown): void {
+    // If it looks like a URL, hash it; otherwise use as-is
+    const key = urlOrKey.startsWith('http') ? hashUrl(urlOrKey) : urlOrKey;
+    this.fixtures.set(key, body);
+  }
+
+  async depsDevPackageVersions(name: string): Promise<DepsDevVersions | SourceError> {
+    const url = `https://api.deps.dev/v3/systems/npm/packages/${encodePackageName(name)}`;
+    return this.loadFixture<DepsDevVersions>(url);
+  }
+
+  async depsDevVersionDetail(
+    name: string,
+    version: string
+  ): Promise<DepsDevVersionDetail | SourceError> {
+    const url = `https://api.deps.dev/v3/systems/npm/packages/${encodePackageName(name)}/versions/${version}`;
+    return this.loadFixture<DepsDevVersionDetail>(url);
+  }
+
+  async depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError> {
+    // Convert repoUrl to project key format: https://github.com/owner/repo -> github.com%2Fowner%2Frepo
+    const projectKey = repoUrl
+      .replace(/^https?:\/\//, '')
+      .split('/')
+      .join('%2F');
+    const url = `https://api.deps.dev/v3/projects/${projectKey}`;
+    return this.loadFixture<Scorecard>(url);
+  }
+
+  async npmRegistryMetadata(name: string): Promise<NpmRegistryDoc | SourceError | 'NOT_FOUND'> {
+    const url = `https://registry.npmjs.org/${encodePackageName(name)}`;
+    const key = hashUrl(url);
+    const fixture = this.fixtures.get(key);
+
+    if (fixture === undefined) {
+      return { kind: 'source-error', source: 'npm-registry', error: `No fixture for ${url}` };
+    }
+
+    // Allow 'NOT_FOUND' as a special fixture value
+    if (fixture === 'NOT_FOUND') {
+      return 'NOT_FOUND';
+    }
+
+    return fixture as NpmRegistryDoc;
+  }
+
+  async npmWeeklyDownloads(name: string): Promise<{ downloads: number } | SourceError> {
+    const url = `https://api.npmjs.org/downloads/point/last-week/${encodePackageName(name)}`;
+    return this.loadFixture<{ downloads: number }>(url);
+  }
+
+  async osvQueryBatch(
+    queries: { name: string; version: string }[]
+  ): Promise<OsvBatchResult[] | SourceError> {
+    // For batch queries, use a deterministic key based on query count and first package
+    const key =
+      queries.length > 0 ? `osv-batch-${queries.length}-${queries[0].name}` : `osv-batch-0`;
+    const fixture = this.fixtures.get(key);
+
+    if (fixture === undefined) {
+      return {
+        kind: 'source-error',
+        source: 'osv-batch',
+        error: `No fixture for batch query`,
+      };
+    }
+
+    return fixture as OsvBatchResult[];
+  }
+
+  async osvVulnDetail(id: string): Promise<OsvVuln | SourceError> {
+    const url = `https://api.osv.dev/v1/vulns/${id}`;
+    return this.loadFixture<OsvVuln>(url);
+  }
+
+  /**
+   * Helper to load and validate fixture.
+   */
+  private async loadFixture<T>(url: string): Promise<T | SourceError> {
+    const key = hashUrl(url);
+    const fixture = this.fixtures.get(key);
+
+    if (fixture === undefined) {
+      return {
+        kind: 'source-error',
+        source: 'fixture',
+        error: `No fixture for ${url}`,
+      };
+    }
+
+    return fixture as T;
+  }
+}
+
+/**
+ * Hash a URL to create a fixture key.
+ * Uses SHA-1 to match the documentation: keyed by sha1(url).
+ */
+function hashUrl(url: string): string {
+  return createHash('sha1').update(url).digest('hex');
+}
+
+/**
+ * Encode package name for URLs: @scope/name -> @scope%2Fname
+ */
+function encodePackageName(name: string): string {
+  if (name.startsWith('@')) {
+    const [scope, pkgName] = name.split('/');
+    return `${scope}%2F${pkgName}`;
+  }
+  return name;
+}

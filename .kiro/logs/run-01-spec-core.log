@@ -1,0 +1,28 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+The user has already specified the spec type (feature), workflow (requirements-first), and name (graveward-core), so I'll begin the requirements phase.
+[tool] Sub-agent: feature-requirements-first-workflow
+[tool] status: InProgress
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+The requirements document for **graveward-core** is ready and passes validation. It captures, in EARS notation:
+
+- **Parsing** — install commands across npm/pnpm/yarn/bun (flags, chained commands, skipped local/git/tarball specs), package.json, and package-lock v1/v2/v3 with transitive dependency paths.
+- **Facts gathering** — injected DataSource over deps.dev, npm registry, downloads and OSV, with timeout, retries, concurrency, caching, and UNKNOWN-on-failure behavior.
+- **Classification** — the pure `classify(spec, facts, thresholds)` function with the full verdict precedence CURSED > PHANTOM > CHANGELING > DECEASED > ABANDONED > ZOMBIE > DORMANT > ALIVE, evidence triples, actions and successor suggestions, all thresholds in one place.
+- **CLI and hook** — `check`/`scan`/`hook` commands, text/JSON/markdown output, exit codes 0/1/2/3, and the Kiro PreToolUse contract with the actionable blocked-install message.
+- **Property-based test requirements** — the six properties you listed, plus portability constraints for the browser/Node-neutral core.
+
+The MCP server, web graveyard and Power are explicitly out of scope.
+
+You can now generate the tech design (including the correctness properties for property-based testing), or jump straight to creating a task list. Want me to proceed with the design document?
+~/.local/bin/kiro-cli chat --v3 --no-interactive --mode spec --trust-all-tool  9.80s user 3.82s system 16% cpu 1:20.61 total

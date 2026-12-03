@@ -1,0 +1,352 @@
+/**
+ * Live HTTP DataSource implementation with resilience.
+ * Features: 8s timeout, 2 retries with backoff on 429/5xx, concurrency limit 8, URL-keyed cache.
+ * Uses global fetch (Node 20+), no Node built-ins.
+ */
+
+import { DataSource, SourceError } from './datasource.js';
+import {
+  DepsDevVersions,
+  DepsDevVersionDetail,
+  Scorecard,
+  NpmRegistryDoc,
+  OsvBatchResult,
+  OsvVuln,
+} from '../types.js';
+
+const TIMEOUT_MS = 8000;
+const MAX_RETRIES = 2;
+const RETRY_BACKOFF_MS = [250, 1000];
+const CONCURRENCY_LIMIT = 8;
+
+/**
+ * Simple promise-based concurrency queue.
+ */
+class ConcurrencyQueue {
+  private activeCount = 0;
+  private queue: Array<{
+    fn: () => Promise<unknown>;
+    resolve: (value: unknown) => void;
+    reject: (error: unknown) => void;
+  }> = [];
+
+  constructor(private limit: number) {}
+
+  async run<T>(fn: () => Promise<T>): Promise<T> {
+    return new Promise((resolve, reject) => {
+      this.queue.push({ fn: fn as () => Promise<unknown>, resolve, reject });
+      this.process();
+    });
+  }
+
+  private async process(): Promise<void> {
+    if (this.activeCount >= this.limit || this.queue.length === 0) {
+      return;
+    }
+
+    this.activeCount++;
+    const task = this.queue.shift();
+    if (!task) {
+      this.activeCount--;
+      return;
+    }
+
+    try {
+      const result = await task.fn();
+      task.resolve(result);
+    } catch (error) {
+      task.reject(error);
+    } finally {
+      this.activeCount--;
+      this.process();
+    }
+  }
+}
+
+export class LiveHttpDataSource implements DataSource {
+  private cache = new Map<string, unknown>();
+  private concurrencyQueue = new ConcurrencyQueue(CONCURRENCY_LIMIT);
+
+  async depsDevPackageVersions(name: string): Promise<DepsDevVersions | SourceError> {
+    const url = `https://api.deps.dev/v3/systems/npm/packages/${encodePackageName(name)}`;
+    return this.fetchJson<DepsDevVersions>(url);
+  }
+
+  async depsDevVersionDetail(
+    name: string,
+    version: string
+  ): Promise<DepsDevVersionDetail | SourceError> {
+    const url = `https://api.deps.dev/v3/systems/npm/packages/${encodePackageName(name)}/versions/${version}`;
+    return this.fetchJson<DepsDevVersionDetail>(url);
+  }
+
+  async depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError> {
+    const projectKey = repoUrl
+      .replace(/^https?:\/\//, '')
+      .split('/')
+      .join('%2F');
+    const url = `https://api.deps.dev/v3/projects/${projectKey}`;
+    return this.fetchJson<Scorecard>(url);
+  }
+
+  async npmRegistryMetadata(name: string): Promise<NpmRegistryDoc | SourceError | 'NOT_FOUND'> {
+    const url = `https://registry.npmjs.org/${encodePackageName(name)}`;
+    const result = await this.fetchJsonWithStatus<NpmRegistryDoc>(url);
+
+    // Handle 404 specially
+    if (result === 'NOT_FOUND') {
+      return 'NOT_FOUND';
+    }
+
+    return result;
+  }
+
+  async npmWeeklyDownloads(name: string): Promise<{ downloads: number } | SourceError> {
+    const url = `https://api.npmjs.org/downloads/point/last-week/${encodePackageName(name)}`;
+    return this.fetchJson<{ downloads: number }>(url);
+  }
+
+  async osvQueryBatch(
+    queries: { name: string; version: string }[]
+  ): Promise<OsvBatchResult[] | SourceError> {
+    const url = 'https://api.osv.dev/v1/querybatch';
+    const body = { queries };
+    return this.postJson<OsvBatchResult[]>(url, body);
+  }
+
+  async osvVulnDetail(id: string): Promise<OsvVuln | SourceError> {
+    const url = `https://api.osv.dev/v1/vulns/${id}`;
+    return this.fetchJson<OsvVuln>(url);
+  }
+
+  /**
+   * Fetch JSON with retry logic and timeout.
+   */
+  private async fetchJson<T>(url: string): Promise<T | SourceError> {
+    return this.concurrencyQueue.run(async () => {
+      return this.fetchWithRetry<T>(url);
+    });
+  }
+
+  /**
+   * Fetch JSON with status code handling (404 -> 'NOT_FOUND').
+   */
+  private async fetchJsonWithStatus<T>(url: string): Promise<T | SourceError | 'NOT_FOUND'> {
+    return this.concurrencyQueue.run(async () => {
+      return this.fetchWithRetryAndStatus<T>(url);
+    });
+  }
+
+  /**
+   * POST JSON with retry logic.
+   */
+  private async postJson<T>(url: string, body: unknown): Promise<T | SourceError> {
+    return this.concurrencyQueue.run(async () => {
+      return this.postWithRetry<T>(url, body);
+    });
+  }
+
+  /**
+   * Fetch with retry on 429/5xx.
+   */
+  private async fetchWithRetry<T>(url: string): Promise<T | SourceError> {
+    const cached = this.cache.get(url);
+    if (cached !== undefined) {
+      return cached as T;
+    }
+
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+      try {
+        const response = await this.fetchWithTimeout(url);
+
+        // Retry on 429/5xx
+        if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
+          if (attempt < MAX_RETRIES) {
+            const delayMs = RETRY_BACKOFF_MS[attempt];
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            continue;
+          }
+        }
+
+        // 4xx (except 429) is an error
+        if (response.status >= 400 && response.status < 500) {
+          return {
+            kind: 'source-error',
+            source: 'http',
+            error: `HTTP ${response.status}`,
+          };
+        }
+
+        // 2xx/3xx
+        const data = await response.json();
+        this.cache.set(url, data);
+        return data as T;
+      } catch (error) {
+        const msg = error instanceof Error ? error.message : 'unknown error';
+        if (attempt === MAX_RETRIES) {
+          return {
+            kind: 'source-error',
+            source: 'http',
+            error: msg,
+          };
+        }
+        // Retry on timeout/network error
+        const delayMs = RETRY_BACKOFF_MS[attempt];
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
+
+    return {
+      kind: 'source-error',
+      source: 'http',
+      error: 'max retries exceeded',
+    };
+  }
+
+  /**
+   * Fetch with status code awareness (404 -> 'NOT_FOUND').
+   */
+  private async fetchWithRetryAndStatus<T>(url: string): Promise<T | SourceError | 'NOT_FOUND'> {
+    const cached = this.cache.get(url);
+    if (cached !== undefined) {
+      if (cached === 'NOT_FOUND') {
+        return 'NOT_FOUND';
+      }
+      return cached as T;
+    }
+
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+      try {
+        const response = await this.fetchWithTimeout(url);
+
+        // Handle 404 specially
+        if (response.status === 404) {
+          this.cache.set(url, 'NOT_FOUND');
+          return 'NOT_FOUND';
+        }
+
+        // Retry on 429/5xx
+        if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
+          if (attempt < MAX_RETRIES) {
+            const delayMs = RETRY_BACKOFF_MS[attempt];
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            continue;
+          }
+        }
+
+        // 4xx (except 404 and 429) is an error
+        if (response.status >= 400 && response.status < 500) {
+          return {
+            kind: 'source-error',
+            source: 'http',
+            error: `HTTP ${response.status}`,
+          };
+        }
+
+        // 2xx/3xx
+        const data = await response.json();
+        this.cache.set(url, data);
+        return data as T;
+      } catch (error) {
+        const msg = error instanceof Error ? error.message : 'unknown error';
+        if (attempt === MAX_RETRIES) {
+          return {
+            kind: 'source-error',
+            source: 'http',
+            error: msg,
+          };
+        }
+        // Retry on timeout/network error
+        const delayMs = RETRY_BACKOFF_MS[attempt];
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
+
+    return {
+      kind: 'source-error',
+      source: 'http',
+      error: 'max retries exceeded',
+    };
+  }
+
+  /**
+   * POST with retry on 429/5xx.
+   */
+  private async postWithRetry<T>(url: string, body: unknown): Promise<T | SourceError> {
+    // For POST, we don't cache (body may differ)
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+      try {
+        const response = await this.fetchWithTimeout(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+
+        // Retry on 429/5xx
+        if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
+          if (attempt < MAX_RETRIES) {
+            const delayMs = RETRY_BACKOFF_MS[attempt];
+            await new Promise((resolve) => setTimeout(resolve, delayMs));
+            continue;
+          }
+        }
+
+        // 4xx (except 429) is an error
+        if (response.status >= 400 && response.status < 500) {
+          return {
+            kind: 'source-error',
+            source: 'http',
+            error: `HTTP ${response.status}`,
+          };
+        }
+
+        // 2xx/3xx
+        const data = await response.json();
+        return data as T;
+      } catch (error) {
+        const msg = error instanceof Error ? error.message : 'unknown error';
+        if (attempt === MAX_RETRIES) {
+          return {
+            kind: 'source-error',
+            source: 'http',
+            error: msg,
+          };
+        }
+        // Retry on timeout/network error
+        const delayMs = RETRY_BACKOFF_MS[attempt];
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
+
+    return {
+      kind: 'source-error',
+      source: 'http',
+      error: 'max retries exceeded',
+    };
+  }
+
+  /**
+   * Fetch with 8s timeout via AbortController.
+   */
+  private async fetchWithTimeout(url: string, init?: RequestInit): Promise<Response> {
+    const controller = new AbortController();
+    const timeoutHandle = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+    try {
+      return await fetch(url, { ...init, signal: controller.signal });
+    } finally {
+      clearTimeout(timeoutHandle);
+    }
+  }
+}
+
+/**
+ * Encode package name for URLs: @scope/name -> @scope%2Fname
+ */
+function encodePackageName(name: string): string {
+  if (name.startsWith('@')) {
+    const [scope, pkgName] = name.split('/');
+    return `${scope}%2F${pkgName}`;
+  }
+  return name;
+}

@@ -1,0 +1,11 @@
+Implement the spec .kiro/specs/graveward-core/ by executing tasks.md in order, starting at task 1. For each task: write the code and its tests, run the task's validation footer, fix failures, then mark the task checkbox [x] in tasks.md before moving on. Keep going through all 16 tasks without stopping to ask for confirmation.
+
+Before task 1, create a Kiro agent hook file .kiro/hooks/quality-gate.json in the current hooks format:
+{"version":"v1","hooks":[{"name":"Quality gate on stop","description":"Run the test suite and type check whenever the agent stops, so no task is reported done while red.","trigger":"Stop","action":{"type":"command","command":"npm test --silent --if-present && npx tsc -b --noEmit 2>/dev/null || npx tsc --noEmit"},"timeout":180}]}
+(adjust the command once the workspace scripts exist so it really runs vitest and tsc).
+
+Notes:
+- The bundled popular-package list (packages/core/src/data/popular.json) must hold real data: write a script scripts/build-popular.mjs that fetches the top npm packages from the npm search API (https://registry.npmjs.org/-/v1/search?text=not:insecure&popularity=1.0&size=250 with from=0,250,500,750) and their weekly downloads from https://api.npmjs.org/downloads/point/last-week/<name>, and writes [{name, weeklyDownloads}] sorted by downloads. Run it once and commit the output. Make sure express, react, lodash, cross-env, axios, chalk, moment, request, debug are present (append them if the search API misses them, with their fetched downloads).
+- successors.json: curated entries only, each with a sourceUrl (the deprecation notice or official docs). At least: request, request-promise, left-pad, tslint, istanbul, node-uuid, q, path-is-absolute, @babel/polyfill, moment, node-sass, gulp-util, har-validator.
+- Record HTTP fixtures for tests by fetching the real endpoints once in a script (scripts/record-fixtures.mjs) for a handful of packages (event-stream@3.3.6, request, ms, react, nodemailer-pro, loadsh), so tests are offline but realistic.
+- Use semver for ranges. Keep core free of Node built-ins.

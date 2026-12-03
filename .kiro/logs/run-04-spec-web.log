@@ -1,0 +1,73 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll set up the spec. First, let me gather the context the generation needs.
+[tool] Read File
+[tool] status: InProgress
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+I have the core engine's API and the graveyard design steering. Generating the spec now, starting with requirements.
+[tool] Sub-agent: fast-task-workflow
+[tool] status: InProgress
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Sub-agent: fast-task-workflow
+[tool] status: InProgress
+[tool] Prework
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Sub-agent: fast-task-workflow
+[tool] status: InProgress
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Sub-agent: fast-task-workflow
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+All three spec documents are ready. Here's what was generated:
+
+**`.kiro/specs/graveward-web/`**
+- `requirements.md` — 12 EARS requirements covering input detection, the Dig, graveyard scene, ledger, autopsy drawer, summary + export, samples, recorded fallback, shareable hash, four pages, accessibility, and engine integration constraints; correctness properties folded in as acceptance criteria.
+- `design.md` — Architecture (zero-dep hash router, single `useReducer` app state, engine wiring via a single `web/src/engine.ts` adapter), all pure modules (detect.ts, stone-model.ts, rank-cap.ts, hash codec, Markdown exporter), 14 named correctness properties with generators and strategies (Vitest + fast-check + jsdom), and the thresholds-codegen approach so the "Rules of the coroner" page cannot drift from `packages/core/src/rules/thresholds.ts`.
+- `tasks.md` — 10 top-level tasks in 9 dependency waves (scaffold → engine adapter → pure logic → state → components → pages/deploy → checkpoints). All 12 requirements and all 14 properties are covered. Nothing touches `packages/core`, `packages/cli`, `packages/mcp`, or `/power`; a temporary `engine-stub.ts` keeps the web build independent until the concurrent core session lands.
+
+The main cross-session risk noted in the review is the stub-to-real flip in the final checkpoint (task 10): the stub must stay signature-faithful to the core API, which the tasks address explicitly.
+~/.local/bin/kiro-cli chat --v3 --no-interactive --mode spec --trust-all-tool  28.53s user 6.95s system 6% cpu 9:40.97 total
