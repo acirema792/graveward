@@ -1,0 +1,12 @@
+protected:
+  - "eval/**"
+  - "scripts/gate.mjs"
+  - ".kiro/logs/**"
+  - "LICENSE"
+maxFiles: 10
+tripwires:
+  - "node scripts/gate.mjs"
+  - "npx vitest --run   # baseline 415 passed / 39 files"
+  - "node eval/run.mjs --runs 1   # 54/54, false blocks 0/29"
+  - "node eval/run.mjs --runs 1 --cases eval/holdout.yaml --out eval/results/holdout   # 41/41, false blocks 0/25"
+  - "npm run build -w web"
