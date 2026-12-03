@@ -1,5 +1,6 @@
 import { Component, useRef, useState, type ReactNode } from 'react';
 import type { CheckResult, DepTree } from '../engine';
+import { shouldOfferRecorded } from '../dig/failure-ratio';
 import { summariseSourceFailures, sourceErrorMessage } from '../results/source-error-message';
 import { AutopsyDrawer } from './autopsy-drawer';
 import { ExportBar } from './export-bar';
@@ -40,6 +41,8 @@ export function ResultsView({ results, depTree, sourceLabel, onRetry }: ResultsV
   const [open, setOpen] = useState<number | null>(null);
   const invoker = useRef<HTMLElement | null>(null);
   const failures = summariseSourceFailures(results);
+  // A few UNKNOWN packages get a quiet line; when most failed it stays a red alert.
+  const mostFailed = shouldOfferRecorded(results);
 
   function openAutopsy(index: number, el: HTMLElement) {
     invoker.current = el;
@@ -57,9 +60,16 @@ export function ResultsView({ results, depTree, sourceLabel, onRetry }: ResultsV
     <ResultsBoundary>
       <SummaryBanner results={results} label={sourceLabel} />
       {failures.length > 0 && (
-        <ul className="alert-list" aria-label="Data source problems">
+        <ul
+          className={mostFailed ? 'alert-list' : 'alert-list quiet-list'}
+          aria-label="Data source problems"
+        >
           {failures.map((f) => (
-            <li key={f.source} className="alert" role="alert">
+            <li
+              key={f.source}
+              className={mostFailed ? 'alert' : 'quiet-note'}
+              role={mostFailed ? 'alert' : undefined}
+            >
               {sourceErrorMessage(f)}{' '}
               <button type="button" className="link-button" onClick={onRetry}>
                 Retry

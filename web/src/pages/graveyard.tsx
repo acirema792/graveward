@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { InputPanel } from '../components/input-panel';
+import { RecordedPreview } from '../components/recorded-preview';
 import { OfferRecorded, RecordedBanner } from '../components/recorded-banner';
 import { ResultsView } from '../components/results-view';
 import { SampleBar } from '../components/sample-bar';
@@ -86,10 +87,15 @@ export function GraveyardPage({ deps }: { deps?: DigDeps }) {
 
   return (
     <div className="graveyard-page">
-      <section className="hero">
+      <section className="hero hero-head">
         <h1 className="hero-title" tabIndex={-1} id="page-title">
           How haunted is your <span className="mono">node_modules</span>?
         </h1>
+      </section>
+
+      {inputView && <RecordedPreview />}
+
+      <section className="hero">
         <p className="hero-sub">
           Graveward stands between your AI coding agent and{' '}
           <span className="mono">npm install</span>, so nothing dead, cursed or imaginary gets in.
@@ -112,7 +118,11 @@ export function GraveyardPage({ deps }: { deps?: DigDeps }) {
             <>
               <SampleBar
                 disabled={state.view === 'digging'}
-                onLoad={(text) => dispatch({ type: 'edit', input: text })}
+                onLoad={(text, sample) =>
+                  // A sample click digs at once. "Your own repo" only fills the box: the user
+                  // typed that URL themselves and may want to check it before digging.
+                  sample.id === 'own-repo' ? dispatch({ type: 'edit', input: text }) : start(text)
+                }
               />
               <p className="muted demo-link">
                 Or see{' '}

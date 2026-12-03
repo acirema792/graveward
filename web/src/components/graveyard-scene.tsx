@@ -14,7 +14,10 @@ export interface SceneProps {
   results: CheckResult[];
   depTree?: DepTree;
   onOpen: (resultIndex: number, invoker: HTMLElement) => void;
-  onShowLedger: () => void;
+  /** Omitted on the first-load preview, where there is no ledger to show. */
+  onShowLedger?: () => void;
+  /** Drop the hint line: the first-load preview carries its own caption. */
+  compact?: boolean;
 }
 
 function resultIndex(stone: Stone): number {
@@ -168,8 +171,14 @@ function StoneGroup({
         fill="transparent"
       />
       <StoneArt shape={s.shape} h={p.drawnHeight} />
-      <text className="stone-name" y={16} textAnchor="middle">
-        {s.name.length > 15 ? `${s.name.slice(0, 14)}…` : s.name}
+      <text
+        className="stone-name"
+        y={16}
+        textAnchor="middle"
+        // Counter-scale so the label stays about 14 units tall however big the stone is.
+        style={{ fontSize: `${(14 / p.scale).toFixed(1)}px` }}
+      >
+        {s.name.length > 13 ? `${s.name.slice(0, 12)}…` : s.name}
       </text>
     </g>
   );
@@ -198,7 +207,7 @@ function StoneList({ stones, onOpen }: { stones: Stone[]; onOpen: SceneProps['on
   );
 }
 
-export function GraveyardScene({ results, depTree, onOpen, onShowLedger }: SceneProps) {
+export function GraveyardScene({ results, depTree, onOpen, onShowLedger, compact }: SceneProps) {
   const narrow = useNarrow();
   const [active, setActive] = useState<string | null>(null);
   const stones = useMemo(() => toStones(results, depTree), [results, depTree]);
@@ -209,15 +218,19 @@ export function GraveyardScene({ results, depTree, onOpen, onShowLedger }: Scene
 
   return (
     <section className="scene" aria-label="Graveyard scene" data-fog={fog.toFixed(2)}>
-      <div className="scene-bar">
-        <p className="scene-hint">
-          One stone per package. Height is how many packages depend on it; direct dependencies stand
-          in front.
-        </p>
-        <button type="button" className="btn btn-small" onClick={onShowLedger}>
-          View the ledger
-        </button>
-      </div>
+      {!compact && (
+        <div className="scene-bar">
+          <p className="scene-hint">
+            One stone per package. Height is how many packages depend on it; direct dependencies
+            stand in front.
+          </p>
+          {onShowLedger && (
+            <button type="button" className="btn btn-small" onClick={onShowLedger}>
+              View the ledger
+            </button>
+          )}
+        </div>
+      )}
       {narrow ? (
         <StoneList stones={shown} onOpen={onOpen} />
       ) : (

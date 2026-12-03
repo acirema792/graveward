@@ -277,22 +277,28 @@ describe('Feature: graveward-web, Property 14: Sample data stays inert until act
   const never: EngineRunner = vi.fn(async () => []);
   const deps = { engine: never, fetch: () => Promise.reject(new Error('no network in tests')) };
 
-  it('starts empty, labels every sample "Sample", fills on activation without digging', async () => {
+  it('starts empty and labels every sample "Sample"; nothing is pre-filled or dug on load', () => {
     render(<GraveyardPage deps={deps} />);
     const box = screen.getByRole('textbox') as HTMLTextAreaElement;
     expect(box.value).toBe('');
     expect(screen.getAllByText('Sample')).toHaveLength(4);
+    expect(never).not.toHaveBeenCalled();
+  });
+
+  it('a sample click loads the sample and starts the Dig at once (F10)', async () => {
     for (const s of SAMPLES.filter((x) => x.text !== null)) {
+      vi.mocked(never).mockClear();
+      render(<GraveyardPage deps={deps} />);
       fireEvent.click(
         screen.getByRole('button', {
           name: new RegExp(`Sample\\s*${s.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`),
         })
       );
       expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe(s.text);
-      expect((screen.getByRole('textbox') as HTMLTextAreaElement).disabled).toBe(false);
-      await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/Detected:/));
+      await waitFor(() => expect(never).toHaveBeenCalledTimes(1));
+      cleanup();
     }
-    expect(never).not.toHaveBeenCalled();
+    vi.mocked(never).mockClear(); // later tests in this block assert it was never called
   });
 
   it('"Your own repo" prompts for a GitHub URL and treats it as a github-url input', async () => {
