@@ -147,9 +147,20 @@ describe('Rules of the coroner stay in step with classify()', () => {
     expect(Object.keys(MATCHES).sort(), 'every row needs a matcher').toEqual(
       PRECEDENCE.map((r) => r.id).sort()
     );
+    // One targeted arbitrary per PRECEDENCE row (that row's trigger on clean facts, so no earlier
+    // row matches), mixed with the random arbitrary: every row is generated, not left to chance.
+    // Weights: random facts 120, each row target 1, so ~91% of the runs are random facts.
+    const arbTargeted = PRECEDENCE.map((r) => ({
+      arbitrary: fc.constant(r.trigger(base)),
+      weight: 1,
+    }));
+    const arbAny: fc.Arbitrary<Facts> = fc.oneof(
+      { arbitrary: arbFacts, weight: 120 },
+      ...arbTargeted
+    );
     const reached = new Set<string>();
     fc.assert(
-      fc.property(arbFacts, (f) => {
+      fc.property(arbAny, (f) => {
         const row = PRECEDENCE.find((r) => MATCHES[r.id](f));
         expect(row, 'some row must match; the last row is the catch-all').toBeDefined();
         const r = run(f);
