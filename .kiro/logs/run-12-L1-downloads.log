@@ -1,0 +1,93 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+L1 is fixed in `packages/core`. `node scripts/gate.mjs` exits 0 and `npm run build -w web` succeeds. I didn't run the web app in a browser, so I haven't confirmed the fix on the live site.
+
+**What changed**
+- **`src/rules/changeling.ts`:** I added `isChangelingCandidate(name, popular)`, which uses the same distance and separator-folding thresholds as `detectChangeling`. It returns false for scoped names and for names already in `popular.json`.
+- **`src/facts.ts`:** `gatherFacts` takes the popular list as an optional third argument and calls `npmWeeklyDownloads` only for candidates. Without a list, nothing is a candidate. I added no hard-coded package names.
+- **`src/engine.ts`:** passes the popular list to `gatherFacts`.
+- **`src/index.ts`:** exports `isChangelingCandidate`.
+- **`test/downloads-scope.test.ts`** (new): the regression tests, using the fixture DataSource.
+
+**Candidate with downloads unavailable**
+The classifier needed no change. The typosquat-deprecation rule already ran before the UNKNOWN rule, so a candidate with a "typosquat" deprecation stays CHANGELING. Without that text it ends up UNKNOWN with `npm-downloads: <error>` as evidence. A candidate that is also DECEASED, ZOMBIE or ABANDONED keeps that verdict, because those rules come before UNKNOWN.
+
+**Tests**
+- **(a)** `ms`, `react` and `chalk@5.6.2` make zero downloads requests.
+- **(b)** With the downloads source failing, `ms`, `react` and `chalk@5.6.1` keep their verdicts and show no downloads error.
+- **(c)** `loadsh` and `expres` are still CHANGELING, with `lodash` and `express` as successors.
+
+I also added tests for the candidate-with-failed-downloads cases above and for `isChangelingCandidate`. The only test change is the new file; no existing test or expected value was touched.
+
+**Fixtures:** `expres` has no recorded fixture, so test (c) stubs its packument and download count in the test file.
+
+**Bundles and samples:** I didn't run `npm run bundle` or touch the recorded web samples. With recorded fixtures none of their verdicts change, and the web engine-integration tests pass.
+
+I left `eval/` alone. The `loop/`, `.kiro/logs/`, `loop/audits/` and `eval/results/realworld.log` changes in `git status` were already there before I started.
+
+**Files changed (5 of the 10 allowed):**
+- `packages/core/src/engine.ts`
+- `packages/core/src/facts.ts`
+- `packages/core/src/index.ts`
+- `packages/core/src/rules/changeling.ts`
+- `packages/core/test/downloads-scope.test.ts` (new)
+
+real	4m43.860s
+user	2m35.486s
+sys	0m31.499s
+EXIT 0

@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-03T17:04:18.883Z",
+  "trees": [
+    {
+      "pkg": "next",
+      "version": "16.4.6",
+      "role": "control",
+      "packages": 51,
+      "checked": 51,
+      "seconds": 52.5,
+      "counts": {
+        "ALIVE": 48,
+        "UNKNOWN": 1,
+        "DORMANT": 2
+      },
+      "blocks": [],
+      "warns": []
+    },
+    {
+      "pkg": "eslint",
+      "version": "10.14.0",
+      "role": "control",
+      "packages": 77,
+      "checked": 77,
+      "seconds": 104.2,
+      "counts": {
+        "ALIVE": 43,
+        "UNKNOWN": 5,
+        "DORMANT": 27,
+        "ZOMBIE": 2
+      },
+      "blocks": [],
+      "warns": [
+        "cross-spawn@7.0.6 ZOMBIE",
+        "minimatch@10.2.6 ZOMBIE"
+      ]
+    },
+    {
+      "pkg": "vite",
+      "version": "6.4.6",
+      "role": "control",
+      "packages": 64,
+      "checked": 64,
+      "seconds": 84.6,
+      "counts": {
+        "ALIVE": 54,
+        "UNKNOWN": 8,
+        "DORMANT": 2
+      },
+      "blocks": [],
+      "warns": []
+    },
+    {
+      "pkg": "express",
+      "version": "5.3.0",
+      "role": "control",
+      "packages": 68,
+      "checked": 68,
+      "seconds": 95.3,
+      "counts": {
+        "ALIVE": 34,
+        "DORMANT": 26,
+        "UNKNOWN": 8
+      },
+      "blocks": [],
+      "warns": []
+    },
+    {
+      "pkg": "fastify",
+      "version": "5.12.8",
+      "role": "control",
+      "packages": 48,
+      "checked": 48,
+      "seconds": 74.9,
+      "counts": {
+        "ALIVE": 27,
+        "UNKNOWN": 10,
+        "DORMANT": 11
+      },
+      "blocks": [],
+      "warns": []
+    }
+  ]
+}

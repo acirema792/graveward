@@ -1,1 +1,11 @@
-{"goal":"Judged quality >= 9.0 with published numbers unchanged except by real improvements","attempts":[]}
+{
+ "goal": "Judged quality >= 9.0 with published numbers unchanged except by real improvements",
+ "attempts": [
+  {
+   "round": 1,
+   "finding": "L1",
+   "action": "kiro run 12: downloads only for changeling candidates; downloads failure never forces UNKNOWN",
+   "outcome": "pending"
+  }
+ ]
+}
