@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Graveward guard",
+      "description": "Block installs of phantom, cursed or look-alike npm packages before the agent's shell runs them; warn on deceased, abandoned and zombie packages with the successor.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": { "type": "command", "command": "node ../../bin/graveward.mjs hook" },
+      "timeout": 30
+    }
+  ]
+}
