@@ -43,6 +43,10 @@ export function WardYourAgentPage() {
         copyLabel="Copy curl line"
       />
       <Snippet title="The hook" file={HOOK_FILE} code={HOOK_JSON} copyLabel="Copy hook JSON" />
+      <p>
+        Optional: set <code>GRAVEWARD_FAIL_CLOSED=1</code> in the hook’s environment and it blocks
+        packages that could not be verified, instead of letting them through.
+      </p>
 
       <h2>3. Without the Power: the MCP server by hand</h2>
       <p>

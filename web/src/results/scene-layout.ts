@@ -14,6 +14,16 @@ export const BOTTOM_PAD = 70;
 export const STONE_BASE_HEIGHT = 44;
 export const STONE_HEIGHT_STEP = 14;
 
+/**
+ * The moon (and the radius its glow fades out at), in scene units. It sits in the top-right
+ * corner of the sky, small enough that moon and glow end above the fence at MIN_BASELINE.
+ */
+export const MOON = { cx: 838, cy: 40, r: 30, glow: 80 };
+/** Clear sky kept between the moon's lower edge and the top of any stone beneath it. */
+export const MOON_GAP = 8;
+/** Half the width a stone's art covers, at scale 1 (headstone, arms and soil mound). */
+export const STONE_HALF_WIDTH = 36;
+
 export interface PlacedStone {
   stone: Stone;
   x: number;
@@ -30,6 +40,24 @@ export interface SceneLayout {
   width: number;
   height: number;
   placed: PlacedStone[];
+}
+
+export interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/** Where a placed stone is drawn: the art plus its soil mound, in scene units. */
+export function stoneBounds(p: PlacedStone): Box {
+  const half = STONE_HALF_WIDTH * p.scale;
+  return {
+    left: p.x - half,
+    right: p.x + half,
+    top: p.y - p.drawnHeight * p.scale,
+    bottom: p.y + 10 * p.scale,
+  };
 }
 
 export function stoneDrawnHeight(height: number): number {
@@ -80,8 +108,6 @@ export function layoutScene(stones: Stone[]): SceneLayout {
       ),
     0
   );
-  const baseline = Math.max(MIN_BASELINE, reach + TOP_MARGIN);
-  const height = baseline + BOTTOM_PAD;
   const placed: PlacedStone[] = [];
   lines.forEach((line, k) => {
     const slot = (SCENE_WIDTH - 2 * EDGE) / Math.max(line.length, 6);
@@ -93,13 +119,23 @@ export function layoutScene(stones: Stone[]): SceneLayout {
       placed.push({
         stone,
         x: start + slot * (slotIndex + 0.5) + jitter,
-        y: baseline - k * LINE_PITCH,
+        // Height above the baseline for now; the baseline is added below.
+        y: -k * LINE_PITCH,
         scale: scaleOf(k),
         line: k,
         drawnHeight: stoneDrawnHeight(stone.height),
       });
     });
   });
+  // A stone standing under the moon needs the sky tall enough to leave the moon clear.
+  const moonNeed = placed.reduce((m, p) => {
+    const b = stoneBounds(p);
+    const underMoon = b.right > MOON.cx - MOON.r && b.left < MOON.cx + MOON.r;
+    return underMoon ? Math.max(m, MOON.cy + MOON.r + MOON_GAP - b.top) : m;
+  }, 0);
+  const baseline = Math.max(MIN_BASELINE, reach + TOP_MARGIN, moonNeed);
+  const height = baseline + BOTTOM_PAD;
+  for (const p of placed) p.y += baseline;
   // Painter's order: farthest first, so nearer stones cover them.
   placed.sort((a, b) => b.line - a.line || a.x - b.x);
   return { width: SCENE_WIDTH, height, placed };

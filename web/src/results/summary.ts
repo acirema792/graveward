@@ -9,6 +9,8 @@ export interface Summary {
   /** Packages whose action is WARN. */
   warn: number;
   fogDensity: number;
+  /** What the blocked rows name to use instead, when every one of them names something. */
+  gateNamed: 'versions' | 'alternatives' | null;
 }
 
 export function summarise(results: CheckResult[]): Summary {
@@ -20,12 +22,20 @@ export function summarise(results: CheckResult[]): Summary {
     if (r.action === 'BLOCK') block += 1;
     if (r.action === 'WARN') warn += 1;
   }
+  const blocked = results.filter((r) => r.action === 'BLOCK');
+  const gateNamed =
+    blocked.length === 0 || blocked.some((r) => !r.successor)
+      ? null
+      : blocked.every((r) => r.successor?.kind === 'version')
+        ? 'versions'
+        : 'alternatives';
   return {
     total: results.length,
     byVerdict,
     block,
     warn,
     fogDensity: fogDensity(results),
+    gateNamed,
   };
 }
 
@@ -36,10 +46,20 @@ export function fogDensity(results: Pick<CheckResult, 'verdict'>[]): number {
   return 1 - alive / results.length;
 }
 
-/** The verdict of the night. The only numbers in the sentence are the BLOCK and WARN counts. */
-export function verdictOfTheNight(s: Pick<Summary, 'block' | 'warn' | 'total'>): string {
-  const stop = `${s.block} must be stopped at the gate`;
-  const resurrect = `${s.warn} ${s.warn === 1 ? 'needs' : 'need'} resurrection`;
+/**
+ * The verdict of the night. The only numbers in the sentence are the BLOCK and WARN counts.
+ * When every blocked row names a way out, say so: "0 need resurrection" alone would read as
+ * "nothing can be saved".
+ */
+export function verdictOfTheNight(
+  s: Pick<Summary, 'block' | 'warn' | 'total'> & Partial<Pick<Summary, 'gateNamed'>>
+): string {
+  const named = s.gateNamed
+    ? ` — ${s.gateNamed === 'versions' ? 'clean versions' : 'alternatives'} named`
+    : '';
+  const stop = `${s.block} must be stopped at the gate${named}`;
+  const more = s.gateNamed ? ' more' : '';
+  const resurrect = `${s.warn}${more} ${s.warn === 1 ? 'needs' : 'need'} resurrection`;
   if (s.total === 0) return `Nothing to examine. ${stop}, ${resurrect}.`;
   if (s.block === 0 && s.warn === 0) return `A quiet night. ${stop}, ${resurrect}.`;
   return `${stop}, ${resurrect}.`;
