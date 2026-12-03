@@ -10,22 +10,54 @@ the evidence behind it, and a successor when one is known.
 - **ALIVE / DORMANT / UNKNOWN**: allowed. UNKNOWN means a data source failed.
 
 This power gives you the MCP tools and the skill. It does not install a hook by itself, so add the
-hook below if you want the shell to be guarded too.
+hook in section 3 if you want the shell to be guarded too.
 
-## 1. MCP server
+## 1. Install
 
-`mcp.json` starts the server with `node bin/graveward-mcp.mjs`. The path is relative to the workspace
-root, so the workspace must contain `bin/graveward-mcp.mjs`. Either:
+The power carries its own bundles, so nothing is copied by hand:
 
-- copy `bin/graveward-mcp.mjs` from the Graveward repository into your project's `bin/` folder, or
-- edit `mcp.json` and put the absolute path to the file in `args`.
+```
+power/graveward/bin/graveward.mjs       CLI (check, scan, hook)
+power/graveward/bin/graveward-mcp.mjs   MCP server (stdio)
+```
 
-No install step, no API key, no network setup beyond what `node` already has.
+Install it from a checkout of the repository, or import the folder in Kiro (Powers panel, Add Custom Power,
+Import power from a folder):
 
-## 2. Shell hook (optional, recommended)
+```
+kiro-cli powers install ./power/graveward
+```
 
-The hook blocks `npm`, `pnpm`, `yarn` and `bun` install commands that contain a BLOCK package. It
-needs `bin/graveward.mjs`, placed the same way as above. Create `.kiro/hooks/graveward-guard.json`:
+Kiro copies the whole power folder, `bin/` included. With `kiro-cli` 3.8.1 on macOS it lands in
+`~/.kiro/powers/installed/graveward/`. Maintainers refresh the bundles with `npm run bundle` followed by
+`npm run bundle:power`.
+
+## 2. MCP server
+
+`mcp.json` starts the bundled server with `node bin/graveward-mcp.mjs`. The Kiro Powers documentation
+(kiro.dev/docs/powers/ and kiro.dev/docs/powers/create/) does not say what a relative path in
+`mcp.json` is resolved against, and the install step copies `mcp.json` unchanged. So this path is not
+documented as relative to the power directory. If the `graveward` tools do not appear after install, edit
+the installed `mcp.json` and use the absolute path to the bundled server:
+
+```json
+{
+  "mcpServers": {
+    "graveward": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/.kiro/powers/installed/graveward/bin/graveward-mcp.mjs"]
+    }
+  }
+}
+```
+
+No build step, no API key, no network setup beyond what `node` already has.
+
+## 3. Shell hook (optional, recommended)
+
+The hook blocks `npm`, `pnpm`, `yarn` and `bun` install commands that contain a BLOCK package. A power
+cannot install a hook, so add it yourself. Point it at the power's bundled CLI by absolute path (the
+hook's working directory is the project, not the power). Create `.kiro/hooks/graveward-guard.json`:
 
 ```json
 {
@@ -38,7 +70,7 @@ needs `bin/graveward.mjs`, placed the same way as above. Create `.kiro/hooks/gra
       "matcher": "shell",
       "action": {
         "type": "command",
-        "command": "node bin/graveward.mjs hook"
+        "command": "node /ABSOLUTE/PATH/TO/.kiro/powers/installed/graveward/bin/graveward.mjs hook"
       },
       "timeout": 30
     }
@@ -55,7 +87,7 @@ The hook also covers bare installs (`npm install`, `npm i`, `npm ci`, `pnpm inst
 tool call's `cwd`, else the hook's, plus any `cd <dir> &&` prefix) and applies the same rules to its
 dependencies. No `package.json` means allow.
 
-## 3. Check it works
+## 4. Check it works
 
 Ask the agent to run `npm install nodemailer-pro`. Graveward reports PHANTOM and the install does not
 run.

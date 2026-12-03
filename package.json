@@ -17,7 +17,8 @@
     "type-check": "tsc -b --noEmit",
     "lint": "prettier --check .",
     "format": "prettier --write .",
-    "bundle": "node scripts/bundle.mjs"
+    "bundle": "node scripts/bundle.mjs",
+    "bundle:power": "node scripts/bundle-power.mjs"
   },
   "devDependencies": {
     "@types/node": "^20.10.6",
