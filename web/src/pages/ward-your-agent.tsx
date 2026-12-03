@@ -3,6 +3,7 @@ import {
   CURL_LINE,
   HOOK_FILE,
   HOOK_JSON,
+  MCP_CURL_LINE,
   MCP_FILE,
   MCP_JSON,
   POWER_COMMAND,
@@ -44,6 +45,12 @@ export function WardYourAgentPage() {
         With the MCP server the agent can check a name before it chooses a dependency, which is
         better than being stopped after. It talks over stdio and needs no key.
       </p>
+      <Snippet
+        title="Fetch the MCP server"
+        file=".kiro/graveward-mcp.mjs"
+        code={MCP_CURL_LINE}
+        copyLabel="Copy curl line"
+      />
       <Snippet title="MCP config" file={MCP_FILE} code={MCP_JSON} copyLabel="Copy MCP config" />
 
       <h2>What the guard does</h2>
