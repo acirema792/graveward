@@ -5,7 +5,7 @@
  */
 
 import { ParseResult, Spec } from '../types.js';
-import { parseSpec } from './npm-spec.js';
+import { dependencySpec } from './npm-spec.js';
 
 const DEPENDENCY_FIELDS = [
   'dependencies',
@@ -74,25 +74,17 @@ export function parsePackageJson(text: string, options: PackageJsonOptions = {})
           continue; // skip non-string values
         }
 
-        // Build the spec string as name@version
         const rawSpec = `${name}@${version}`;
+        const notRegistry = nonRegistryReason(version);
+        const spec = notRegistry ? null : dependencySpec(name, version, 'package.json');
         const reason =
-          nonRegistryReason(version) ??
-          (siblings.has(name) ? 'workspace' : undefined) ??
-          (privateScopes.has(name.split('/')[0]) ? 'private-registry' : undefined);
+          notRegistry ??
+          (spec && siblings.has(spec.name) ? 'workspace' : undefined) ??
+          (spec && privateScopes.has(spec.name.split('/')[0]) ? 'private-registry' : undefined);
         if (reason) {
           skipped.push({ raw: rawSpec, reason });
-          continue;
-        }
-        const parsed = parseSpec(rawSpec);
-
-        if (parsed) {
-          specs.push({
-            rawSpec,
-            name: parsed.name,
-            range: parsed.range,
-            source: 'package.json',
-          });
+        } else if (spec) {
+          specs.push(spec);
         }
       }
     }

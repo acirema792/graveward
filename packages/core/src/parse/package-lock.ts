@@ -5,7 +5,7 @@
  */
 
 import { LockfileEntry, ParseResult, Spec } from '../types.js';
-import { parseSpec } from './npm-spec.js';
+import { dependencySpec, parseSpec } from './npm-spec.js';
 
 export function parsePackageLock(text: string): ParseResult {
   if (!text || typeof text !== 'string') {
@@ -87,16 +87,8 @@ function extractFromV1(lock: Record<string, unknown>, specs: Spec[]): void {
       continue;
     }
 
-    const rawSpec = `${name}@${version}`;
-    const parsed = parseSpec(rawSpec);
-    if (parsed) {
-      specs.push({
-        rawSpec,
-        name: parsed.name,
-        range: parsed.range,
-        source: 'lockfile',
-      });
-    }
+    const spec = dependencySpec(name, version, 'lockfile');
+    if (spec) specs.push(spec);
 
     // Recursively extract nested dependencies
     const nested = dep.dependencies as Record<string, unknown> | undefined;
@@ -125,17 +117,8 @@ function extractFromV1Nested(
       continue;
     }
 
-    const rawSpec = `${name}@${version}`;
-    const parsed = parseSpec(rawSpec);
-    if (parsed) {
-      specs.push({
-        rawSpec,
-        name: parsed.name,
-        range: parsed.range,
-        source: 'lockfile',
-        path: path.length > 0 ? path : undefined,
-      });
-    }
+    const spec = dependencySpec(name, version, 'lockfile', path);
+    if (spec) specs.push(spec);
 
     // Recursively extract further nested dependencies
     const nested = dep.dependencies as Record<string, unknown> | undefined;

@@ -137,3 +137,31 @@ export function resolveAlias(rawSpec: string): {
   const real = parseSpec(outer.range.slice('npm:'.length));
   return real ? { ...real, alias: outer.name } : null;
 }
+
+/**
+ * The Spec for a dependency declared as `name: range` in a manifest or lockfile. An npm alias
+ * (`"lodash": "npm:loadsh@^1"`) resolves to the real package, exactly as on the command line.
+ * Null when `name@range` does not match the grammar.
+ */
+export function dependencySpec(
+  name: string,
+  range: string,
+  source: Spec['source'],
+  path?: string[]
+): Spec | null {
+  const withPath = path && path.length > 0 ? { path } : {};
+  const rawSpec = `${name}@${range}`;
+  const aliased = resolveAlias(rawSpec);
+  if (aliased) {
+    return {
+      rawSpec: formatSpec(aliased),
+      name: aliased.name,
+      range: aliased.range,
+      alias: aliased.alias,
+      source,
+      ...withPath,
+    };
+  }
+  const parsed = parseSpec(rawSpec);
+  return parsed ? { rawSpec, name: parsed.name, range: parsed.range, source, ...withPath } : null;
+}
