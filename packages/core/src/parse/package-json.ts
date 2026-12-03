@@ -14,6 +14,17 @@ const DEPENDENCY_FIELDS = [
   'peerDependencies',
 ];
 
+type SkipReason = ParseResult['skipped'][number]['reason'];
+
+/** Why a dependency range is not looked up on the registry, or undefined when it is. */
+function nonRegistryReason(range: string): SkipReason | undefined {
+  if (/^(?:github:|git\+|git:\/\/)/.test(range)) return 'git-url';
+  if (range.startsWith('file:')) return 'file:';
+  if (range.startsWith('link:')) return 'local-path';
+  if (/^https?:/.test(range)) return 'tarball';
+  return undefined;
+}
+
 export function parsePackageJson(text: string): ParseResult {
   if (!text || typeof text !== 'string') {
     return { specs: [], skipped: [] };
@@ -33,11 +44,12 @@ export function parsePackageJson(text: string): ParseResult {
       };
     }
 
-    if (!pkg || typeof pkg !== 'object') {
-      return { specs: [], skipped: [] };
+    if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) {
+      return { specs: [], skipped: [], error: 'package.json must be a JSON object' };
     }
 
     const specs: Spec[] = [];
+    const skipped: ParseResult['skipped'] = [];
 
     // Extract from each dependency field
     for (const field of DEPENDENCY_FIELDS) {
@@ -53,6 +65,11 @@ export function parsePackageJson(text: string): ParseResult {
 
         // Build the spec string as name@version
         const rawSpec = `${name}@${version}`;
+        const reason = nonRegistryReason(version);
+        if (reason) {
+          skipped.push({ raw: rawSpec, reason });
+          continue;
+        }
         const parsed = parseSpec(rawSpec);
 
         if (parsed) {
@@ -66,7 +83,7 @@ export function parsePackageJson(text: string): ParseResult {
       }
     }
 
-    return { specs, skipped: [] };
+    return { specs, skipped };
   } catch {
     // Should never reach here, but be defensive
     return {

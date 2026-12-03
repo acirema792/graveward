@@ -2667,6 +2667,13 @@ var DEPENDENCY_FIELDS = [
   "optionalDependencies",
   "peerDependencies"
 ];
+function nonRegistryReason(range) {
+  if (/^(?:github:|git\+|git:\/\/)/.test(range)) return "git-url";
+  if (range.startsWith("file:")) return "file:";
+  if (range.startsWith("link:")) return "local-path";
+  if (/^https?:/.test(range)) return "tarball";
+  return void 0;
+}
 function parsePackageJson(text) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
@@ -2683,10 +2690,11 @@ function parsePackageJson(text) {
         error: `Invalid JSON in package.json: ${errorMsg}`
       };
     }
-    if (!pkg || typeof pkg !== "object") {
-      return { specs: [], skipped: [] };
+    if (!pkg || typeof pkg !== "object" || Array.isArray(pkg)) {
+      return { specs: [], skipped: [], error: "package.json must be a JSON object" };
     }
     const specs = [];
+    const skipped = [];
     for (const field of DEPENDENCY_FIELDS) {
       const depsObj = pkg[field];
       if (!depsObj || typeof depsObj !== "object") {
@@ -2697,6 +2705,11 @@ function parsePackageJson(text) {
           continue;
         }
         const rawSpec = `${name}@${version}`;
+        const reason = nonRegistryReason(version);
+        if (reason) {
+          skipped.push({ raw: rawSpec, reason });
+          continue;
+        }
         const parsed = parseSpec(rawSpec);
         if (parsed) {
           specs.push({
@@ -2708,7 +2721,7 @@ function parsePackageJson(text) {
         }
       }
     }
-    return { specs, skipped: [] };
+    return { specs, skipped };
   } catch {
     return {
       specs: [],
@@ -4046,17 +4059,6 @@ async function check(specs, dataSource, options = {}) {
   }
   return merged;
 }
-async function scanFile(text, dataSource, fileType = "package.json", options = {}) {
-  const parseResult = fileType === "package.json" ? parsePackageJson(text) : parsePackageLock(text);
-  if (parseResult.error) {
-    console.error(`Error parsing ${fileType}: ${parseResult.error}`);
-    return [];
-  }
-  if (parseResult.specs.length === 0) {
-    return [];
-  }
-  return checkSpecs(parseResult.specs, dataSource, options);
-}
 
 // packages/core/src/sources/sha1.ts
 function sha1Hex(input) {
@@ -4861,11 +4863,47 @@ async function handleScan(args) {
     finish(EXIT_ERROR);
   }
   const filePath = args[0];
-  const content = await readFile2(filePath, "utf8");
-  const fileType = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock") ? "package-lock.json" : "package.json";
-  const results = await scanFile(content, createDataSource(), fileType);
+  let content;
+  try {
+    content = await readFile2(filePath, "utf8");
+  } catch (err) {
+    console.error(`Error: cannot read ${filePath}: ${err instanceof Error ? err.message : err}`);
+    return finish(EXIT_ERROR);
+  }
+  if (!content.trim()) {
+    console.error(`Error: ${filePath} is empty`);
+    return finish(EXIT_ERROR);
+  }
+  const isLock = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock");
+  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content);
+  if (parsed.error) {
+    console.error(`Error: ${filePath}: ${parsed.error}`);
+    return finish(EXIT_ERROR);
+  }
+  const results = parsed.specs.length ? await checkSpecs(parsed.specs, createDataSource()) : [];
   outputResults(results);
+  outputSkipped(parsed.skipped, results.length);
   finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
+}
+function outputSkipped(skipped, checked) {
+  const json = process.argv.includes("--json");
+  const markdown = process.argv.includes("--markdown");
+  if (checked === 0 && !json) {
+    console.log(skipped.length ? "0 dependencies checked" : "0 dependencies");
+    if (markdown && skipped.length) {
+      console.log("\n| Package | Verdict | Action | Evidence |");
+      console.log("|---------|---------|--------|----------|");
+    }
+  }
+  for (const s of skipped) {
+    if (json) {
+      console.error(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+    } else if (markdown) {
+      console.log(`| ${s.raw} | - | SKIPPED | not checked against the registry (${s.reason}) |`);
+    } else {
+      console.log(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+    }
+  }
 }
 async function handleHook() {
   const input = await readAllStdin();
