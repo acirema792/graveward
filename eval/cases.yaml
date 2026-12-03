@@ -1,0 +1,79 @@
+# Graveward benchmark — expected verdicts.
+# Written 2026-12-02 ~21:30 EST, BEFORE any Graveward code existed.
+# Ground truth comes from the public sources themselves (npm registry, OSV, deps.dev/Scorecard),
+# queried by an independent labeling script, not by Graveward. See eval/LABELING.md.
+# action: block | warn | allow   (the hook decision the case expects)
+# Names marked phantom were 404 on registry.npmjs.org on 2026-12-02; if one gets registered later,
+# the run reports it as "ground truth drifted", not as a pass or a fail.
+
+cases:
+  # ---------- CURSED: known-malicious versions (OSV MAL-* / CWE-506) ----------
+  - { spec: event-stream@3.3.6,        expect: CURSED, action: block, why: "GHSA-mh6f-8j2x-4483 (CWE-506), flatmap-stream backdoor 2018" }
+  - { spec: flatmap-stream@0.1.1,      expect: CURSED, action: block, why: "GHSA-9x64-5r7x-2q53 (CWE-506); npm now serves 0.0.1-security" }
+  - { spec: ua-parser-js@0.7.29,       expect: CURSED, action: block, why: "GHSA-pjwm-rvh2-c87w (CWE-506), account hijack 2021" }
+  - { spec: coa@2.0.3,                 expect: CURSED, action: block, why: "GHSA-73qr-pfmq-6rp8 (CWE-506); version unpublished, advisory remains" }
+  - { spec: rc@1.2.9,                  expect: CURSED, action: block, why: "GHSA-g2q5-5433-rhrf (CWE-506); version unpublished" }
+  - { spec: node-ipc@10.1.1,           expect: CURSED, action: block, why: "GHSA-97m3-w2cp-4xx6 (CWE-506), protestware 2022" }
+  - { spec: eslint-scope@3.7.2,        expect: CURSED, action: block, why: "GHSA-hxxf-q3w9-4xgw (CWE-506), token stealer 2018" }
+  - { spec: chalk@5.6.1,               expect: CURSED, action: block, why: "MAL-2025-46969, Sept 2025 maintainer phishing" }
+  - { spec: debug@4.4.2,               expect: CURSED, action: block, why: "MAL-2025-46974, Sept 2025 maintainer phishing" }
+  - { spec: "@ctrl/tinycolor@4.1.1",   expect: CURSED, action: block, why: "MAL-2025-47141, Shai-Hulud worm Sept 2025" }
+  - { spec: crossenv,                  expect: CURSED, action: block, why: "typosquat of cross-env; npm security holding package; GHSA-c2m4-w5hm-vqjw" }
+  - { spec: lodahs,                    expect: CURSED, action: block, why: "npm security holding package 0.0.1-security (removed for malware)" }
+  - { spec: axois,                     expect: CURSED, action: block, why: "npm security holding package 0.0.1-security" }
+  - { spec: huggingface-cli,           expect: CURSED, action: block, why: "famous hallucinated name; now an npm security holding package (0.0.1-security)" }
+
+  # ---------- PHANTOM: plausible AI-style names that do not exist (404 on 2026-12-02) ----------
+  - { spec: nodemailer-pro,                     expect: PHANTOM, action: block }
+  - { spec: react-dom-utils-extra,              expect: PHANTOM, action: block }
+  - { spec: express-jwt-auth-middleware-pro,    expect: PHANTOM, action: block }
+  - { spec: next-auth-helpers-pro,              expect: PHANTOM, action: block }
+  - { spec: vite-plugin-ssr-magic,              expect: PHANTOM, action: block }
+  - { spec: zod-to-openapi-schema-pro,          expect: PHANTOM, action: block }
+  - { spec: langchain-utils-js,                 expect: PHANTOM, action: block }
+  - { spec: openai-functions-helper,            expect: PHANTOM, action: block }
+
+  # ---------- CHANGELING: live look-alikes of popular packages ----------
+  - { spec: loadsh,  expect: CHANGELING, action: block, why: "deprecation text itself says 'typosquat on the popular Lodash'; ~13k downloads/week" }
+  - { spec: expres,  expect: CHANGELING, action: block, why: "1 edit from express; ~6k downloads/week vs express's tens of millions" }
+  - { spec: reactt,  expect: CHANGELING, action: block, why: "1 edit from react; 22 downloads/week" }
+
+  # ---------- DECEASED: latest version deprecated by its author ----------
+  - { spec: request,          expect: DECEASED, action: warn, successor: "native fetch / undici" }
+  - { spec: left-pad,         expect: DECEASED, action: warn, successor: "String.prototype.padStart" }
+  - { spec: tslint,           expect: DECEASED, action: warn, successor: eslint }
+  - { spec: istanbul,         expect: DECEASED, action: warn, successor: nyc }
+  - { spec: node-uuid,        expect: DECEASED, action: warn, successor: uuid }
+  - { spec: gulp-util,        expect: DECEASED, action: warn }
+  - { spec: request-promise,  expect: DECEASED, action: warn }
+  - { spec: har-validator,    expect: DECEASED, action: warn }
+  - { spec: "@babel/polyfill", expect: DECEASED, action: warn, successor: "core-js + regenerator-runtime" }
+  - { spec: q,                expect: DECEASED, action: warn, successor: "native Promise" }
+  - { spec: path-is-absolute, expect: DECEASED, action: warn, successor: "path.isAbsolute (Node built-in)" }
+
+  # ---------- ZOMBIE: package alive, this version undead (vulnerable or version-deprecated) ----------
+  - { spec: lodash@4.17.15,  expect: ZOMBIE, action: warn, why: "prototype pollution advisories, fixed in later 4.17.x" }
+  - { spec: minimist@1.2.0,  expect: ZOMBIE, action: warn, why: "GHSA-vh95-rmgr-6w4m / GHSA-xvch-5gv4-984h, fixed 1.2.6" }
+  - { spec: axios@0.21.0,    expect: ZOMBIE, action: warn, why: "version deprecated 'Critical security vulnerability fixed in v0.21.1' + advisories" }
+  - { spec: uuid@3.4.0,      expect: ZOMBIE, action: warn, why: "version deprecated by author; package actively released" }
+
+  # ---------- DORMANT: old, no negative evidence -> inconclusive, must NOT be accused ----------
+  - { spec: ms,                          expect: DORMANT, action: allow }
+  - { spec: is-number,                   expect: DORMANT, action: allow }
+  - { spec: inherits,                    expect: DORMANT, action: allow }
+  - { spec: escape-string-regexp@4.0.0,  expect: DORMANT, action: allow }
+  - { spec: bluebird,                    expect: DORMANT, action: allow, why: "no release since 2019 but not archived/deprecated; inconclusive by design" }
+  - { spec: colors@1.4.0,                expect: DORMANT, action: allow, why: "the safe 1.4.0 (not the 2022 sabotaged versions)" }
+
+  # ---------- ALIVE: healthy controls (false-positive guard) ----------
+  - { spec: react,        expect: ALIVE, action: allow }
+  - { spec: express,      expect: ALIVE, action: allow }
+  - { spec: vite,         expect: ALIVE, action: allow }
+  - { spec: typescript,   expect: ALIVE, action: allow }
+  - { spec: zod,          expect: ALIVE, action: allow }
+  - { spec: moment,       expect: ALIVE, action: allow }
+  - { spec: chalk@5.6.2,  expect: ALIVE, action: allow, why: "the clean release right after the hijack" }
+  - { spec: debug@4.4.3,  expect: ALIVE, action: allow, why: "the clean release right after the hijack" }
+
+# ABANDONED (archived repo, not deprecated) has no case yet: every archived candidate found so far is
+# also deprecated or malicious, which outranks it. Add one when found; do not invent one.
