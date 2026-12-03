@@ -121,7 +121,10 @@ function parseRunner(tokens: string[]): CommandParse | null {
   let first: string | undefined;
   for (let i = prefix; i < tokens.length; i++) {
     const t = tokens[i];
-    if (t === '--') break;
+    if (t === '--') {
+      first = tokens[i + 1]; // `--` ends the options: the next word is the package
+      break;
+    }
     if (t === '-p' || t === '--package') {
       if (i + 1 < tokens.length) explicit.push(tokens[++i]);
     } else if (t.startsWith('--package=')) {
@@ -169,6 +172,13 @@ function tokenize(input: string): string[] {
   let current = '';
   let inQuote = false;
   let quoteChar = '';
+  let dropNext = false; // the next word is the target of a redirection
+
+  const flush = (): void => {
+    if (current && !dropNext) tokens.push(current);
+    if (current) dropNext = false;
+    current = '';
+  };
 
   for (let i = 0; i < input.length; i++) {
     const char = input[i];
@@ -187,24 +197,34 @@ function tokenize(input: string): string[] {
       continue;
     }
 
+    // A redirection (`>log`, `>>out`, `2>&1`, `&>out`) is not an argument, even when glued to a word
+    if (!inQuote) {
+      const op = REDIRECTION.exec(input.slice(i));
+      if (op) {
+        if (/^\d+$/.test(current)) current = ''; // the file descriptor of `2>log`
+        flush();
+        i += op[0].length - 1;
+        if (op[0].endsWith('&')) i += /^(?:\d+|-)-?/.exec(input.slice(i + 1))?.[0].length ?? 0;
+        else dropNext = true;
+        continue;
+      }
+    }
+
     // Handle whitespace outside quotes
     if (!inQuote && (char === ' ' || char === '\t' || char === '\n')) {
-      if (current) {
-        tokens.push(current);
-        current = '';
-      }
+      flush();
       continue;
     }
 
     current += char;
   }
 
-  if (current) {
-    tokens.push(current);
-  }
-
+  flush();
   return tokens;
 }
+
+// `>`, `>>`, `<`, `<<<`, `>|`, `<>`, `&>`, `&>>`, and `>&` / `<&` (whose target is a descriptor).
+const REDIRECTION = /^(?:&>>?|(?:<<<|<>|>>|>\||[<>])&?)/;
 
 interface TokenClassification {
   type: 'package' | 'skipped' | 'noise';

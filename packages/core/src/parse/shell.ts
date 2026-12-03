@@ -143,9 +143,14 @@ const WRAPPERS: Record<string, Wrapper> = {
   },
 };
 
+/** A shell word as the shell reads it: quotes and escaping backslashes removed (`n"p"m` is `npm`). */
+function unquoteWord(word: string): string {
+  return word.replace(/"((?:[^"\\]|\\.)*)"|'([^']*)'|\\(.)/g, (_m, d, s, e) => d ?? s ?? e);
+}
+
 /** The command name of a word: quotes removed, directory dropped. */
 function baseName(word: string): string {
-  const bare = word.trim().replace(/^(["'])(.*)\1$/, '$2');
+  const bare = unquoteWord(word.trim());
   return bare.slice(bare.lastIndexOf('/') + 1);
 }
 
@@ -199,6 +204,15 @@ function stripLeading(command: string): string {
   }
 }
 
+/** `text` with its first word unquoted; the rest is kept as written. */
+function unquoteCommandWord(text: string): string {
+  const taken = takeWord(text);
+  if (!taken || !/["'\\]/.test(taken[0])) return text;
+  const word = unquoteWord(taken[0]);
+  // A quoted string with spaces is one command name, not a command line.
+  return /\s/.test(word) ? text : word + text.slice(taken[0].length);
+}
+
 // `pnpm@9` is how corepack takes a version: `corepack pnpm@9 add x`.
 const RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?:@\S*)?(?=\s|$)/;
 const SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
@@ -212,8 +226,9 @@ export function findManagerCalls(input: string, depth = 0): string[] {
   if (depth > MAX_DEPTH) return [];
   const found: string[] = [];
   for (const part of splitCommands(stripHeredocs(input))) {
-    // A leading backslash only turns off shell aliases: `\npm i x` runs npm.
-    const command = stripLeading(part).replace(/^\\(?=[A-Za-z])/, '');
+    // The shell removes quotes and backslashes from the command word: `\npm`, `'npm'` and
+    // `n"pm"` all run npm.
+    const command = unquoteCommandWord(stripLeading(part));
     const runner = RUNNER.exec(command);
     if (runner) {
       found.push(runner[1] + command.slice(runner[0].length));

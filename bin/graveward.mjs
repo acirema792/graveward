@@ -2353,8 +2353,11 @@ var WRAPPERS = {
     long: ["max-args", "max-procs", "max-lines", "delimiter", "eof", "max-chars", "arg-file"]
   }
 };
+function unquoteWord(word) {
+  return word.replace(/"((?:[^"\\]|\\.)*)"|'([^']*)'|\\(.)/g, (_m, d, s, e) => d ?? s ?? e);
+}
 function baseName(word) {
-  const bare = word.trim().replace(/^(["'])(.*)\1$/, "$2");
+  const bare = unquoteWord(word.trim());
   return bare.slice(bare.lastIndexOf("/") + 1);
 }
 function takeWord(text) {
@@ -2392,13 +2395,19 @@ function stripLeading(command) {
     rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
   }
 }
+function unquoteCommandWord(text) {
+  const taken = takeWord(text);
+  if (!taken || !/["'\\]/.test(taken[0])) return text;
+  const word = unquoteWord(taken[0]);
+  return /\s/.test(word) ? text : word + text.slice(taken[0].length);
+}
 var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?:@\S*)?(?=\s|$)/;
 var SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 function findManagerCalls(input, depth = 0) {
   if (depth > MAX_DEPTH) return [];
   const found = [];
   for (const part of splitCommands(stripHeredocs(input))) {
-    const command = stripLeading(part).replace(/^\\(?=[A-Za-z])/, "");
+    const command = unquoteCommandWord(stripLeading(part));
     const runner = RUNNER.exec(command);
     if (runner) {
       found.push(runner[1] + command.slice(runner[0].length));
@@ -2694,7 +2703,10 @@ function parseRunner(tokens) {
   let first;
   for (let i = prefix; i < tokens.length; i++) {
     const t = tokens[i];
-    if (t === "--") break;
+    if (t === "--") {
+      first = tokens[i + 1];
+      break;
+    }
     if (t === "-p" || t === "--package") {
       if (i + 1 < tokens.length) explicit.push(tokens[++i]);
     } else if (t.startsWith("--package=")) {
@@ -2730,6 +2742,12 @@ function tokenize(input) {
   let current = "";
   let inQuote = false;
   let quoteChar = "";
+  let dropNext = false;
+  const flush = () => {
+    if (current && !dropNext) tokens.push(current);
+    if (current) dropNext = false;
+    current = "";
+  };
   for (let i = 0; i < input.length; i++) {
     const char = input[i];
     if ((char === '"' || char === "'" || char === "`") && input[i - 1] !== "\\") {
@@ -2744,20 +2762,27 @@ function tokenize(input) {
       }
       continue;
     }
-    if (!inQuote && (char === " " || char === "	" || char === "\n")) {
-      if (current) {
-        tokens.push(current);
-        current = "";
+    if (!inQuote) {
+      const op = REDIRECTION.exec(input.slice(i));
+      if (op) {
+        if (/^\d+$/.test(current)) current = "";
+        flush();
+        i += op[0].length - 1;
+        if (op[0].endsWith("&")) i += /^(?:\d+|-)-?/.exec(input.slice(i + 1))?.[0].length ?? 0;
+        else dropNext = true;
+        continue;
       }
+    }
+    if (!inQuote && (char === " " || char === "	" || char === "\n")) {
+      flush();
       continue;
     }
     current += char;
   }
-  if (current) {
-    tokens.push(current);
-  }
+  flush();
   return tokens;
 }
+var REDIRECTION = /^(?:&>>?|(?:<<<|<>|>>|>\||[<>])&?)/;
 function classifyToken(token) {
   if (!token) {
     return { type: "noise" };
