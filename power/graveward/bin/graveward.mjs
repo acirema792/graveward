@@ -2241,6 +2241,182 @@ var require_semver2 = __commonJS({
 // packages/cli/src/main.ts
 import { readFile as readFile2 } from "node:fs/promises";
 
+// packages/core/src/parse/shell.ts
+var MAX_DEPTH = 4;
+function outsideQuotes(line, idx) {
+  let quote = "";
+  for (let i = 0; i < idx; i++) {
+    const ch = line[i];
+    if (quote) {
+      if (ch === "\\" && quote === '"') i++;
+      else if (ch === quote) quote = "";
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === "\\") {
+      i++;
+    }
+  }
+  return !quote;
+}
+function stripHeredocs(command) {
+  const lines = command.split("\n");
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    out.push(line);
+    let next = i + 1;
+    const marker = /(?<!<)<<(?!<)(-?)\s*(?:'([^']+)'|"([^"]+)"|\\?([A-Za-z_][\w.-]*))/g;
+    let m;
+    while ((m = marker.exec(line)) !== null) {
+      if (!outsideQuotes(line, m.index)) continue;
+      const dash = m[1] === "-";
+      const delimiter = m[2] ?? m[3] ?? m[4];
+      let end = -1;
+      for (let k = next; k < lines.length; k++) {
+        const text = lines[k].replace(/\r$/, "");
+        if ((dash ? text.replace(/^\t+/, "") : text) === delimiter) {
+          end = k;
+          break;
+        }
+      }
+      if (end !== -1) next = end + 1;
+    }
+    i = next;
+  }
+  return out.join("\n");
+}
+function splitCommands(input) {
+  const parts = [];
+  let current = "";
+  let quote = "";
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (quote) {
+      if (ch === "\\" && quote === '"') {
+        current += ch + (input[++i] ?? "");
+        continue;
+      }
+      if (ch === quote) quote = "";
+      current += ch;
+      continue;
+    }
+    if (ch === "\\") {
+      current += ch + (input[++i] ?? "");
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === "&" && (input[i - 1] === ">" || input[i - 1] === "<" || input[i + 1] === ">")) {
+      current += ch;
+      continue;
+    }
+    if (";\n|&()`".includes(ch)) {
+      parts.push(current);
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  parts.push(current);
+  return parts.map((p) => p.trim()).filter(Boolean);
+}
+function unquotedWords(text) {
+  const out = [];
+  const re = /"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/g;
+  let m;
+  while ((m = re.exec(text)) !== null) out.push(m[1] ?? m[2] ?? m[3]);
+  return out;
+}
+var KEYWORD = /^(?:then|do|else|elif|if|while|until|!|\{)(?=\s)\s*/;
+var ASSIGNMENT = /^[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s*/;
+var WORD = /^(?:"(?:[^"\\]|\\.)*"|'[^']*'|\\.|[^\s"'\\])+\s*/;
+var WRAPPERS = {
+  sudo: {
+    short: "ugUCDhprtTR",
+    long: ["user", "group", "other-user", "close-from", "chdir", "host", "prompt", "role", "type"]
+  },
+  env: { short: "uCS", long: ["unset", "chdir", "split-string"] },
+  command: { short: "", long: [] },
+  exec: { short: "a", long: [] },
+  nohup: { short: "", long: [] },
+  nice: { short: "n", long: ["adjustment"] },
+  time: { short: "fo", long: ["format", "output"] },
+  timeout: { short: "sk", long: ["signal", "kill-after"], positional: 1 },
+  xargs: {
+    short: "nIPLdEsa",
+    long: ["max-args", "max-procs", "max-lines", "delimiter", "eof", "max-chars", "arg-file"]
+  }
+};
+function baseName(word) {
+  const bare = word.trim().replace(/^(["'])(.*)\1$/, "$2");
+  return bare.slice(bare.lastIndexOf("/") + 1);
+}
+function takeWord(text) {
+  const m = WORD.exec(text);
+  return m ? [m[0].trim(), text.slice(m[0].length)] : void 0;
+}
+function skipWrapperArguments(name, wrapper, text) {
+  let rest = text;
+  for (; ; ) {
+    const taken = takeWord(rest);
+    if (!taken || !taken[0].startsWith("-") || taken[0] === "-") break;
+    const [word, after] = taken;
+    rest = after;
+    if (word === "--") break;
+    if (name === "command" && /^-[a-zA-Z]*[vV]/.test(word)) return "";
+    const long = /^--([\w-]+)$/.exec(word);
+    const cluster = /^-([A-Za-z]+)$/.exec(word);
+    const takesValue = long ? wrapper.long.includes(long[1]) : cluster !== null && wrapper.short.includes(cluster[1].slice(-1));
+    if (takesValue) rest = takeWord(rest)?.[1] ?? "";
+  }
+  for (let i = 0; i < (wrapper.positional ?? 0); i++) rest = takeWord(rest)?.[1] ?? "";
+  return rest;
+}
+function stripLeading(command) {
+  let rest = command;
+  for (; ; ) {
+    const m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
+    if (m) {
+      rest = rest.slice(m[0].length);
+      continue;
+    }
+    const taken = takeWord(rest);
+    const name = taken ? baseName(taken[0]) : "";
+    if (!taken || !Object.hasOwn(WRAPPERS, name)) return rest;
+    rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
+  }
+}
+var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?=\s|$)/;
+var SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
+function findManagerCalls(input, depth = 0) {
+  if (depth > MAX_DEPTH) return [];
+  const found = [];
+  for (const part of splitCommands(stripHeredocs(input))) {
+    const command = stripLeading(part);
+    const runner = RUNNER.exec(command);
+    if (runner) {
+      found.push(runner[1] + command.slice(runner[0].length));
+    } else if (SHELL.test(command)) {
+      const words2 = unquotedWords(command);
+      const flag = words2.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
+      if (flag !== -1 && words2[flag + 1] !== void 0) {
+        found.push(...findManagerCalls(words2[flag + 1], depth + 1));
+      }
+    } else if (/^eval(?=\s)/.test(command)) {
+      found.push(...findManagerCalls(unquotedWords(command).slice(1).join(" "), depth + 1));
+    } else if (/^(?:echo|printf)(?=\s)/.test(command)) {
+      for (const sub of command.matchAll(/\$\(([^()]*)\)|`([^`]*)`/g)) {
+        found.push(...findManagerCalls(sub[1] ?? sub[2], depth + 1));
+      }
+    }
+  }
+  return found;
+}
+
 // packages/core/src/parse/npm-spec.ts
 function parseSpec(rawSpec) {
   if (!rawSpec || typeof rawSpec !== "string") {
@@ -2288,6 +2464,12 @@ function parseSpec(rawSpec) {
   }
   return { name, range: version };
 }
+function formatSpec(spec) {
+  if (spec.range) {
+    return `${spec.name}@${spec.range}`;
+  }
+  return spec.name;
+}
 function isValidName(name) {
   if (!name) {
     return false;
@@ -2304,6 +2486,14 @@ function isValidScope(scope) {
   const name = scope.substring(1);
   return /^[a-z0-9-]+$/.test(name);
 }
+function resolveAlias(rawSpec) {
+  const outer = parseSpec(rawSpec);
+  if (!outer?.range?.startsWith("npm:")) {
+    return null;
+  }
+  const real = parseSpec(outer.range.slice("npm:".length));
+  return real ? { ...real, alias: outer.name } : null;
+}
 
 // packages/core/src/parse/install-command.ts
 function parseInstallCommand(command) {
@@ -2318,7 +2508,7 @@ function parseInstallCommand(command) {
     const specs = [];
     const skipped = [];
     for (const installCmd of installCommands) {
-      const { manager, tokens } = parseCommand(installCmd);
+      const { manager, tokens, runner } = parseCommand(installCmd);
       if (!manager) {
         continue;
       }
@@ -2326,13 +2516,25 @@ function parseInstallCommand(command) {
         const classified = classifyToken(token);
         if (classified.type === "package") {
           if (classified.value) {
+            const aliased = resolveAlias(classified.value);
+            if (aliased) {
+              specs.push({
+                rawSpec: formatSpec(aliased),
+                name: aliased.name,
+                range: aliased.range,
+                alias: aliased.alias,
+                source: "command"
+              });
+              continue;
+            }
             const parsed = parseSpec(classified.value);
             if (parsed) {
               specs.push({
                 rawSpec: classified.value,
                 name: parsed.name,
                 range: parsed.range,
-                source: "command"
+                source: "command",
+                ...runner ? { runner: true } : {}
               });
             }
           }
@@ -2352,39 +2554,47 @@ function parseInstallCommand(command) {
   }
 }
 function extractInstallCommands(input) {
-  const commands = [];
-  const managerPatterns = /(?:npm\s+(?:i|install|add)|pnpm\s+(?:add|install)|yarn\s+add|bun\s+add)/gi;
-  let match;
-  while ((match = managerPatterns.exec(input)) !== null) {
-    let endIdx = match.index + match[0].length;
-    let depth = 0;
-    let inQuote = false;
-    let quoteChar = "";
-    while (endIdx < input.length) {
-      const char = input[endIdx];
-      if ((char === '"' || char === "'" || char === "`") && input[endIdx - 1] !== "\\") {
-        if (!inQuote) {
-          inQuote = true;
-          quoteChar = char;
-        } else if (char === quoteChar) {
-          inQuote = false;
-        }
-      }
-      if (!inQuote) {
-        if (char === ";" || char === "&" && input[endIdx + 1] === "&" || char === "|" && input[endIdx + 1] === "|") {
-          break;
-        }
-      }
-      endIdx++;
+  return findManagerCalls(input);
+}
+function runnerPrefixLength(tokens) {
+  const [a, b] = tokens;
+  if (a === "npx" || a === "bunx") return 1;
+  if (a === "npm" && (b === "exec" || b === "x")) return 2;
+  if ((a === "pnpm" || a === "yarn") && b === "dlx") return 2;
+  if (a === "bun" && b === "x") return 2;
+  return 0;
+}
+var RUNNER_VALUE_FLAGS = ["--registry", "--cache", "--userconfig", "-c", "--call"];
+function parseRunner(tokens) {
+  const prefix = runnerPrefixLength(tokens);
+  if (prefix === 0) return null;
+  const explicit = [];
+  let first;
+  for (let i = prefix; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t === "--") break;
+    if (t === "-p" || t === "--package") {
+      if (i + 1 < tokens.length) explicit.push(tokens[++i]);
+    } else if (t.startsWith("--package=")) {
+      explicit.push(t.slice("--package=".length));
+    } else if (RUNNER_VALUE_FLAGS.includes(t)) {
+      i++;
+    } else if (!t.startsWith("-")) {
+      first = t;
+      break;
     }
-    commands.push(input.substring(match.index, endIdx).trim());
   }
-  return commands;
+  const packages = explicit.length > 0 ? explicit : first ? [first] : [];
+  return { manager: tokens.slice(0, prefix).join(" "), tokens: packages, runner: true };
 }
 function parseCommand(input) {
   const tokens = tokenize(input);
   if (tokens.length === 0) {
     return { manager: null, tokens: [] };
+  }
+  const runner = parseRunner(tokens);
+  if (runner) {
+    return runner;
   }
   let manager = null;
   let packageTokensStart = 0;
@@ -2500,6 +2710,13 @@ var DEPENDENCY_FIELDS = [
   "optionalDependencies",
   "peerDependencies"
 ];
+function nonRegistryReason(range) {
+  if (/^(?:github:|git\+|git:\/\/)/.test(range)) return "git-url";
+  if (range.startsWith("file:")) return "file:";
+  if (range.startsWith("link:")) return "local-path";
+  if (/^https?:/.test(range)) return "tarball";
+  return void 0;
+}
 function parsePackageJson(text) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
@@ -2516,10 +2733,11 @@ function parsePackageJson(text) {
         error: `Invalid JSON in package.json: ${errorMsg}`
       };
     }
-    if (!pkg || typeof pkg !== "object") {
-      return { specs: [], skipped: [] };
+    if (!pkg || typeof pkg !== "object" || Array.isArray(pkg)) {
+      return { specs: [], skipped: [], error: "package.json must be a JSON object" };
     }
     const specs = [];
+    const skipped = [];
     for (const field of DEPENDENCY_FIELDS) {
       const depsObj = pkg[field];
       if (!depsObj || typeof depsObj !== "object") {
@@ -2530,6 +2748,11 @@ function parsePackageJson(text) {
           continue;
         }
         const rawSpec = `${name}@${version}`;
+        const reason = nonRegistryReason(version);
+        if (reason) {
+          skipped.push({ raw: rawSpec, reason });
+          continue;
+        }
         const parsed = parseSpec(rawSpec);
         if (parsed) {
           specs.push({
@@ -2541,7 +2764,7 @@ function parsePackageJson(text) {
         }
       }
     }
-    return { specs, skipped: [] };
+    return { specs, skipped };
   } catch {
     return {
       specs: [],
@@ -2738,14 +2961,25 @@ var thresholds = {
 
 // packages/core/src/rules/changeling.ts
 function isChangelingCandidate(specName, popularPackages) {
+  return findLookalike(specName, popularPackages) !== null;
+}
+function findLookalike(specName, popularPackages) {
   if (specName.startsWith("@") || popularPackages.some((p) => p.name === specName)) {
-    return false;
+    return null;
   }
   const maxDistance = specName.length <= thresholds.changelingShortNameMax ? thresholds.changelingMaxDistanceShort : thresholds.changelingMaxDistanceLong;
   const folded = normalizeName(specName);
-  return popularPackages.some(
-    (p) => levenshteinDistance(specName, p.name) <= maxDistance || normalizeName(p.name) === folded
-  );
+  let best = null;
+  let bestDistance = Infinity;
+  for (const p of popularPackages) {
+    const distance = levenshteinDistance(specName, p.name);
+    const matches = distance <= maxDistance || normalizeName(p.name) === folded;
+    if (matches && distance < bestDistance) {
+      best = p.name;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
 function detectChangeling(specName, specDownloads, popularPackages) {
   if (!specDownloads) {
@@ -2831,26 +3065,39 @@ function extractSuccessorFromMessage(msg) {
 }
 function extractFixedVersion(advisories, version, latest) {
   const v = version ? (0, import_semver.valid)(version) : null;
-  const candidates = [];
-  const containing = [];
+  const all = [];
   for (const advisory of advisories) {
     for (const range of advisory.fixedRanges) {
       const fixed = (0, import_semver.valid)(range.fixed);
-      if (!fixed) continue;
-      const entry = { fixed, sourceUrl: advisory.sourceUrl };
-      if (v && !(0, import_semver.gt)(fixed, v)) continue;
-      candidates.push(entry);
-      const introduced = (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0";
-      if (v && (0, import_semver.lte)(introduced, v)) containing.push(entry);
+      if (fixed) {
+        all.push({ advisory, introduced: (0, import_semver.coerce)(range.introduced)?.version ?? "0.0.0", fixed });
+      }
     }
   }
-  const pool = containing.length > 0 ? containing : candidates;
-  if (pool.length > 0) {
-    const best = pool.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+  const above = v ? all.filter((f) => (0, import_semver.gt)(f.fixed, v)) : all;
+  const containing = v ? above.filter((f) => (0, import_semver.lte)(f.introduced, v)) : [];
+  let best;
+  if (containing.length > 0) {
+    const perAdvisory = /* @__PURE__ */ new Map();
+    for (const f of containing) {
+      const current = perAdvisory.get(f.advisory);
+      if (!current || (0, import_semver.compare)(f.fixed, current.fixed) < 0) perAdvisory.set(f.advisory, f);
+    }
+    best = [...perAdvisory.values()].reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) > 0 ? b : a);
+  } else if (above.length > 0) {
+    best = above.reduce((a, b) => (0, import_semver.compare)(b.fixed, a.fixed) < 0 ? b : a);
+  }
+  while (best) {
+    const at = best.fixed;
+    const hit = all.find((f) => (0, import_semver.lte)(f.introduced, at) && (0, import_semver.gt)(f.fixed, at));
+    if (!hit) break;
+    best = hit;
+  }
+  if (best) {
     return {
       kind: "version",
       value: best.fixed,
-      sourceUrl: best.sourceUrl,
+      sourceUrl: best.advisory.sourceUrl,
       reason: "fixed version from advisory"
     };
   }
@@ -2866,6 +3113,18 @@ function extractFixedVersion(advisories, version, latest) {
 }
 
 // packages/core/src/rules/classify.ts
+function lookalikeSuccessor(name, popularPackages) {
+  const imitated = popularPackages ? findLookalike(name, popularPackages) : null;
+  if (!imitated) return {};
+  return {
+    successor: {
+      kind: "package",
+      value: imitated,
+      sourceUrl: "https://registry.npmjs.org/" + imitated,
+      reason: "imitated package"
+    }
+  };
+}
 function classify(spec, facts, popularPackages) {
   const evidence = [];
   let verdict = "UNKNOWN";
@@ -2879,7 +3138,12 @@ function classify(spec, facts, popularPackages) {
       detail: `${malAdvisory.id}: ${malAdvisory.sourceUrl}`,
       sourceUrl: malAdvisory.sourceUrl
     });
-    return { verdict, action: "BLOCK", evidence };
+    return {
+      verdict,
+      action: "BLOCK",
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages)
+    };
   }
   if (facts.isSecurityHolding && facts.latestVersion) {
     verdict = "CURSED";
@@ -2888,7 +3152,12 @@ function classify(spec, facts, popularPackages) {
       detail: `Latest version ${facts.latestVersion} matches security-holding pattern`,
       sourceUrl: "https://registry.npmjs.org/" + facts.name
     });
-    return { verdict, action: "BLOCK", evidence };
+    return {
+      verdict,
+      action: "BLOCK",
+      evidence,
+      ...lookalikeSuccessor(facts.name, popularPackages)
+    };
   }
   if (!facts.registryOk) {
     verdict = "PHANTOM";
@@ -2935,6 +3204,27 @@ function classify(spec, facts, popularPackages) {
       action: "BLOCK",
       evidence,
       ...successor && { successor }
+    };
+  }
+  const downloadsError = facts.sourceErrors?.find((e) => e.source === "npm-downloads");
+  const lookalike = downloadsError && popularPackages ? findLookalike(facts.name, popularPackages) : null;
+  if (downloadsError && lookalike) {
+    return {
+      verdict: "CHANGELING",
+      action: "WARN",
+      evidence: [
+        {
+          kind: "changeling-pattern",
+          detail: `1\u20132 edits from ${lookalike}; download count unavailable (${downloadsError.error})`,
+          sourceUrl: "https://registry.npmjs.org/" + lookalike
+        }
+      ],
+      successor: {
+        kind: "package",
+        value: lookalike,
+        sourceUrl: "https://registry.npmjs.org/" + lookalike,
+        reason: "imitated package"
+      }
     };
   }
   if (facts.latestDeprecated) {
@@ -2984,8 +3274,7 @@ function classify(spec, facts, popularPackages) {
     evidence.push({
       kind: "repo-archived",
       detail: "Source repository is archived",
-      sourceUrl: "https://github.com"
-      // Generic URL, scorecard URL unknown
+      sourceUrl: facts.repoUrl ?? "https://github.com"
     });
     return { verdict, action: "WARN", evidence };
   }
@@ -3144,6 +3433,7 @@ async function gatherFacts(spec, dataSource, popularPackages = []) {
   }
   const repoUrl = registry ? extractRepoUrl(registry) : void 0;
   if (repoUrl) {
+    facts.repoUrl = repoUrl;
     const scorecard = await dataSource.depsDevProjectScorecard(repoUrl);
     if (isSourceError2(scorecard)) {
       facts.sourceErrors.push({ source: "deps-dev-scorecard", error: scorecard.error });
@@ -3826,11 +4116,19 @@ async function checkSpecs(specs, dataSource, options = {}) {
           reason: s.reason || "curated successor"
         };
       }
+      const evidence = spec.alias ? [
+        ...classification.evidence,
+        {
+          kind: "alias",
+          detail: `installed as alias "${spec.alias}" via npm:${spec.rawSpec}; the real package is checked`,
+          sourceUrl: ""
+        }
+      ] : classification.evidence;
       results[i] = {
         spec,
         verdict: classification.verdict,
         action: classification.action,
-        evidence: classification.evidence,
+        evidence,
         successor
       };
       done++;
@@ -3870,17 +4168,6 @@ async function check(specs, dataSource, options = {}) {
     merged.push(invalid.get(i) ?? checked[k++]);
   }
   return merged;
-}
-async function scanFile(text, dataSource, fileType = "package.json", options = {}) {
-  const parseResult = fileType === "package.json" ? parsePackageJson(text) : parsePackageLock(text);
-  if (parseResult.error) {
-    console.error(`Error parsing ${fileType}: ${parseResult.error}`);
-    return [];
-  }
-  if (parseResult.specs.length === 0) {
-    return [];
-  }
-  return checkSpecs(parseResult.specs, dataSource, options);
 }
 
 // packages/core/src/sources/sha1.ts
@@ -4035,6 +4322,14 @@ var TIMEOUT_MS = 8e3;
 var MAX_RETRIES = 2;
 var RETRY_BACKOFF_MS = [250, 1e3];
 var CONCURRENCY_LIMIT = 8;
+var MAX_RETRY_AFTER_MS = 5e3;
+function retryAfterMs(response) {
+  const raw = response.headers?.get?.("retry-after")?.trim();
+  if (!raw) return void 0;
+  const seconds = /^\d+$/.test(raw) ? Number(raw) : (Date.parse(raw) - Date.now()) / 1e3;
+  if (!Number.isFinite(seconds) || seconds < 0) return void 0;
+  return Math.min(seconds * 1e3, MAX_RETRY_AFTER_MS);
+}
 var ConcurrencyQueue = class {
   constructor(limit) {
     this.limit = limit;
@@ -4118,7 +4413,7 @@ var LiveHttpDataSource = class {
   }
   async npmWeeklyDownloads(name) {
     const url = `https://api.npmjs.org/downloads/point/last-week/${encodePackageName2(name)}`;
-    return this.fetchJson(url);
+    return this.fetchJson(url, true);
   }
   async osvQueryBatch(queries) {
     const url = "https://api.osv.dev/v1/querybatch";
@@ -4136,9 +4431,9 @@ var LiveHttpDataSource = class {
   /**
    * Fetch JSON with retry logic and timeout.
    */
-  async fetchJson(url) {
+  async fetchJson(url, honourRetryAfter = false) {
     return this.concurrencyQueue.run(async () => {
-      return this.fetchWithRetry(url);
+      return this.fetchWithRetry(url, honourRetryAfter);
     });
   }
   /**
@@ -4160,18 +4455,20 @@ var LiveHttpDataSource = class {
   /**
    * Fetch with retry on 429/5xx.
    */
-  async fetchWithRetry(url) {
+  async fetchWithRetry(url, honourRetryAfter = false) {
     const cached = this.cache.get(url);
     if (cached !== void 0) {
       return cached;
     }
+    let retryAfterUsed = false;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
       try {
         const response = await this.fetchWithTimeout(url);
         if (response.status === 429 || response.status >= 500 && response.status < 600) {
           if (attempt < MAX_RETRIES) {
-            const delayMs = RETRY_BACKOFF_MS[attempt];
-            await this.backoff(delayMs);
+            const hinted = honourRetryAfter && !retryAfterUsed && response.status === 429 ? retryAfterMs(response) : void 0;
+            if (hinted !== void 0) retryAfterUsed = true;
+            await this.backoff(hinted ?? RETRY_BACKOFF_MS[attempt]);
             continue;
           }
         }
@@ -4351,7 +4648,7 @@ function createDataSource(env = process.env) {
 }
 
 // packages/cli/src/hook.ts
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import { join, resolve as resolve2 } from "node:path";
 
 // packages/cli/src/bare-install.ts
@@ -4470,6 +4767,25 @@ async function readManifestFromDisk(dir) {
     return void 0;
   }
 }
+async function hasLocalBinOnDisk(dir, name) {
+  try {
+    await access(join(dir, "node_modules", ".bin", name));
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function dropLocalRunners(specs, dir, hasLocalBin) {
+  const kept = [];
+  for (const spec of specs) {
+    const local = spec.runner && !spec.range && !spec.alias && await hasLocalBin(dir, binName(spec.name));
+    if (!local) kept.push(spec);
+  }
+  return kept;
+}
+function binName(name) {
+  return name.slice(name.lastIndexOf("/") + 1);
+}
 function extractCommand(payload) {
   if (!payload || typeof payload !== "object") {
     return void 0;
@@ -4511,13 +4827,17 @@ async function decideHook(input, makeDataSource, options = {}) {
     return ALLOW;
   }
   try {
-    const specs = parseInstallCommand(command).specs;
+    const startDir = startDirectory(payload, options.cwd ?? process.cwd());
+    const specs = await dropLocalRunners(
+      parseInstallCommand(command).specs,
+      startDir,
+      options.hasLocalBin ?? hasLocalBinOnDisk
+    );
     const origins = /* @__PURE__ */ new Map();
     const notes = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
-    const startDir = startDirectory(payload, options.cwd ?? process.cwd());
     const readManifest = options.readManifest ?? readManifestFromDisk;
-    for (const dir of findBareInstallDirs(command, startDir)) {
+    for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === void 0) continue;
       const parsed = parsePackageJson(text);
@@ -4663,11 +4983,47 @@ async function handleScan(args) {
     finish(EXIT_ERROR);
   }
   const filePath = args[0];
-  const content = await readFile2(filePath, "utf8");
-  const fileType = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock") ? "package-lock.json" : "package.json";
-  const results = await scanFile(content, createDataSource(), fileType);
+  let content;
+  try {
+    content = await readFile2(filePath, "utf8");
+  } catch (err) {
+    console.error(`Error: cannot read ${filePath}: ${err instanceof Error ? err.message : err}`);
+    return finish(EXIT_ERROR);
+  }
+  if (!content.trim()) {
+    console.error(`Error: ${filePath} is empty`);
+    return finish(EXIT_ERROR);
+  }
+  const isLock = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock");
+  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content);
+  if (parsed.error) {
+    console.error(`Error: ${filePath}: ${parsed.error}`);
+    return finish(EXIT_ERROR);
+  }
+  const results = parsed.specs.length ? await checkSpecs(parsed.specs, createDataSource()) : [];
   outputResults(results);
+  outputSkipped(parsed.skipped, results.length);
   finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
+}
+function outputSkipped(skipped, checked) {
+  const json = process.argv.includes("--json");
+  const markdown = process.argv.includes("--markdown");
+  if (checked === 0 && !json) {
+    console.log(skipped.length ? "0 dependencies checked" : "0 dependencies");
+    if (markdown && skipped.length) {
+      console.log("\n| Package | Verdict | Action | Evidence |");
+      console.log("|---------|---------|--------|----------|");
+    }
+  }
+  for (const s of skipped) {
+    if (json) {
+      console.error(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+    } else if (markdown) {
+      console.log(`| ${s.raw} | - | SKIPPED | not checked against the registry (${s.reason}) |`);
+    } else {
+      console.log(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+    }
+  }
 }
 async function handleHook() {
   const input = await readAllStdin();
