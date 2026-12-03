@@ -46,6 +46,10 @@ export function detectChangeling(
         : thresholds.changelingMaxDistanceLong;
 
     if (distance <= maxDistance) {
+      // Check absolute download threshold (changelings are obscure)
+      if (specDownloads > thresholds.changelingMaxAbsoluteDownloads) {
+        continue; // Too popular to be a changeling
+      }
       // Check download ratio
       const ratio = specDownloads / popular.weeklyDownloads;
       if (ratio < thresholds.changelingDownloadRatio) {

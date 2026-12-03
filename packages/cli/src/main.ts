@@ -12,14 +12,14 @@ const EXIT_ERROR = 1;
 
 async function main() {
   const args = process.argv.slice(2);
-  
+
   if (args.length === 0) {
     printUsage();
     process.exit(EXIT_ERROR);
   }
-  
+
   const command = args[0];
-  
+
   switch (command) {
     case 'check':
       await handleCheck(args.slice(1));
@@ -74,20 +74,20 @@ async function handleCheck(specs: string[]) {
     console.error('Error: check command requires at least one spec');
     process.exit(EXIT_ERROR);
   }
-  
+
   // Filter out flags from specs
-  const actualSpecs = specs.filter(s => !s.startsWith('-'));
+  const actualSpecs = specs.filter((s) => !s.startsWith('-'));
   const jsonOutput = process.argv.includes('--json');
   const markdownOutput = process.argv.includes('--markdown');
-  
+
   if (actualSpecs.length === 0) {
     console.error('Error: check command requires at least one package spec');
     process.exit(EXIT_ERROR);
   }
-  
+
   const dataSource = new LiveHttpDataSource();
   const results = await check(actualSpecs, dataSource);
-  
+
   if (jsonOutput) {
     console.log(JSON.stringify(results, null, 2));
   } else if (markdownOutput) {
@@ -95,10 +95,10 @@ async function handleCheck(specs: string[]) {
   } else {
     printText(results);
   }
-  
-  const hasBlock = results.some(r => r.action === 'BLOCK');
-  const hasWarn = results.some(r => r.action === 'WARN');
-  
+
+  const hasBlock = results.some((r) => r.action === 'BLOCK');
+  const hasWarn = results.some((r) => r.action === 'WARN');
+
   if (hasBlock) {
     process.exit(EXIT_BLOCK);
   }
@@ -110,21 +110,21 @@ async function handleScan(args: string[]) {
     console.error('Error: scan command requires a file path');
     process.exit(EXIT_ERROR);
   }
-  
+
   const filePath = args[0];
   const content = await readFile(filePath);
-  
+
   let fileType: 'package.json' | 'package-lock.json' = 'package.json';
   if (filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock')) {
     fileType = 'package-lock.json';
   }
-  
+
   const dataSource = new LiveHttpDataSource();
   const results = await scanFile(content, dataSource, fileType);
-  
+
   const jsonOutput = process.argv.includes('--json');
   const markdownOutput = process.argv.includes('--markdown');
-  
+
   if (jsonOutput) {
     console.log(JSON.stringify(results, null, 2));
   } else if (markdownOutput) {
@@ -132,10 +132,10 @@ async function handleScan(args: string[]) {
   } else {
     printText(results);
   }
-  
-  const hasBlock = results.some(r => r.action === 'BLOCK');
-  const hasWarn = results.some(r => r.action === 'WARN');
-  
+
+  const hasBlock = results.some((r) => r.action === 'BLOCK');
+  const hasWarn = results.some((r) => r.action === 'WARN');
+
   if (hasBlock) {
     process.exit(EXIT_BLOCK);
   }
@@ -149,9 +149,9 @@ async function handleHook() {
       console.error('Error: hook command requires JSON input from stdin');
       process.exit(EXIT_ERROR);
     }
-    
+
     const data = JSON.parse(input);
-    
+
     // Extract command from different possible locations
     let command = '';
     if (typeof data.tool_input === 'string') {
@@ -161,27 +161,28 @@ async function handleHook() {
     } else if (data.tool_input?.cmd) {
       command = data.tool_input.cmd;
     }
-    
+
     // If we still don't have a command, exit with success
     if (!command) {
       process.exit(EXIT_OK);
     }
-    
+
     // Check if this is an install command
-    const isInstallCommand = /(?:npm\s+(?:i|install|add)|pnpm\s+(?:add|install)|yarn\s+add|bun\s+add)/i.test(command);
-    
+    const isInstallCommand =
+      /(?:npm\s+(?:i|install|add)|pnpm\s+(?:add|install)|yarn\s+add|bun\s+add)/i.test(command);
+
     if (!isInstallCommand) {
       // Not an install command, exit silently
       process.exit(EXIT_OK);
     }
-    
+
     // Run the check
     const dataSource = new LiveHttpDataSource();
     const results = await scanCommand(command, dataSource);
-    
-    const blocked = results.filter(r => r.action === 'BLOCK');
-    const warned = results.filter(r => r.action === 'WARN');
-    
+
+    const blocked = results.filter((r) => r.action === 'BLOCK');
+    const warned = results.filter((r) => r.action === 'WARN');
+
     if (blocked.length > 0) {
       // Build error message for blocked packages
       const messages = blocked.map((r: any) => {
@@ -189,14 +190,15 @@ async function handleHook() {
         const successorMsg = r.successor ? ` Try: ${r.successor.value}` : '';
         return `${r.spec.rawSpec}: ${r.verdict} (${evidence})${successorMsg}`;
       });
-      
-      const errorBody = `Graveward blocked ${blocked.length} package(s):\n\n` + 
-        messages.map(m => `  - ${m}`).join('\n');
-      
+
+      const errorBody =
+        `Graveward blocked ${blocked.length} package(s):\n\n` +
+        messages.map((m) => `  - ${m}`).join('\n');
+
       console.error(errorBody);
       process.exit(EXIT_BLOCK);
     }
-    
+
     if (warned.length > 0) {
       // Print warnings
       const messages = warned.map((r: any) => {
@@ -204,15 +206,14 @@ async function handleHook() {
         const successorMsg = r.successor ? ` Try: ${r.successor.value}` : '';
         return `${r.spec.rawSpec}: ${r.verdict} (${evidence})${successorMsg}`;
       });
-      
+
       console.error('Graveward warning:');
-      messages.forEach(m => console.error(`  - ${m}`));
+      messages.forEach((m) => console.error(`  - ${m}`));
       process.exit(EXIT_OK);
     }
-    
+
     // No issues
     process.exit(EXIT_OK);
-    
   } catch (error: any) {
     console.error(`Graveward error: ${error.message}`);
     process.exit(EXIT_OK);
@@ -251,13 +252,13 @@ async function readAllStdin(): Promise<string> {
   return new Promise((resolve, reject) => {
     let data = '';
     process.stdin.setEncoding('utf8');
-    process.stdin.on('data', chunk => data += chunk);
+    process.stdin.on('data', (chunk) => (data += chunk));
     process.stdin.on('end', () => resolve(data));
     process.stdin.on('error', reject);
   });
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error(`Fatal error: ${err.message}`);
   process.exit(EXIT_ERROR);
 });

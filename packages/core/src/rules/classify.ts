@@ -16,7 +16,7 @@ export interface ClassifyOptions {
 
 /**
  * Classify a package spec into a verdict based on facts.
- * Implements precedence: CURSED > PHANTOM > CHANGELING > DECEASED > ABANDONED > ZOMBIE > DORMANT > ALIVE > UNKNOWN
+ * Implements precedence: CURSED > PHANTOM > CHANGELING > DECEASED > ZOMBIE > ABANDONED > DORMANT > ALIVE > UNKNOWN
  */
 export function classify(
   spec: Spec,
@@ -128,7 +128,34 @@ export function classify(
     };
   }
 
-  // Rule 7: Abandoned (archived repo or old with no activity)
+  // Rule 7: ZOMBIE - spec version deprecated or has advisories (but latest is fine)
+  if (facts.specVersionDeprecated || (facts.advisories && facts.advisories.length > 0)) {
+    verdict = 'ZOMBIE';
+    if (facts.specVersionDeprecated) {
+      evidence.push({
+        kind: 'deprecated-version',
+        detail: facts.specVersionDeprecated,
+        sourceUrl: 'https://registry.npmjs.org/' + facts.name,
+      });
+    }
+    if (facts.advisories && facts.advisories.length > 0) {
+      for (const advisory of facts.advisories) {
+        evidence.push({
+          kind: 'advisory',
+          detail: `${advisory.id}: ${advisory.sourceUrl}`,
+          sourceUrl: advisory.sourceUrl,
+        });
+      }
+    }
+    return {
+      verdict,
+      action: 'WARN',
+      evidence,
+      successor: extractFixedVersion(facts.advisories, facts.latestVersion),
+    };
+  }
+
+  // Rule 8: ABANDONED - only when repo is archived (per product spec)
   if (facts.repoArchived) {
     verdict = 'ABANDONED';
     evidence.push({
@@ -139,7 +166,7 @@ export function classify(
     return { verdict, action: 'WARN', evidence };
   }
 
-  // Check for dormancy/abandonment by date
+  // Rule 9: Dormant or ALIVE based on release age (no negative evidence)
   if (facts.lastPublishAt) {
     const publishDate = new Date(facts.lastPublishAt);
     const now = new Date();
@@ -147,44 +174,7 @@ export function classify(
       (now.getFullYear() - publishDate.getFullYear()) * 12 +
       (now.getMonth() - publishDate.getMonth());
 
-    if (monthsAgo >= thresholds.abandonedMonths) {
-      verdict = 'ABANDONED';
-      evidence.push({
-        kind: 'no-release-abandoned',
-        detail: `No release for ${monthsAgo} months`,
-        sourceUrl: 'https://registry.npmjs.org/' + facts.name,
-      });
-      return { verdict, action: 'WARN', evidence };
-    }
-
-    // Rule 8: Spec version deprecated or has advisories
-    if (facts.specVersionDeprecated || (facts.advisories && facts.advisories.length > 0)) {
-      verdict = 'ZOMBIE';
-      if (facts.specVersionDeprecated) {
-        evidence.push({
-          kind: 'deprecated-version',
-          detail: facts.specVersionDeprecated,
-          sourceUrl: 'https://registry.npmjs.org/' + facts.name,
-        });
-      }
-      if (facts.advisories && facts.advisories.length > 0) {
-        for (const advisory of facts.advisories) {
-          evidence.push({
-            kind: 'advisory',
-            detail: `${advisory.id}: ${advisory.sourceUrl}`,
-            sourceUrl: advisory.sourceUrl,
-          });
-        }
-      }
-      return {
-        verdict,
-        action: 'WARN',
-        evidence,
-        successor: extractFixedVersion(facts.advisories),
-      };
-    }
-
-    // Rule 9: Dormant (old but no negative evidence)
+    // Rule 9a: DORMANT - no negative evidence AND last release > 24 months
     if (monthsAgo >= thresholds.dormancyMonths) {
       verdict = 'DORMANT';
       evidence.push({
@@ -196,7 +186,7 @@ export function classify(
     }
   }
 
-  // Rule 10: Alive (maintained, no problems)
+  // Rule 10: ALIVE - maintained, no problems
   verdict = 'ALIVE';
   evidence.push({
     kind: 'maintained',
@@ -234,9 +224,11 @@ function extractSuccessorFromMessage(msg: string):
 
 /**
  * Extract the lowest fixed version from advisories, or latest.
+ * For ZOMBIE verdicts, we want to suggest the minimum version that fixes the issue.
  */
 function extractFixedVersion(
-  advisories: { fixedRanges: { introduced: string; fixed: string }[] }[]
+  advisories: { fixedRanges: { introduced: string; fixed: string }[] }[],
+  latestVersion?: string
 ):
   | {
       kind: 'version';
@@ -245,15 +237,51 @@ function extractFixedVersion(
       reason: string;
     }
   | undefined {
+  // Collect all fixed versions from advisories
+  const fixedVersions: string[] = [];
   for (const advisory of advisories) {
     if (advisory.fixedRanges && advisory.fixedRanges.length > 0) {
-      return {
-        kind: 'version',
-        value: advisory.fixedRanges[0].fixed,
-        sourceUrl: 'https://osv.dev',
-        reason: 'fixed version from advisory',
-      };
+      for (const range of advisory.fixedRanges) {
+        if (range.fixed) {
+          fixedVersions.push(range.fixed);
+        }
+      }
     }
   }
+
+  // If no fixed ranges, use latest
+  if (fixedVersions.length === 0 && latestVersion) {
+    return {
+      kind: 'version',
+      value: latestVersion,
+      sourceUrl: 'https://registry.npmjs.org/' + latestVersion,
+      reason: 'latest version',
+    };
+  }
+
+  // Sort by semver and return lowest fixed version
+  if (fixedVersions.length > 0) {
+    // Simple semver sort (numeric comparison of major.minor.patch)
+    fixedVersions.sort((a, b) => {
+      const aParts = a.split('.').map(Number);
+      const bParts = b.split('.').map(Number);
+      for (let i = 0; i < Math.max(aParts.length, bParts.length); i++) {
+        const aNum = aParts[i] || 0;
+        const bNum = bParts[i] || 0;
+        if (aNum !== bNum) {
+          return aNum - bNum;
+        }
+      }
+      return 0;
+    });
+
+    return {
+      kind: 'version',
+      value: fixedVersions[0],
+      sourceUrl: 'https://registry.npmjs.org/' + fixedVersions[0],
+      reason: 'fixed version from advisory',
+    };
+  }
+
   return undefined;
 }

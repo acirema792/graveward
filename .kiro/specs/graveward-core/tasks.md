@@ -5,6 +5,7 @@
 Incremental build of the Graveward engine (`packages/core`), the `graveward` CLI (`packages/cli`), and the Kiro PreToolUse hook, as TypeScript ESM in an npm-workspaces monorepo. Order: scaffold → parsers → data sources → rules → engine → CLI/hook → property tests → integration. Every task is verifiable offline with `vitest --run`, `tsc --noEmit`, and Prettier.
 
 **Validation footer (run in every task):**
+
 ```bash
 npx vitest --run
 npx tsc --noEmit

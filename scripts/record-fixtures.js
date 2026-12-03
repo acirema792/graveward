@@ -14,14 +14,7 @@ const FIXTURES_DIR = join(__dirname, '..', 'packages', 'core', 'test', 'fixtures
 // Ensure fixtures directory exists
 mkdirSync(FIXTURES_DIR, { recursive: true });
 
-const PACKAGES = [
-  'event-stream@3.3.6',
-  'request',
-  'ms',
-  'react',
-  'nodemailer-pro',
-  'loadsh',
-];
+const PACKAGES = ['event-stream@3.3.6', 'request', 'ms', 'react', 'nodemailer-pro', 'loadsh'];
 
 /**
  * Hash URL to create fixture key
@@ -48,33 +41,33 @@ async function fetchWithRetry(url, maxRetries = 2) {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
       const response = await fetch(url, { timeout: 10000 });
-      
+
       if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
         if (attempt < maxRetries) {
           const delay = [250, 1000][attempt];
-          await new Promise(resolve => setTimeout(resolve, delay));
+          await new Promise((resolve) => setTimeout(resolve, delay));
           continue;
         }
       }
-      
+
       if (response.status === 404) {
         return 'NOT_FOUND';
       }
-      
+
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
-      
+
       return await response.json();
     } catch (error) {
       if (attempt === maxRetries) {
         throw error;
       }
       const delay = [250, 1000][attempt];
-      await new Promise(resolve => setTimeout(resolve, delay));
+      await new Promise((resolve) => setTimeout(resolve, delay));
     }
   }
-  
+
   throw new Error('Max retries exceeded');
 }
 
@@ -86,7 +79,7 @@ async function recordFixture(key, url) {
     console.log(`Fetching ${key} from ${url}`);
     const data = await fetchWithRetry(url);
     const fixtureKey = key.startsWith('http') ? hashUrl(key) : key;
-    
+
     const outputPath = join(FIXTURES_DIR, `${fixtureKey}.json`);
     writeFileSync(outputPath, JSON.stringify(data, null, 2));
     console.log(`  Saved to ${outputPath}`);
@@ -104,33 +97,30 @@ async function recordFixture(key, url) {
  */
 async function main() {
   console.log('Recording fixtures for testing...\n');
-  
+
   for (const rawSpec of PACKAGES) {
     const [name, version] = rawSpec.split('@');
     const encodedName = encodePackageName(name);
-    
+
     // deps.dev package versions
     await recordFixture(
       `deps-dev-versions-${name}`,
       `https://api.deps.dev/v3/systems/npm/packages/${encodedName}`
     );
-    
+
     // npm registry metadata
-    await recordFixture(
-      `npm-registry-${name}`,
-      `https://registry.npmjs.org/${encodedName}`
-    );
-    
+    await recordFixture(`npm-registry-${name}`, `https://registry.npmjs.org/${encodedName}`);
+
     // npm weekly downloads
     await recordFixture(
       `npm-downloads-${name}`,
       `https://api.npmjs.org/downloads/point/last-week/${encodedName}`
     );
-    
+
     // OSV batch query
     const osvQueryUrl = 'https://api.osv.dev/v1/querybatch';
     const body = { queries: [{ name, version: version || 'latest' }] };
-    
+
     try {
       console.log(`Fetching osv-${name} (POST)`);
       const response = await fetch(osvQueryUrl, {
@@ -139,7 +129,7 @@ async function main() {
         body: JSON.stringify(body),
         timeout: 10000,
       });
-      
+
       let data;
       if (response.status === 404) {
         data = 'NOT_FOUND';
@@ -148,7 +138,7 @@ async function main() {
       } else {
         data = await response.json();
       }
-      
+
       const outputPath = join(FIXTURES_DIR, `osv-batch-1-${name}.json`);
       writeFileSync(outputPath, JSON.stringify(data, null, 2));
       console.log(`  Saved to ${outputPath}`);
@@ -157,10 +147,10 @@ async function main() {
       const outputPath = join(FIXTURES_DIR, `osv-batch-1-${name}_error.json`);
       writeFileSync(outputPath, JSON.stringify({ error: error.message }, null, 2));
     }
-    
+
     console.log('');
   }
-  
+
   console.log('Fixtures recorded!');
 }
 

@@ -4,13 +4,15 @@
  */
 
 import { readFileSync } from 'fs';
+import { dirname, join, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const DATA_DIR = join(__dirname, '..');
+// DATA_DIR points to src/data/ regardless of where the compiled code runs from
+// We use a fixed relative path from the compiled output directory
+const DATA_DIR = resolve(__dirname, '../../src/data');
 
 export interface Successor {
   kind: 'package' | 'version';
@@ -47,7 +49,9 @@ export async function loadSuccessors(): Promise<Map<string, Successor>> {
 /**
  * Load popular.json from src/data/.
  */
-export async function loadPopularPackages(): Promise<Array<{ name: string; weeklyDownloads: number }>> {
+export async function loadPopularPackages(): Promise<
+  Array<{ name: string; weeklyDownloads: number }>
+> {
   if (popularCache) {
     return popularCache;
   }

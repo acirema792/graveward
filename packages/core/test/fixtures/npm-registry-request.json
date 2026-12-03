@@ -29,15 +29,8 @@
         ]
       },
       "main": "./lib/main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >=0.1.90"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >=0.1.90"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/node-utils.git",
@@ -74,15 +67,8 @@
         ]
       },
       "main": "./lib/main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >=0.1.90"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >=0.1.90"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/node-utils.git",
@@ -119,15 +105,8 @@
         ]
       },
       "main": "./lib/main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >=0.1.90"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >=0.1.90"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/node-utils.git",
@@ -164,15 +143,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >=0.1.90"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >=0.1.90"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/node-utils.git",
@@ -209,15 +181,8 @@
         ]
       },
       "main": "./lib/main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >=0.1.90"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >=0.1.90"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/node-utils.git",
@@ -254,15 +219,8 @@
         ]
       },
       "main": "./lib/main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >=0.1.90"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >=0.1.90"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/node-utils.git",
@@ -299,18 +257,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node < 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node < 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/request.git",
@@ -346,18 +295,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node < 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node < 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/request.git",
@@ -393,18 +333,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node < 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node < 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/request.git",
@@ -440,18 +371,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node >= 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "http://github.com/mikeal/request.git",
@@ -487,18 +409,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node >= 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "git://github.com/mikeal/request.git",
@@ -534,18 +447,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node >= 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "git://github.com/mikeal/request.git",
@@ -581,18 +485,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node >= 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "git://github.com/mikeal/request.git",
@@ -628,18 +523,9 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "files": [
-        ""
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "files": [""],
+      "engines": ["node >= 0.3.6"],
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
         "url": "git://github.com/mikeal/request.git",
@@ -675,15 +561,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -722,15 +601,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -769,15 +641,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -816,15 +681,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -863,15 +721,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -910,15 +761,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -963,15 +807,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -1016,15 +853,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -1069,15 +899,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -1122,15 +945,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -1175,15 +991,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {},
       "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
       "repository": {
@@ -1234,15 +1043,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1295,15 +1097,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1356,15 +1151,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1417,15 +1205,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1478,15 +1259,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1537,15 +1311,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1596,15 +1363,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1655,15 +1415,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1714,15 +1467,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "bash tests/run.sh"
       },
@@ -1773,15 +1519,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -1832,15 +1571,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -1891,15 +1623,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -1950,15 +1675,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2009,15 +1727,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2069,15 +1780,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2129,15 +1833,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2189,15 +1886,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2249,15 +1939,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2309,15 +1992,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2338,10 +2014,7 @@
       "_defaultsLoaded": true,
       "devDependencies": {},
       "_engineSupported": true,
-      "bundleDependencies": [
-        "form-data",
-        "mime"
-      ],
+      "bundleDependencies": ["form-data", "mime"],
       "optionalDependencies": {}
     },
     "2.11.1": {
@@ -2373,15 +2046,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2405,10 +2071,7 @@
       "_defaultsLoaded": true,
       "devDependencies": {},
       "_engineSupported": true,
-      "bundleDependencies": [
-        "form-data",
-        "mime"
-      ],
+      "bundleDependencies": ["form-data", "mime"],
       "optionalDependencies": {}
     },
     "2.11.2": {
@@ -2440,15 +2103,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2472,10 +2128,7 @@
       "_defaultsLoaded": true,
       "devDependencies": {},
       "_engineSupported": true,
-      "bundleDependencies": [
-        "form-data",
-        "mime"
-      ],
+      "bundleDependencies": ["form-data", "mime"],
       "optionalDependencies": {}
     },
     "2.11.3": {
@@ -2507,15 +2160,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2539,10 +2185,7 @@
       "_defaultsLoaded": true,
       "devDependencies": {},
       "_engineSupported": true,
-      "bundleDependencies": [
-        "form-data",
-        "mime"
-      ],
+      "bundleDependencies": ["form-data", "mime"],
       "optionalDependencies": {}
     },
     "2.11.4": {
@@ -2574,15 +2217,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2606,10 +2242,7 @@
       "_defaultsLoaded": true,
       "devDependencies": {},
       "_engineSupported": true,
-      "bundleDependencies": [
-        "form-data",
-        "mime"
-      ],
+      "bundleDependencies": ["form-data", "mime"],
       "optionalDependencies": {}
     },
     "2.12.0": {
@@ -2641,15 +2274,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2673,10 +2299,7 @@
       "_defaultsLoaded": true,
       "devDependencies": {},
       "_engineSupported": true,
-      "bundleDependencies": [
-        "form-data",
-        "mime"
-      ],
+      "bundleDependencies": ["form-data", "mime"],
       "optionalDependencies": {}
     },
     "2.14.0": {
@@ -2708,15 +2331,8 @@
         ]
       },
       "main": "./main",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2740,10 +2356,7 @@
       "_defaultsLoaded": true,
       "devDependencies": {},
       "_engineSupported": true,
-      "bundleDependencies": [
-        "form-data",
-        "mime"
-      ],
+      "bundleDependencies": ["form-data", "mime"],
       "optionalDependencies": {}
     },
     "2.16.0": {
@@ -2775,16 +2388,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2843,16 +2449,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.3.6"
-      ],
+      "engines": ["node >= 0.3.6"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2911,16 +2510,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -2979,16 +2571,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3047,16 +2632,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3116,16 +2694,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3185,16 +2756,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3254,16 +2818,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3323,16 +2880,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3392,16 +2942,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3461,16 +3004,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3530,16 +3066,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3599,16 +3128,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3668,16 +3190,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3737,16 +3252,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3815,16 +3323,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3893,16 +3394,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -3972,16 +3466,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4051,16 +3538,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4130,16 +3610,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4210,16 +3683,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4290,16 +3756,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4371,16 +3830,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4451,17 +3903,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "6c04c1f0f34af0c8b7408f1c1e30d4d6bd852d46",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4532,17 +3977,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "b7e36dcbf74072feaa7156e05ef1ba2829816886",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4615,17 +4053,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "e01bdbec68c37a3b154681867daa2833bb38cbc4",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4698,17 +4129,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "4dd670f696f1e6e842e66b4b5e839301ab9beb67",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4781,17 +4205,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "752520b1abf5cb78c6321e1d3ed692d11fbd1058",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4868,17 +4285,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "572bd0148938564040ac7ab148b96423a063304a",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -4955,17 +4365,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "6d1549482c494e13bfd4e206a3311f951be9ea63",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -5042,17 +4445,10 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "78d62454d68853cadfb07ad31f58b9ec98072ea8",
-      "engines": [
-        "node >= 0.8.0"
-      ],
+      "engines": ["node >= 0.8.0"],
       "scripts": {
         "test": "node tests/run.js"
       },
@@ -5133,12 +4529,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "29d713a0a07f17fb2e7b61815d2010681718e93c",
       "engines": {
@@ -5226,12 +4617,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "359195d52eaf720bc69742579d04ad6d265a8274",
       "engines": {
@@ -5313,12 +4699,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "09e9fd1a4fed6593a805ef8202b20f0c5ecb485f",
       "engines": {
@@ -5401,12 +4782,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "3ae2e091c9698282d58a0e6989ece2638f0f1f28",
       "engines": {
@@ -5493,12 +4869,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "0d4f6348dc3348059b553e4db60fd2478de662a7",
       "engines": {
@@ -5585,12 +4956,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "d23881a57c76b5cc8b9ca969e3acbfc3c8fea367",
       "engines": {
@@ -5686,12 +5052,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "35d00bbecc012e55f907b1bd9e0dbd577bfef26e",
       "engines": {
@@ -5787,12 +5148,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "02d82a8adc04dc94a3a79f09fc850ade9aa21e74",
       "engines": {
@@ -5893,12 +5249,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "180a3ae92b7b639802e4f9545dd8fcdeb71d760c",
       "engines": {
@@ -6003,12 +5354,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "a13917cd8e8fa73332da0bf2f84a30181def1953",
       "engines": {
@@ -6114,12 +5460,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "d75c1cdf679d76bb100f9bffe1fe551b5c24e93d",
       "engines": {
@@ -6226,12 +5567,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "21a6bd9cfd6aff33a7749971ffac29e833fa28fe",
       "engines": {
@@ -6340,12 +5676,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "d445105a42d009b9d724289633b449a6d723d989",
       "engines": {
@@ -6454,12 +5785,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "b5f49c0b94aab7fad388612a1fb6ad03b6cc1580",
       "engines": {
@@ -6572,12 +5898,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "984c7d66a8779af9300161ac83203d4b49ed9c65",
       "engines": {
@@ -6690,12 +6011,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "498820957fcdded1d37749069610c85f61a29f2d",
       "engines": {
@@ -6808,12 +6124,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "6973cb2ac94885f02693f554eec64481d6013f9f",
       "engines": {
@@ -6926,12 +6237,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "55c165f702a146f1e21e0725c0b75e1136487b0f",
       "engines": {
@@ -7044,12 +6350,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "c83e7c3485e5d9bf9b146318429bc48f1253d8be",
       "engines": {
@@ -7162,12 +6463,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "96a582423ce9b4b5c34e9b232e480173f14ba608",
       "engines": {
@@ -7280,12 +6576,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "cc1a3bc72b96254734fc34296da322f9486ddeba",
       "engines": {
@@ -7398,12 +6689,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "d4c7c9b2ecea2b5fca45ad2d7cfb3b6afeeaa1d8",
       "engines": {
@@ -7517,12 +6803,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "8af74780e2bf11ea0ae9aa965c11f11afd272742",
       "engines": {
@@ -7636,12 +6917,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "35fe6a5cd184393a477c95b0725604d822fb9105",
       "engines": {
@@ -7756,12 +7032,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "cf91d2e000752b1217155c005241911991a2346a",
       "engines": {
@@ -7876,12 +7147,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "7ecf8437d6fb553e92e2981a411b9ee2aadd7cce",
       "engines": {
@@ -8001,12 +7267,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "6f14643c9c5a67caee6a95cf8ef0477d5603bd91",
       "engines": {
@@ -8126,12 +7387,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "0ce3a179512620b10441f14c82e21c12c0ddb4e1",
       "engines": {
@@ -8251,12 +7507,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "5f78a9fde4370abc8ff6479d7a84a71a14b878a2",
       "engines": {
@@ -8376,12 +7627,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "7693ca768bbb0ea5c8ce08c084a45efa05b892ab",
       "engines": {
@@ -8501,12 +7747,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "d2b8268a286da13eaa5d01adf5d18cc90f657d93",
       "engines": {
@@ -8533,11 +7774,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "eslint",
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["eslint", "hawk", "har-validator"]
       },
       "_nodeVersion": "6.5.0",
       "dependencies": {
@@ -8633,12 +7870,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "be44505afef70360a0436955106be3945d95560e",
       "engines": {
@@ -8665,11 +7897,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "eslint",
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["eslint", "hawk", "har-validator"]
       },
       "_nodeVersion": "6.5.0",
       "dependencies": {
@@ -8764,12 +7992,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "2b00d82030ededcc97089ffa5d8810a9c2aa314b",
       "engines": {
@@ -8796,11 +8019,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "eslint",
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["eslint", "hawk", "har-validator"]
       },
       "_nodeVersion": "6.5.0",
       "dependencies": {
@@ -8895,12 +8114,7 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
       "_shasum": "e1c8dec346e1c81923b24acdb337f11decabe9cc",
       "engines": {
@@ -8927,11 +8141,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "eslint",
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["eslint", "hawk", "har-validator"]
       },
       "_nodeVersion": "6.5.0",
       "dependencies": {
@@ -9026,18 +8236,9 @@
         ]
       },
       "main": "index.js",
-      "tags": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "tags": ["http", "simple", "util", "utility"],
       "_from": ".",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "_shasum": "4dfe5bf6be8b8cdc37fcf93e04b65577722710de",
       "engines": {
         "node": ">= 4"
@@ -9063,11 +8264,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "eslint",
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["eslint", "hawk", "har-validator"]
       },
       "_nodeVersion": "6.3.1",
       "dependencies": {
@@ -9122,12 +8319,7 @@
     "2.80.0": {
       "name": "request",
       "version": "2.80.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -9169,11 +8361,7 @@
       },
       "main": "index.js",
       "_from": ".",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "_shasum": "8cc162d76d79381cdefdd3505d76b80b60589bd0",
       "engines": {
         "node": ">= 4"
@@ -9199,11 +8387,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "eslint",
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["eslint", "hawk", "har-validator"]
       },
       "_nodeVersion": "6.9.2",
       "dependencies": {
@@ -9259,12 +8443,7 @@
     "2.81.0": {
       "name": "request",
       "version": "2.81.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -9306,11 +8485,7 @@
       },
       "main": "index.js",
       "_from": ".",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "_shasum": "c6928946a0e06c5f8d6f8a9333469ffda46298a0",
       "engines": {
         "node": ">= 4"
@@ -9336,11 +8511,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "eslint",
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["eslint", "hawk", "har-validator"]
       },
       "_nodeVersion": "7.2.1",
       "dependencies": {
@@ -9397,12 +8568,7 @@
     "2.82.0": {
       "name": "request",
       "version": "2.82.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -9443,11 +8609,7 @@
         ]
       },
       "main": "index.js",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "engines": {
         "node": ">= 4"
       },
@@ -9472,10 +8634,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "8.5.0",
       "dependencies": {
@@ -9532,12 +8691,7 @@
     "2.83.0": {
       "name": "request",
       "version": "2.83.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -9578,11 +8732,7 @@
         ]
       },
       "main": "index.js",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "engines": {
         "node": ">= 4"
       },
@@ -9607,10 +8757,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "8.5.0",
       "dependencies": {
@@ -9667,12 +8814,7 @@
     "2.84.0": {
       "name": "request",
       "version": "2.84.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -9715,11 +8857,7 @@
         "unpackedSize": 203664
       },
       "main": "index.js",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "engines": {
         "node": ">= 4"
       },
@@ -9744,10 +8882,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "8.1.2",
       "dependencies": {
@@ -9805,12 +8940,7 @@
     "2.85.0": {
       "name": "request",
       "version": "2.85.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -9853,11 +8983,7 @@
         "unpackedSize": 203792
       },
       "main": "index.js",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "engines": {
         "node": ">= 4"
       },
@@ -9882,10 +9008,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "8.1.2",
       "dependencies": {
@@ -9943,12 +9066,7 @@
     "2.86.0": {
       "name": "request",
       "version": "2.86.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -9992,11 +9110,7 @@
         "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJa+s08CRA9TVsSAnZWagAAbbkP/3c/1i/9l1U9DZKqfTL1\nv0mY8Dlvq/wuz8+4+IJiSTbenEK2SKuqbs1WxfLd8waekoaOWfHchodvFNQk\n2kpRvx9xq8GxNKZHty+VerGMGz9BDRl8LdeaenXBaChTCtFOc38xTf4ALwGJ\nZchyVJwij1aP9gHkY1oBsJdwh4VDrPNh3YT1IS90ExhaJ0GZI8Tx5t5i7xj6\npHwHcXh427BKyzOOe79YvyhVsORrQ+5RXYhzBiI+sLtKAsEhyi9Uu2D98YZw\nGJo4BFRltxooP1Zn3CDj+7sQZnQHK3Cr1gYS301RScVB54BMWvB+z1DHt/89\n8mOxrBMUa5/XmyD1sHwsgn7uiDMONx1ZtqOWy9q9Q9El+9pOlRKVZGbagnC/\nKKpFciZgcWbbKIC+MLjXlkREFTLr14NNd1a4C8tbBNucR3RMpPkPfUY0K86N\n0/QgEkYt1+Y+X0zdHtrah9SaOXTnDY3OQDqE8lY35zflf3iyeRjY1JvFZBH0\nZu/elUyGc3Uq7Kx1+mE3LJwbyIqiUbheH0yb8qPrwUjqbXORP09QOJiX5Z7b\naJTZV/L0qi7nt19W79wazRX9fbbJPmaToBCmWv9ghhcFXIKbmfmkRX+ntudb\n8EbEY0yF1Zl/Y3XAaHKG+tE3NkHeIIRjk8SGs2Vz+sU5JifMLoNNta43GkQN\neNGu\r\n=2QBw\r\n-----END PGP SIGNATURE-----\r\n"
       },
       "main": "index.js",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "engines": {
         "node": ">= 4"
       },
@@ -10021,10 +9135,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "8.11.1",
       "dependencies": {
@@ -10081,12 +9192,7 @@
     "2.87.0": {
       "name": "request",
       "version": "2.87.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -10130,11 +9236,7 @@
         "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJbAnapCRA9TVsSAnZWagAAn44P/3RyMkTB2JOuitF4Ar5t\nkc2Ma4HuCxaiFpI/2sXHN/kzYm1Vsv0W4PGeyIxPqnKu99zbUGdVPi27lfDU\nmWADUxX0ujUH5L/BoivUi/sMGvroKGMrwhO2DZlVHdfl6y6dMLyqQ7XLT7EH\nu5VJCGbmBnWfrL3ZjvHoIXOW7byAXHXoNBD85cX3s4J+wOQ7ZiWoCjfM9/9G\nSbQPYO+Ji5UNT6706DTh+doBuI9fXsdugh/9gPMGvpm9leYQ2r8KRAisuENj\nZvYwBcTq8PPtdHvwT6dKIe/HYm6IwI+f3U7rVcHjHvwb4a9RmU5jPmIqwM5v\nEj5GqFq18aoRsQkv0ktOnGBMBoklx867F2rdQZjXd+GrMzbWBAQjYpFui/pK\nlWLRz5G4FL8O7wYbGHgXYOwfkP1am5guF6FOvfq2i5ajK6gIz5JG9Ln0RUYk\nKVqfMGYWbKvt1UQCaAHqjfyq1TvMS1rrouQeJtmhbf3RqAXecw1LbZsA6SxT\n+EmP28zEcmJuuo77v6y06g4XZZ1snmGnlEx4NfweGuMtRJmTGo/mUO7aGLmx\nK2oNJGLf2TJpTPSnmysglUirr5D0RZ/mmvfmrWqxWsD+Jyngks0gD47BjCcZ\nrmUcaFslqAcNV2iY2mASr8Dts/vZfchcUSxCkHhAN7As4EsBv07ziDVlS2AR\n/gk2\r\n=6VhQ\r\n-----END PGP SIGNATURE-----\r\n"
       },
       "main": "index.js",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "engines": {
         "node": ">= 4"
       },
@@ -10159,10 +9261,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "8.11.1",
       "dependencies": {
@@ -10218,12 +9317,7 @@
     "2.88.0": {
       "name": "request",
       "version": "2.88.0",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -10267,11 +9361,7 @@
         "npm-signature": "-----BEGIN PGP SIGNATURE-----\r\nVersion: OpenPGP.js v3.0.4\r\nComment: https://openpgpjs.org\r\n\r\nwsFcBAEBCAAQBQJbbbzLCRA9TVsSAnZWagAAhRcP/0ha56tDuCS2+dVHAMCZ\ngQLIBd2yWuZImcDNxU6k30tNhKWfzxannP+vsAFV+qRvP2pUnE7hG6Zx8OLL\nm1kck/YWtBuSCrhYb402bTSKRUCbhWdW0+ytYfDsgDkskKtY85SFtr3hauOm\nmeBkpSLiwu2EosMzjxY8jntyYPDOIK9tXTYe/Lm6ZMx40CGZo5mlS4mktfXF\n/HVfP+zjp4Gr/wBqfArJmuBKWozuKxorsHbjuRvcaQ6hDPW47mhbDFaPhWo0\n4/3u1w9enypd4LvHpVCcbKM3OdYGIcWCiy7YvJSjZHkNAR1G7yhUnLh3jQBh\nS5j4Iuif3ph6IO6DwCHFvkXzHYM5lasdJT0nXtJiF6+XUJIQtpsIDs6B3jwR\naxTE8u1BqWFq4AyHQ6xzGro/Wrn7toDuqWlsKbBeX7qFFrCYz3rYTWrM4ghH\nB57PgOQsPPn5y2Y8gRPFdQJzEs38xdFaZNWwrQUr+ZDA/yM3My9SEWr3ZcOc\ndBsYb6AH4GMHinFM6ktHpmQB7AwY+lKzY3BU3NzvN0ZwuHtg8YtdEF+NMXhG\n3NnykA8h88Oy5P4m7emNm0DJj3J1lmMd26SQybPrXta1gBFPtuvyXpM7K6HM\nQzfagTktQNzxCT8pE8voz9z2eDnZMbXkSx2RT7ejZbHdkphTfw4riRQ97hpF\niSWD\r\n=3tmo\r\n-----END PGP SIGNATURE-----\r\n"
       },
       "main": "index.js",
-      "files": [
-        "lib/",
-        "index.js",
-        "request.js"
-      ],
+      "files": ["lib/", "index.js", "request.js"],
       "engines": {
         "node": ">= 4"
       },
@@ -10296,10 +9386,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "10.5.0",
       "dependencies": {
@@ -10355,12 +9442,7 @@
     "2.88.2": {
       "name": "request",
       "version": "2.88.2",
-      "keywords": [
-        "http",
-        "simple",
-        "util",
-        "utility"
-      ],
+      "keywords": ["http", "simple", "util", "utility"],
       "author": {
         "name": "Mikeal Rogers",
         "email": "mikeal.rogers@gmail.com"
@@ -10428,10 +9510,7 @@
       "description": "Simplified HTTP request client.",
       "directories": {},
       "greenkeeper": {
-        "ignore": [
-          "hawk",
-          "har-validator"
-        ]
+        "ignore": ["hawk", "har-validator"]
       },
       "_nodeVersion": "12.13.1",
       "dependencies": {
@@ -10624,12 +9703,7 @@
   },
   "license": "Apache-2.0",
   "homepage": "https://github.com/request/request#readme",
-  "keywords": [
-    "http",
-    "simple",
-    "util",
-    "utility"
-  ],
+  "keywords": ["http", "simple", "util", "utility"],
   "repository": {
     "url": "git+https://github.com/request/request.git",
     "type": "git"

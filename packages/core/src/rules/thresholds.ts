@@ -10,6 +10,7 @@ export const thresholds = {
   changelingMaxDistanceLong: 2, // names ≥ 6 chars
   changelingShortNameMax: 5, // max length to use short distance rule
   changelingDownloadRatio: 0.01, // spec downloads / popular downloads
+  changelingMaxAbsoluteDownloads: 100000, // absolute download threshold (changelings are obscure)
 
   // Dormancy and abandonment
   dormancyMonths: 24, // no release in 24+ months = DORMANT

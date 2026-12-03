@@ -50,12 +50,7 @@
         "type": "git",
         "url": "git+https://github.com/hustcc/loadsh.git"
       },
-      "keywords": [
-        "lodash",
-        "loadsh",
-        "util",
-        "helper"
-      ],
+      "keywords": ["lodash", "loadsh", "util", "helper"],
       "author": {
         "name": "hustcc"
       },
@@ -124,9 +119,7 @@
         "transform": {
           "^.+\\.js?$": "babel-jest"
         },
-        "collectCoverageFrom": [
-          "src/**/*.{js}"
-        ]
+        "collectCoverageFrom": ["src/**/*.{js}"]
       },
       "devDependencies": {
         "babel-cli": "^6.26.0",
@@ -147,12 +140,7 @@
         "type": "git",
         "url": "git+https://github.com/hustcc/loadsh.git"
       },
-      "keywords": [
-        "lodash",
-        "loadsh",
-        "util",
-        "helper"
-      ],
+      "keywords": ["lodash", "loadsh", "util", "helper"],
       "author": {
         "name": "hustcc"
       },
@@ -223,9 +211,7 @@
         "transform": {
           "^.*\\.js?$": "babel-jest"
         },
-        "collectCoverageFrom": [
-          "src/**/*.{js}"
-        ]
+        "collectCoverageFrom": ["src/**/*.{js}"]
       },
       "devDependencies": {
         "babel-cli": "^6.26.0",
@@ -247,12 +233,7 @@
         "type": "git",
         "url": "git+https://github.com/hustcc/loadsh.git"
       },
-      "keywords": [
-        "lodash",
-        "loadsh",
-        "utilities",
-        "helper"
-      ],
+      "keywords": ["lodash", "loadsh", "utilities", "helper"],
       "author": {
         "name": "hustcc"
       },
@@ -323,11 +304,7 @@
       "description": "Lodash modular utilities.",
       "homepage": "https://lodash.com/",
       "icon": "https://lodash.com/icon.svg",
-      "keywords": [
-        "modules",
-        "stdlib",
-        "util"
-      ],
+      "keywords": ["modules", "stdlib", "util"],
       "license": "MIT",
       "main": "lodash.js",
       "name": "loadsh",
@@ -382,11 +359,7 @@
   ],
   "description": "Lodash modular utilities.",
   "homepage": "https://lodash.com/",
-  "keywords": [
-    "modules",
-    "stdlib",
-    "util"
-  ],
+  "keywords": ["modules", "stdlib", "util"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lodash/lodash.git"

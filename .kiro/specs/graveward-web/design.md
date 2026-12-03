@@ -88,10 +88,20 @@ One `useReducer` hook in `state/use-app-state.ts`, no external state library. St
 ```ts
 type AppState =
   | { view: 'input'; input: string; detected: DetectedInput | null }
-  | { view: 'digging'; input: string; progress: { done: number; total: number };
-      cancel: () => void }
-  | { view: 'results'; source: 'live' | 'recorded';
-      input: string; results: CheckResult[]; depTree?: DepTree; recordedAt?: string };
+  | {
+      view: 'digging';
+      input: string;
+      progress: { done: number; total: number };
+      cancel: () => void;
+    }
+  | {
+      view: 'results';
+      source: 'live' | 'recorded';
+      input: string;
+      results: CheckResult[];
+      depTree?: DepTree;
+      recordedAt?: string;
+    };
 ```
 
 The invariant "live and recorded results are never mixed in one view" is structural: `source` is a single discriminator field, and switching to recorded replaces the whole `results` payload (Req 8.2).
@@ -121,7 +131,7 @@ A zero-dependency hash router (`router.tsx`) over four pages, because GitHub Pag
 4. `install-command`: first token matches `(npm|pnpm|yarn|bun)\s+(install|add|i)`.
 5. `spec-list`: fallback — every non-empty line parses as a spec via the core `npm-spec` parser; at least one must succeed (Req 1.2: otherwise a `DetectError` listing all five accepted kinds).
 
-`strip-fences.ts` removes leading/trailing whitespace and ``` ```…``` ``` fences before detection (Req 1.6). For `install-command`, tokens flow through the core parser, which reports parsed and skipped tokens (Req 1.8) — surfaced in the detection message ("parsed 4, skipped 2 (flags/paths)").
+`strip-fences.ts` removes leading/trailing whitespace and ` `…` ` fences before detection (Req 1.6). For `install-command`, tokens flow through the core parser, which reports parsed and skipped tokens (Req 1.8) — surfaced in the detection message ("parsed 4, skipped 2 (flags/paths)").
 
 ### GitHub fetch chain (Req 1.4/1.5)
 
@@ -136,24 +146,26 @@ type InputKind = 'package-json' | 'package-lock' | 'install-command' | 'spec-lis
 
 interface DetectedInput {
   kind: InputKind;
-  specs: Spec[];              // parsed via the core parsers (lockfile version in message)
-  message: string;           // "Detected: package-lock.json v3, 212 packages"
-  payloadText?: string;      // github-url: fetched lockfile/package.json text
+  specs: Spec[]; // parsed via the core parsers (lockfile version in message)
+  message: string; // "Detected: package-lock.json v3, 212 packages"
+  payloadText?: string; // github-url: fetched lockfile/package.json text
 }
 
-interface DetectError { acceptedKinds: InputKind[]; message: string; }
+interface DetectError {
+  acceptedKinds: InputKind[];
+  message: string;
+}
 
-type ProgressEvent =
-  | { type: 'start'; total: number }
-  | { type: 'done' }
-  | { type: 'cancel' };
+type ProgressEvent = { type: 'start'; total: number } | { type: 'done' } | { type: 'cancel' };
 
-interface Stone { /* as in the Graveyard scene section below */ }
+interface Stone {
+  /* as in the Graveyard scene section below */
+}
 
 interface RecordedResult {
-  recordedAt: string;         // ISO date shown in every label
-  input: string;              // the sample input it was recorded from
-  results: CheckResult[];     // full recorded run, one file in web/recorded/
+  recordedAt: string; // ISO date shown in every label
+  input: string; // the sample input it was recorded from
+  results: CheckResult[]; // full recorded run, one file in web/recorded/
 }
 ```
 
@@ -173,12 +185,15 @@ The single `AppState` discriminated union (input | digging | results-with-source
 
 ```ts
 interface Stone {
-  key: string; name: string; verdict: Verdict; action: Action;
+  key: string;
+  name: string;
+  verdict: Verdict;
+  action: Action;
   shape: 'sprout' | 'cross' | 'cracked' | 'hand' | 'outline' | 'runes' | 'mask' | 'candle';
-  height: number;    // 1..5 from dependent count (blast radius)
-  row: number;       // 0 = front row (direct deps), else depth
-  x: number;         // jittered but deterministic (hash of name)
-  epitaph: string;   // first evidence line
+  height: number; // 1..5 from dependent count (blast radius)
+  row: number; // 0 = front row (direct deps), else depth
+  x: number; // jittered but deterministic (hash of name)
+  epitaph: string; // first evidence line
 }
 ```
 
@@ -209,7 +224,7 @@ Four sample buttons, each labelled "Sample" (Req 7.1, 11.4). Loading one fills t
 
 - **Graveyard** (`#/`): input panel, samples, dig, results.
 - **Ward your agent** (`#/ward-your-agent`): install snippets for the Kiro hook, the MCP server and the Power, each with a `CopyButton` (clipboard + visible confirmation, Req 10.3).
-- **Rules of the coroner** (`#/rules`): the verdict precedence table and every threshold. A build step (`vite.config.ts` plugin) copies the *values* from `packages/core/src/rules/thresholds.ts` into `web/src/codegen/thresholds.ts` at build time, so the page imports generated constants that cannot drift from code (Req 10.2).
+- **Rules of the coroner** (`#/rules`): the verdict precedence table and every threshold. A build step (`vite.config.ts` plugin) copies the _values_ from `packages/core/src/rules/thresholds.ts` into `web/src/codegen/thresholds.ts` at build time, so the page imports generated constants that cannot drift from code (Req 10.2).
 - **About** (`#/about`): what Graveward is, honest-UI note, links.
 - Navigation exposes the current page (`aria-current="page"`) and is fully keyboard operable (Req 10.5).
 - `vite.config.ts` sets `base: '/graveward/'`; all asset URLs honor it (Req 10.4). Deployment: `vite build` → `gh-pages` style action pushing `dist/` to the repo's Pages branch. Static, no backend.
@@ -237,11 +252,11 @@ Four sample buttons, each labelled "Sample" (Req 7.1, 11.4). Loading one fills t
 
 ## Correctness Properties
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+_A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees._
 
 ### Property 1: Detection is total and functional
 
-*For any* string, `detect(stripFences(s))` returns exactly one of: a `DetectedInput` (with kind, specs ≥ 1, message) or a `DetectError` (listing accepted kinds) — never both, never neither, never a thrown exception.
+_For any_ string, `detect(stripFences(s))` returns exactly one of: a `DetectedInput` (with kind, specs ≥ 1, message) or a `DetectError` (listing accepted kinds) — never both, never neither, never a thrown exception.
 
 **Validates: Requirements 1.1, 1.2, 1.3**
 
@@ -249,7 +264,7 @@ Generator: `fc.oneof(fc.fullUnicodeString(), fc.string({minLength: 0, maxLength:
 
 ### Property 2: Fence stripping preserves detection
 
-*For any* input `s`, `detect(stripFences("```\n" + s + "\n```"))` equals `detect(stripFences(s))`, and for any whitespace-wrapping `w(s)`, the same holds.
+_For any_ input `s`, `detect(stripFences("```\n" + s + "\n```"))` equals `detect(stripFences(s))`, and for any whitespace-wrapping `w(s)`, the same holds.
 
 **Validates: Requirements 1.6**
 
@@ -257,7 +272,7 @@ Generator: any string from Property 1's generator, wrapped in fences with 2–4 
 
 ### Property 3: Lockfile version reported correctly
 
-*For any* generated lockfile payload with `lockfileVersion` ∈ {1, 2, 3} and 0–50 packages, detection returns kind `package-lock` whose message names the exact version and package count.
+_For any_ generated lockfile payload with `lockfileVersion` ∈ {1, 2, 3} and 0–50 packages, detection returns kind `package-lock` whose message names the exact version and package count.
 
 **Validates: Requirements 1.7**
 
@@ -265,7 +280,7 @@ Generator: lockfile-shape object generator (`lockfileVersion` constant, `package
 
 ### Property 4: Progress counter tracks completions
 
-*For any* sequence of progress events starting with `{start, total: M}` followed by N `done` events (N ≤ M) and any interleaving of a `cancel`, the rendered count is `min(N, M)` and never exceeds M; after `cancel`, the state is the input view with no results.
+_For any_ sequence of progress events starting with `{start, total: M}` followed by N `done` events (N ≤ M) and any interleaving of a `cancel`, the rendered count is `min(N, M)` and never exceeds M; after `cancel`, the state is the input view with no results.
 
 **Validates: Requirements 2.1, 2.2**
 
@@ -273,7 +288,7 @@ Generator: `fc.record` with total 1–500, done-count 0–total, random cancel p
 
 ### Property 5: Ledger completeness
 
-*For any* array of `CheckResult`s, the ledger row list has exactly one row per result — same length, same keys — regardless of the sort key, direction, or verdict filter in force (a filter only removes rows whose verdict differs from the filter).
+_For any_ array of `CheckResult`s, the ledger row list has exactly one row per result — same length, same keys — regardless of the sort key, direction, or verdict filter in force (a filter only removes rows whose verdict differs from the filter).
 
 **Validates: Requirements 4.1, 4.2, 4.3**
 
@@ -281,7 +296,7 @@ Generator: array of arbitrary `CheckResult`s (reuse core's generators: random ve
 
 ### Property 6: Summary counts equal ledger counts
 
-*For any* array of `CheckResult`s, the per-verdict counts in the summary banner equal the number of results with that verdict, their sum equals the total, and the verdict-of-the-night sentence contains exactly the BLOCK-count and WARN-count numbers.
+_For any_ array of `CheckResult`s, the per-verdict counts in the summary banner equal the number of results with that verdict, their sum equals the total, and the verdict-of-the-night sentence contains exactly the BLOCK-count and WARN-count numbers.
 
 **Validates: Requirements 6.1, 6.2, 6.4**
 
@@ -289,7 +304,7 @@ Generator: same arbitrary results array. Strategy: compute counts two independen
 
 ### Property 7: Markdown export covers every package
 
-*For any* array of `CheckResult`s, the exported Markdown contains one table row per package (row count by newline count of `| name |` rows), includes every package name, and its counts section equals the summary counts.
+_For any_ array of `CheckResult`s, the exported Markdown contains one table row per package (row count by newline count of `| name |` rows), includes every package name, and its counts section equals the summary counts.
 
 **Validates: Requirements 6.3, 6.1**
 
@@ -297,7 +312,7 @@ Generator: same arbitrary results array. Strategy: split lines, count data rows,
 
 ### Property 8: Autopsy render completeness
 
-*For any* `CheckResult`, the rendered autopsy drawer includes every evidence item's detail and source URL, and when a `Successor` is present, its value, kind, reason and provenance URL all appear.
+_For any_ `CheckResult`, the rendered autopsy drawer includes every evidence item's detail and source URL, and when a `Successor` is present, its value, kind, reason and provenance URL all appear.
 
 **Validates: Requirements 5.1, 5.3**
 
@@ -305,7 +320,7 @@ Generator: arbitrary `CheckResult` with 0–10 evidence items and 50% successor 
 
 ### Property 9: Stone capping ranks correctly
 
-*For any* array of `CheckResult`s with blast-radius values, the capped set has size `min(150, total)`, and every capped stone's (severity, blast radius) rank is strictly better than every overflowed stone's; the overflow count shown equals `total − capped`.
+_For any_ array of `CheckResult`s with blast-radius values, the capped set has size `min(150, total)`, and every capped stone's (severity, blast radius) rank is strictly better than every overflowed stone's; the overflow count shown equals `total − capped`.
 
 **Validates: Requirements 3.1, 3.2**
 
@@ -313,7 +328,7 @@ Generator: 0–600 results with random verdicts and dependent counts. Strategy: 
 
 ### Property 10: Shape and label accompany every verdict signal
 
-*For any* `CheckResult`, its `Stone` descriptor's shape is the steering mapping for its verdict, and its tooltip text contains the verdict name; every ledger row renders the verdict name as text (colour is never the sole carrier).
+_For any_ `CheckResult`, its `Stone` descriptor's shape is the steering mapping for its verdict, and its tooltip text contains the verdict name; every ledger row renders the verdict name as text (colour is never the sole carrier).
 
 **Validates: Requirements 3.1, 11.3**
 
@@ -321,7 +336,7 @@ Generator: arbitrary results across all nine verdicts. Strategy: table lookup sh
 
 ### Property 11: Hash round-trip and size gate
 
-*For any* input string of at most 4 KB, `decode(encode(s)) === s`; for any input longer than 4 KB, `encode` produces no hash and the "too large" note is shown; loading with any `encode(s)`-derived hash never starts a Dig.
+_For any_ input string of at most 4 KB, `decode(encode(s)) === s`; for any input longer than 4 KB, `encode` produces no hash and the "too large" note is shown; loading with any `encode(s)`-derived hash never starts a Dig.
 
 **Validates: Requirements 9.1, 9.2, 9.3, 9.4**
 
@@ -329,7 +344,7 @@ Generator: `fc.string({maxLength: 4096})` (unicode), plus lengths 4097–5000. S
 
 ### Property 12: Recorded and live never mix
 
-*For any* sequence of user actions over the state machine (dig, offer, accept, decline, retry), when the view is `results`, `source` is exactly one of `live` or `recorded`, every rendered result belongs to that source's payload, and a recorded view always renders its `recordedAt` label; the fallback offer is presented iff `unknownCount > total / 2`.
+_For any_ sequence of user actions over the state machine (dig, offer, accept, decline, retry), when the view is `results`, `source` is exactly one of `live` or `recorded`, every rendered result belongs to that source's payload, and a recorded view always renders its `recordedAt` label; the fallback offer is presented iff `unknownCount > total / 2`.
 
 **Validates: Requirements 8.1, 8.2, 8.3, 8.4**
 
@@ -337,7 +352,7 @@ Generator: `failure-ratio` inputs (total 1–100, unknowns 0–total) → offer 
 
 ### Property 13: Error messages name source and count
 
-*For any* multiset of `sourceErrors` grouped by source, each rendered error message contains the source's name and the exact count of affected packages.
+_For any_ multiset of `sourceErrors` grouped by source, each rendered error message contains the source's name and the exact count of affected packages.
 
 **Validates: Requirements 11.5**
 
@@ -345,7 +360,7 @@ Generator: random groupings of `{source, error}` across the four source names wi
 
 ### Property 14: Sample data stays inert until activated
 
-*For any* initial app load, the input box is empty and no sample text is present; loading any sample fills the input, reports detection, and leaves the Dig un-started until the user triggers it.
+_For any_ initial app load, the input box is empty and no sample text is present; loading any sample fills the input, reports detection, and leaves the Dig un-started until the user triggers it.
 
 **Validates: Requirements 7.2, 7.3**
 

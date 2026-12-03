@@ -22,6 +22,7 @@ README.md JUDGES.md CLAIMS.md BENCHMARK.md KIRO.md LICENSE
 ```
 
 Rules:
+
 - `classify()` is a pure function of `(spec, facts, thresholds) → Verdict`. Fetching facts and deciding are separate modules.
 - Every public function in core has a unit test; every parser and the classifier have property-based tests.
 - No file over ~300 lines; split by responsibility.

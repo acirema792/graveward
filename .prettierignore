@@ -1,0 +1,5 @@
+eval/
+.kiro/logs/
+packages/core/test/fixtures/
+**/dist/
+node_modules/

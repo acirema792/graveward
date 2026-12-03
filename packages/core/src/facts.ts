@@ -51,6 +51,14 @@ export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<F
     }
   }
 
+  // Step 2b: Set lastPublishAt to the latest version's publish time
+  // Use time[dist-tags.latest] if available, otherwise time.created as fallback
+  if (latestVersion && registry.time?.[latestVersion]) {
+    facts.lastPublishAt = registry.time[latestVersion];
+  } else if (registry.time?.created) {
+    facts.lastPublishAt = registry.time.created;
+  }
+
   // Step 3: Resolve spec version
   const versionsInRegistry = Object.keys(registry.versions || {});
   facts.specVersion = resolveSpecVersion(spec.range, versionsInRegistry);
@@ -77,26 +85,14 @@ export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<F
     facts.weeklyDownloads = downloadsResult.downloads;
   }
 
-  // Step 7: Get deps.dev version details for advisory info
-  if (latestVersion) {
-    const versionDetail = await dataSource.depsDevVersionDetail(spec.name, latestVersion);
-    if (isSourceError(versionDetail)) {
-      facts.sourceErrors.push({
-        source: 'deps-dev-version',
-        error: versionDetail.error,
-      });
-    } else {
-      // Use time.created from npm registry as fallback
-      facts.lastPublishAt = registry.time?.created;
-    }
-  }
-
-  // Step 8: Fetch OSV advisories
-  const advisoryResults = await fetchAdvisories(spec.name, spec.range, dataSource);
+  // Step 7: Query OSV for advisories on the resolved spec version
+  // Use specVersion if available (from range resolution), otherwise latest version
+  const versionToQuery = facts.specVersion || facts.latestVersion || 'latest';
+  const advisoryResults = await fetchAdvisories(spec.name, spec.range, versionToQuery, dataSource);
   facts.advisories = advisoryResults.advisories;
   facts.sourceErrors.push(...advisoryResults.sourceErrors);
 
-  // Step 9: Check repo archived status if we can find the repo
+  // Step 8: Check repo archived status if we can find the repo
   const repoUrl = extractRepoUrl(registry);
   if (repoUrl) {
     const scorecardResult = await dataSource.depsDevProjectScorecard(repoUrl);
@@ -107,8 +103,11 @@ export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<F
       });
     } else {
       // Check if repo is archived (Scorecard Maintained check)
-      facts.repoArchived = Array.isArray(scorecardResult.checks) && 
-        scorecardResult.checks.some((c: any) => c.name === 'Maintained' && c.reason?.toLowerCase().includes('archived'));
+      facts.repoArchived =
+        Array.isArray(scorecardResult.checks) &&
+        scorecardResult.checks.some(
+          (c: any) => c.name === 'Maintained' && c.reason?.toLowerCase().includes('archived')
+        );
     }
   }
 
@@ -186,29 +185,16 @@ export function isSecurityHoldingVersion(version?: string): boolean {
 async function fetchAdvisories(
   name: string,
   range: string | undefined,
+  versionToQuery: string,
   dataSource: DataSource
 ): Promise<{ advisories: Advisory[]; sourceErrors: { source: string; error: string }[] }> {
   const advisories: Advisory[] = [];
   const sourceErrors: { source: string; error: string }[] = [];
 
-  // First, get the actual version we're checking
-  const registryResult = await dataSource.npmRegistryMetadata(name);
-  if (isSourceError(registryResult)) {
-    sourceErrors.push({
-      source: 'npm-registry',
-      error: registryResult.error,
-    });
-    return { advisories, sourceErrors };
-  }
-
-  const registry = registryResult as any;
-  const latestVersion = registry['dist-tags']?.latest;
-  if (!latestVersion) {
-    return { advisories, sourceErrors };
-  }
-
-  // Query OSV for advisories
-  const queries = [{ name, version: latestVersion || 'latest' }];
+  // Query OSV for advisories using the resolved version
+  // Note: versionToQuery can be an exact version that doesn't exist on npm (e.g., unpublished)
+  // We still query OSV with that exact version string
+  const queries = [{ name, version: versionToQuery }];
   const osvResult = await dataSource.osvQueryBatch(queries);
 
   if (isSourceError(osvResult)) {
@@ -235,10 +221,7 @@ async function fetchAdvisories(
 /**
  * Convert OSV vuln to our Advisory type.
  */
-function convertOsvVulnToAdvisory(
-  vuln: any,
-  packageName: string
-): Advisory | undefined {
+function convertOsvVulnToAdvisory(vuln: any, packageName: string): Advisory | undefined {
   // Check if this vuln affects our package
   const affected = vuln.affected?.find((a: any) => a.package?.name === packageName);
   if (!affected) {
@@ -249,8 +232,7 @@ function convertOsvVulnToAdvisory(
   const isMalicious =
     vuln.id.startsWith('MAL-') ||
     vuln.aliases?.some((a: string) => a.startsWith('MAL-')) ||
-    vuln.databaseSpecific?.cweIds?.includes('CWE-506') ||
-    vuln.aliases?.some((a: string) => a.includes('CWE-506'));
+    vuln.databaseSpecific?.cweIds?.includes('CWE-506');
 
   // Extract fixed versions from ranges
   const fixedRanges: { introduced: string; fixed: string }[] = [];
@@ -278,6 +260,8 @@ function convertOsvVulnToAdvisory(
 /**
  * Helper to check if result is a SourceError.
  */
-function isSourceError<T>(result: T | { kind: string; source: string; error: string }): result is { kind: string; source: string; error: string } {
+function isSourceError<T>(
+  result: T | { kind: string; source: string; error: string }
+): result is { kind: string; source: string; error: string } {
   return (result as any).kind === 'source-error';
 }

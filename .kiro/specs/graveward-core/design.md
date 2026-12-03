@@ -7,12 +7,14 @@ This design covers the Graveward engine (`packages/core`), the `graveward` CLI (
 ## Goals and Non-Goals
 
 **Goals**
+
 - Deterministic classification of package specs into nine verdicts with evidence and successors.
 - Parsers for install commands, package.json, and package-lock v1/v2/v3.
 - All network access behind an injected `DataSource`; tests run offline on fixtures.
 - CLI with `check`, `scan`, `hook` subcommands and CI-friendly exit codes.
 
 **Non-Goals**
+
 - MCP server, web UI, Power packaging (later specs).
 - Caching across processes, config files, telemetry.
 
@@ -42,7 +44,8 @@ flowchart LR
 - **Kiro hook**: the Kiro PreToolUse hook is a shell command that pipes its JSON payload to `graveward hook`. All hook logic (stdin parsing, command detection, decision, exit code) lives in the CLI `hook` subcommand; the hook config merely invokes the binary. This keeps one decision path shared by all surfaces.
 
 **Key decisions**
-- The live DataSource lives in core but is *injected* by the CLI (Req 13.3), so the web UI can later inject its own browser implementation.
+
+- The live DataSource lives in core but is _injected_ by the CLI (Req 13.3), so the web UI can later inject its own browser implementation.
 - Facts are gathered eagerly per spec (registry, versions, downloads, advisories) with bounded concurrency, then handed to the pure classifier.
 
 ## Module Layout
@@ -89,57 +92,75 @@ All types in `packages/core/src/types.ts`.
 
 ```ts
 type Verdict =
-  | 'PHANTOM' | 'CURSED' | 'CHANGELING' | 'DECEASED' | 'ABANDONED'
-  | 'ZOMBIE' | 'DORMANT' | 'ALIVE' | 'UNKNOWN';
+  | 'PHANTOM'
+  | 'CURSED'
+  | 'CHANGELING'
+  | 'DECEASED'
+  | 'ABANDONED'
+  | 'ZOMBIE'
+  | 'DORMANT'
+  | 'ALIVE'
+  | 'UNKNOWN';
 
 type Action = 'BLOCK' | 'WARN' | 'ALLOW';
 
-interface Evidence { kind: string; detail: string; sourceUrl: string; }
+interface Evidence {
+  kind: string;
+  detail: string;
+  sourceUrl: string;
+}
 
 interface Spec {
-  rawSpec: string;      // as typed, e.g. "lodash@^4.0.0"
-  name: string;         // unscoped name or "@scope/name"
-  range?: string;       // version, range or tag; undefined for bare name
+  rawSpec: string; // as typed, e.g. "lodash@^4.0.0"
+  name: string; // unscoped name or "@scope/name"
+  range?: string; // version, range or tag; undefined for bare name
   source: 'command' | 'package.json' | 'lockfile';
-  path?: string[];      // lockfile only: dependency path from root
+  path?: string[]; // lockfile only: dependency path from root
 }
 
 interface ParseResult {
   specs: Spec[];
   skipped: { raw: string; reason: 'local-path' | 'git-url' | 'tarball' | 'file:' }[];
-  error?: string;       // descriptive; present only on hard failure (bad JSON etc.)
+  error?: string; // descriptive; present only on hard failure (bad JSON etc.)
 }
 
 interface Advisory {
   id: string;
   aliases: string[];
   cweIds: string[];
-  isMalicious: boolean;  // id/alias startsWith 'MAL-' or cweIds includes 'CWE-506'
+  isMalicious: boolean; // id/alias startsWith 'MAL-' or cweIds includes 'CWE-506'
   fixedRanges: { introduced: string; fixed: string }[];
-  sourceUrl: string;     // https://osv.dev/vulnerability/{id}
+  sourceUrl: string; // https://osv.dev/vulnerability/{id}
 }
 
 interface Facts {
   name: string;
-  registryOk: boolean;          // false ⇒ 404 ⇒ PHANTOM
-  timeCreated?: string;          // npm registry time.created
+  registryOk: boolean; // false ⇒ 404 ⇒ PHANTOM
+  timeCreated?: string; // npm registry time.created
   latestVersion?: string;
-  latestDeprecated?: string;    // deprecation message at latest
-  specVersion?: string;         // resolved from range via semver
+  latestDeprecated?: string; // deprecation message at latest
+  specVersion?: string; // resolved from range via semver
   specVersionDeprecated?: string;
-  isSecurityHolding: boolean;    // latest matches security-holding pattern
+  isSecurityHolding: boolean; // latest matches security-holding pattern
   weeklyDownloads?: number;
-  lastPublishAt?: string;        // max publishedAt across versions
-  advisories: Advisory[];        // affecting specVersion
-  repoArchived?: boolean;        // Scorecard Maintained reason contains 'archived'
-  sourceErrors: { source: string; error: string }[];  // non-empty ⇒ UNKNOWN path
+  lastPublishAt?: string; // max publishedAt across versions
+  advisories: Advisory[]; // affecting specVersion
+  repoArchived?: boolean; // Scorecard Maintained reason contains 'archived'
+  sourceErrors: { source: string; error: string }[]; // non-empty ⇒ UNKNOWN path
 }
 
-interface Successor { kind: 'package' | 'version'; value: string; sourceUrl: string; reason: string; }
+interface Successor {
+  kind: 'package' | 'version';
+  value: string;
+  sourceUrl: string;
+  reason: string;
+}
 
 interface CheckResult {
-  spec: Spec; verdict: Verdict; action: Action;
-  evidence: Evidence[];         // ≥ 1 item always
+  spec: Spec;
+  verdict: Verdict;
+  action: Action;
+  evidence: Evidence[]; // ≥ 1 item always
   successor?: Successor;
 }
 ```
@@ -153,8 +174,9 @@ interface DataSource {
   depsDevProjectScorecard(repoUrl: string): Promise<Scorecard | SourceError>;
   npmRegistryMetadata(name: string): Promise<NpmRegistryDoc | SourceError | 'NOT_FOUND'>;
   npmWeeklyDownloads(name: string): Promise<{ downloads: number } | SourceError>;
-  osvQueryBatch(queries: { name: string; version: string }[]):
-    Promise<OsvBatchResult[] | SourceError>;
+  osvQueryBatch(
+    queries: { name: string; version: string }[]
+  ): Promise<OsvBatchResult[] | SourceError>;
   osvVulnDetail(id: string): Promise<OsvVuln | SourceError>;
 }
 type SourceError = { kind: 'source-error'; source: string; error: string };
@@ -163,6 +185,7 @@ type SourceError = { kind: 'source-error'; source: string; error: string };
 Each adapter (`deps-dev.ts`, `osv.ts`) is a pure function from the raw response shape to Facts fields, so it can be property-tested independently of HTTP.
 
 **Live HTTP resilience** (`live-http.ts`), wrapping every request:
+
 - 8 s per-attempt timeout via `AbortController`.
 - At most 2 retries with exponential backoff (250 ms, 1 s) on 429/5xx.
 - Global concurrency limit 8 (simple promise queue).
@@ -187,28 +210,28 @@ Recorded fixture file name: `sha1(url)` + `.json`.
 
 `CURSED > PHANTOM > CHANGELING > DECEASED > ABANDONED > ZOMBIE > DORMANT > ALIVE`; `UNKNOWN` when facts are missing for a rule that would otherwise fire. Rules are evaluated in precedence order and the first match wins, except that `sourceErrors.length > 0` short-circuits to UNKNOWN only when the missing facts prevent any definitive rule from firing (CURSED/PHANTOM from available data still win).
 
-| # | Rule (evaluated in order) | Verdict | Action | Successor source |
-|---|---|---|---|---|
-| 1 | Advisory with `MAL-` id/alias or `CWE-506` affects specVersion | CURSED | BLOCK | — |
-| 2 | Latest version matches security-holding pattern | CURSED | BLOCK | — |
-| 3 | Registry 404 for name | PHANTOM | BLOCK | — |
-| 4 | Spec is look-alike of popular name (distance ≤ 1 for len 4-5, ≤ 2 for len ≥ 6, or equal after separator/digit folding) AND spec's downloads < 1% of popular's | CHANGELING | BLOCK | the imitated popular package |
-| 5 | Deprecation message contains `typosquat` | CHANGELING | BLOCK | imitated package parsed from message |
-| 6 | Latest version deprecated | DECEASED | WARN | deprecation message / successors.json |
-| 7 | Repo archived (Scorecard Maintained reason contains `archived`); fallback: no release ≥ 36 months and repo inactive | ABANDONED | WARN | successors.json |
-| 8 | Not deprecated at latest, but specVersion deprecated or has non-malicious advisories | ZOMBIE | WARN | OSV lowest fixed version, else latest |
-| 9 | Last release older than 24 months, no negative evidence | DORMANT | ALLOW | — |
-| 10 | Maintained, no problems | ALIVE | ALLOW | — |
-| — | Required facts missing (source failure) | UNKNOWN | ALLOW (warn) / BLOCK if fail-closed | — |
+| #   | Rule (evaluated in order)                                                                                                                                     | Verdict    | Action                              | Successor source                      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------- | ------------------------------------- |
+| 1   | Advisory with `MAL-` id/alias or `CWE-506` affects specVersion                                                                                                | CURSED     | BLOCK                               | —                                     |
+| 2   | Latest version matches security-holding pattern                                                                                                               | CURSED     | BLOCK                               | —                                     |
+| 3   | Registry 404 for name                                                                                                                                         | PHANTOM    | BLOCK                               | —                                     |
+| 4   | Spec is look-alike of popular name (distance ≤ 1 for len 4-5, ≤ 2 for len ≥ 6, or equal after separator/digit folding) AND spec's downloads < 1% of popular's | CHANGELING | BLOCK                               | the imitated popular package          |
+| 5   | Deprecation message contains `typosquat`                                                                                                                      | CHANGELING | BLOCK                               | imitated package parsed from message  |
+| 6   | Latest version deprecated                                                                                                                                     | DECEASED   | WARN                                | deprecation message / successors.json |
+| 7   | Repo archived (Scorecard Maintained reason contains `archived`); fallback: no release ≥ 36 months and repo inactive                                           | ABANDONED  | WARN                                | successors.json                       |
+| 8   | Not deprecated at latest, but specVersion deprecated or has non-malicious advisories                                                                          | ZOMBIE     | WARN                                | OSV lowest fixed version, else latest |
+| 9   | Last release older than 24 months, no negative evidence                                                                                                       | DORMANT    | ALLOW                               | —                                     |
+| 10  | Maintained, no problems                                                                                                                                       | ALIVE      | ALLOW                               | —                                     |
+| —   | Required facts missing (source failure)                                                                                                                       | UNKNOWN    | ALLOW (warn) / BLOCK if fail-closed | —                                     |
 
 ### Thresholds (all in `thresholds.ts`)
 
 ```ts
 export const thresholds = {
-  changelingMaxDistanceShort: 1,   // names of 4-5 chars
-  changelingMaxDistanceLong: 2,      // names ≥ 6 chars
+  changelingMaxDistanceShort: 1, // names of 4-5 chars
+  changelingMaxDistanceLong: 2, // names ≥ 6 chars
   changelingShortNameMax: 5,
-  changelingDownloadRatio: 0.01,    // spec downloads / popular downloads
+  changelingDownloadRatio: 0.01, // spec downloads / popular downloads
   dormancyMonths: 24,
   abandonedMonths: 36,
   securityHoldingPattern: /^0\.0\.\d+-security$/,
@@ -224,24 +247,24 @@ Rules read these values only; no inline literals (Req 8.1). `changeling.ts` impl
 
 stdin: Kiro PreToolUse JSON `{hook_event_name, cwd, tool_name, tool_input: {command: string}}`.
 
-| Situation | Exit | Output |
-|---|---|---|
-| All verdicts ALLOW | 0 | none |
-| Any WARN (no BLOCK) | 0 | warning on stderr |
-| Any BLOCK | 2 | actionable message on stderr: `Graveward blocked install: <name> is <VERDICT> (<reason>). Use <successor> instead.` |
-| No install command in `command` | 0 | none (silent) |
-| stdin not valid JSON | 0 | parse note on stderr |
+| Situation                       | Exit | Output                                                                                                              |
+| ------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------- |
+| All verdicts ALLOW              | 0    | none                                                                                                                |
+| Any WARN (no BLOCK)             | 0    | warning on stderr                                                                                                   |
+| Any BLOCK                       | 2    | actionable message on stderr: `Graveward blocked install: <name> is <VERDICT> (<reason>). Use <successor> instead.` |
+| No install command in `command` | 0    | none (silent)                                                                                                       |
+| stdin not valid JSON            | 0    | parse note on stderr                                                                                                |
 
 Exit code 2 **iff** at least one action is BLOCK (Req 10.8). Invalid JSON yields 0 so unrelated tool calls are never blocked (Req 10.7).
 
 ### CLI exit codes
 
-| Condition | Code |
-|---|---|
-| All ALLOW (warnings allowed without `--strict`) | 0 |
-| Any BLOCK | 2 |
-| WARN with `--strict` and no BLOCK | 1 |
-| Internal error / bad usage / unreadable file | 3 |
+| Condition                                       | Code |
+| ----------------------------------------------- | ---- |
+| All ALLOW (warnings allowed without `--strict`) | 0    |
+| Any BLOCK                                       | 2    |
+| WARN with `--strict` and no BLOCK               | 1    |
+| Internal error / bad usage / unreadable file    | 3    |
 
 Output formats: plain text default, `--json` (array of CheckResult), `--markdown` (table). `--strict` and format flags apply to `check` and `scan`.
 
@@ -263,13 +286,13 @@ Output formats: plain text default, `--json` (array of CheckResult), `--markdown
 
 ## Correctness Properties
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+_A property is a characteristic or behavior that should hold true across all valid executions of a system — essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees._
 
 The never-throw criteria for the three parsers collapse into one totality property parameterized over parser and arbitrary string. Action mapping, the hook decision, and CLI exit codes share one decision function, so the BLOCK-iff property covers them jointly.
 
 ### Property 1: Parsers never throw
 
-*For any* string input (including empty, invalid JSON, garbage bytes), each parser (install-command, package.json, package-lock) returns a `ParseResult` value — with `error` set when appropriate — and never throws.
+_For any_ string input (including empty, invalid JSON, garbage bytes), each parser (install-command, package.json, package-lock) returns a `ParseResult` value — with `error` set when appropriate — and never throws.
 
 **Validates: Requirements 1.6, 2.4, 3.5, 4.3**
 
@@ -277,7 +300,7 @@ Generator: `fc.string()` (full unicode, also constrained ascii variant), plus em
 
 ### Property 2: Parsed-or-skipped completeness
 
-*For any* generated install command whose package-token list is known, every package token appears in the output either as a parsed Spec or as a reported skipped entry; nothing is silently dropped.
+_For any_ generated install command whose package-token list is known, every package token appears in the output either as a parsed Spec or as a reported skipped entry; nothing is silently dropped.
 
 **Validates: Requirements 1.1, 1.2, 1.3, 4.2**
 
@@ -285,7 +308,7 @@ Generator: `arbitraryCommand` builds a command from a manager choice (`npm i`, `
 
 ### Property 3: Spec round-trip
 
-*For any* Spec generated from the grammar (bare name, `name@version`, `name@range`, `@scope/name@tag`), formatting it back to spec syntax and parsing the result yields an equivalent Spec (same name and range).
+_For any_ Spec generated from the grammar (bare name, `name@version`, `name@range`, `@scope/name@tag`), formatting it back to spec syntax and parsing the result yields an equivalent Spec (same name and range).
 
 **Validates: Requirements 1.2, 4.1**
 
@@ -293,7 +316,7 @@ Generator: `arbitrarySpec` — name from `[a-z][a-z0-9-]{0,30}` with 20% chance 
 
 ### Property 4: Classify totality and determinism
 
-*For any* generated `(spec, facts, thresholds)`, `classify` returns exactly one verdict with at least one evidence item; running it twice on the same input returns an identical verdict and evidence.
+_For any_ generated `(spec, facts, thresholds)`, `classify` returns exactly one verdict with at least one evidence item; running it twice on the same input returns an identical verdict and evidence.
 
 **Validates: Requirements 6.1, 6.14, 6.15, 12.3**
 
@@ -301,7 +324,7 @@ Generator: `arbitraryFacts` — random `registryOk`, `latestVersion`/`specVersio
 
 ### Property 5: Malicious advisory forces CURSED
 
-*For any* generated facts, adding one advisory whose id starts with `MAL-` (or whose cwes include `CWE-506`) and which affects the spec version makes `classify` return CURSED, regardless of what the facts otherwise suggest.
+_For any_ generated facts, adding one advisory whose id starts with `MAL-` (or whose cwes include `CWE-506`) and which affects the spec version makes `classify` return CURSED, regardless of what the facts otherwise suggest.
 
 **Validates: Requirements 6.3, 6.16, 12.4**
 
@@ -309,7 +332,7 @@ Generator: same `arbitraryFacts`, then inject the malicious advisory. Strategy: 
 
 ### Property 6: Allow-verdicts never block
 
-*For any* generated facts, when the verdict is DORMANT or ALIVE the action is ALLOW (never BLOCK); and for any verdict set, the shared decision function (hook and CLI exit mapping) yields exit code 2 **iff** at least one action is BLOCK; with `--strict`, WARN with no BLOCK yields 1, otherwise warnings yield 0.
+_For any_ generated facts, when the verdict is DORMANT or ALIVE the action is ALLOW (never BLOCK); and for any verdict set, the shared decision function (hook and CLI exit mapping) yields exit code 2 **iff** at least one action is BLOCK; with `--strict`, WARN with no BLOCK yields 1, otherwise warnings yield 0.
 
 **Validates: Requirements 6.17, 7.1, 7.3, 10.3, 10.8, 11.1, 11.2, 11.3, 12.5, 12.6**
 

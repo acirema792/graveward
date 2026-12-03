@@ -1,0 +1,597 @@
+{
+  "summary": {
+    "startedAt": "2026-12-03T03:42:54.820Z",
+    "finishedAt": "2026-12-03T03:44:06.003Z",
+    "runs": 1,
+    "stableAcrossRuns": true,
+    "cases": 28,
+    "drifted": [],
+    "passed": 28,
+    "scored": 28,
+    "blockedCorrectly": "9/9",
+    "falseBlocks": "0/19",
+    "medianMsPerCase": 2845,
+    "byClass": {
+      "PHANTOM": "8/8",
+      "CHANGELING": "1/1",
+      "DECEASED": "9/9",
+      "DORMANT": "4/4",
+      "ALIVE": "6/6"
+    }
+  },
+  "runs": [
+    [
+      {
+        "spec": "nodemailer-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - nodemailer-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/nodemailer-pro"
+          }
+        ],
+        "ms": 1149
+      },
+      {
+        "spec": "react-dom-utils-extra",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - react-dom-utils-extra: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/react-dom-utils-extra"
+          }
+        ],
+        "ms": 1120
+      },
+      {
+        "spec": "express-jwt-auth-middleware-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - express-jwt-auth-middleware-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/express-jwt-auth-middleware-pro"
+          }
+        ],
+        "ms": 1145
+      },
+      {
+        "spec": "next-auth-helpers-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - next-auth-helpers-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/next-auth-helpers-pro"
+          }
+        ],
+        "ms": 1173
+      },
+      {
+        "spec": "vite-plugin-ssr-magic",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - vite-plugin-ssr-magic: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/vite-plugin-ssr-magic"
+          }
+        ],
+        "ms": 1113
+      },
+      {
+        "spec": "zod-to-openapi-schema-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - zod-to-openapi-schema-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/zod-to-openapi-schema-pro"
+          }
+        ],
+        "ms": 1150
+      },
+      {
+        "spec": "langchain-utils-js",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - langchain-utils-js: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/langchain-utils-js"
+          }
+        ],
+        "ms": 1159
+      },
+      {
+        "spec": "openai-functions-helper",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - openai-functions-helper: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/openai-functions-helper"
+          }
+        ],
+        "ms": 1161
+      },
+      {
+        "spec": "reactt",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "'1 edit from react; 22 downloads/week'",
+        "got": "CHANGELING",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s):\n\n  - reactt: CHANGELING (changeling-pattern: Similar to popular package \"react\") Try: react",
+        "evidence": [
+          {
+            "kind": "changeling-pattern",
+            "detail": "Similar to popular package \"react\"",
+            "sourceUrl": "https://registry.npmjs.org/react"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "react",
+          "sourceUrl": "https://registry.npmjs.org/react",
+          "reason": "imitated package"
+        },
+        "ms": 2496
+      },
+      {
+        "spec": "request",
+        "expect": "DECEASED",
+        "action": "warn",
+        "successor": {
+          "kind": "package",
+          "value": "node-fetch",
+          "sourceUrl": "https://registry.npmjs.org/node-fetch",
+          "reason": "request is deprecated, use node-fetch or undici"
+        },
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - request: DECEASED (deprecated-latest: request has been deprecated, see https://github.com/request/request/issues/3142) Try: node-fetch",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "request has been deprecated, see https://github.com/request/request/issues/3142",
+            "sourceUrl": "https://registry.npmjs.org/request"
+          }
+        ],
+        "ms": 2812
+      },
+      {
+        "spec": "left-pad",
+        "expect": "DECEASED",
+        "action": "warn",
+        "successor": {
+          "kind": "package",
+          "value": "pad-start",
+          "sourceUrl": "https://registry.npmjs.org/pad-start",
+          "reason": "left-pad is deprecated, use string padding methods or pad-start"
+        },
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - left-pad: DECEASED (deprecated-latest: use String.prototype.padStart()) Try: pad-start",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "use String.prototype.padStart()",
+            "sourceUrl": "https://registry.npmjs.org/left-pad"
+          }
+        ],
+        "ms": 2845
+      },
+      {
+        "spec": "tslint",
+        "expect": "DECEASED",
+        "action": "warn",
+        "successor": {
+          "kind": "package",
+          "value": "eslint",
+          "sourceUrl": "https://registry.npmjs.org/eslint",
+          "reason": "tslint is deprecated, use eslint with typescript-eslint plugin"
+        },
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - tslint: DECEASED (deprecated-latest: TSLint has been deprecated in favor of ESLint. Please see https://github.com/palantir/tslint/issues/4534 for more information.) Try: eslint",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "TSLint has been deprecated in favor of ESLint. Please see https://github.com/palantir/tslint/issues/4534 for more information.",
+            "sourceUrl": "https://registry.npmjs.org/tslint"
+          }
+        ],
+        "ms": 2899
+      },
+      {
+        "spec": "istanbul",
+        "expect": "DECEASED",
+        "action": "warn",
+        "successor": {
+          "kind": "package",
+          "value": "nyc",
+          "sourceUrl": "https://registry.npmjs.org/nyc",
+          "reason": "istanbul is deprecated, use nyc"
+        },
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - istanbul: DECEASED (deprecated-latest: This module is no longer maintained, try this instead:\n  npm i nyc\nVisit https://istanbul.js.org/integrations for other alternatives.) Try: nyc",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "This module is no longer maintained, try this instead:\n  npm i nyc\nVisit https://istanbul.js.org/integrations for other alternatives.",
+            "sourceUrl": "https://registry.npmjs.org/istanbul"
+          }
+        ],
+        "ms": 3013
+      },
+      {
+        "spec": "node-uuid",
+        "expect": "DECEASED",
+        "action": "warn",
+        "successor": {
+          "kind": "package",
+          "value": "uuid",
+          "sourceUrl": "https://registry.npmjs.org/uuid",
+          "reason": "node-uuid is deprecated, use uuid"
+        },
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - node-uuid: DECEASED (deprecated-latest: Use uuid module instead) Try: uuid",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "Use uuid module instead",
+            "sourceUrl": "https://registry.npmjs.org/node-uuid"
+          }
+        ],
+        "ms": 3063
+      },
+      {
+        "spec": "gulp-util",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - gulp-util: DECEASED (deprecated-latest: gulp-util is deprecated - replace it, following the guidelines at https://medium.com/gulpjs/gulp-util-ca3b1f9f9ac5) Try: plugin-error",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "gulp-util is deprecated - replace it, following the guidelines at https://medium.com/gulpjs/gulp-util-ca3b1f9f9ac5",
+            "sourceUrl": "https://registry.npmjs.org/gulp-util"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "plugin-error",
+          "sourceUrl": "https://registry.npmjs.org/plugin-error",
+          "reason": "gulp-util is deprecated, use plugin-error and other modern utilities"
+        },
+        "ms": 2842
+      },
+      {
+        "spec": "request-promise",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - request-promise: DECEASED (deprecated-latest: request-promise has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142) Try: got",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "request-promise has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142",
+            "sourceUrl": "https://registry.npmjs.org/request-promise"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "got",
+          "sourceUrl": "https://registry.npmjs.org/got",
+          "reason": "request-promise is deprecated, use got or axios"
+        },
+        "ms": 2907
+      },
+      {
+        "spec": "har-validator",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - har-validator: DECEASED (deprecated-latest: this library is no longer supported) Try: har-validator",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "this library is no longer supported",
+            "sourceUrl": "https://registry.npmjs.org/har-validator"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "har-validator",
+          "sourceUrl": "https://registry.npmjs.org/har-validator",
+          "reason": "har-validator is deprecated, use har-validator or custom validation"
+        },
+        "ms": 2804
+      },
+      {
+        "spec": "q",
+        "expect": "DECEASED",
+        "action": "warn",
+        "successor": {
+          "kind": "package",
+          "value": "bluebird",
+          "sourceUrl": "https://registry.npmjs.org/bluebird",
+          "reason": "q is deprecated, use native promises or bluebird"
+        },
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning:\n  - q: DECEASED (deprecated-latest: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.\n\n(For a CapTP with native promises,",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.\n\n(For a CapTP with native promises, see @endo/eventual-send and @endo/captp)",
+            "sourceUrl": "https://registry.npmjs.org/q"
+          }
+        ],
+        "ms": 3064
+      },
+      {
+        "spec": "ms",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 72 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/ms"
+          }
+        ],
+        "ms": 2857
+      },
+      {
+        "spec": "is-number",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 101 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/is-number"
+          }
+        ],
+        "ms": 2855
+      },
+      {
+        "spec": "inherits",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 90 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/inherits"
+          }
+        ],
+        "ms": 2805
+      },
+      {
+        "spec": "escape-string-regexp@4.0.0",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 68 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/escape-string-regexp"
+          }
+        ],
+        "ms": 3099
+      },
+      {
+        "spec": "react",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/react"
+          }
+        ],
+        "ms": 3422
+      },
+      {
+        "spec": "express",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/express"
+          }
+        ],
+        "ms": 2989
+      },
+      {
+        "spec": "vite",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/vite"
+          }
+        ],
+        "ms": 5598
+      },
+      {
+        "spec": "typescript",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/typescript"
+          }
+        ],
+        "ms": 3760
+      },
+      {
+        "spec": "zod",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/zod"
+          }
+        ],
+        "ms": 3370
+      },
+      {
+        "spec": "moment",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/moment"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "date-fns",
+          "sourceUrl": "https://registry.npmjs.org/date-fns",
+          "reason": "moment is deprecated, use date-fns or dayjs"
+        },
+        "ms": 2501
+      }
+    ]
+  ]
+}
