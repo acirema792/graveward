@@ -1,0 +1,1 @@
+The previous run was terminated externally while writing the dogfood configuration files. Check which files from tasks.md exist and are complete, finish every remaining task in .kiro/specs/graveward-agent-integrations/tasks.md, tick them, and stop only when node scripts/gate.mjs exits 0 and the live hook check from the original brief exits 2.

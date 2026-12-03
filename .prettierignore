@@ -3,3 +3,4 @@ eval/
 packages/core/test/fixtures/
 **/dist/
 node_modules/
+bin/

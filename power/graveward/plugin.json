@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "graveward",
+  "version": "1.0.0",
+  "description": "Stops AI coding agents from installing phantom, cursed, look-alike or dead npm packages. Checks each dependency before npm install and explains the verdict and the successor.",
+  "author": {
+    "name": "Oscar Ariza"
+  },
+  "keywords": [
+    "npm",
+    "dependencies",
+    "supply chain",
+    "typosquat",
+    "slopsquatting",
+    "deprecated",
+    "malicious package",
+    "install"
+  ],
+  "repository": "https://github.com/acirema792/graveward",
+  "license": "MIT"
+}

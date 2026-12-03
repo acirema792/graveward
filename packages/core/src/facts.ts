@@ -29,6 +29,8 @@ export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<F
 
   if (registryResult === 'NOT_FOUND') {
     registryOk = false;
+    // Only a 404 means "name does not exist". Other errors stay UNKNOWN (see sourceErrors).
+    facts.registryOk = false;
     // Even if registry returns 404, we still need to query OSV for unpublished versions
     // These may have been removed due to malicious content
   } else if (isSourceError(registryResult)) {

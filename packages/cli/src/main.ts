@@ -2,20 +2,24 @@
 // Graveward CLI
 // check, scan, and hook commands for package dependency quality gates
 
-import { check, scanFile, scanCommand, LiveHttpDataSource } from 'graveward-core';
+import { readFile } from 'node:fs/promises';
+import { check, scanFile, CheckResult } from 'graveward-core';
+import { createDataSource } from './data-source.js';
+import { decideHook } from './hook.js';
 
 // Exit codes
 const EXIT_OK = 0;
-const EXIT_WARN = 0;
 const EXIT_BLOCK = 2;
 const EXIT_ERROR = 1;
+
+const VERSION = '1.0.0';
 
 async function main() {
   const args = process.argv.slice(2);
 
   if (args.length === 0) {
     printUsage();
-    process.exit(EXIT_ERROR);
+    finish(EXIT_ERROR);
   }
 
   const command = args[0];
@@ -33,33 +37,37 @@ async function main() {
     case '--help':
     case '-h':
       printUsage();
-      process.exit(EXIT_OK);
+      finish(EXIT_OK);
       break;
     default:
       console.error(`Unknown command: ${command}`);
       printUsage();
-      process.exit(EXIT_ERROR);
+      finish(EXIT_ERROR);
   }
+}
+
+function finish(code: number): never {
+  process.exit(code);
 }
 
 function printUsage() {
   console.log(`
-Graveward CLI v1.0.0 - Package dependency quality gate
+Graveward CLI v${VERSION} - Package dependency quality gate
 
 Usage:
   graveward check <specs...> [options]
     Check package specs from command line
-  
+
   graveward scan <file> [options]
     Scan package.json or package-lock.json
-  
+
   graveward hook
     Read Kiro PreToolUse JSON from stdin and check install commands
 
 Options:
   --json       Output as JSON array
   --markdown   Output in markdown format
-  
+
 Examples:
   graveward check react lodash request
   graveward check request@^2.0.0
@@ -69,158 +77,64 @@ Examples:
 `);
 }
 
-async function handleCheck(specs: string[]) {
-  if (specs.length === 0) {
-    console.error('Error: check command requires at least one spec');
-    process.exit(EXIT_ERROR);
-  }
-
-  // Filter out flags from specs
-  const actualSpecs = specs.filter((s) => !s.startsWith('-'));
-  const jsonOutput = process.argv.includes('--json');
-  const markdownOutput = process.argv.includes('--markdown');
-
-  if (actualSpecs.length === 0) {
-    console.error('Error: check command requires at least one package spec');
-    process.exit(EXIT_ERROR);
-  }
-
-  const dataSource = new LiveHttpDataSource();
-  const results = await check(actualSpecs, dataSource);
-
-  if (jsonOutput) {
+function outputResults(results: CheckResult[]) {
+  if (process.argv.includes('--json')) {
     console.log(JSON.stringify(results, null, 2));
-  } else if (markdownOutput) {
+  } else if (process.argv.includes('--markdown')) {
     printMarkdown(results);
   } else {
     printText(results);
   }
+}
 
-  const hasBlock = results.some((r) => r.action === 'BLOCK');
-  const hasWarn = results.some((r) => r.action === 'WARN');
-
-  if (hasBlock) {
-    process.exit(EXIT_BLOCK);
+async function handleCheck(specs: string[]) {
+  if (specs.length === 0) {
+    console.error('Error: check command requires at least one spec');
+    finish(EXIT_ERROR);
   }
-  process.exit(EXIT_OK);
+
+  // Filter out flags from specs
+  const actualSpecs = specs.filter((s) => !s.startsWith('-'));
+
+  if (actualSpecs.length === 0) {
+    console.error('Error: check command requires at least one package spec');
+    finish(EXIT_ERROR);
+  }
+
+  const results = await check(actualSpecs, createDataSource());
+  outputResults(results);
+  finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
 }
 
 async function handleScan(args: string[]) {
   if (args.length === 0) {
     console.error('Error: scan command requires a file path');
-    process.exit(EXIT_ERROR);
+    finish(EXIT_ERROR);
   }
 
   const filePath = args[0];
-  const content = await readFile(filePath);
+  const content = await readFile(filePath, 'utf8');
 
-  let fileType: 'package.json' | 'package-lock.json' = 'package.json';
-  if (filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock')) {
-    fileType = 'package-lock.json';
-  }
+  const fileType =
+    filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock')
+      ? 'package-lock.json'
+      : 'package.json';
 
-  const dataSource = new LiveHttpDataSource();
-  const results = await scanFile(content, dataSource, fileType);
-
-  const jsonOutput = process.argv.includes('--json');
-  const markdownOutput = process.argv.includes('--markdown');
-
-  if (jsonOutput) {
-    console.log(JSON.stringify(results, null, 2));
-  } else if (markdownOutput) {
-    printMarkdown(results);
-  } else {
-    printText(results);
-  }
-
-  const hasBlock = results.some((r) => r.action === 'BLOCK');
-  const hasWarn = results.some((r) => r.action === 'WARN');
-
-  if (hasBlock) {
-    process.exit(EXIT_BLOCK);
-  }
-  process.exit(EXIT_OK);
+  const results = await scanFile(content, createDataSource(), fileType);
+  outputResults(results);
+  finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
 }
 
 async function handleHook() {
-  try {
-    const input = await readAllStdin();
-    if (!input.trim()) {
-      console.error('Error: hook command requires JSON input from stdin');
-      process.exit(EXIT_ERROR);
-    }
-
-    const data = JSON.parse(input);
-
-    // Extract command from different possible locations
-    let command = '';
-    if (typeof data.tool_input === 'string') {
-      command = data.tool_input;
-    } else if (data.tool_input?.command) {
-      command = data.tool_input.command;
-    } else if (data.tool_input?.cmd) {
-      command = data.tool_input.cmd;
-    }
-
-    // If we still don't have a command, exit with success
-    if (!command) {
-      process.exit(EXIT_OK);
-    }
-
-    // Check if this is an install command
-    const isInstallCommand =
-      /(?:npm\s+(?:i|install|add)|pnpm\s+(?:add|install)|yarn\s+add|bun\s+add)/i.test(command);
-
-    if (!isInstallCommand) {
-      // Not an install command, exit silently
-      process.exit(EXIT_OK);
-    }
-
-    // Run the check
-    const dataSource = new LiveHttpDataSource();
-    const results = await scanCommand(command, dataSource);
-
-    const blocked = results.filter((r) => r.action === 'BLOCK');
-    const warned = results.filter((r) => r.action === 'WARN');
-
-    if (blocked.length > 0) {
-      // Build error message for blocked packages
-      const messages = blocked.map((r: any) => {
-        const evidence = r.evidence.map((e: any) => `${e.kind}: ${e.detail}`).join('; ');
-        const successorMsg = r.successor ? ` Try: ${r.successor.value}` : '';
-        return `${r.spec.rawSpec}: ${r.verdict} (${evidence})${successorMsg}`;
-      });
-
-      const errorBody =
-        `Graveward blocked ${blocked.length} package(s):\n\n` +
-        messages.map((m) => `  - ${m}`).join('\n');
-
-      console.error(errorBody);
-      process.exit(EXIT_BLOCK);
-    }
-
-    if (warned.length > 0) {
-      // Print warnings
-      const messages = warned.map((r: any) => {
-        const evidence = r.evidence.map((e: any) => `${e.kind}: ${e.detail}`).join('; ');
-        const successorMsg = r.successor ? ` Try: ${r.successor.value}` : '';
-        return `${r.spec.rawSpec}: ${r.verdict} (${evidence})${successorMsg}`;
-      });
-
-      console.error('Graveward warning:');
-      messages.forEach((m) => console.error(`  - ${m}`));
-      process.exit(EXIT_OK);
-    }
-
-    // No issues
-    process.exit(EXIT_OK);
-  } catch (error: any) {
-    console.error(`Graveward error: ${error.message}`);
-    process.exit(EXIT_OK);
+  const input = await readAllStdin();
+  const decision = await decideHook(input, createDataSource);
+  if (decision.stderr) {
+    process.stderr.write(decision.stderr);
   }
+  finish(decision.exitCode);
 }
 
-function printText(results: any[]) {
+function printText(results: CheckResult[]) {
   for (const r of results) {
     const action = r.action === 'BLOCK' ? '[BLOCK]' : r.action === 'WARN' ? '[WARN]' : '[ALLOW]';
     const successor = r.successor ? ` (try: ${r.successor.value})` : '';
@@ -228,27 +142,16 @@ function printText(results: any[]) {
   }
 }
 
-function printMarkdown(results: any[]) {
+function printMarkdown(results: CheckResult[]) {
   console.log('| Package | Verdict | Action | Evidence |');
   console.log('|---------|---------|--------|----------|');
   for (const r of results) {
-    const evidence = (r.evidence as any[]).map((e: any) => `${e.kind}`).join(', ');
+    const evidence = r.evidence.map((e) => e.kind).join(', ');
     console.log(`| ${r.spec.rawSpec} | ${r.verdict} | ${r.action} | ${evidence} |`);
   }
 }
 
-async function readFile(path: string): Promise<string> {
-  const fs = await import('fs');
-  return new Promise((resolve, reject) => {
-    fs.readFile(path, 'utf8', (err, data) => {
-      if (err) reject(err);
-      else resolve(data);
-    });
-  });
-}
-
-async function readAllStdin(): Promise<string> {
-  const fs = await import('fs');
+function readAllStdin(): Promise<string> {
   return new Promise((resolve, reject) => {
     let data = '';
     process.stdin.setEncoding('utf8');
@@ -259,6 +162,6 @@ async function readAllStdin(): Promise<string> {
 }
 
 main().catch((err) => {
-  console.error(`Fatal error: ${err.message}`);
-  process.exit(EXIT_ERROR);
+  console.error(`Fatal error: ${err instanceof Error ? err.message : String(err)}`);
+  finish(EXIT_ERROR);
 });

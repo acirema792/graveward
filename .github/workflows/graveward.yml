@@ -1,0 +1,24 @@
+name: Graveward dependency check
+
+on:
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+
+permissions:
+  contents: read
+
+jobs:
+  graveward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Exit code 2 means at least one BLOCK package; the job fails on it.
+      - name: Scan package-lock.json
+        run: node bin/graveward.mjs scan package-lock.json --markdown >> "$GITHUB_STEP_SUMMARY"
