@@ -28,7 +28,7 @@ direct dependencies stand in front, fog is the share of non-healthy packages.
 - [KIRO.md](KIRO.md): specs → implementation → an independent referee → bugfix specs; the Stop-hook gate that Kiro
   once passed with a placeholder CLI, and the stricter gate that replaced it; parallel Kiro sessions in worktrees.
 - Browse [`.kiro/`](.kiro/): `specs/` (4, including a bugfix spec), `steering/` (always + `fileMatch`), `hooks/`
-  (Stop gate + PreToolUse guard), `agents/` (2 custom agents), `settings/mcp.json`, and `logs/` with **every prompt
+  (Stop gate + PreToolUse guard + PostFileSave manifest scan), `agents/` (2 custom agents), `settings/mcp.json`, and `logs/` with **every prompt
   and transcript** of every Kiro run.
 
 ## 4. The guard, from a terminal (1 minute)

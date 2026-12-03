@@ -1,16 +1,15 @@
 # Loop state (read at start of every run, rewritten at end)
 
-Round: 1 closed (2026-12-03 14:05 EST); round 2 audit starting
+Round: 2 closed (2026-12-03 ~16:30 EST); round 3 audit next
 Baseline @ 6e55c07: gate PASS · 415 tests/39 files · visible 54/54 · held-out 41/41 · false blocks 0/54 · web build OK
-Scores: round 1 = 6.8
+Scores: round 1 = 6.8, round 2 = 7.7
 Budget: Kiro credits used before loop ≈ 50 free + see app.kiro.dev; loop cap 400
 Code freeze: Fri 2026-12-04 10:00 EST
 
 ## Open findings
-- Round-1 leftovers for round 2: F10 spec Req 7.2 + Property 14 title still say the Dig waits for the user; F5 evidence says '1–2 edits' even when matched by name folding; F7 task 10.1 says ~500 popular names (actual 129); bare wrapped installs (timeout 60 npm i) not scanned against package.json; osv.ts drops ranges without a fixed event.
+- Deferred (low gain / risky before freeze): R2-8 full Damerau-Levenshtein; R2-10 bare installs behind wrappers/subshells; R2-12 Crew app; PostFileSave hook scans root package.json only.
 
 ## Watch list
-- L2 (S2, found by the real-world control): CLI truncates piped stdout at 64 KiB (`check … --json | wc -c` = 65536 vs 92867 to a file); process.exit(code) at packages/cli/src/main.ts:57 before the pipe drains. react-scripts tree (1,209 packages) therefore yields no JSON. Queue for round 2.
 - Real-world control rerun on merged main (react-scripts included) running.
 
 ## Waiting on a human (Escalations)
@@ -23,3 +22,4 @@ Code freeze: Fri 2026-12-04 10:00 EST
 
 ## Closed directions
 - Round 1 fixed and verified: L1, F1, F2, F3, F5, F6, F7, F8, F9 (2 attempts), F10, F11, F12, F13, F14, F15(a,b). Deferred: F15(c) vitest major upgrade.
+- Round 2 fixed and verified: R2-1, R2-2, R2-3, R2-4, R2-5, R2-6, R2-7, R2-9, R2-11, R2-12a, L2.

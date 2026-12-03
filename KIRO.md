@@ -45,6 +45,7 @@ never had". With vibe coding there would have been nothing to point at.
 |---|---|---|
 | `quality-gate.json` → `scripts/gate.mjs` | `Stop` | Done-means-done: build every workspace, run tests, and require the **built** CLI to return a real live verdict (`request` → DECEASED). |
 | `graveward-guard.json` → `bin/graveward.mjs hook` | `PreToolUse`, matcher `shell` | **The product itself.** Blocks the agent's `npm install` of phantom, cursed or look-alike packages; warns on deceased/abandoned/zombie with the successor. We dogfood it on this repo. |
+| `package-json-scan.json` → `bin/graveward.mjs scan package.json` | `PostFileSave`, matcher `package.json` | When the agent edits a manifest by hand instead of running npm, the verdicts still appear. (Known limit: it scans the root `package.json`, not a nested one.) |
 
 **The story of the first gate.** Kiro's first implementation run (Haiku 4.5) marked all 16 tasks `[x]` and wrote a
 "production-ready" summary. Its own Stop hook passed. But `packages/cli/src/main.ts` was a 4-line placeholder,

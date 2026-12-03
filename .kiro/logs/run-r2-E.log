@@ -1,0 +1,174 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Revert the batch tweaks and add a dedicated method.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Live check on the named cases, then commit.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now R2-11.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Both findings are done and committed. `node scripts/gate.mjs` exits 0 on each, and `npm run bundle` and `npm run bundle:power` were run for R2-3. `loop/audits/round-2.md` doesn't exist in this worktree, so I worked from your prompt alone.
+
+| Finding | Commit | Files |
+|---|---|---|
+| R2-3 fix | `d9b5cf1` | In `packages/core/src/`: `rules/successor.ts`, `rules/classify.ts`, `facts.ts`, `osv.ts`, `types.ts`, and `sources/` (`datasource.ts`, `live-http.ts`, `fixture.ts`). Tests: `test/successor.test.ts`, `test/recorded-regression.test.ts`. |
+| R2-3 bundles | `0d285f4` | `bin/graveward.mjs`, `bin/graveward-mcp.mjs`, and the two copies under `power/graveward/bin/`. |
+| R2-11 | `72f2bae` | `.kiro/specs/graveward-core/tasks.md`, `.kiro/specs/graveward-core/requirements.md`. |
+
+**R2-3.** A version suggestion is now the lowest published version above the queried one that is not deprecated and sits in no advisory range for the package.
+- **Range rules:** ranges that end at `last_affected`, have no fix, or are listed version by version all count as affected.
+- **Prereleases:** they are only offered to a prerelease.
+- **No candidate:** if nothing qualifies, there is no version successor, and the evidence reads "no fixed version known; consider replacing".
+- **CURSED versions:** they use the same rule, so `chalk@5.6.1` now points at 5.6.2.
+- **Live results:** `lodash@4.17.15` → 4.18.1, `hbs@4.4.0` → no successor plus the evidence line, `vite@5.4.0` → 6.4.5, `chalk@5.6.1` → 5.6.2.
+- **Approved expectation change:** in `recorded-regression.test.ts`, `lodash@4.17.15` goes from 4.18.0 to 4.18.1. 4.18.0 is deprecated as "Bad release", and 4.17.16 to 4.17.23 are inside recorded advisory ranges. The commit message says this. No `successor.test.ts` expectation changed.
+- **New tests:** fix equals the queried version, cursed version gets the nearest clean one, deprecated candidate skipped, and the fast-check property. I also added tests for open and `last_affected` ranges, prerelease handling, the OSV range conversion, and a case where a package-wide advisory leaves nothing clean.
+- **New data source method:** I added `osvPackageVulns(name)` to `DataSource`, backed by OSV `POST /v1/query` with paging. I did not reuse `osvQueryBatch` because an existing test asserts that only the exact queried version is sent to OSV, and I couldn't change that expectation.
+- **When it runs:** the package-wide lookup only runs when the queried version has an advisory or is deprecated.
+- **If the lookup fails:** the suggestion falls back to the advisories already found for the queried version, and the verdict is unaffected.
+- **Not tested:** the new live method has no test, because the 10-file cap on the fix commit left no room for `live-http.test.ts`.
+- **Bundles:** they went in a second commit so the fix commit stays at 10 files.
+
+**R2-11.** Task 10.1 now says 129 names, with a one-line note about the original ~500 plan. Requirement 6.6 has three "Known deviation:" notes; the code is unchanged.
+- **Distance:** `changeling.ts` uses plain Levenshtein, so a transposition costs 2 edits.
+- **Folding:** it only maps `_` and `.` to `-` and lowercases. It does not remove separators or digits.
+- **Short names and download cap:** names under 4 characters use the distance-1 limit, and distance matches are skipped at 100000 or more weekly downloads. The requirement states neither.
+
+I left `graveward-classify-bugfix/` alone (it only has `bugfix.md`). Nothing was blocked. The untracked `.kiro/logs/prompt-r2-E.txt` and `run-r2-E.log` were already there and are untouched.
+
+real	18m30.274s
+user	8m19.926s
+sys	1m46.709s
+EXIT 0

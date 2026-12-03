@@ -70,7 +70,7 @@ Kiro CLI (V3, headless) wrote the specs and the code; every prompt and transcrip
 |---|---|
 | Spec-driven development (requirements-first, Quick Spec, Bugfix spec) | [`.kiro/specs/`](.kiro/specs/) — 4 specs |
 | Steering (always + `fileMatch` design system) | [`.kiro/steering/`](.kiro/steering/) |
-| Agent hooks: `Stop` done-means-done gate, `PreToolUse` guard (the product, dogfooded) | [`.kiro/hooks/`](.kiro/hooks/) |
+| Agent hooks: `Stop` done-means-done gate, `PreToolUse` guard (the product, dogfooded), `PostFileSave` manifest scan | [`.kiro/hooks/`](.kiro/hooks/) |
 | Custom agents: `dependency-warden`, read-only `judge-auditor` | [`.kiro/agents/`](.kiro/agents/) |
 | MCP server (`graveward_check_packages`, `graveward_scan_manifest`, `graveward_suggest_replacement`) | [`packages/mcp`](packages/mcp), [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json) |
 | Kiro Power | [`power/graveward/`](power/graveward/) |
