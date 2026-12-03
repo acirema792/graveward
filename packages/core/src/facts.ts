@@ -9,6 +9,7 @@ import { Spec, Facts } from './types.js';
 import { DataSource, SourceError } from './sources/datasource.js';
 import { maxSatisfying, valid } from 'semver';
 import { fetchAdvisories } from './osv.js';
+import { isChangelingCandidate, type PopularPackage } from './rules/changeling.js';
 
 /**
  * Gather all facts for a package spec.
@@ -16,8 +17,15 @@ import { fetchAdvisories } from './osv.js';
  * The registry answer comes first: a 404 means the name does not exist (PHANTOM), and no other
  * source has anything to say about it, so their failures are not recorded. OSV is only consulted
  * for an exact version, to keep "known malicious" ahead of "nonexistent".
+ *
+ * Weekly downloads are only requested for changeling candidates (see isChangelingCandidate), so
+ * the downloads API is not hit for ordinary packages. Without a popular list nothing is a candidate.
  */
-export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<Facts> {
+export async function gatherFacts(
+  spec: Spec,
+  dataSource: DataSource,
+  popularPackages: PopularPackage[] = []
+): Promise<Facts> {
   const facts: Facts = {
     name: spec.name,
     registryOk: true,
@@ -71,12 +79,14 @@ export async function gatherFacts(spec: Spec, dataSource: DataSource): Promise<F
   }
   facts.isSecurityHolding = isSecurityHoldingVersion(facts.latestVersion);
 
-  // Step 4: weekly downloads
-  const downloads = await dataSource.npmWeeklyDownloads(spec.name);
-  if (isSourceError(downloads)) {
-    facts.sourceErrors.push({ source: 'npm-downloads', error: downloads.error });
-  } else {
-    facts.weeklyDownloads = downloads.downloads;
+  // Step 4: weekly downloads, needed only by the CHANGELING rule
+  if (isChangelingCandidate(spec.name, popularPackages)) {
+    const downloads = await dataSource.npmWeeklyDownloads(spec.name);
+    if (isSourceError(downloads)) {
+      facts.sourceErrors.push({ source: 'npm-downloads', error: downloads.error });
+    } else {
+      facts.weeklyDownloads = downloads.downloads;
+    }
   }
 
   // Step 5: OSV for the exact requested version. An exact version that is not on the registry

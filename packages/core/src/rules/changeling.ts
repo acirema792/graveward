@@ -12,6 +12,28 @@ export interface PopularPackage {
 }
 
 /**
+ * Name-only pre-check: could this name be a changeling? True when it is not itself popular and is
+ * within the edit-distance threshold of, or folds to the same name as, a popular package.
+ * Decides whether weekly downloads are worth requesting; detectChangeling makes the verdict.
+ */
+export function isChangelingCandidate(
+  specName: string,
+  popularPackages: PopularPackage[]
+): boolean {
+  if (specName.startsWith('@') || popularPackages.some((p) => p.name === specName)) {
+    return false;
+  }
+  const maxDistance =
+    specName.length <= thresholds.changelingShortNameMax
+      ? thresholds.changelingMaxDistanceShort
+      : thresholds.changelingMaxDistanceLong;
+  const folded = normalizeName(specName);
+  return popularPackages.some(
+    (p) => levenshteinDistance(specName, p.name) <= maxDistance || normalizeName(p.name) === folded
+  );
+}
+
+/**
  * Check if a package name is a changeling (look-alike) of a popular package.
  * Returns the name of the imitated popular package if matched, else null.
  */

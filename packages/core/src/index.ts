@@ -26,7 +26,11 @@ export { FixtureDataSource } from './sources/fixture.js';
 export { LiveHttpDataSource, type LiveHttpOptions } from './sources/live-http.js';
 
 export { classify } from './rules/classify.js';
-export { detectChangeling, type PopularPackage } from './rules/changeling.js';
+export {
+  detectChangeling,
+  isChangelingCandidate,
+  type PopularPackage,
+} from './rules/changeling.js';
 export { thresholds } from './rules/thresholds.js';
 
 export { gatherFacts, resolveSpecVersion } from './facts.js';

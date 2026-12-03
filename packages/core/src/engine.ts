@@ -46,7 +46,7 @@ export async function checkSpecs(
       signal?.throwIfAborted();
       const i = next++;
       const spec = specs[i];
-      const facts = await gatherFacts(spec, dataSource);
+      const facts = await gatherFacts(spec, dataSource, popularPackages);
       signal?.throwIfAborted();
       const classification = classify(spec, facts, popularPackages);
 

@@ -2737,6 +2737,16 @@ var thresholds = {
 };
 
 // packages/core/src/rules/changeling.ts
+function isChangelingCandidate(specName, popularPackages) {
+  if (specName.startsWith("@") || popularPackages.some((p) => p.name === specName)) {
+    return false;
+  }
+  const maxDistance = specName.length <= thresholds.changelingShortNameMax ? thresholds.changelingMaxDistanceShort : thresholds.changelingMaxDistanceLong;
+  const folded = normalizeName(specName);
+  return popularPackages.some(
+    (p) => levenshteinDistance(specName, p.name) <= maxDistance || normalizeName(p.name) === folded
+  );
+}
 function detectChangeling(specName, specDownloads, popularPackages) {
   if (!specDownloads) {
     return null;
@@ -3076,7 +3086,7 @@ function isSourceError(result) {
 }
 
 // packages/core/src/facts.ts
-async function gatherFacts(spec, dataSource) {
+async function gatherFacts(spec, dataSource, popularPackages = []) {
   const facts = {
     name: spec.name,
     registryOk: true,
@@ -3117,11 +3127,13 @@ async function gatherFacts(spec, dataSource) {
     }
   }
   facts.isSecurityHolding = isSecurityHoldingVersion(facts.latestVersion);
-  const downloads = await dataSource.npmWeeklyDownloads(spec.name);
-  if (isSourceError2(downloads)) {
-    facts.sourceErrors.push({ source: "npm-downloads", error: downloads.error });
-  } else {
-    facts.weeklyDownloads = downloads.downloads;
+  if (isChangelingCandidate(spec.name, popularPackages)) {
+    const downloads = await dataSource.npmWeeklyDownloads(spec.name);
+    if (isSourceError2(downloads)) {
+      facts.sourceErrors.push({ source: "npm-downloads", error: downloads.error });
+    } else {
+      facts.weeklyDownloads = downloads.downloads;
+    }
   }
   const versionToQuery = exactVersion ?? facts.specVersion ?? facts.latestVersion;
   if (versionToQuery) {
@@ -3801,7 +3813,7 @@ async function checkSpecs(specs, dataSource, options = {}) {
       signal?.throwIfAborted();
       const i = next++;
       const spec = specs[i];
-      const facts = await gatherFacts(spec, dataSource);
+      const facts = await gatherFacts(spec, dataSource, popularPackages);
       signal?.throwIfAborted();
       const classification = classify(spec, facts, popularPackages);
       let successor = classification.successor;
