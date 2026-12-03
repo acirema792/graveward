@@ -4,7 +4,7 @@
 //   1. `graveward check <spec> --json`  -> the verdict
 //   2. `graveward hook` with a Kiro PreToolUse payload for `npm install <spec>` on stdin -> the gate decision
 // A case passes only if BOTH the verdict and the gate decision match eval/cases.yaml (default: reject).
-// Usage: node eval/run.mjs [--runs 2] [--only CURSED] [--out eval/results]
+// Usage: node eval/run.mjs [--runs 2] [--only CURSED] [--out eval/results] [--cases eval/holdout.yaml]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join, dirname, resolve } from "node:path";
@@ -16,6 +16,7 @@ const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const RUNS = Number(opt("--runs", "2"));
 const ONLY = opt("--only", null);
 const OUT = resolve(root, opt("--out", "eval/results"));
+const CASES = resolve(root, opt("--cases", "eval/cases.yaml"));
 
 // ---- locate the CLI the same way a user would get it (the workspace bin) ----
 function cliCommand() {
@@ -80,7 +81,7 @@ async function phantomStillMissing(name) {
   return res.status === 404;
 }
 
-const cases = parseCases(readFileSync(join(root, "eval/cases.yaml"), "utf8")).filter((c) => !ONLY || c.expect === ONLY);
+const cases = parseCases(readFileSync(CASES, "utf8")).filter((c) => !ONLY || c.expect === ONLY);
 mkdirSync(OUT, { recursive: true });
 const startedAt = new Date().toISOString();
 const runs = [];

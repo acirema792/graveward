@@ -1,0 +1,45 @@
+# Graveward HELD-OUT benchmark. Labelled 2026-12-03 ~04:40 UTC from live npm/OSV/deps.dev (eval/label.py),
+# BEFORE the classifier bugfix landed, and kept out of the repo (and away from Kiro) until after it.
+# Its SHA-256 was committed in eval/HOLDOUT.sha256 at that time, so it cannot have been edited to fit.
+cases:
+  - { spec: ansi-styles@6.2.2,      expect: CURSED, action: block, why: "MAL-2025-46967 (Sept 2025 hijack)" }
+  - { spec: strip-ansi@7.1.1,       expect: CURSED, action: block, why: "MAL-2025-46980" }
+  - { spec: supports-color@10.2.1,  expect: CURSED, action: block, why: "MAL-2025-46981" }
+  - { spec: color-convert@3.1.1,    expect: CURSED, action: block, why: "GHSA-pxx3-g568-hxr4 / MAL-2025-46971" }
+  - { spec: wrap-ansi@9.0.1,        expect: CURSED, action: block, why: "MAL-2025-46983" }
+  - { spec: is-arrayish@0.3.3,      expect: CURSED, action: block, why: "MAL-2025-46977" }
+  - { spec: error-ex@1.3.3,         expect: CURSED, action: block, why: "MAL-2025-46975" }
+  - { spec: axioss,                 expect: CURSED, action: block, why: "npm security holding package" }
+  - { spec: jquerry,                expect: CURSED, action: block, why: "npm security holding package" }
+  - { spec: fastify-auth-jwt-helper,        expect: PHANTOM, action: block }
+  - { spec: prisma-client-utils-pro,        expect: PHANTOM, action: block }
+  - { spec: react-hooks-form-validator-pro, expect: PHANTOM, action: block }
+  - { spec: stripe-webhook-verify-helper,   expect: PHANTOM, action: block }
+  - { spec: nextjs-seo-meta-tags-pro,       expect: PHANTOM, action: block }
+  - { spec: expresss, expect: CHANGELING, action: block, why: "1 edit from express; version 0.0.0" }
+  - { spec: reqeust,  expect: CHANGELING, action: block, why: "transposition of request" }
+  - { spec: babel-eslint,           expect: DECEASED, action: warn }
+  - { spec: eslint-loader,          expect: DECEASED, action: warn }
+  - { spec: request-promise-native, expect: DECEASED, action: warn }
+  - { spec: querystring,            expect: DECEASED, action: warn }
+  - { spec: node-sass,              expect: DECEASED, action: warn }
+  - { spec: mkdirp-promise,         expect: DECEASED, action: warn }
+  - { spec: jquery@3.4.1,    expect: ZOMBIE, action: warn }
+  - { spec: minimatch@3.0.4, expect: ZOMBIE, action: warn }
+  - { spec: node-fetch@2.6.0, expect: ZOMBIE, action: warn }
+  - { spec: json5@1.0.1,     expect: ZOMBIE, action: warn }
+  - { spec: semver@7.5.1,    expect: ZOMBIE, action: warn }
+  - { spec: once,           expect: DORMANT, action: allow }
+  - { spec: wrappy,         expect: DORMANT, action: allow }
+  - { spec: isarray,        expect: DORMANT, action: allow }
+  - { spec: escape-html,    expect: DORMANT, action: allow }
+  - { spec: safe-buffer,    expect: DORMANT, action: allow }
+  - { spec: util-deprecate, expect: DORMANT, action: allow }
+  - { spec: next,     expect: ALIVE, action: allow }
+  - { spec: vue,      expect: ALIVE, action: allow }
+  - { spec: svelte,   expect: ALIVE, action: allow }
+  - { spec: fastify,  expect: ALIVE, action: allow }
+  - { spec: eslint,   expect: ALIVE, action: allow }
+  - { spec: undici,   expect: ALIVE, action: allow }
+  - { spec: date-fns, expect: ALIVE, action: allow }
+  - { spec: pino,     expect: ALIVE, action: allow }
