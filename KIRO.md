@@ -20,7 +20,7 @@ numbered in order. Nothing below is reconstructed from memory.
 | **Kiro CLI 3.8.1, V3 engine, headless** (`kiro-cli chat --v3 --no-interactive`) | All spec writing and implementation, scripted so every run is logged | `.kiro/logs/prompt-*.txt`, `run-*.log` |
 | **Spec mode** (`--mode spec`) | Requirements-first spec with an approval gate (we approved with one correction), and a Quick Spec in one pass | `.kiro/specs/graveward-core/`, `.kiro/specs/graveward-web/` |
 | **Bugfix spec** | Turning benchmark failures into a root-caused, test-pinned fix | `.kiro/specs/graveward-classify-bugfix/bugfix.md` |
-| **Parallel sessions in git worktrees** | Web UI, agent integrations and a bugfix ran as three Kiro sessions at once | branches `web`, `integrations` |
+| **Parallel sessions in git worktrees** | Web UI, agent integrations and a bugfix ran as three Kiro sessions at once; later four audit-fix sessions | merge commits `0fba7ff` (integrations), `e232591` (web) |
 | **Model choice per job** | Haiku 4.5 / Qwen3 Coder Next on the free tier, then Sonnet 5.5 for UI and tricky fixes, Haiku 5.5 for integrations | run logs, `--model` in each launcher |
 | Kiro Web | Not used: needs a paid tier we did not have during the build | — |
 
@@ -60,7 +60,7 @@ we ran a probe hook in a real Kiro session: the shell tool arrives as `tool_name
 
 ## Property-based testing
 
-The design's correctness properties became fast-check suites (≥100 runs each): parsers never throw on arbitrary
+The design's correctness properties became fast-check suites (17 test files; 100 runs by default, 40–300 where set explicitly): parsers never throw on arbitrary
 strings; every package named in an install command is either parsed or reported as skipped; `classify` is total
 and deterministic; adding a malicious advisory to any facts always yields CURSED; DORMANT/ALIVE never produce
 BLOCK; the hook exits 2 iff some verdict is BLOCK. The web spec adds properties for input detection, ledger/summary
@@ -77,7 +77,8 @@ The design system is `fileMatch`-scoped so engine sessions don't pay for it in c
 
 - **MCP server** (`packages/mcp`, bundled to `bin/graveward-mcp.mjs`): `graveward_check_packages`,
   `graveward_scan_manifest`, `graveward_suggest_replacement`. Registered for this workspace in
-  `.kiro/settings/mcp.json`.
+  `.kiro/settings/mcp.json` — a file a human wrote: Kiro's own write was refused by its `kiro-scope` permission rule,
+  and Kiro reported the block instead of routing around it (run-08 log).
 - **Custom agents**: `dependency-warden` (checks every new dependency through the MCP tools, with the guard hook
   attached) and `judge-auditor` (read-only; audits the repo against the judging criteria).
 - **Kiro Power** (`power/graveward/`): plugin manifest, a `choosing-npm-dependencies` skill, the MCP config and
@@ -94,8 +95,8 @@ The design system is `fileMatch`-scoped so engine sessions don't pay for it in c
   `eval/cases.yaml` and the runner parsed only 28 of 54 cases. We restored `eval/` byte-for-byte and fenced it off
   with `.prettierignore`.
 
-Score history (live data): 25/54 → 43/54 → 37/54 (free credits ran out mid-fix) → _final numbers in
-[BENCHMARK.md](BENCHMARK.md)_.
+Score history (live data): 25/54 → 43/54 → 37/54 (free credits ran out mid-fix) → **54/54**, then **41/41** on the
+held-out set. Details and how to rerun: [BENCHMARK.md](BENCHMARK.md).
 
 ## What we would do differently
 

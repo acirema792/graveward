@@ -1,41 +1,105 @@
+<p align="center"><img src="docs/screenshots/graveyard-hijack-week.png" alt="Graveward's graveyard: the three hijacked packages from September 2025 stand as chained red CURSED headstones among healthy ones" width="820"></p>
+
 # Graveward
 
-Graveward stands between an AI coding agent and `npm install`. It answers each package with a verdict
-(PHANTOM, CURSED, CHANGELING, DECEASED, ABANDONED, ZOMBIE, DORMANT, ALIVE, UNKNOWN), the evidence, and a
-successor when one exists. It uses public registry, advisory and download data, with no account and no
-API key.
+**Graveward stands between your AI coding agent and `npm install`, so nothing dead, cursed or imaginary gets into `node_modules`.**
 
-## Quick start (under a minute)
+[![Benchmark](https://img.shields.io/badge/benchmark-54%2F54-7bc47f)](BENCHMARK.md)
+[![Held-out](https://img.shields.io/badge/held--out%20(hash--committed)-41%2F41-7bc47f)](BENCHMARK.md#held-out-set)
+[![False blocks](https://img.shields.io/badge/false%20blocks-0-7bc47f)](BENCHMARK.md#false-positive-controls)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c9b78a)](LICENSE)
+[![Kiroween 2026](https://img.shields.io/badge/Kiroween%202026-Costume%20Contest-c58be0)](KIRO.md)
 
-The bundles are committed, so there is nothing to build.
+**[Live graveyard](https://acirema792.github.io/graveward/)** · **[Review it in 5 minutes](JUDGES.md)** · **[How Kiro built it](KIRO.md)** · **[Benchmark](BENCHMARK.md)** · **[Every claim and its evidence](CLAIMS.md)** · Demo video: _link added on upload_
+
+---
+
+## The problem
+
+- **Agents install packages now.** Kiro and other coding agents run `npm install` themselves, often without a human reading the name.
+- **Models invent package names.** A USENIX Security 2025 study of 16 code LLMs collected **205,474 unique hallucinated package names** ([Spracklen et al.](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen)). Anyone can register one ("slopsquatting").
+- **Real packages get hijacked.** In September 2025 a phished maintainer's account pushed malware into chalk, debug and 16 other packages with **about 2 billion weekly downloads** ([The Hacker News](https://thehackernews.com/2025/09/20-popular-npm-packages-with-2-billion.html)).
+- **Dead packages linger.** `request` has been deprecated since 2020 and still gets installed every day.
+
+Install-time checkers exist (for example npq, Socket CLI, Aikido Safe Chain). Graveward's difference is **who it talks to**: it answers the *agent*, at the moment the agent decides, with a reason the agent can act on and a living replacement — and it ships as a Kiro hook, an MCP server and a Kiro Power, free, with no account or API key.
+
+## What it looks like in Kiro
+
+The agent tries to install a real, live typosquat (`loadsh`, ~13,000 downloads last week). Graveward's `PreToolUse` hook stops the shell command before it runs:
+
+```text
+Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.
+  - loadsh: CHANGELING (changeling-pattern: Similar to popular package "lodash") Try: lodash
+```
+
+Kiro reads that, installs `lodash` instead, and tells you why. Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
+
+## The verdicts (the spooky names *are* the function)
+
+| Verdict | Headstone | Meaning | Hook action |
+|---|---|---|---|
+| **PHANTOM** | translucent outline | The name does not exist on npm: likely hallucinated, and anyone could register it | BLOCK |
+| **CURSED** | chains, red runes | This version is known malicious (OSV `MAL-*` or CWE-506) or npm replaced it with a security holding package | BLOCK |
+| **CHANGELING** | mask | A look-alike of a popular package (edit distance, separator folding, download ratio) | BLOCK, suggests the real one |
+| **DECEASED** | cross | Its author deprecated the package | WARN + successor |
+| **ABANDONED** | cracked | Its source repository is archived | WARN |
+| **ZOMBIE** | rising hand | Package alive, but this version is deprecated or has known vulnerabilities | WARN + fixed version |
+| **DORMANT** | unlit candle | Old but no negative evidence (finished packages like `ms`) — *investigated, not accused* | ALLOW |
+| **ALIVE** | sprouting stone | Maintained, nothing known | ALLOW |
+| **UNKNOWN** | grey | A data source failed; we say so instead of guessing | ALLOW (with a note) |
+
+**Code decides, never a model.** Every verdict is a fixed rule over public data (npm registry, [OSV](https://osv.dev), [deps.dev](https://deps.dev) / OpenSSF Scorecard, npm download counts) and carries its evidence with a source link. The rules and their precedence are published on the site's [Rules of the coroner](https://acirema792.github.io/graveward/#/rules) page, which is generated from the engine's own thresholds.
+
+## Results
+
+| Check | Result |
+|---|---|
+| Benchmark: 54 real packages, expected verdicts **committed before any code existed** ([`884dc3c`](https://github.com/acirema792/graveward/commit/884dc3c)) | **54/54** verdict *and* gate decision |
+| Held-out set: 41 packages, **committed by SHA-256 only** before the fixes, never shown to Kiro | **41/41** |
+| Dangerous installs blocked (phantom, cursed, look-alike) | **41/41** across both sets |
+| False blocks on packages that should pass | **0/54** across both sets |
+| Real-world control: every package in the full dependency trees of next, eslint, vite, express, fastify | **0 blocks in 308 packages** |
+
+How the numbers are produced, and how to reproduce them: [BENCHMARK.md](BENCHMARK.md).
+
+## Built with Kiro
+
+Kiro CLI (V3, headless) wrote the specs and the code; every prompt and transcript is committed in [`.kiro/logs/`](.kiro/logs/). Full story, including where Kiro fell short and how we caught it: **[KIRO.md](KIRO.md)**.
+
+| Kiro feature | Where |
+|---|---|
+| Spec-driven development (requirements-first, Quick Spec, Bugfix spec) | [`.kiro/specs/`](.kiro/specs/) — 4 specs |
+| Steering (always + `fileMatch` design system) | [`.kiro/steering/`](.kiro/steering/) |
+| Agent hooks: `Stop` done-means-done gate, `PreToolUse` guard (the product, dogfooded) | [`.kiro/hooks/`](.kiro/hooks/) |
+| Custom agents: `dependency-warden`, read-only `judge-auditor` | [`.kiro/agents/`](.kiro/agents/) |
+| MCP server (`graveward_check_packages`, `graveward_scan_manifest`, `graveward_suggest_replacement`) | [`packages/mcp`](packages/mcp), [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json) |
+| Kiro Power | [`power/graveward/`](power/graveward/) |
+| Property-based tests from the specs' correctness properties | `packages/*/test/*.property.test.ts`, `web/test/` |
+| Parallel Kiro sessions in git worktrees; model choice per job | [KIRO.md](KIRO.md) |
+
+## Try it
+
+**In Kiro (60 seconds).** Copy one file and one hook into your project:
 
 ```bash
-node bin/graveward.mjs check request nodemailer-pro   # text verdicts; exit 2 on BLOCK
+mkdir -p .kiro/hooks
+curl -fsSL https://raw.githubusercontent.com/acirema792/graveward/main/bin/graveward.mjs -o .kiro/graveward.mjs
+cat > .kiro/hooks/graveward-guard.json <<'JSON'
+{"version":"v1","hooks":[{"name":"Graveward guard","trigger":"PreToolUse","matcher":"shell",
+  "action":{"type":"command","command":"node .kiro/graveward.mjs hook"},"timeout":30}]}
+JSON
+```
+
+**In the browser.** Open the [live graveyard](https://acirema792.github.io/graveward/), click a sample or paste a `package.json`, a lockfile, an install command or a GitHub URL. Everything runs in your browser against public APIs.
+
+**On the command line** (Node ≥ 20; the bundles are committed, nothing to build):
+
+```bash
+node bin/graveward.mjs check request nodemailer-pro loadsh   # exit 2 when something must be blocked
 node bin/graveward.mjs scan package-lock.json --markdown
 ```
 
-Requires Node 20 or later.
-
-## Use it with Kiro
-
-| Piece                | File                                | What it does                                                          |
-| -------------------- | ----------------------------------- | --------------------------------------------------------------------- |
-| Shell guard          | `.kiro/hooks/graveward-guard.json`  | Blocks installs of BLOCK packages before the shell runs them          |
-| MCP tools            | `.kiro/settings/mcp.json`           | Gives the agent `graveward_check_packages`, scan and successor tools  |
-| Custom agent         | `.kiro/agents/dependency-warden.md` | Agent that checks each dependency before installing                   |
-| Read-only auditor    | `.kiro/agents/judge-auditor.md`     | Audits the repo; runs only `node eval/run.mjs` and `npx vitest --run` |
-| Power (for any repo) | `power/graveward/`                  | MCP server, skill and steering, installable as one power              |
-
-The MCP server and the hook both run `bin/` files. For a repository that only installs the power, copy
-`bin/graveward.mjs` and `bin/graveward-mcp.mjs` into its `bin/` folder, or use absolute paths in the
-configuration. The power's own instructions are in `power/graveward/dev.kiro/INSTRUCTIONS.md`.
-
-The MCP path is relative to the workspace root. Kiro's documentation does not say how it resolves relative
-`args`, so if the server does not start, switch that entry to an absolute path.
-
-## Use it in CI
-
-Add the action to a workflow. It scans `package-lock.json` by default and fails on any BLOCK package:
+**In CI** (fails the job on any BLOCK):
 
 ```yaml
 - uses: acirema792/graveward@main
@@ -43,19 +107,29 @@ Add the action to a workflow. It scans `package-lock.json` by default and fails 
     file: package-lock.json
 ```
 
-This repository runs the same check on pull requests that change a manifest:
-`.github/workflows/graveward.yml`.
+## Honest limits
 
-Scanning calls the registry once per package, one at a time. A large lockfile can take minutes.
+- Verdicts are only as fresh as npm, OSV and deps.dev. npm usually removes hijacked versions within hours; Graveward's CURSED check matters most in that window and for lockfiles, mirrors and caches that keep serving removed versions.
+- CHANGELING compares against a bundled list of popular packages and their download counts (`packages/core/src/data/popular.json`); a look-alike of a package outside that list is not detected.
+- When a data source rate-limits or fails, the verdict is UNKNOWN (or, for a possible look-alike, a warning) rather than a guess.
+- The hook reads shell commands; it cannot see packages installed by other tools the agent might call.
 
-## Testing and offline runs
+## Project layout
 
-`GRAVEWARD_FIXTURE_MAP=<file.json>` answers from a recorded JSON map instead of the live network. Keys
-are URLs or fixture keys. Keys that start with `_` are comments. The sample in
-`packages/cli/test/fixtures/` is hand-written, not a live response.
-
-```bash
-npm run build && npm run bundle && node scripts/gate.mjs
+```
+.kiro/         specs, steering, hooks, custom agents, MCP settings, logs of every Kiro run
+packages/core  the engine: parsers, data sources, rules (browser-safe, no Node built-ins)
+packages/cli   graveward CLI: check, scan, hook
+packages/mcp   MCP server
+power/         Kiro Power
+web/           the graveyard (Vite + React), deployed to GitHub Pages
+eval/          benchmark cases, held-out set, black-box runners and results
+bin/           committed single-file bundles of the CLI and the MCP server
+examples/      haunted-app: a Kiro workspace guarded by Graveward
 ```
 
-After changing anything under `packages/`, run `npm run bundle` and commit `bin/`.
+Development: `npm install && npm run build && node scripts/gate.mjs`. After changing `packages/`, run `npm run bundle` and commit `bin/`.
+
+## License
+
+[MIT](LICENSE). Built for [Kiroween 2026](https://kiroween.devpost.com/) (Costume Contest).
