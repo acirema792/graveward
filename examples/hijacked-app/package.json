@@ -1,0 +1,11 @@
+{
+  "name": "hijacked-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "express": "^5.3.0",
+    "ua-parser-js": "0.7.29"
+  }
+}
