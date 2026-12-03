@@ -119,3 +119,21 @@ function isValidScope(scope: string): boolean {
   const name = scope.substring(1);
   return /^[a-z0-9-]+$/.test(name);
 }
+
+/**
+ * Resolve an npm alias `alias@npm:real@range` to the real package. Returns the parsed real spec
+ * and the alias name, or null when `rawSpec` is not an alias. The real package is what gets
+ * downloaded, so it is the one to check.
+ */
+export function resolveAlias(rawSpec: string): {
+  name: string;
+  range: string | undefined;
+  alias: string;
+} | null {
+  const outer = parseSpec(rawSpec);
+  if (!outer?.range?.startsWith('npm:')) {
+    return null;
+  }
+  const real = parseSpec(outer.range.slice('npm:'.length));
+  return real ? { ...real, alias: outer.name } : null;
+}

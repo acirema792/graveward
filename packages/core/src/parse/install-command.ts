@@ -1,11 +1,13 @@
 /**
  * Parse install commands from package manager CLIs.
- * Detects: npm i/install/add, pnpm add/install, yarn add, bun add
+ * Detects: npm i/install/add, pnpm add/install, yarn add, bun add, and the one-shot runners that
+ * download a package to run it: npx, npm exec/x, pnpm dlx, yarn dlx, bunx, bun x.
  * Handles flags, chained commands, and reports skipped entries.
  */
 
 import { ParseResult, Spec } from '../types.js';
-import { parseSpec } from './npm-spec.js';
+import { findManagerCalls } from './shell.js';
+import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
 
 export function parseInstallCommand(command: string): ParseResult {
   if (!command || typeof command !== 'string') {
@@ -26,7 +28,7 @@ export function parseInstallCommand(command: string): ParseResult {
 
     // Process each install command
     for (const installCmd of installCommands) {
-      const { manager, tokens } = parseCommand(installCmd);
+      const { manager, tokens, runner } = parseCommand(installCmd);
 
       if (!manager) {
         // Not a recognized manager, skip this command silently
@@ -39,6 +41,17 @@ export function parseInstallCommand(command: string): ParseResult {
 
         if (classified.type === 'package') {
           if (classified.value) {
+            const aliased = resolveAlias(classified.value);
+            if (aliased) {
+              specs.push({
+                rawSpec: formatSpec(aliased),
+                name: aliased.name,
+                range: aliased.range,
+                alias: aliased.alias,
+                source: 'command',
+              });
+              continue;
+            }
             const parsed = parseSpec(classified.value);
             if (parsed) {
               specs.push({
@@ -46,6 +59,7 @@ export function parseInstallCommand(command: string): ParseResult {
                 name: parsed.name,
                 range: parsed.range,
                 source: 'command',
+                ...(runner ? { runner: true as const } : {}),
               });
             }
           }
@@ -69,57 +83,57 @@ export function parseInstallCommand(command: string): ParseResult {
 }
 
 /**
- * Extract install commands from input (handles chained commands).
+ * Extract the package manager calls from input: only commands in command position, so words in
+ * a heredoc body or in the arguments of echo are ignored.
  */
 function extractInstallCommands(input: string): string[] {
-  const commands: string[] = [];
-  const managerPatterns =
-    /(?:npm\s+(?:i|install|add)|pnpm\s+(?:add|install)|yarn\s+add|bun\s+add)/gi;
-
-  let match;
-  while ((match = managerPatterns.exec(input)) !== null) {
-    // Extract from the manager start to the next logical boundary (;, &&, ||)
-    let endIdx = match.index + match[0].length;
-    let depth = 0;
-    let inQuote = false;
-    let quoteChar = '';
-
-    while (endIdx < input.length) {
-      const char = input[endIdx];
-
-      // Handle quotes
-      if ((char === '"' || char === "'" || char === '`') && input[endIdx - 1] !== '\\') {
-        if (!inQuote) {
-          inQuote = true;
-          quoteChar = char;
-        } else if (char === quoteChar) {
-          inQuote = false;
-        }
-      }
-
-      // If not in quote, check for command terminators
-      if (!inQuote) {
-        if (
-          char === ';' ||
-          (char === '&' && input[endIdx + 1] === '&') ||
-          (char === '|' && input[endIdx + 1] === '|')
-        ) {
-          break;
-        }
-      }
-
-      endIdx++;
-    }
-
-    commands.push(input.substring(match.index, endIdx).trim());
-  }
-
-  return commands;
+  return findManagerCalls(input);
 }
 
 interface CommandParse {
   manager: string | null;
   tokens: string[];
+  runner?: boolean;
+}
+
+/** Number of leading tokens that make up a one-shot runner call, or 0 when it is not one. */
+function runnerPrefixLength(tokens: string[]): number {
+  const [a, b] = tokens;
+  if (a === 'npx' || a === 'bunx') return 1;
+  if (a === 'npm' && (b === 'exec' || b === 'x')) return 2;
+  if ((a === 'pnpm' || a === 'yarn') && b === 'dlx') return 2;
+  if (a === 'bun' && b === 'x') return 2;
+  return 0;
+}
+
+const RUNNER_VALUE_FLAGS = ['--registry', '--cache', '--userconfig', '-c', '--call'];
+
+/**
+ * `npx foo`, `npm exec foo`, `pnpm dlx foo`, `yarn dlx foo`, `bunx foo`, `bun x foo` download and
+ * run a package. The package is the first non-flag token (the rest are arguments of the tool), or
+ * the values of `-p` / `--package` when given.
+ */
+function parseRunner(tokens: string[]): CommandParse | null {
+  const prefix = runnerPrefixLength(tokens);
+  if (prefix === 0) return null;
+  const explicit: string[] = [];
+  let first: string | undefined;
+  for (let i = prefix; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t === '--') break;
+    if (t === '-p' || t === '--package') {
+      if (i + 1 < tokens.length) explicit.push(tokens[++i]);
+    } else if (t.startsWith('--package=')) {
+      explicit.push(t.slice('--package='.length));
+    } else if (RUNNER_VALUE_FLAGS.includes(t)) {
+      i++;
+    } else if (!t.startsWith('-')) {
+      first = t;
+      break;
+    }
+  }
+  const packages = explicit.length > 0 ? explicit : first ? [first] : [];
+  return { manager: tokens.slice(0, prefix).join(' '), tokens: packages, runner: true };
 }
 
 /**
@@ -130,6 +144,11 @@ function parseCommand(input: string): CommandParse {
 
   if (tokens.length === 0) {
     return { manager: null, tokens: [] };
+  }
+
+  const runner = parseRunner(tokens);
+  if (runner) {
+    return runner;
   }
 
   // Find the manager and skip flags

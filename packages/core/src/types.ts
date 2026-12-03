@@ -26,6 +26,8 @@ export interface Spec {
   rawSpec: string; // as typed, e.g. "lodash@^4.0.0"
   name: string; // unscoped name or "@scope/name"
   range?: string; // version, range or tag; undefined for bare name
+  runner?: true; // found behind npx, npm exec, dlx, bunx: the package is downloaded to run, not added
+  alias?: string; // set for `alias@npm:real@range`; name and range are then the real package's
   source: 'command' | 'package.json' | 'lockfile';
   path?: string[]; // lockfile only: dependency path from root
 }

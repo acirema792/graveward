@@ -3,7 +3,14 @@
 // check, scan, and hook commands for package dependency quality gates
 
 import { readFile } from 'node:fs/promises';
-import { check, scanFile, CheckResult } from 'graveward-core';
+import {
+  check,
+  checkSpecs,
+  parsePackageJson,
+  parsePackageLock,
+  CheckResult,
+  ParseResult,
+} from 'graveward-core';
 import { createDataSource } from './data-source.js';
 import { decideHook } from './hook.js';
 
@@ -113,16 +120,54 @@ async function handleScan(args: string[]) {
   }
 
   const filePath = args[0];
-  const content = await readFile(filePath, 'utf8');
+  let content: string;
+  try {
+    content = await readFile(filePath, 'utf8');
+  } catch (err) {
+    console.error(`Error: cannot read ${filePath}: ${err instanceof Error ? err.message : err}`);
+    return finish(EXIT_ERROR);
+  }
+  if (!content.trim()) {
+    console.error(`Error: ${filePath} is empty`);
+    return finish(EXIT_ERROR);
+  }
 
-  const fileType =
-    filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock')
-      ? 'package-lock.json'
-      : 'package.json';
+  const isLock = filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock');
+  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content);
+  if (parsed.error) {
+    console.error(`Error: ${filePath}: ${parsed.error}`);
+    return finish(EXIT_ERROR);
+  }
 
-  const results = await scanFile(content, createDataSource(), fileType);
+  const results = parsed.specs.length ? await checkSpecs(parsed.specs, createDataSource()) : [];
   outputResults(results);
+  outputSkipped(parsed.skipped, results.length);
   finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
+}
+
+/**
+ * Dependencies that do not come from the registry (git, file, link, tarball URL) are not checked.
+ * Say so, next to the results. --json keeps stdout a plain array, so the notes go to stderr.
+ */
+function outputSkipped(skipped: ParseResult['skipped'], checked: number) {
+  const json = process.argv.includes('--json');
+  const markdown = process.argv.includes('--markdown');
+  if (checked === 0 && !json) {
+    console.log(skipped.length ? '0 dependencies checked' : '0 dependencies');
+    if (markdown && skipped.length) {
+      console.log('\n| Package | Verdict | Action | Evidence |');
+      console.log('|---------|---------|--------|----------|');
+    }
+  }
+  for (const s of skipped) {
+    if (json) {
+      console.error(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+    } else if (markdown) {
+      console.log(`| ${s.raw} | - | SKIPPED | not checked against the registry (${s.reason}) |`);
+    } else {
+      console.log(`[SKIP] ${s.raw} - skipped, not checked against the registry (${s.reason})`);
+    }
+  }
 }
 
 async function handleHook() {

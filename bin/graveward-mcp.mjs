@@ -23850,6 +23850,13 @@ var DEPENDENCY_FIELDS = [
   "optionalDependencies",
   "peerDependencies"
 ];
+function nonRegistryReason(range) {
+  if (/^(?:github:|git\+|git:\/\/)/.test(range)) return "git-url";
+  if (range.startsWith("file:")) return "file:";
+  if (range.startsWith("link:")) return "local-path";
+  if (/^https?:/.test(range)) return "tarball";
+  return void 0;
+}
 function parsePackageJson(text) {
   if (!text || typeof text !== "string") {
     return { specs: [], skipped: [] };
@@ -23866,10 +23873,11 @@ function parsePackageJson(text) {
         error: `Invalid JSON in package.json: ${errorMsg}`
       };
     }
-    if (!pkg || typeof pkg !== "object") {
-      return { specs: [], skipped: [] };
+    if (!pkg || typeof pkg !== "object" || Array.isArray(pkg)) {
+      return { specs: [], skipped: [], error: "package.json must be a JSON object" };
     }
     const specs = [];
+    const skipped = [];
     for (const field of DEPENDENCY_FIELDS) {
       const depsObj = pkg[field];
       if (!depsObj || typeof depsObj !== "object") {
@@ -23880,6 +23888,11 @@ function parsePackageJson(text) {
           continue;
         }
         const rawSpec = `${name}@${version2}`;
+        const reason = nonRegistryReason(version2);
+        if (reason) {
+          skipped.push({ raw: rawSpec, reason });
+          continue;
+        }
         const parsed = parseSpec(rawSpec);
         if (parsed) {
           specs.push({
@@ -23891,7 +23904,7 @@ function parsePackageJson(text) {
         }
       }
     }
-    return { specs, skipped: [] };
+    return { specs, skipped };
   } catch {
     return {
       specs: [],
@@ -25176,11 +25189,19 @@ async function checkSpecs(specs, dataSource, options = {}) {
           reason: s.reason || "curated successor"
         };
       }
+      const evidence = spec.alias ? [
+        ...classification.evidence,
+        {
+          kind: "alias",
+          detail: `installed as alias "${spec.alias}" via npm:${spec.rawSpec}; the real package is checked`,
+          sourceUrl: ""
+        }
+      ] : classification.evidence;
       results[i] = {
         spec,
         verdict: classification.verdict,
         action: classification.action,
-        evidence: classification.evidence,
+        evidence,
         successor
       };
       done++;
