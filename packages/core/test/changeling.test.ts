@@ -78,4 +78,21 @@ describe('changeling detection', () => {
     const result = detectChangeling('reaact', 100000, list);
     expect(result).toBe('react');
   });
+
+  it('names the closest popular package, not the first one within the threshold', () => {
+    // 'espree' is listed first (more downloads) and is 2 edits from 'expres'; 'express' is 1 edit away
+    const list = [
+      { name: 'espree', weeklyDownloads: 200000000 },
+      { name: 'express', weeklyDownloads: 199000000 },
+    ];
+    expect(detectChangeling('expres', 1000, list)).toBe('express');
+  });
+
+  it('on equal distance names the more popular package (first in the list)', () => {
+    const list = [
+      { name: 'abcde', weeklyDownloads: 9000000 },
+      { name: 'abcdf', weeklyDownloads: 8000000 },
+    ];
+    expect(detectChangeling('abcdx', 100, list)).toBe('abcde');
+  });
 });
