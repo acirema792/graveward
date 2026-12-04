@@ -2242,6 +2242,47 @@ var require_semver2 = __commonJS({
 import { readFile as readFile3 } from "node:fs/promises";
 import { dirname as dirname2, resolve as resolve3 } from "node:path";
 
+// packages/core/src/parse/ansi-c.ts
+var SIMPLE = {
+  a: "\x07",
+  b: "\b",
+  e: "\x1B",
+  E: "\x1B",
+  f: "\f",
+  n: "\n",
+  r: "\r",
+  t: "	",
+  v: "\v",
+  "\\": "\\",
+  "'": "'",
+  '"': '"',
+  "?": "?"
+};
+function opensAnsiC(text, at) {
+  return text[at] === "$" && text[at + 1] === "'";
+}
+function ansiCEnd(text, quoteAt) {
+  for (let i = quoteAt + 1; i < text.length; i++) {
+    if (text[i] === "\\") i++;
+    else if (text[i] === "'") return i;
+  }
+  return -1;
+}
+function decodeAnsiC(body) {
+  return body.replace(
+    /\\(?:([0-7]{1,3})|x([0-9a-fA-F]{1,2})|u([0-9a-fA-F]{1,4})|U([0-9a-fA-F]{1,8})|(.))/gs,
+    (whole, oct, hex, u4, u8, ch) => {
+      if (oct !== void 0) return String.fromCharCode(parseInt(oct, 8) & 255);
+      if (hex !== void 0) return String.fromCharCode(parseInt(hex, 16));
+      const code = parseInt(u4 ?? u8 ?? "", 16);
+      if (u4 !== void 0 || u8 !== void 0) {
+        return code <= 1114111 ? String.fromCodePoint(code) : whole;
+      }
+      return Object.hasOwn(SIMPLE, ch) ? SIMPLE[ch] : whole;
+    }
+  );
+}
+
 // packages/core/src/parse/dynamic.ts
 var SUBSTITUTION_MARK = "\uE000";
 var BACKTICK_MARK = "\uE001";
@@ -2294,15 +2335,23 @@ function maskSubstitutions(text, budget = scanBudget(text.length)) {
   let masked = "";
   let single = false;
   let double = false;
+  let ansi = false;
+  let dollarAt = -2;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
+    if (ch === "$") dollarAt = i;
     if (single) {
+      if (ansi && ch === "\\") {
+        masked += ch + (text[++i] ?? "");
+        continue;
+      }
       single = ch !== "'";
     } else if (ch === "\\") {
       masked += ch + (text[++i] ?? "");
       continue;
     } else if (ch === "'" && !double) {
       single = true;
+      ansi = dollarAt === i - 1;
     } else if (ch === '"') {
       double = !double;
     } else if (ch === "$" && text[i + 1] === "(" && text[i + 2] !== "(") {
@@ -2370,6 +2419,7 @@ function expandBraces(word) {
 // packages/core/src/parse/shell.ts
 var MAX_DEPTH = 4;
 var ShellScan = class {
+  // the character just read was an unescaped `$`
   constructor(text) {
     this.text = text;
   }
@@ -2377,16 +2427,21 @@ var ShellScan = class {
   comment = false;
   pos = 0;
   boundary = true;
+  ansi = false;
+  // inside $'...', where a backslash escapes the next character
+  dollar = false;
   /** Read one character (two for a backslash escape). */
   step() {
     const ch = this.text[this.pos++];
+    const afterDollar = this.dollar;
+    this.dollar = ch === "$" && !this.quote && !this.comment;
     if (this.comment) {
       if (ch === "\n") {
         this.comment = false;
         this.boundary = true;
       }
     } else if (this.quote) {
-      if (ch === "\\" && this.quote === '"') this.pos++;
+      if (ch === "\\" && (this.quote === '"' || this.ansi)) this.pos++;
       else if (ch === this.quote) this.quote = "";
       this.boundary = false;
     } else if (ch === "\\") {
@@ -2394,6 +2449,7 @@ var ShellScan = class {
       this.boundary = false;
     } else if (ch === '"' || ch === "'") {
       this.quote = ch;
+      this.ansi = ch === "'" && afterDollar;
       this.boundary = false;
     } else if (ch === "#" && this.boundary) {
       this.comment = true;
@@ -2470,6 +2526,13 @@ function splitCommands(input) {
       current += ch + (input[++i] ?? "");
       continue;
     }
+    if (opensAnsiC(input, i)) {
+      const end = ansiCEnd(input, i + 1);
+      const stop = end === -1 ? input.length : end + 1;
+      current += input.slice(i, stop);
+      i = stop - 1;
+      continue;
+    }
     if (ch === '"' || ch === "'") {
       quote = ch;
       current += ch;
@@ -2491,9 +2554,11 @@ function splitCommands(input) {
 }
 function unquotedWords(text) {
   const out = [];
-  const re = /"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/g;
+  const re = /\$'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/gs;
   let m;
-  while ((m = re.exec(text)) !== null) out.push(m[1] ?? m[2] ?? m[3]);
+  while ((m = re.exec(text)) !== null) {
+    out.push(m[1] !== void 0 ? decodeAnsiC(m[1]) : m[2] ?? m[3] ?? m[4]);
+  }
   return out;
 }
 var KEYWORD = /^(?:then|do|else|elif|if|while|until|!|\{)(?=\s)\s*/;
@@ -2938,6 +3003,12 @@ function tokenize(input) {
   };
   for (let i = 0; i < input.length; i++) {
     const char = input[i];
+    if (!inQuote && opensAnsiC(input, i) && input[i - 1] !== "\\") {
+      const end = ansiCEnd(input, i + 1);
+      current += decodeAnsiC(input.slice(i + 2, end === -1 ? input.length : end));
+      i = end === -1 ? input.length : end;
+      continue;
+    }
     if ((char === '"' || char === "'" || char === "`") && input[i - 1] !== "\\") {
       if (!inQuote) {
         inQuote = true;

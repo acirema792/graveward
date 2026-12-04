@@ -6,6 +6,7 @@
  */
 
 import { ParseResult, Spec } from '../types.js';
+import { ansiCEnd, decodeAnsiC, opensAnsiC } from './ansi-c.js';
 import { MAX_COMMAND_LENGTH, ParseLimitError, dynamicReason, expandBraces } from './dynamic.js';
 import { findManagerCalls } from './shell.js';
 import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
@@ -208,6 +209,14 @@ function tokenize(input: string): string[] {
 
   for (let i = 0; i < input.length; i++) {
     const char = input[i];
+
+    // $'...' is one word with its backslash escapes decoded: `$'expresss'` is `expresss`
+    if (!inQuote && opensAnsiC(input, i) && input[i - 1] !== '\\') {
+      const end = ansiCEnd(input, i + 1);
+      current += decodeAnsiC(input.slice(i + 2, end === -1 ? input.length : end));
+      i = end === -1 ? input.length : end;
+      continue;
+    }
 
     // Handle quotes
     if ((char === '"' || char === "'" || char === '`') && input[i - 1] !== '\\') {
