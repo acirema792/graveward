@@ -11,29 +11,60 @@ import { ScanBudget, XARGS_MARK, maskSubstitutions, scanBudget } from './dynamic
 const MAX_DEPTH = 4;
 
 /**
- * Tracks whether positions of one line, asked in increasing order, are outside single and double
- * quotes. Each character is read once, however many positions are asked.
+ * Reads shell text one character at a time and keeps track of quotes and comments. A `#` that
+ * starts a word (at the start, or after whitespace or one of `;&|()<>`) outside quotes begins a
+ * comment that runs to the end of the line; quotes inside a comment open nothing.
  */
-class QuoteScan {
-  private quote = '';
-  private pos = 0;
-  constructor(private readonly line: string) {}
+class ShellScan {
+  quote = '';
+  comment = false;
+  pos = 0;
+  private boundary = true;
+  constructor(readonly text: string) {}
 
-  outsideAt(idx: number): boolean {
-    const line = this.line;
-    for (; this.pos < idx; this.pos++) {
-      const ch = line[this.pos];
-      if (this.quote) {
-        if (ch === '\\' && this.quote === '"') this.pos++;
-        else if (ch === this.quote) this.quote = '';
-      } else if (ch === '"' || ch === "'") {
-        this.quote = ch;
-      } else if (ch === '\\') {
-        this.pos++;
+  /** Read one character (two for a backslash escape). */
+  step(): void {
+    const ch = this.text[this.pos++];
+    if (this.comment) {
+      if (ch === '\n') {
+        this.comment = false;
+        this.boundary = true;
       }
+    } else if (this.quote) {
+      if (ch === '\\' && this.quote === '"') this.pos++;
+      else if (ch === this.quote) this.quote = '';
+      this.boundary = false;
+    } else if (ch === '\\') {
+      this.pos++;
+      this.boundary = false;
+    } else if (ch === '"' || ch === "'") {
+      this.quote = ch;
+      this.boundary = false;
+    } else if (ch === '#' && this.boundary) {
+      this.comment = true;
+    } else {
+      this.boundary = /[\s;&|()<>]/.test(ch);
     }
-    return !this.quote;
   }
+
+  /** True when index `idx`, asked in increasing order, is outside quotes and comments. */
+  outsideAt(idx: number): boolean {
+    while (this.pos < idx) this.step();
+    return !this.quote && !this.comment;
+  }
+}
+
+/** `text` without its comments. The newline that ends a comment stays. */
+export function stripComments(text: string): string {
+  if (!text.includes('#')) return text;
+  const scan = new ShellScan(text);
+  const out: string[] = [];
+  while (scan.pos < text.length) {
+    const start = scan.pos;
+    scan.step();
+    if (!scan.comment) out.push(text.slice(start, scan.pos));
+  }
+  return out.join('');
 }
 
 /**
@@ -52,7 +83,7 @@ export function stripHeredocs(command: string): string {
     out.push(line);
     let next = i + 1;
     const marker = /(?<!<)<<(?!<)(-?)\s*(?:'([^']+)'|"([^"]+)"|\\?([A-Za-z_][\w.-]*))/g;
-    const quotes = new QuoteScan(line);
+    const quotes = new ShellScan(line);
     let m: RegExpExecArray | null;
     while ((m = marker.exec(line)) !== null) {
       if (!quotes.outsideAt(m.index)) continue;
@@ -251,7 +282,7 @@ function findCalls(input: string, depth: number, budget: ScanBudget): string[] {
   // The commands inside `$(...)` and backticks are searched in the same pass, after the outer one.
   const texts = [input];
   for (let t = 0; t < texts.length; t++) {
-    const { masked, inners } = maskSubstitutions(stripHeredocs(texts[t]), budget);
+    const { masked, inners } = maskSubstitutions(stripComments(stripHeredocs(texts[t])), budget);
     texts.push(...inners);
     for (const part of splitCommands(masked)) {
       // The shell removes quotes and backslashes from the command word: `\npm`, `'npm'` and

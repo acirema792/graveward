@@ -17,7 +17,7 @@ export { Successor } from './data/loader.js';
 
 export { parseInstallCommand } from './parse/install-command.js';
 export { NPM_INSTALL_ALIASES, takesValue } from './parse/subcommand.js';
-export { stripHeredocs } from './parse/shell.js';
+export { stripComments, stripHeredocs } from './parse/shell.js';
 export { MAX_COMMAND_LENGTH } from './parse/dynamic.js';
 export { parsePackageJson } from './parse/package-json.js';
 export { parsePackageLock } from './parse/package-lock.js';

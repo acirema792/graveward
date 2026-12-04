@@ -2369,28 +2369,55 @@ function expandBraces(word) {
 
 // packages/core/src/parse/shell.ts
 var MAX_DEPTH = 4;
-var QuoteScan = class {
-  constructor(line) {
-    this.line = line;
+var ShellScan = class {
+  constructor(text) {
+    this.text = text;
   }
   quote = "";
+  comment = false;
   pos = 0;
-  outsideAt(idx) {
-    const line = this.line;
-    for (; this.pos < idx; this.pos++) {
-      const ch = line[this.pos];
-      if (this.quote) {
-        if (ch === "\\" && this.quote === '"') this.pos++;
-        else if (ch === this.quote) this.quote = "";
-      } else if (ch === '"' || ch === "'") {
-        this.quote = ch;
-      } else if (ch === "\\") {
-        this.pos++;
+  boundary = true;
+  /** Read one character (two for a backslash escape). */
+  step() {
+    const ch = this.text[this.pos++];
+    if (this.comment) {
+      if (ch === "\n") {
+        this.comment = false;
+        this.boundary = true;
       }
+    } else if (this.quote) {
+      if (ch === "\\" && this.quote === '"') this.pos++;
+      else if (ch === this.quote) this.quote = "";
+      this.boundary = false;
+    } else if (ch === "\\") {
+      this.pos++;
+      this.boundary = false;
+    } else if (ch === '"' || ch === "'") {
+      this.quote = ch;
+      this.boundary = false;
+    } else if (ch === "#" && this.boundary) {
+      this.comment = true;
+    } else {
+      this.boundary = /[\s;&|()<>]/.test(ch);
     }
-    return !this.quote;
+  }
+  /** True when index `idx`, asked in increasing order, is outside quotes and comments. */
+  outsideAt(idx) {
+    while (this.pos < idx) this.step();
+    return !this.quote && !this.comment;
   }
 };
+function stripComments(text) {
+  if (!text.includes("#")) return text;
+  const scan = new ShellScan(text);
+  const out = [];
+  while (scan.pos < text.length) {
+    const start = scan.pos;
+    scan.step();
+    if (!scan.comment) out.push(text.slice(start, scan.pos));
+  }
+  return out.join("");
+}
 function stripHeredocs(command) {
   const lines = command.split("\n");
   const out = [];
@@ -2401,7 +2428,7 @@ function stripHeredocs(command) {
     out.push(line);
     let next = i + 1;
     const marker = /(?<!<)<<(?!<)(-?)\s*(?:'([^']+)'|"([^"]+)"|\\?([A-Za-z_][\w.-]*))/g;
-    const quotes = new QuoteScan(line);
+    const quotes = new ShellScan(line);
     let m;
     while ((m = marker.exec(line)) !== null) {
       if (!quotes.outsideAt(m.index)) continue;
@@ -2550,7 +2577,7 @@ function findCalls(input, depth, budget) {
   const found = [];
   const texts = [input];
   for (let t = 0; t < texts.length; t++) {
-    const { masked, inners } = maskSubstitutions(stripHeredocs(texts[t]), budget);
+    const { masked, inners } = maskSubstitutions(stripComments(stripHeredocs(texts[t])), budget);
     texts.push(...inners);
     for (const part of splitCommands(masked)) {
       const leading = stripLeading(part);
@@ -5341,7 +5368,7 @@ async function decideHook(input, makeDataSource, options = {}) {
     const notes = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
     const readManifest = options.readManifest ?? readManifestFromDisk;
-    const bareDirs = command.length > MAX_COMMAND_LENGTH ? [] : findBareInstallDirs(stripHeredocs(command), startDir);
+    const bareDirs = command.length > MAX_COMMAND_LENGTH ? [] : findBareInstallDirs(stripComments(stripHeredocs(command)), startDir);
     for (const dir of bareDirs) {
       const text = await readManifest(dir);
       if (text === void 0) continue;
