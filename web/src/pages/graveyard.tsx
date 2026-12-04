@@ -34,6 +34,22 @@ export function GraveyardPage({ deps }: { deps?: DigDeps }) {
     );
   }, [shared]);
 
+  // A shared link or back/forward changes the hash: drop what is on screen and dig the new input.
+  const latest = useRef(state);
+  latest.current = state;
+  useEffect(() => {
+    function onHashChange() {
+      const next = decodeHash(window.location.hash);
+      const s = latest.current;
+      const shown = s.view === 'results' && s.source === 'recorded' ? s.requestedInput : s.input;
+      if (next === null || next === shown) return;
+      dispatch({ type: 'load-input', input: next });
+      if (next.trim()) start(next);
+    }
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [dispatch, start]);
+
   useEffect(() => {
     if (state.view === 'results') resultsRef.current?.scrollIntoView?.({ block: 'start' });
   }, [state.view]);
