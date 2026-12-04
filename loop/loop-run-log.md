@@ -15,3 +15,4 @@
 2026-12-04 02:00 -05 verifier W6: a,c,d,e APPROVE; b REJECT (drawer label broke mid-word) -> W6b2 (Kiro, attempt 2) APPROVE after browser check -> merged
 2026-12-04 02:20 -05 verifier P5: a APPROVE (budget only trips on >=33 unclosed $(; 160 KB 37 s -> 1 ms), b APPROVE (5 changed rows all match bash) -> merged
 2026-12-04 02:40 -05 round 4 closed: 14 findings fixed+verified (W6b and E2/E3 needed a second attempt), E1 rejected and closed; main: 910 tests, 54/54, 41/41 stable x2, 0 false blocks, real-world 0 BLOCK in 1,518 packages
+2026-12-04 02:55 -05 deploy failed: re-recorded samples changed the date pinned by first-load test; restored Dec 3 recordings (verdicts identical), redeployed
