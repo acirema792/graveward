@@ -102,7 +102,7 @@ cat > .kiro/hooks/graveward-guard.json <<'JSON'
 JSON
 ```
 
-**In the browser.** Open the [live graveyard](https://acirema792.github.io/graveward/), click a sample or paste a `package.json`, a lockfile, an install command or a GitHub URL. Everything runs in your browser against public APIs.
+**In the browser.** Open the [live graveyard](https://acirema792.github.io/graveward/), click a sample or paste a `package.json`, a lockfile (`package-lock.json`, `pnpm-lock.yaml` or `yarn.lock`), an install command or a GitHub URL. Everything runs in your browser against public APIs.
 
 **On the command line** (Node ≥ 20; the bundles are committed, nothing to build):
 
@@ -124,7 +124,8 @@ node bin/graveward.mjs scan package-lock.json --markdown
 - Verdicts are only as fresh as npm, OSV and deps.dev. npm usually removes hijacked versions within hours; Graveward's CURSED check matters most in that window and for lockfiles, mirrors and caches that keep serving removed versions.
 - CHANGELING compares against a bundled list of popular packages and their download counts (`packages/core/src/data/popular.json`); a look-alike of a package outside that list is not detected.
 - When a data source rate-limits or fails, the verdict is UNKNOWN (or, for a possible look-alike, a warning) rather than a guess.
-- The hook reads shell commands; it cannot see packages installed by other tools the agent might call.
+- The hook reads shell commands; it cannot see packages installed by other tools the agent might call. When a command hides its packages (a variable it cannot resolve, `$(...)`, `$1`), the hook says so to the agent instead of guessing.
+- Lockfile parsers skip names npm no longer accepts for new packages (dotted scopes like `@jsonjoy.com/*`, old uppercase names like `JSONStream`), so those go unchecked.
 - By default an UNKNOWN (a source failed) is allowed with a note to the agent; set `GRAVEWARD_FAIL_CLOSED=1` in the hook's environment to block unverifiable packages instead.
 
 ## Project layout

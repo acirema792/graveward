@@ -1,0 +1,116 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+I fixed R5-H4a to R5-H4d in a single commit, `74ec6e6`. The gate (`node scripts/gate.mjs`) exits 0 and the full suite passes. I ran each case through the rebuilt `bin/graveward.mjs hook`:
+
+| Case | Result |
+|---|---|
+| `npm i \expresss` | exit 2 (block) |
+| `npm i \e\x\p\r\e\s\s\s` | exit 2 (block) |
+| `npm i $"expresss"` | exit 2 (block) |
+| `set -- expresss; npm i $1` | exit 0, "cannot see… (variable)" note |
+| `npm i $@` | exit 0, same note |
+| `npm i "$*"` | exit 0, same note |
+| `npm i ${1}` | exit 0, same note |
+| `X=express; source env.sh; npm i $X` | exit 0, same note |
+| `npm i expresss` | exit 2 (block, as today) |
+| `npm i express` | exit 0, no note |
+| `npm i @types/node` | exit 0, no note |
+| `git commit -m "fix \\n escapes"` | exit 0, no note |
+| `echo "a\\b" && npm test` | exit 0, no note |
+
+**Changes**
+- **H4a:** `tokenize` in `install-command.ts` now drops an unquoted backslash and keeps the escaped character, so an escaped space joins one word. A backslash before a newline is a line continuation. Inside double quotes only `\$`, `` \` ``, `\"`, `\\` and newline are escapes.
+- **H4b:** an unquoted `$"` loses its `$`.
+- **H4c:** `$` followed by a digit, `@` or `*` now counts as a variable, like `$VAR`.
+- **H4d:** `source` and `.` are added to `SETTERS` in `variables.ts`, so they forget known values.
+
+I also made a small change you didn't ask for. The existing test `bash -c "npm i express \\ lodash"` expects `lodash`, but the new escape handling produces ` lodash` with a leading space. I made `classifyToken` trim edge whitespace, which fits `parseSpec` already trimming names. I didn't change the test's expected value.
+
+**Files** (all committed)
+- `packages/core/src/parse/install-command.ts`
+- `packages/core/src/parse/variables.ts`
+- `packages/core/test/install-command-variables.test.ts` (new cases added)
+- `packages/cli/test/hook-quoting.test.ts` (new cases added)
+- `bin/graveward.mjs`
+- `power/graveward/bin/graveward.mjs`
+
+I added no new test files and no fast-check imports.
+
+Two untracked files, `.kiro/logs/prompt-r5-H4.txt` and `.kiro/logs/run-r5-H4.log`, were already there when I started. I left them alone.
+
+real	10m19.020s
+user	5m12.784s
+sys	1m5.219s
+EXIT 0

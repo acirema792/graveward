@@ -31,7 +31,7 @@ Graveward is a gate at that moment. As a Kiro `PreToolUse` hook it reads the age
 - **DECEASED**, **ABANDONED**, **ZOMBIE**: allowed with a warning and a resurrection path (successor or fixed version).
 - **DORMANT** and **ALIVE**: allowed. Old-but-healthy packages are investigated, never accused.
 
-The same engine runs as a CLI, an MCP server, a Kiro Power, a GitHub Action and a web graveyard that draws your dependency tree as a moonlit churchyard: each headstone's shape is its verdict, its height is how many packages depend on it, the fog thickens with every problem, and clicking a stone opens its autopsy.
+It reads install commands (including the tricky ones: quoting, variables, `bash -c`), `package.json`, and npm, pnpm and yarn lockfiles. The same engine runs as a CLI, an MCP server, a Kiro Power, a GitHub Action and a web graveyard that draws your dependency tree as a moonlit churchyard: each headstone's shape is its verdict, its height is how many packages depend on it, the fog thickens with every problem, and clicking a stone opens its autopsy.
 
 **Why Costume Contest:** the costume is the interface. Every spooky element is a measurement, not decoration: a headstone's shape is its verdict, its height is how many packages stand on it, its row is how deep it sits in the tree, and the fog is the share of packages that are not healthy. A clean project is a clear night; a hijacked one is fog and red chains.
 
@@ -52,7 +52,7 @@ Kiro CLI (V3, headless) wrote the specs and the code. We wrote steering (product
 A spec says what done means; it does not prove it. The biggest gains came from an independent referee and a gate that tests the built artifact, and from verifying Kiro's hook contract in a real session instead of assuming it.
 
 ### What's next
-pnpm/yarn lockfile scanning in the web app, a wider popular-package list for look-alikes, publishing the CLI to npm, and a Kiro Crew app that wards every repo on a schedule.
+A wider popular-package list for look-alikes, publishing the CLI to npm, and a Kiro Crew app that wards every repo on a schedule.
 
 ## How we used Kiro (write-up field)
 See KIRO.md for the full version with evidence. Summary:

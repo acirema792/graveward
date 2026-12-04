@@ -53,6 +53,31 @@ names; seven are squats or empty placeholders (e.g. `veu`, whose description rea
 small real packages: `oji` (68 weekly downloads) and `jio` (49). A blocked install tells the agent why, so a human can
 still install either one deliberately. Scan output: [`loop/verifications/r4-E5.md`](loop/verifications/r4-E5.md) and, for the rejected list, [`r4-E4.md`](loop/verifications/r4-E4.md).
 
+One more, found when lockfile scanning reached yarnpkg/berry's own tree (round 5): **`fs@0.0.1-security`** is blocked
+as CURSED. It is npm's empty placeholder for the retired `fs` name, and OSV lists every version as malicious
+(MAL-2025-21003). Installing it does nothing harmful, but `npm i fs` is always a mistake (`fs` is built into Node), so we
+keep the rule and list the case here. It is not in the 308-package control set behind "0 false blocks".
+
+### pnpm and yarn lockfiles on real repos (round 5)
+
+Since round 5, Graveward reads `pnpm-lock.yaml` (v5, v6, v9) and `yarn.lock` (classic and berry) as well as
+`package-lock.json`. The independent verifier fetched six real lockfiles and scanned them live
+(`node bin/graveward.mjs scan <file> --json`): 9,407 package entries, no parse errors, no invalid names, no duplicates.
+
+| Lockfile | Format | Packages | BLOCK | WARN |
+|---|---|---|---|---|
+| vitejs/vite (main) | pnpm v9 | 1,213 | 0 | 6 |
+| vitejs/vite v5.0.0 | pnpm v6 | 1,143 | 0 | 102 |
+| vitejs/vite v4.0.0 | pnpm v5.4 | 1,023 | 0 | 118 |
+| facebook/react | yarn v1 | 2,021 | 0 | 128 |
+| yarnpkg/berry | yarn berry | 1,867 | 1 (`fs@0.0.1-security`, above) | 138 |
+| jestjs/jest | yarn berry | 2,140 | 0 | 61 |
+
+Workspace, `file:`, `link:`, `patch:` and git entries are skipped with a reason. Known gap (also true of the
+package-lock parser): names npm no longer allows for new packages, such as dotted scopes (`@jsonjoy.com/*`) and old
+uppercase names (`JSONStream`), are dropped without a "skipped" line, so they go unchecked; this can miss a problem but
+never causes a false block. Verifier report: [`loop/verifications/r5-L.md`](loop/verifications/r5-L.md).
+
 ## How the score got here (the misses we documented)
 
 The benchmark was run after every Kiro implementation run. It is the reason the numbers above can be trusted:

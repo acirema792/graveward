@@ -9,7 +9,8 @@ Code freeze: lifted by the owner for round 5; code cutoff Fri 14:00 EST (see loo
 ## Round 5 (in progress, 2026-12-04)
 - R5-1 claims ledger (FACTS.md + test/claims-ledger.test.ts): done, 616db76.
 - Field mode: 12 rivals swept; blind panel of 5 (one hostile skeptic) on 13 shuffled packets, loop/audits/panel-r5/. Our mean 35.2/50 (36, 36, 37, 31, 36); leader 41.0. Every judge: biggest lift = the video (Presentation capped at 3). Same-idea rival (Banshee): all 5 judges rank us above it. Costume: 3 of 5 picked a rival whose 'every spooky element is a measurement'; R5-2 says ours is (60563d7).
-- Kiro makers: r5-H (hook gaps H1-H3), r5-L (pnpm/yarn lockfiles L1-L3); verifying.
+- Merged and verified: R5-H1..H3 (af2297b), R5-H4a-d (0a90fb7), R5-L1..L3 + L2b (a58ce09). Main: gate PASS, 1091 tests / 95 files, visible 54/54, held-out 41/41, false blocks 0/29 and 0/25 (re-run 12:2x EST, not committed: eval results are protected).
+- Operator decisions 12:13: approved ACCEPTED_KINDS expected 5 -> 7 (detect.test.ts, r5-lockfiles.test.ts); keep blocking fs@0.0.1-security and document it (BENCHMARK.md).
 
 ## Outcome levers (field)
 - Video under 3 min, public on YouTube: NOT YET (owner records after 14:00). Worth about +5 of 50 per panel judge.
@@ -23,7 +24,7 @@ Code freeze: lifted by the owner for round 5; code cutoff Fri 14:00 EST (see loo
 
 ## Open findings
 - Not done (deliberately): R3-9 publish to npm (outward action, after the event), R3-10 PostFileSave scans the saved file / catalog: resolution, F15(c) vitest major upgrade.
-- Known hook gaps (pre-existing, found by the P4/P5 verifiers): ANSI-C quoting `$'it\'s'`, an odd number of `"` inside a commit heredoc, `bash -c` with escaped substitutions, substitutions inside an unquoted heredoc. Variables (`npm i $PKGS`) are not flagged.
+- Known hook gaps left after round 5: a command ending in a lone backslash (`npm i expresss\`) is not checked (r5-H4 verifier); an odd number of `"` inside a commit heredoc; substitutions inside an unquoted heredoc. Fixed in round 5: ANSI-C quoting, `$"..."`, backslash escapes, variables and positional parameters, escaped `bash -c` bodies, `source`.
 - Known false positives: oji (68/wk), jio (49/wk) look like joi (BENCHMARK.md).
 
 ## Watch list

@@ -30,7 +30,7 @@ decides, never a model. 54/54 on cases written before the code, 41/41 on a hidde
 8. **Where does the data live?** Nowhere: the site is static; your manifest never leaves your browser except as package
    names sent to the public APIs.
 9. **Why this stack?** TypeScript core that runs unchanged in the browser and Node, so one engine powers six surfaces.
-10. **With four more weeks?** Publish to npm (`npx graveward`), pnpm/yarn lockfiles in the web app, a wider popular list,
+10. **With four more weeks?** Publish to npm (`npx graveward`), a wider popular list without false blocks, PyPI,
     a Kiro Crew app that wards repos on a schedule.
 11. **First 100 users?** Kiro users through the Power and the hook snippet; the GitHub Action for teams.
 12. **Who owned what?** Kiro wrote the product code from specs it wrote; I wrote steering, the benchmark and the referee,
