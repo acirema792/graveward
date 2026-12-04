@@ -132,6 +132,7 @@ function StoneList({ stones, onOpen }: { stones: Stone[]; onOpen: SceneProps['on
             type="button"
             className={`stone-row v-${slug(s.verdict)}`}
             aria-label={label(s)}
+            data-result-index={resultIndex(s)}
             onClick={(e) => onOpen(resultIndex(s), e.currentTarget)}
           >
             <VerdictBadge verdict={s.verdict} />
