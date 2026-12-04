@@ -206,6 +206,7 @@ html[data-reduced-motion='false'] .stone.is-active .lantern {
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 .stone-row {
@@ -220,6 +221,7 @@ html[data-reduced-motion='false'] .stone.is-active .lantern {
   border-left: 4px solid var(--v);
   border-radius: var(--radius);
   padding: 10px 12px;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .stone-row .badge {

@@ -17,6 +17,7 @@ const BUNDLED: RecordedResult | null = isRecordedResult(hijackWeek)
 export function RecordedPreview() {
   const [open, setOpen] = useState<number | null>(null);
   const invoker = useRef<HTMLElement | null>(null);
+  const section = useRef<HTMLElement | null>(null);
   const narrow = useNarrow();
   const compact = useCompact();
   if (!BUNDLED) return null;
@@ -27,13 +28,20 @@ export function RecordedPreview() {
   }
 
   function closeAutopsy() {
+    const index = open;
     setOpen(null);
     const el = invoker.current;
-    window.setTimeout(() => el?.isConnected && el.focus(), 0);
+    window.setTimeout(() => {
+      // A stone in the scene strip cannot take focus: its twin is the card for the same package.
+      const target = el?.closest('.scene-strip')
+        ? section.current?.querySelector<HTMLElement>(`.stone-row[data-result-index="${index}"]`)
+        : el;
+      if (target?.isConnected) target.focus();
+    }, 0);
   }
 
   return (
-    <section className="preview" aria-labelledby="preview-label">
+    <section className="preview" aria-labelledby="preview-label" ref={section}>
       <p className="preview-caption">
         <strong id="preview-label" className="preview-label" data-testid="preview-label">
           {previewLabel(BUNDLED.recordedAt, narrow)}

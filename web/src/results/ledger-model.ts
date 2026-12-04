@@ -20,7 +20,7 @@ export const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'version', label: 'Version' },
   { key: 'action', label: 'Action' },
   { key: 'evidence', label: 'Evidence' },
-  { key: 'successor', label: 'Resurrection' },
+  { key: 'successor', label: 'Resurrection / alternative' },
 ];
 
 export function toRows(results: CheckResult[]): LedgerRow[] {
@@ -32,6 +32,23 @@ export function toRows(results: CheckResult[]): LedgerRow[] {
     evidence: result.evidence[0]?.detail ?? '',
     successor: result.successor?.value ?? '',
   }));
+}
+
+/**
+ * A package name cut where a line may break: after "-", "/" or ".", and before an "@" that is
+ * not first. Never inside a word, so "left-pad" can wrap as "left-" / "pad" but not "left-pa" / "d".
+ */
+export function nameParts(name: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  for (let i = 1; i < name.length; i++) {
+    if ('-/.'.includes(name[i - 1]) || name[i] === '@') {
+      parts.push(name.slice(start, i));
+      start = i;
+    }
+  }
+  if (name.length > 0) parts.push(name.slice(start));
+  return parts;
 }
 
 const ACTION_RANK = { BLOCK: 0, WARN: 1, ALLOW: 2 } as const;
