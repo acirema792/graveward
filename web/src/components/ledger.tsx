@@ -12,6 +12,7 @@ import {
 } from '../results/ledger-model';
 import { VERDICT_ORDER, slug } from '../results/verdicts';
 import { VerdictBadge } from './verdict-badge';
+import { useNarrow } from './use-narrow';
 
 export interface LedgerProps {
   results: CheckResult[];
@@ -27,6 +28,7 @@ export const Ledger = forwardRef<HTMLDivElement, LedgerProps>(function Ledger(
   const [dir, setDir] = useState<SortDir>('asc');
   const [filter, setFilter] = useState<Verdict | null>(null);
   const captionId = useId();
+  const narrow = useNarrow();
 
   const rows = useMemo(() => toRows(results), [results]);
   const visible = useMemo(
@@ -132,21 +134,23 @@ export const Ledger = forwardRef<HTMLDivElement, LedgerProps>(function Ledger(
                   <td className="cell-evidence" data-label="Evidence">
                     {row.evidence}
                   </td>
-                  <td
-                    className="cell-successor"
-                    data-label={row.result.action === 'ALLOW' ? 'Alternative' : 'Resurrection'}
-                  >
-                    {row.successor ? (
-                      <>
-                        {row.result.action === 'ALLOW' && (
-                          <span className="cell-tag muted">Alternative </span>
-                        )}
-                        {row.successor}
-                      </>
-                    ) : (
-                      <span className="muted">none known</span>
-                    )}
-                  </td>
+                  {!(narrow && row.result.action === 'ALLOW' && !row.successor) && (
+                    <td
+                      className="cell-successor"
+                      data-label={row.result.action === 'ALLOW' ? 'Alternative' : 'Resurrection'}
+                    >
+                      {row.successor ? (
+                        <>
+                          {row.result.action === 'ALLOW' && (
+                            <span className="cell-tag muted">Alternative </span>
+                          )}
+                          {row.successor}
+                        </>
+                      ) : (
+                        <span className="muted">none known</span>
+                      )}
+                    </td>
+                  )}
                 </tr>
               );
             })}

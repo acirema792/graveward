@@ -20,7 +20,7 @@ export const COLUMNS: { key: SortKey; label: string }[] = [
   { key: 'version', label: 'Version' },
   { key: 'action', label: 'Action' },
   { key: 'evidence', label: 'Evidence' },
-  { key: 'successor', label: 'Resurrection' },
+  { key: 'successor', label: 'Resurrection / alternative' },
 ];
 
 export function toRows(results: CheckResult[]): LedgerRow[] {
