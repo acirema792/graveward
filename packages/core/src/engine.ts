@@ -9,7 +9,7 @@ import { parsePackageJson } from './parse/package-json.js';
 import { parsePackageLock } from './parse/package-lock.js';
 import { parseSpec } from './parse/npm-spec.js';
 import { DataSource } from './sources/datasource.js';
-import { classify } from './rules/classify.js';
+import { IMITATED_REASON, classify } from './rules/classify.js';
 import { gatherFacts } from './facts.js';
 import { loadSuccessors, loadPopularPackages } from './data/loader.js';
 import { CheckResult, Spec } from './types.js';
@@ -52,6 +52,17 @@ export async function checkSpecs(
 
       // Look up a curated successor if the classifier did not provide one
       let successor = classification.successor;
+      // A look-alike's successor is the package it imitates; when that one is itself dead, say where to go
+      const imitated =
+        successor?.reason === IMITATED_REASON ? successors.get(successor.value) : undefined;
+      if (successor && imitated) {
+        successor = {
+          kind: 'package',
+          value: `${successor.value} — itself deprecated; use ${imitated.value}`,
+          sourceUrl: imitated.sourceUrl,
+          reason: imitated.reason || 'curated successor',
+        };
+      }
       if (!successor && successors.has(spec.name)) {
         const s = successors.get(spec.name)!;
         successor = {

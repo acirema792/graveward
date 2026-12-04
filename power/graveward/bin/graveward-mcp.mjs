@@ -24335,6 +24335,7 @@ function extractFixedVersion(advisories, version2, latest, catalog) {
 }
 
 // packages/core/src/rules/classify.ts
+var IMITATED_REASON = "imitated package";
 function lookalikeSuccessor(imitated) {
   if (!imitated) return {};
   return {
@@ -24342,7 +24343,7 @@ function lookalikeSuccessor(imitated) {
       kind: "package",
       value: imitated,
       sourceUrl: "https://registry.npmjs.org/" + imitated,
-      reason: "imitated package"
+      reason: IMITATED_REASON
     }
   };
 }
@@ -24434,7 +24435,7 @@ function classify(spec, facts, popularPackages) {
           kind: "package",
           value: imitated,
           sourceUrl: "https://registry.npmjs.org/" + imitated,
-          reason: "imitated package"
+          reason: IMITATED_REASON
         }
       };
     }
@@ -24472,7 +24473,7 @@ function classify(spec, facts, popularPackages) {
         kind: "package",
         value: lookalike,
         sourceUrl: "https://registry.npmjs.org/" + lookalike,
-        reason: "imitated package"
+        reason: IMITATED_REASON
       }
     };
   }
@@ -25382,6 +25383,15 @@ async function checkSpecs(specs, dataSource, options = {}) {
       signal?.throwIfAborted();
       const classification = classify(spec, facts, popularPackages);
       let successor = classification.successor;
+      const imitated = successor?.reason === IMITATED_REASON ? successors.get(successor.value) : void 0;
+      if (successor && imitated) {
+        successor = {
+          kind: "package",
+          value: `${successor.value} \u2014 itself deprecated; use ${imitated.value}`,
+          sourceUrl: imitated.sourceUrl,
+          reason: imitated.reason || "curated successor"
+        };
+      }
       if (!successor && successors.has(spec.name)) {
         const s = successors.get(spec.name);
         successor = {

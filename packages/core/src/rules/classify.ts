@@ -15,6 +15,9 @@ import {
   lastCleanVersion,
 } from './successor.js';
 
+/** `reason` of a successor that is the popular package a look-alike imitates. */
+export const IMITATED_REASON = 'imitated package';
+
 export interface ClassifyOptions {
   spec: Spec;
   facts: Facts;
@@ -29,7 +32,7 @@ function lookalikeSuccessor(imitated: string | null): Pick<CheckResult, 'success
       kind: 'package',
       value: imitated,
       sourceUrl: 'https://registry.npmjs.org/' + imitated,
-      reason: 'imitated package',
+      reason: IMITATED_REASON,
     },
   };
 }
@@ -165,7 +168,7 @@ export function classify(
           kind: 'package',
           value: imitated,
           sourceUrl: 'https://registry.npmjs.org/' + imitated,
-          reason: 'imitated package',
+          reason: IMITATED_REASON,
         },
       };
     }
@@ -214,7 +217,7 @@ export function classify(
         kind: 'package',
         value: lookalike,
         sourceUrl: 'https://registry.npmjs.org/' + lookalike,
-        reason: 'imitated package',
+        reason: IMITATED_REASON,
       },
     };
   }
