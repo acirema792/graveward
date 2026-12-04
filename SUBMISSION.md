@@ -41,6 +41,7 @@ Kiro CLI (V3, headless) wrote the specs and the code. We wrote steering (product
 - Once Kiro reported 28/28: a repo-wide formatter had rewritten our benchmark file and the runner silently read 28 of 54 cases.
 - The live site showed healthy packages as UNKNOWN because npm's downloads API rate-limits browsers; we now ask it only about look-alike candidates.
 - Our own guard hook blocked Kiro once — on a heredoc that merely mentioned "npm install". We fixed the false positive and kept the story.
+- In the last audit round Kiro widened the look-alike list from 129 to 1,000 popular names. Both benchmarks stayed green, but an independent verifier scanned 17,420 real npm names and found it would block real packages such as react-vis. We rejected it: green tests are not the same as no false positives.
 
 ### Accomplishments that we're proud of
 54/54 on cases written before the code; 41/41 on a held-out set committed by hash only and hidden from Kiro until after the classifier fixes; 41/41 dangerous installs blocked and 0 false blocks across both; 0 blocks across 308 packages of real dependency trees (next, eslint, vite, express, fastify). And a costume that is the interface, not decoration.
