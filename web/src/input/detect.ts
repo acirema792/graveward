@@ -2,14 +2,18 @@ import {
   parseInstallCommand,
   parsePackageJson,
   parsePackageLock,
+  parsePnpmLock,
+  parseYarnLock,
   parseSpec,
   type ParseResult,
   type Spec,
 } from '../engine';
+import { looksLikePnpmLock, looksLikeYarnLock } from './lockfile-markers';
 import { stripFences } from './strip-fences';
 import {
   ACCEPTED_KINDS,
   KIND_LABEL,
+  LOCKFILE_VARIANT_KINDS,
   type DetectedInput,
   type DetectError,
   type InputKind,
@@ -25,7 +29,11 @@ function plural(n: number, one: string, many = `${one}s`): string {
 }
 
 function helpfulError(reason: string): DetectError {
-  const kinds = ACCEPTED_KINDS.map((k) => KIND_LABEL[k]).join('; ');
+  const kinds = ACCEPTED_KINDS.flatMap((k) =>
+    k === 'package-lock' ? [k, ...LOCKFILE_VARIANT_KINDS] : [k]
+  )
+    .map((k) => KIND_LABEL[k])
+    .join('; ');
   return { acceptedKinds: [...ACCEPTED_KINDS], message: `${reason} Graveward accepts: ${kinds}.` };
 }
 
@@ -51,7 +59,8 @@ function skippedNote(parsed: ParseResult): string {
 /**
  * Work out what the pasted text is. Pure and total: for any string it returns exactly one
  * DetectedInput or one DetectError, and never throws.
- * Order, most to least specific: github-url, package-lock, package-json, install-command, spec-list.
+ * Order, most to least specific: github-url, package-lock, package-json, pnpm-lock, yarn-lock,
+ * install-command, spec-list.
  */
 export function detect(raw: string): DetectedInput | DetectError {
   try {
@@ -74,7 +83,7 @@ function detectUnsafe(text: string): DetectedInput | DetectError {
       kind: 'github-url',
       specs: [],
       repo: { owner, repo },
-      message: `Detected: GitHub repository ${owner}/${repo}. Graveward will read its package-lock.json (or package.json) from the default branch.`,
+      message: `Detected: GitHub repository ${owner}/${repo}. Graveward will read its package-lock.json, pnpm-lock.yaml, yarn.lock or package.json from the default branch.`,
     };
   }
 
@@ -113,7 +122,29 @@ function detectUnsafe(text: string): DetectedInput | DetectError {
     };
   }
 
-  // 4. Install command
+  // 4. pnpm-lock.yaml and yarn.lock
+  if (looksLikePnpmLock(text)) {
+    const parsed = parsePnpmLock(text);
+    if (parsed.error) return helpfulError(parsed.error + '.');
+    if (parsed.specs.length === 0) return helpfulError('That pnpm-lock.yaml lists no packages.');
+    return {
+      kind: 'pnpm-lock',
+      specs: parsed.specs,
+      message: `Detected: pnpm-lock.yaml, ${plural(parsed.specs.length, 'package')}${skippedNote(parsed)}`,
+    };
+  }
+  if (looksLikeYarnLock(text)) {
+    const parsed = parseYarnLock(text);
+    if (parsed.error) return helpfulError(parsed.error + '.');
+    if (parsed.specs.length === 0) return helpfulError('That yarn.lock lists no packages.');
+    return {
+      kind: 'yarn-lock',
+      specs: parsed.specs,
+      message: `Detected: yarn.lock, ${plural(parsed.specs.length, 'package')}${skippedNote(parsed)}`,
+    };
+  }
+
+  // 5. Install command
   if (INSTALL_COMMAND.test(text)) {
     const parsed = parseInstallCommand(text);
     if (parsed.specs.length > 0) {
@@ -126,7 +157,7 @@ function detectUnsafe(text: string): DetectedInput | DetectError {
     return helpfulError('That install command names no registry packages.');
   }
 
-  // 5. Plain list of specs (every token must be a valid spec; prose is not a package list)
+  // 6. Plain list of specs (every token must be a valid spec; prose is not a package list)
   const tokens = text.split(/[\s,]+/).filter(Boolean);
   const specs: Spec[] = [];
   for (const token of tokens) {

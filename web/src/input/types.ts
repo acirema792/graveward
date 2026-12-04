@@ -1,7 +1,13 @@
 import type { Spec } from '../engine';
 
 export type InputKind =
-  'package-json' | 'package-lock' | 'install-command' | 'spec-list' | 'github-url';
+  | 'package-json'
+  | 'package-lock'
+  | 'pnpm-lock'
+  | 'yarn-lock'
+  | 'install-command'
+  | 'spec-list'
+  | 'github-url';
 
 export const ACCEPTED_KINDS: InputKind[] = [
   'package-json',
@@ -11,9 +17,17 @@ export const ACCEPTED_KINDS: InputKind[] = [
   'github-url',
 ];
 
+/**
+ * Lockfile variants that sit next to package-lock in the "Graveward accepts" list.
+ * DetectError.acceptedKinds keeps naming the five input families above.
+ */
+export const LOCKFILE_VARIANT_KINDS: InputKind[] = ['pnpm-lock', 'yarn-lock'];
+
 export const KIND_LABEL: Record<InputKind, string> = {
   'package-json': 'a package.json',
   'package-lock': 'a package-lock.json (v1, v2 or v3)',
+  'pnpm-lock': 'a pnpm-lock.yaml (v5, v6 or v9)',
+  'yarn-lock': 'a yarn.lock (classic or berry)',
   'install-command': 'an install command (npm, pnpm, yarn or bun)',
   'spec-list': 'a list of package names, one per line (name or name@version)',
   'github-url': 'a GitHub repository URL (github.com/owner/repo)',
