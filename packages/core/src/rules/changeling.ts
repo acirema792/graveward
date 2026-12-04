@@ -39,7 +39,7 @@ export function findLookalike(specName: string, popularPackages: PopularPackage[
   let best: string | null = null;
   let bestDistance = Infinity;
   for (const p of popularPackages) {
-    const distance = levenshteinDistance(specName, p.name);
+    const distance = damerauLevenshteinDistance(specName, p.name);
     const matches = distance <= maxDistance || normalizeName(p.name) === folded;
     if (matches && distance < bestDistance) {
       best = p.name;
@@ -67,54 +67,41 @@ export function detectChangeling(
     return null;
   }
 
-  // Scan popular packages within distance threshold
+  const maxDistance =
+    specName.length <= thresholds.changelingShortNameMax
+      ? thresholds.changelingMaxDistanceShort
+      : thresholds.changelingMaxDistanceLong;
+  const specFolded = normalizeName(specName);
+
+  // Of the popular packages the spec could imitate, name the closest; a tie goes to the more popular.
+  let best: string | null = null;
+  let bestDistance = Infinity;
   for (const popular of popularPackages) {
     if (popular.name === specName) {
       // Exact match, not a changeling
       continue;
     }
 
-    // Calculate distance between spec and popular package
     const distance = damerauLevenshteinDistance(specName, popular.name);
+    if (distance >= bestDistance) continue;
 
-    // Check distance threshold
-    const maxDistance =
-      specName.length <= thresholds.changelingShortNameMax
-        ? thresholds.changelingMaxDistanceShort
-        : thresholds.changelingMaxDistanceLong;
-
-    if (distance <= maxDistance) {
-      // Check absolute download threshold (changelings are obscure)
-      if (specDownloads > thresholds.changelingMaxAbsoluteDownloads) {
-        continue; // Too popular to be a changeling
-      }
-      // Check download ratio
-      const ratio = specDownloads / popular.weeklyDownloads;
-      if (ratio < thresholds.changelingDownloadRatio) {
-        // Likely a changeling
-        return popular.name;
-      }
-    }
-
-    // Check folded equality (normalize separators and digits)
-    const specFolded = normalizeName(specName);
-    const popularFolded = normalizeName(popular.name);
-    if (specFolded === popularFolded && specName !== popular.name) {
-      const ratio = specDownloads / popular.weeklyDownloads;
-      if (ratio < thresholds.changelingDownloadRatio) {
-        return popular.name;
-      }
+    const within = distance <= maxDistance;
+    // Changelings are obscure: a package over the absolute download cap is never one
+    if (within && specDownloads > thresholds.changelingMaxAbsoluteDownloads) continue;
+    // Distance threshold, or the same name once separators and case are folded
+    if (!within && specFolded !== normalizeName(popular.name)) continue;
+    // ...and only a small share of the original's downloads
+    if (specDownloads / popular.weeklyDownloads < thresholds.changelingDownloadRatio) {
+      best = popular.name;
+      bestDistance = distance;
     }
   }
 
-  return null;
+  return best;
 }
 
-/**
- * Calculate simple Levenshtein distance (substitution, insertion, deletion).
- * Simpler than Damerau-Levenshtein but good enough for our purposes.
- */
-function levenshteinDistance(a: string, b: string): number {
+/** Plain Levenshtein distance (substitution, insertion, deletion); the upper bound for the Damerau distance. */
+export function levenshteinDistance(a: string, b: string): number {
   const len1 = a.length;
   const len2 = b.length;
 
@@ -142,12 +129,29 @@ function levenshteinDistance(a: string, b: string): number {
 }
 
 /**
- * Calculate Damerau-Levenshtein distance (allows substitution, insertion, deletion, transposition).
- * Note: Simplified implementation using Levenshtein distance.
+ * Damerau-Levenshtein distance in its optimal string alignment form: substitution, insertion,
+ * deletion, and the swap of two adjacent characters ("raect" -> "react") each cost 1.
  */
-function damerauLevenshteinDistance(a: string, b: string): number {
-  // Note: Simplified implementation using Levenshtein distance
-  return levenshteinDistance(a, b);
+export function damerauLevenshteinDistance(a: string, b: string): number {
+  const len1 = a.length;
+  const len2 = b.length;
+  const dp: number[][] = [];
+  for (let i = 0; i <= len1; i++) {
+    dp[i] = [i];
+  }
+  for (let j = 0; j <= len2; j++) {
+    dp[0][j] = j;
+  }
+  for (let i = 1; i <= len1; i++) {
+    for (let j = 1; j <= len2; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1); // adjacent transposition
+      }
+    }
+  }
+  return dp[len1][len2];
 }
 
 /**

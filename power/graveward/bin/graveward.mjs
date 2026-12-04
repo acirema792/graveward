@@ -3239,7 +3239,7 @@ function findLookalike(specName, popularPackages) {
   let best = null;
   let bestDistance = Infinity;
   for (const p of popularPackages) {
-    const distance = levenshteinDistance(specName, p.name);
+    const distance = damerauLevenshteinDistance(specName, p.name);
     const matches = distance <= maxDistance || normalizeName(p.name) === folded;
     if (matches && distance < bestDistance) {
       best = p.name;
@@ -3255,33 +3255,27 @@ function detectChangeling(specName, specDownloads, popularPackages) {
   if (specName.startsWith("@")) {
     return null;
   }
+  const maxDistance = specName.length <= thresholds.changelingShortNameMax ? thresholds.changelingMaxDistanceShort : thresholds.changelingMaxDistanceLong;
+  const specFolded = normalizeName(specName);
+  let best = null;
+  let bestDistance = Infinity;
   for (const popular of popularPackages) {
     if (popular.name === specName) {
       continue;
     }
     const distance = damerauLevenshteinDistance(specName, popular.name);
-    const maxDistance = specName.length <= thresholds.changelingShortNameMax ? thresholds.changelingMaxDistanceShort : thresholds.changelingMaxDistanceLong;
-    if (distance <= maxDistance) {
-      if (specDownloads > thresholds.changelingMaxAbsoluteDownloads) {
-        continue;
-      }
-      const ratio = specDownloads / popular.weeklyDownloads;
-      if (ratio < thresholds.changelingDownloadRatio) {
-        return popular.name;
-      }
-    }
-    const specFolded = normalizeName(specName);
-    const popularFolded = normalizeName(popular.name);
-    if (specFolded === popularFolded && specName !== popular.name) {
-      const ratio = specDownloads / popular.weeklyDownloads;
-      if (ratio < thresholds.changelingDownloadRatio) {
-        return popular.name;
-      }
+    if (distance >= bestDistance) continue;
+    const within = distance <= maxDistance;
+    if (within && specDownloads > thresholds.changelingMaxAbsoluteDownloads) continue;
+    if (!within && specFolded !== normalizeName(popular.name)) continue;
+    if (specDownloads / popular.weeklyDownloads < thresholds.changelingDownloadRatio) {
+      best = popular.name;
+      bestDistance = distance;
     }
   }
-  return null;
+  return best;
 }
-function levenshteinDistance(a, b) {
+function damerauLevenshteinDistance(a, b) {
   const len1 = a.length;
   const len2 = b.length;
   const dp = [];
@@ -3294,20 +3288,13 @@ function levenshteinDistance(a, b) {
   for (let i = 1; i <= len1; i++) {
     for (let j = 1; j <= len2; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      dp[i][j] = Math.min(
-        dp[i - 1][j] + 1,
-        // deletion
-        dp[i][j - 1] + 1,
-        // insertion
-        dp[i - 1][j - 1] + cost
-        // substitution
-      );
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+      }
     }
   }
   return dp[len1][len2];
-}
-function damerauLevenshteinDistance(a, b) {
-  return levenshteinDistance(a, b);
 }
 function normalizeName(name) {
   let normalized = name.replace(/[_.]/g, "-");
@@ -3432,6 +3419,7 @@ function extractFixedVersion(advisories, version, latest, catalog) {
 }
 
 // packages/core/src/rules/classify.ts
+var IMITATED_REASON = "imitated package";
 function lookalikeSuccessor(imitated) {
   if (!imitated) return {};
   return {
@@ -3439,7 +3427,7 @@ function lookalikeSuccessor(imitated) {
       kind: "package",
       value: imitated,
       sourceUrl: "https://registry.npmjs.org/" + imitated,
-      reason: "imitated package"
+      reason: IMITATED_REASON
     }
   };
 }
@@ -3531,7 +3519,7 @@ function classify(spec, facts, popularPackages) {
           kind: "package",
           value: imitated,
           sourceUrl: "https://registry.npmjs.org/" + imitated,
-          reason: "imitated package"
+          reason: IMITATED_REASON
         }
       };
     }
@@ -3569,7 +3557,7 @@ function classify(spec, facts, popularPackages) {
         kind: "package",
         value: lookalike,
         sourceUrl: "https://registry.npmjs.org/" + lookalike,
-        reason: "imitated package"
+        reason: IMITATED_REASON
       }
     };
   }
@@ -4479,6 +4467,15 @@ async function checkSpecs(specs, dataSource, options = {}) {
       signal?.throwIfAborted();
       const classification = classify(spec, facts, popularPackages);
       let successor = classification.successor;
+      const imitated = successor?.reason === IMITATED_REASON ? successors.get(successor.value) : void 0;
+      if (successor && imitated) {
+        successor = {
+          kind: "package",
+          value: `${successor.value} \u2014 itself deprecated; use ${imitated.value}`,
+          sourceUrl: imitated.sourceUrl,
+          reason: imitated.reason || "curated successor"
+        };
+      }
       if (!successor && successors.has(spec.name)) {
         const s = successors.get(spec.name);
         successor = {
