@@ -161,13 +161,19 @@ function splitCommands(input: string): string[] {
   return parts.map((p) => p.trim()).filter(Boolean);
 }
 
-/** Words of a string with quotes removed. */
+/** Words of a string with quotes removed (and, inside double quotes, `\$` and `\"` unescaped). */
 function unquotedWords(text: string): string[] {
   const out: string[] = [];
   const re = /\$'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/gs;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
-    out.push(m[1] !== undefined ? decodeAnsiC(m[1]) : (m[2] ?? m[3] ?? m[4]));
+    out.push(
+      m[1] !== undefined
+        ? decodeAnsiC(m[1])
+        : m[2] !== undefined
+          ? m[2].replace(/\\([$`"\\])/g, '$1') // the shell drops these backslashes inside "..."
+          : (m[3] ?? m[4])
+    );
   }
   return out;
 }

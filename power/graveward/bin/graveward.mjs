@@ -2627,7 +2627,9 @@ function unquotedWords(text) {
   const re = /\$'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/gs;
   let m;
   while ((m = re.exec(text)) !== null) {
-    out.push(m[1] !== void 0 ? decodeAnsiC(m[1]) : m[2] ?? m[3] ?? m[4]);
+    out.push(
+      m[1] !== void 0 ? decodeAnsiC(m[1]) : m[2] !== void 0 ? m[2].replace(/\\([$`"\\])/g, "$1") : m[3] ?? m[4]
+    );
   }
   return out;
 }
