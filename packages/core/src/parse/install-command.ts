@@ -7,7 +7,13 @@
 
 import { ParseResult, Spec } from '../types.js';
 import { ansiCEnd, decodeAnsiC, opensAnsiC } from './ansi-c.js';
-import { MAX_COMMAND_LENGTH, ParseLimitError, dynamicReason, expandBraces } from './dynamic.js';
+import {
+  MAX_COMMAND_LENGTH,
+  ParseLimitError,
+  VARIABLE_MARK,
+  dynamicReason,
+  expandBraces,
+} from './dynamic.js';
 import { findManagerCalls } from './shell.js';
 import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
 import { createPackage, parseSubcommand, stripGlobalOptions } from './subcommand.js';
@@ -216,6 +222,14 @@ function tokenize(input: string): string[] {
       current += decodeAnsiC(input.slice(i + 2, end === -1 ? input.length : end));
       i = end === -1 ? input.length : end;
       continue;
+    }
+
+    // A variable that is still in the text is expanded by the shell: its value is not known here
+    if ((!inQuote || quoteChar === '"') && char === '$' && input[i - 1] !== '\\') {
+      if (/[A-Za-z_{]/.test(input[i + 1] ?? '')) {
+        current += VARIABLE_MARK;
+        continue;
+      }
     }
 
     // Handle quotes

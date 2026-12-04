@@ -2287,10 +2287,12 @@ function decodeAnsiC(body) {
 var SUBSTITUTION_MARK = "\uE000";
 var BACKTICK_MARK = "\uE001";
 var XARGS_MARK = "\uE002";
+var VARIABLE_MARK = "\uE003";
 var REASONS = {
   [SUBSTITUTION_MARK]: "command substitution",
   [BACKTICK_MARK]: "backticks",
-  [XARGS_MARK]: "xargs"
+  [XARGS_MARK]: "xargs",
+  [VARIABLE_MARK]: "variable"
 };
 function dynamicReason(word) {
   for (const ch of word) if (Object.hasOwn(REASONS, ch)) return REASONS[ch];
@@ -2415,6 +2417,74 @@ function expandBraces(word) {
   }
   return [word];
 }
+
+// packages/core/src/parse/variables.ts
+var ASSIGNMENT = /([A-Za-z_]\w*)(\+?)=("[^"]*"|'[^']*'|[^\s"'\\]*)\s*/y;
+var SETTERS = /^(?:read|unset|declare|typeset|local|mapfile|readarray|for|select|getopts|eval)(?=\s|$)/;
+var NOT_LITERAL = /[$`\\'"\uE000-\uF8FF;&|<>(){}\n\t#*?~!]/;
+var OTHER_SHELL = /[|()]|(?<![&>])&(?![&>])/;
+var Assignments = class {
+  vars = /* @__PURE__ */ new Map();
+  usable;
+  /** `masked` is the whole command text: with a pipe or subshell in it, nothing is remembered. */
+  constructor(masked) {
+    this.usable = !OTHER_SHELL.test(masked);
+  }
+  /** Learn from one command of the line. Returns the command with known variables filled in. */
+  apply(part) {
+    const filled = this.fill(part);
+    const m = /^(?:export\s+)?(?=[A-Za-z_]\w*\+?=)/.exec(filled);
+    if (!m) {
+      if (SETTERS.test(filled)) this.vars.clear();
+      return filled;
+    }
+    let at = m[0].length;
+    const found = [];
+    for (; ; ) {
+      ASSIGNMENT.lastIndex = at;
+      const a = ASSIGNMENT.exec(filled);
+      if (!a) break;
+      found.push([a[1], a[2], a[3].replace(/^(["'])(.*)\1$/s, "$2")]);
+      at = ASSIGNMENT.lastIndex;
+    }
+    const pure = at >= filled.length;
+    for (const [name, plus, value] of found) {
+      if (pure && this.usable && !plus && !NOT_LITERAL.test(value)) this.vars.set(name, value);
+      else this.vars.delete(name);
+    }
+    return filled;
+  }
+  /** `text` with `$NAME` and `${NAME}` replaced by their known values, outside single quotes. */
+  fill(text) {
+    if (this.vars.size === 0) return text;
+    let out = "";
+    let single = false;
+    let double = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (single) {
+        single = ch !== "'";
+      } else if (ch === "\\") {
+        out += ch + (text[++i] ?? "");
+        continue;
+      } else if (ch === "'" && !double) {
+        single = true;
+      } else if (ch === '"') {
+        double = !double;
+      } else if (ch === "$") {
+        const ref = /^\$(?:([A-Za-z_]\w*)|\{([A-Za-z_]\w*)\})/.exec(text.slice(i));
+        const value = ref ? this.vars.get(ref[1] ?? ref[2]) : void 0;
+        if (ref && value !== void 0) {
+          out += value;
+          i += ref[0].length - 1;
+          continue;
+        }
+      }
+      out += ch;
+    }
+    return out;
+  }
+};
 
 // packages/core/src/parse/shell.ts
 var MAX_DEPTH = 4;
@@ -2562,7 +2632,7 @@ function unquotedWords(text) {
   return out;
 }
 var KEYWORD = /^(?:then|do|else|elif|if|while|until|!|\{)(?=\s)\s*/;
-var ASSIGNMENT = /^[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s*/;
+var ASSIGNMENT2 = /^[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|\S*)\s*/;
 var WORD = /^(?:"(?:[^"\\]|\\.)*"|'[^']*'|\\.|[^\s"'\\])+\s*/;
 var WRAPPERS = {
   sudo: {
@@ -2614,7 +2684,7 @@ function stripLeading(command) {
   let rest = command;
   let xargs = false;
   for (; ; ) {
-    const m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
+    const m = KEYWORD.exec(rest) ?? ASSIGNMENT2.exec(rest);
     if (m) {
       rest = rest.slice(m[0].length);
       continue;
@@ -2644,7 +2714,9 @@ function findCalls(input, depth, budget) {
   for (let t = 0; t < texts.length; t++) {
     const { masked, inners } = maskSubstitutions(stripComments(stripHeredocs(texts[t])), budget);
     texts.push(...inners);
-    for (const part of splitCommands(masked)) {
+    const assigned = new Assignments(masked);
+    for (const written of splitCommands(masked)) {
+      const part = assigned.apply(written);
       const leading = stripLeading(part);
       const command = unquoteCommandWord(leading.command);
       const runner = RUNNER.exec(command);
@@ -3008,6 +3080,12 @@ function tokenize(input) {
       current += decodeAnsiC(input.slice(i + 2, end === -1 ? input.length : end));
       i = end === -1 ? input.length : end;
       continue;
+    }
+    if ((!inQuote || quoteChar === '"') && char === "$" && input[i - 1] !== "\\") {
+      if (/[A-Za-z_{]/.test(input[i + 1] ?? "")) {
+        current += VARIABLE_MARK;
+        continue;
+      }
     }
     if ((char === '"' || char === "'" || char === "`") && input[i - 1] !== "\\") {
       if (!inQuote) {

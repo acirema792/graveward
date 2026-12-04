@@ -8,11 +8,13 @@
 export const SUBSTITUTION_MARK = '\uE000';
 export const BACKTICK_MARK = '\uE001';
 export const XARGS_MARK = '\uE002';
+export const VARIABLE_MARK = '\uE003';
 
 const REASONS: Record<string, string> = {
   [SUBSTITUTION_MARK]: 'command substitution',
   [BACKTICK_MARK]: 'backticks',
   [XARGS_MARK]: 'xargs',
+  [VARIABLE_MARK]: 'variable',
 };
 
 /** Why the names in `word` are unknown, or undefined when the word has no marker. */

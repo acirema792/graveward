@@ -8,6 +8,7 @@
 
 import { ansiCEnd, decodeAnsiC, opensAnsiC } from './ansi-c.js';
 import { ScanBudget, XARGS_MARK, maskSubstitutions, scanBudget } from './dynamic.js';
+import { Assignments } from './variables.js';
 
 const MAX_DEPTH = 4;
 
@@ -299,7 +300,9 @@ function findCalls(input: string, depth: number, budget: ScanBudget): string[] {
   for (let t = 0; t < texts.length; t++) {
     const { masked, inners } = maskSubstitutions(stripComments(stripHeredocs(texts[t])), budget);
     texts.push(...inners);
-    for (const part of splitCommands(masked)) {
+    const assigned = new Assignments(masked);
+    for (const written of splitCommands(masked)) {
+      const part = assigned.apply(written);
       // The shell removes quotes and backslashes from the command word: `\npm`, `'npm'` and
       // `n"pm"` all run npm.
       const leading = stripLeading(part);

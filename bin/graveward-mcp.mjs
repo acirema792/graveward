@@ -23783,10 +23783,12 @@ import { isAbsolute, relative, resolve, basename } from "node:path";
 var SUBSTITUTION_MARK = "\uE000";
 var BACKTICK_MARK = "\uE001";
 var XARGS_MARK = "\uE002";
+var VARIABLE_MARK = "\uE003";
 var REASONS = {
   [SUBSTITUTION_MARK]: "command substitution",
   [BACKTICK_MARK]: "backticks",
-  [XARGS_MARK]: "xargs"
+  [XARGS_MARK]: "xargs",
+  [VARIABLE_MARK]: "variable"
 };
 var MAX_COMMAND_LENGTH = 64 * 1024;
 
