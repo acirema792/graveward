@@ -1,203 +1,291 @@
 {
- "goal": "Judged quality >= 9.0 with published numbers unchanged except by real improvements",
- "attempts": [
-  {
-   "round": 1,
-   "finding": "L1",
-   "action": "kiro run 12: downloads only for changeling candidates; downloads failure never forces UNKNOWN",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F2",
-   "action": "human wrote .kiro/settings/mcp.json (Kiro refused by permission rule)",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F14",
-   "action": "repo homepage + topics set via gh",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F8",
-   "action": "261c947 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F13",
-   "action": "fa573ac approved",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F3",
-   "action": "bbf12f7 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F11",
-   "action": "a72ae1b approved",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F7",
-   "action": "225ffc5 approved (10.1 wording to fix)",
-   "outcome": "success"
-  },
-  {
-   "round": 1,
-   "finding": "F9",
-   "action": "975e064 REJECTED: wrapper commands (timeout/nice//usr/bin/env) bypass; attempt 2 launched",
-   "outcome": "failure"
-  },
-  {
-   "round": 1,
-   "finding": "F10",
-   "action": "a06a074 changed Property 14 test without spec; operator approved behaviour, spec update launched",
-   "outcome": "escalated"
-  },
-  {
-   "round": 2,
-   "finding": "R2-1",
-   "action": "docs corrected by human; demo sessions reported honestly with raw logs",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-3",
-   "action": "d9b5cf1+0d285f4 approved (lodash->4.18.1 approved expectation)",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-11",
-   "action": "72f2bae approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "L2",
-   "action": "107f9c4 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-2",
-   "action": "7ec679b approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-4",
-   "action": "64be59d approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-7",
-   "action": "9dc4cce approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-6",
-   "action": "3173f53 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-12a",
-   "action": "7aee8c6 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-5",
-   "action": "dacba71 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-9",
-   "action": "d82594c approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-1w",
-   "action": "2d37b2b approved",
-   "outcome": "success"
-  },
-  {
-   "round": 2,
-   "finding": "R2-11w",
-   "action": "e6afb0d approved",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-1",
-   "action": "recorded samples re-recorded on final engine",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-2",
-   "action": "fffe26c REJECTED (flaky new property test, off-by-one at download cap); 216217b fixed generator; approved",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-3",
-   "action": "54446c3 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-4",
-   "action": "docs refreshed by human",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-5",
-   "action": "raw-logged deterministic Kiro session (hijacked ua-parser-js pin) by human",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-6",
-   "action": "5df8455 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-7a",
-   "action": "c512358 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-7b",
-   "action": "0b99e84 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-4w",
-   "action": "82cae81 approved",
-   "outcome": "success"
-  },
-  {
-   "round": 3,
-   "finding": "R3-flake",
-   "action": "9e64596 REJECTED (equal weights cut random coverage 13x); 04b207b weighted 120:1 approved",
-   "outcome": "success"
-  }
- ]
+  "goal": "Judged quality >= 9.0 with published numbers unchanged except by real improvements",
+  "attempts": [
+    {
+      "round": 1,
+      "finding": "L1",
+      "action": "kiro run 12: downloads only for changeling candidates; downloads failure never forces UNKNOWN",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F2",
+      "action": "human wrote .kiro/settings/mcp.json (Kiro refused by permission rule)",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F14",
+      "action": "repo homepage + topics set via gh",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F8",
+      "action": "261c947 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F13",
+      "action": "fa573ac approved",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F3",
+      "action": "bbf12f7 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F11",
+      "action": "a72ae1b approved",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F7",
+      "action": "225ffc5 approved (10.1 wording to fix)",
+      "outcome": "success"
+    },
+    {
+      "round": 1,
+      "finding": "F9",
+      "action": "975e064 REJECTED: wrapper commands (timeout/nice//usr/bin/env) bypass; attempt 2 launched",
+      "outcome": "failure"
+    },
+    {
+      "round": 1,
+      "finding": "F10",
+      "action": "a06a074 changed Property 14 test without spec; operator approved behaviour, spec update launched",
+      "outcome": "escalated"
+    },
+    {
+      "round": 2,
+      "finding": "R2-1",
+      "action": "docs corrected by human; demo sessions reported honestly with raw logs",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-3",
+      "action": "d9b5cf1+0d285f4 approved (lodash->4.18.1 approved expectation)",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-11",
+      "action": "72f2bae approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "L2",
+      "action": "107f9c4 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-2",
+      "action": "7ec679b approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-4",
+      "action": "64be59d approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-7",
+      "action": "9dc4cce approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-6",
+      "action": "3173f53 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-12a",
+      "action": "7aee8c6 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-5",
+      "action": "dacba71 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-9",
+      "action": "d82594c approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-1w",
+      "action": "2d37b2b approved",
+      "outcome": "success"
+    },
+    {
+      "round": 2,
+      "finding": "R2-11w",
+      "action": "e6afb0d approved",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-1",
+      "action": "recorded samples re-recorded on final engine",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-2",
+      "action": "fffe26c REJECTED (flaky new property test, off-by-one at download cap); 216217b fixed generator; approved",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-3",
+      "action": "54446c3 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-4",
+      "action": "docs refreshed by human",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-5",
+      "action": "raw-logged deterministic Kiro session (hijacked ua-parser-js pin) by human",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-6",
+      "action": "5df8455 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-7a",
+      "action": "c512358 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-7b",
+      "action": "0b99e84 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-4w",
+      "action": "82cae81 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 3,
+      "finding": "R3-flake",
+      "action": "9e64596 REJECTED (equal weights cut random coverage 13x); 04b207b weighted 120:1 approved",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-W1",
+      "action": "Kiro W5 4f57a48: dense scene layout",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-W2",
+      "action": "Kiro W5 a430602: copy fixes",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-W3",
+      "action": "Kiro W5 7f9dda7: hash-driven dig",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-W4",
+      "action": "Kiro W5 f635cee: mobile scene strip",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-P1",
+      "action": "Kiro P4 5da137f: dynamic install lists notice, brace expansion",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-E1",
+      "action": "Kiro E4 205c595: popular list 129->1000 + rule 5b change",
+      "outcome": "failure",
+      "error": "verifier REJECT: blocks react-vis, httperrors, parley, ~1,800 short names; rule 5b fail-open. Direction closed."
+    },
+    {
+      "round": 4,
+      "finding": "R4-E2",
+      "action": "Kiro E4 dcf6989: OSA distance",
+      "outcome": "noop",
+      "error": "verifier APPROVE but stacked on rejected E1; ported in E5a"
+    },
+    {
+      "round": 4,
+      "finding": "R4-E3",
+      "action": "Kiro E4 01858d3: successor chaining",
+      "outcome": "noop",
+      "error": "verifier APPROVE; ported in E5b"
+    },
+    {
+      "round": 4,
+      "finding": "R4-E2/E3",
+      "action": "Kiro E5 6431959 + fc4e89e (attempt 2, 129-name list kept)",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-W6a,c,d,e",
+      "action": "Kiro W6: 375px layouts, name breaks, strip focus, ledger header",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-W6b",
+      "action": "Kiro W6 1ee6592: long tokens wrap",
+      "outcome": "failure",
+      "error": "verifier REJECT: drawer PROVENANCE label broke mid-word at 1280px"
+    },
+    {
+      "round": 4,
+      "finding": "R4-W6b",
+      "action": "Kiro W6b2 b63e77c (attempt 2)",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-P5a",
+      "action": "Kiro P5 aec6008: bounded hook parse time",
+      "outcome": "success"
+    },
+    {
+      "round": 4,
+      "finding": "R4-P5b",
+      "action": "Kiro P5 05d4311: shell comments",
+      "outcome": "success"
+    }
+  ]
 }

@@ -42,6 +42,17 @@ DORMANT 12/12 · ALIVE 16/16.
 | fastify 5.12.8 | 48 | 0 |
 | **Total** | **308** | **0** |
 
+Scenario (not a control: an old toolchain, warnings expected): **react-scripts 5.0.1**, 1,210 packages — **0 BLOCK**,
+34 DECEASED and 23 ZOMBIE warnings, 0 UNKNOWN.
+
+### <a id="known-false-positives"></a>Known false positives
+
+Look-alike detection is a distance rule over 129 popular names, so very short names can collide. Scanning every existing
+two- and three-letter npm package against the current engine, the transposition rule added in round 4 blocks nine new
+names; seven are squats or empty placeholders (e.g. `veu`, whose description reads "You misspelled Vue"), and two are
+small real packages: `oji` (68 weekly downloads) and `jio` (49). A blocked install tells the agent why, so a human can
+still install either one deliberately. Scan output: [`loop/verifications/r4-E5.md`](loop/verifications/r4-E5.md) and, for the rejected list, [`r4-E4.md`](loop/verifications/r4-E4.md).
+
 ## How the score got here (the misses we documented)
 
 The benchmark was run after every Kiro implementation run. It is the reason the numbers above can be trusted:
@@ -55,6 +66,7 @@ The benchmark was run after every Kiro implementation run. It is the reason the 
 | Bugfix round 3 (Sonnet 5.5) | **54/54** | — |
 | Held-out reveal | **41/41** | — |
 | Live site, round-1 audit | — | In the browser, npm's downloads API rate-limited and healthy packages showed UNKNOWN. Fixed (downloads now fetched only for look-alike candidates). |
+| Audit loop, round 4 | 54/54, 41/41 | Kiro widened the popular-package list from 129 to 1,000 names. Both sets still passed, but a verifier scan of 17,420 real npm names found it would block real packages (react-vis, httperrors, parley, and about 1,800 existing two- and three-letter names). **Rejected**; the list stays at 129. Our benchmarks could not see this, so we now scan broad name lists before any look-alike change. |
 
 ## Reproduce
 

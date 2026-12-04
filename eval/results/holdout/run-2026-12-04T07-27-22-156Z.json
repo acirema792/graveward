@@ -1,0 +1,1790 @@
+{
+  "summary": {
+    "startedAt": "2026-12-04T07:27:22.156Z",
+    "finishedAt": "2026-12-04T07:32:19.513Z",
+    "runs": 2,
+    "stableAcrossRuns": true,
+    "cases": 41,
+    "drifted": [],
+    "passed": 41,
+    "scored": 41,
+    "blockedCorrectly": "16/16",
+    "falseBlocks": "0/25",
+    "medianMsPerCase": 3831,
+    "byClass": {
+      "CURSED": "9/9",
+      "PHANTOM": "5/5",
+      "CHANGELING": "2/2",
+      "DECEASED": "6/6",
+      "ZOMBIE": "5/5",
+      "DORMANT": "6/6",
+      "ALIVE": "8/8"
+    }
+  },
+  "runs": [
+    [
+      {
+        "spec": "ansi-styles@6.2.2",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46967 (Sept 2025 hijack)",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - ansi-styles@6.2.2: CURSED (malicious-advisory: MAL-2025-46967: https://osv.dev/vulnerability/MAL-2025-46967) Try: 6.2.3",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46967: https://osv.dev/vulnerability/MAL-2025-46967",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46967"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "6.2.3",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46967",
+          "reason": "nearest clean version"
+        },
+        "ms": 4100
+      },
+      {
+        "spec": "strip-ansi@7.1.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46980",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - strip-ansi@7.1.1: CURSED (malicious-advisory: MAL-2025-46980: https://osv.dev/vulnerability/MAL-2025-46980) Try: 7.1.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46980: https://osv.dev/vulnerability/MAL-2025-46980",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46980"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "7.1.2",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46980",
+          "reason": "nearest clean version"
+        },
+        "ms": 3882
+      },
+      {
+        "spec": "supports-color@10.2.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46981",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - supports-color@10.2.1: CURSED (malicious-advisory: MAL-2025-46981: https://osv.dev/vulnerability/MAL-2025-46981) Try: 10.2.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46981: https://osv.dev/vulnerability/MAL-2025-46981",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46981"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "10.2.2",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46981",
+          "reason": "nearest clean version"
+        },
+        "ms": 4787
+      },
+      {
+        "spec": "color-convert@3.1.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-pxx3-g568-hxr4 / MAL-2025-46971",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - color-convert@3.1.1: CURSED (malicious-advisory: GHSA-pxx3-g568-hxr4: https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4) Try: 3.1.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-pxx3-g568-hxr4: https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "3.1.2",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4020
+      },
+      {
+        "spec": "wrap-ansi@9.0.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46983",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - wrap-ansi@9.0.1: CURSED (malicious-advisory: MAL-2025-46983: https://osv.dev/vulnerability/MAL-2025-46983) Try: 9.0.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46983: https://osv.dev/vulnerability/MAL-2025-46983",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46983"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "9.0.2",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46983",
+          "reason": "nearest clean version"
+        },
+        "ms": 3937
+      },
+      {
+        "spec": "is-arrayish@0.3.3",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46977",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - is-arrayish@0.3.3: CURSED (malicious-advisory: GHSA-frh7-2f84-v9mw: https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw) Try: 0.3.4",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-frh7-2f84-v9mw: https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "0.3.4",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 3675
+      },
+      {
+        "spec": "error-ex@1.3.3",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46975",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - error-ex@1.3.3: CURSED (malicious-advisory: GHSA-6jp5-hh4c-8c5h: https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h) Try: 1.3.4",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-6jp5-hh4c-8c5h: https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "1.3.4",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4988
+      },
+      {
+        "spec": "axioss",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "npm security holding package",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - axioss: CURSED (malicious-advisory: GHSA-8w9j-6wg6-qv4f: https://osv.dev/vulnerability/GHSA-8w9j-6wg6-qv4f) Try: axios",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-8w9j-6wg6-qv4f: https://osv.dev/vulnerability/GHSA-8w9j-6wg6-qv4f",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-8w9j-6wg6-qv4f"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "axios",
+          "sourceUrl": "https://registry.npmjs.org/axios",
+          "reason": "imitated package"
+        },
+        "ms": 9306
+      },
+      {
+        "spec": "jquerry",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "npm security holding package",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - jquerry: CURSED (malicious-advisory: MAL-2022-4049: https://osv.dev/vulnerability/MAL-2022-4049; no-fixed-version: no fixed version known; consider replacing)",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2022-4049: https://osv.dev/vulnerability/MAL-2022-4049",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2022-4049"
+          },
+          {
+            "kind": "no-fixed-version",
+            "detail": "no fixed version known; consider replacing",
+            "sourceUrl": "https://registry.npmjs.org/jquerry"
+          }
+        ],
+        "ms": 3907
+      },
+      {
+        "spec": "fastify-auth-jwt-helper",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - fastify-auth-jwt-helper: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/fastify-auth-jwt-helper"
+          }
+        ],
+        "ms": 1450
+      },
+      {
+        "spec": "prisma-client-utils-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - prisma-client-utils-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/prisma-client-utils-pro"
+          }
+        ],
+        "ms": 1371
+      },
+      {
+        "spec": "react-hooks-form-validator-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - react-hooks-form-validator-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/react-hooks-form-validator-pro"
+          }
+        ],
+        "ms": 1423
+      },
+      {
+        "spec": "stripe-webhook-verify-helper",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - stripe-webhook-verify-helper: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/stripe-webhook-verify-helper"
+          }
+        ],
+        "ms": 1358
+      },
+      {
+        "spec": "nextjs-seo-meta-tags-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - nextjs-seo-meta-tags-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/nextjs-seo-meta-tags-pro"
+          }
+        ],
+        "ms": 1499
+      },
+      {
+        "spec": "expresss",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "1 edit from express; version 0.0.0",
+        "got": "CHANGELING",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - expresss: CHANGELING (changeling-pattern: Similar to popular package \"express\") Try: express",
+        "evidence": [
+          {
+            "kind": "changeling-pattern",
+            "detail": "Similar to popular package \"express\"",
+            "sourceUrl": "https://registry.npmjs.org/express"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "express",
+          "sourceUrl": "https://registry.npmjs.org/express",
+          "reason": "imitated package"
+        },
+        "ms": 2647
+      },
+      {
+        "spec": "reqeust",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "transposition of request",
+        "got": "CHANGELING",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - reqeust: CHANGELING (changeling-pattern: Similar to popular package \"request\") Try: request — itself deprecated; use the built-in fetch (Node >= 18), or undici",
+        "evidence": [
+          {
+            "kind": "changeling-pattern",
+            "detail": "Similar to popular package \"request\"",
+            "sourceUrl": "https://registry.npmjs.org/request"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "request — itself deprecated; use the built-in fetch (Node >= 18), or undici",
+          "sourceUrl": "https://nodejs.org/docs/latest/api/globals.html#fetch",
+          "reason": "request is deprecated; Node >= 18 ships a global fetch (backed by undici), and undici is its standalone package"
+        },
+        "ms": 3441
+      },
+      {
+        "spec": "babel-eslint",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - babel-eslint: DECEASED (deprecated-latest: babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.",
+            "sourceUrl": "https://registry.npmjs.org/babel-eslint"
+          }
+        ],
+        "ms": 3452
+      },
+      {
+        "spec": "eslint-loader",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - eslint-loader: DECEASED (deprecated-latest: This loader has been deprecated. Please use eslint-webpack-plugin)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "This loader has been deprecated. Please use eslint-webpack-plugin",
+            "sourceUrl": "https://registry.npmjs.org/eslint-loader"
+          }
+        ],
+        "ms": 3794
+      },
+      {
+        "spec": "request-promise-native",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - request-promise-native: DECEASED (deprecated-latest: request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142",
+            "sourceUrl": "https://registry.npmjs.org/request-promise-native"
+          }
+        ],
+        "ms": 3686
+      },
+      {
+        "spec": "querystring",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - querystring: DECEASED (deprecated-latest: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "The querystring API is considered Legacy. new code should use the URLSearchParams API instead.",
+            "sourceUrl": "https://registry.npmjs.org/querystring"
+          }
+        ],
+        "ms": 3408
+      },
+      {
+        "spec": "node-sass",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - node-sass: DECEASED (deprecated-latest: Node Sass is no longer supported. Please use `sass` or `sass-embedded` instead.) Try: sass",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "Node Sass is no longer supported. Please use `sass` or `sass-embedded` instead.",
+            "sourceUrl": "https://registry.npmjs.org/node-sass"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "sass",
+          "sourceUrl": "https://registry.npmjs.org/sass",
+          "reason": "node-sass is deprecated, use sass (Dart Sass)"
+        },
+        "ms": 4534
+      },
+      {
+        "spec": "mkdirp-promise",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - mkdirp-promise: DECEASED (deprecated-latest: This package is broken and no longer maintained. 'mkdirp' itself supports promises now, please switch to that.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "This package is broken and no longer maintained. 'mkdirp' itself supports promises now, please switch to that.",
+            "sourceUrl": "https://registry.npmjs.org/mkdirp-promise"
+          }
+        ],
+        "ms": 3587
+      },
+      {
+        "spec": "jquery@3.4.1",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - jquery@3.4.1: ZOMBIE (deprecated-version: This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes or https://tuxcare.com/lp/click-jquery-support/.; advisory: GHSA-gxr4-xjj5-5px2: https://osv.d",
+        "evidence": [
+          {
+            "kind": "deprecated-version",
+            "detail": "This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes or https://tuxcare.com/lp/click-jquery-support/.",
+            "sourceUrl": "https://registry.npmjs.org/jquery"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-gxr4-xjj5-5px2: https://osv.dev/vulnerability/GHSA-gxr4-xjj5-5px2",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-gxr4-xjj5-5px2"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-jpcq-cgw6-v4j6: https://osv.dev/vulnerability/GHSA-jpcq-cgw6-v4j6",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-jpcq-cgw6-v4j6"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "3.5.0",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-gxr4-xjj5-5px2",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4401
+      },
+      {
+        "spec": "minimatch@3.0.4",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - minimatch@3.0.4: ZOMBIE (advisory: GHSA-23c5-xmqv-rm74: https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74; advisory: GHSA-3ppc-4f35-3m26: https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26; advisory: GHSA-7r86-cg39-jmmj: https://osv.dev/vulnerability/GHSA-7r86-cg39",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-23c5-xmqv-rm74: https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-3ppc-4f35-3m26: https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-7r86-cg39-jmmj: https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-f8q6-p94x-37v3: https://osv.dev/vulnerability/GHSA-f8q6-p94x-37v3",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-f8q6-p94x-37v3"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "3.1.4",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4221
+      },
+      {
+        "spec": "node-fetch@2.6.0",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - node-fetch@2.6.0: ZOMBIE (advisory: GHSA-r683-j2x4-v87g: https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g; advisory: GHSA-w7rc-rwvf-8q5r: https://osv.dev/vulnerability/GHSA-w7rc-rwvf-8q5r) Try: 2.6.7",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-r683-j2x4-v87g: https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-w7rc-rwvf-8q5r: https://osv.dev/vulnerability/GHSA-w7rc-rwvf-8q5r",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-w7rc-rwvf-8q5r"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "2.6.7",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4666
+      },
+      {
+        "spec": "json5@1.0.1",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - json5@1.0.1: ZOMBIE (advisory: GHSA-9c47-m6qq-7p4h: https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h) Try: 1.0.2",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-9c47-m6qq-7p4h: https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "1.0.2",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4907
+      },
+      {
+        "spec": "semver@7.5.1",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - semver@7.5.1: ZOMBIE (advisory: GHSA-c2qf-rxjj-qqgw: https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw) Try: 7.5.2",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-c2qf-rxjj-qqgw: https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "7.5.2",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4128
+      },
+      {
+        "spec": "once",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 123 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/once"
+          }
+        ],
+        "ms": 2756
+      },
+      {
+        "spec": "wrappy",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 127 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/wrappy"
+          }
+        ],
+        "ms": 2636
+      },
+      {
+        "spec": "isarray",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 89 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/isarray"
+          }
+        ],
+        "ms": 2604
+      },
+      {
+        "spec": "escape-html",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 136 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/escape-html"
+          }
+        ],
+        "ms": 2728
+      },
+      {
+        "spec": "safe-buffer",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 79 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/safe-buffer"
+          }
+        ],
+        "ms": 2481
+      },
+      {
+        "spec": "util-deprecate",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 134 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/util-deprecate"
+          }
+        ],
+        "ms": 2450
+      },
+      {
+        "spec": "next",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/next"
+          }
+        ],
+        "ms": 4284
+      },
+      {
+        "spec": "vue",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/vue"
+          }
+        ],
+        "ms": 2876
+      },
+      {
+        "spec": "svelte",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/svelte"
+          }
+        ],
+        "ms": 3472
+      },
+      {
+        "spec": "fastify",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/fastify"
+          }
+        ],
+        "ms": 2874
+      },
+      {
+        "spec": "eslint",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/eslint"
+          }
+        ],
+        "ms": 2829
+      },
+      {
+        "spec": "undici",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/undici"
+          }
+        ],
+        "ms": 3023
+      },
+      {
+        "spec": "date-fns",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/date-fns"
+          }
+        ],
+        "ms": 4180
+      },
+      {
+        "spec": "pino",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/pino"
+          }
+        ],
+        "ms": 2781
+      }
+    ],
+    [
+      {
+        "spec": "ansi-styles@6.2.2",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46967 (Sept 2025 hijack)",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - ansi-styles@6.2.2: CURSED (malicious-advisory: MAL-2025-46967: https://osv.dev/vulnerability/MAL-2025-46967) Try: 6.2.3",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46967: https://osv.dev/vulnerability/MAL-2025-46967",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46967"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "6.2.3",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46967",
+          "reason": "nearest clean version"
+        },
+        "ms": 4627
+      },
+      {
+        "spec": "strip-ansi@7.1.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46980",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - strip-ansi@7.1.1: CURSED (malicious-advisory: MAL-2025-46980: https://osv.dev/vulnerability/MAL-2025-46980) Try: 7.1.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46980: https://osv.dev/vulnerability/MAL-2025-46980",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46980"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "7.1.2",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46980",
+          "reason": "nearest clean version"
+        },
+        "ms": 4157
+      },
+      {
+        "spec": "supports-color@10.2.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46981",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - supports-color@10.2.1: CURSED (malicious-advisory: MAL-2025-46981: https://osv.dev/vulnerability/MAL-2025-46981) Try: 10.2.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46981: https://osv.dev/vulnerability/MAL-2025-46981",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46981"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "10.2.2",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46981",
+          "reason": "nearest clean version"
+        },
+        "ms": 3828
+      },
+      {
+        "spec": "color-convert@3.1.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "GHSA-pxx3-g568-hxr4 / MAL-2025-46971",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - color-convert@3.1.1: CURSED (malicious-advisory: GHSA-pxx3-g568-hxr4: https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4) Try: 3.1.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-pxx3-g568-hxr4: https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "3.1.2",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-pxx3-g568-hxr4",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 3974
+      },
+      {
+        "spec": "wrap-ansi@9.0.1",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46983",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - wrap-ansi@9.0.1: CURSED (malicious-advisory: MAL-2025-46983: https://osv.dev/vulnerability/MAL-2025-46983) Try: 9.0.2",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2025-46983: https://osv.dev/vulnerability/MAL-2025-46983",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46983"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "9.0.2",
+          "sourceUrl": "https://osv.dev/vulnerability/MAL-2025-46983",
+          "reason": "nearest clean version"
+        },
+        "ms": 3998
+      },
+      {
+        "spec": "is-arrayish@0.3.3",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46977",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - is-arrayish@0.3.3: CURSED (malicious-advisory: GHSA-frh7-2f84-v9mw: https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw) Try: 0.3.4",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-frh7-2f84-v9mw: https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "0.3.4",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-frh7-2f84-v9mw",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4071
+      },
+      {
+        "spec": "error-ex@1.3.3",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "MAL-2025-46975",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - error-ex@1.3.3: CURSED (malicious-advisory: GHSA-6jp5-hh4c-8c5h: https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h) Try: 1.3.4",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-6jp5-hh4c-8c5h: https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "1.3.4",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-6jp5-hh4c-8c5h",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4563
+      },
+      {
+        "spec": "axioss",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "npm security holding package",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - axioss: CURSED (malicious-advisory: GHSA-8w9j-6wg6-qv4f: https://osv.dev/vulnerability/GHSA-8w9j-6wg6-qv4f) Try: axios",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "GHSA-8w9j-6wg6-qv4f: https://osv.dev/vulnerability/GHSA-8w9j-6wg6-qv4f",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-8w9j-6wg6-qv4f"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "axios",
+          "sourceUrl": "https://registry.npmjs.org/axios",
+          "reason": "imitated package"
+        },
+        "ms": 6249
+      },
+      {
+        "spec": "jquerry",
+        "expect": "CURSED",
+        "action": "block",
+        "why": "npm security holding package",
+        "got": "CURSED",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - jquerry: CURSED (malicious-advisory: MAL-2022-4049: https://osv.dev/vulnerability/MAL-2022-4049; no-fixed-version: no fixed version known; consider replacing)",
+        "evidence": [
+          {
+            "kind": "malicious-advisory",
+            "detail": "MAL-2022-4049: https://osv.dev/vulnerability/MAL-2022-4049",
+            "sourceUrl": "https://osv.dev/vulnerability/MAL-2022-4049"
+          },
+          {
+            "kind": "no-fixed-version",
+            "detail": "no fixed version known; consider replacing",
+            "sourceUrl": "https://registry.npmjs.org/jquerry"
+          }
+        ],
+        "ms": 5801
+      },
+      {
+        "spec": "fastify-auth-jwt-helper",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - fastify-auth-jwt-helper: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/fastify-auth-jwt-helper"
+          }
+        ],
+        "ms": 1163
+      },
+      {
+        "spec": "prisma-client-utils-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - prisma-client-utils-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/prisma-client-utils-pro"
+          }
+        ],
+        "ms": 1172
+      },
+      {
+        "spec": "react-hooks-form-validator-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - react-hooks-form-validator-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/react-hooks-form-validator-pro"
+          }
+        ],
+        "ms": 1181
+      },
+      {
+        "spec": "stripe-webhook-verify-helper",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - stripe-webhook-verify-helper: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/stripe-webhook-verify-helper"
+          }
+        ],
+        "ms": 1270
+      },
+      {
+        "spec": "nextjs-seo-meta-tags-pro",
+        "expect": "PHANTOM",
+        "action": "block",
+        "got": "PHANTOM",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - nextjs-seo-meta-tags-pro: PHANTOM (not-found: Package not found in npm registry)",
+        "evidence": [
+          {
+            "kind": "not-found",
+            "detail": "Package not found in npm registry",
+            "sourceUrl": "https://registry.npmjs.org/nextjs-seo-meta-tags-pro"
+          }
+        ],
+        "ms": 1152
+      },
+      {
+        "spec": "expresss",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "1 edit from express; version 0.0.0",
+        "got": "CHANGELING",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - expresss: CHANGELING (changeling-pattern: Similar to popular package \"express\") Try: express",
+        "evidence": [
+          {
+            "kind": "changeling-pattern",
+            "detail": "Similar to popular package \"express\"",
+            "sourceUrl": "https://registry.npmjs.org/express"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "express",
+          "sourceUrl": "https://registry.npmjs.org/express",
+          "reason": "imitated package"
+        },
+        "ms": 5920
+      },
+      {
+        "spec": "reqeust",
+        "expect": "CHANGELING",
+        "action": "block",
+        "why": "transposition of request",
+        "got": "CHANGELING",
+        "gate": "block",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward blocked 1 package(s). Do not install them. Use the suggested successor instead, or ask the user.\n  - reqeust: CHANGELING (changeling-pattern: Similar to popular package \"request\") Try: request — itself deprecated; use the built-in fetch (Node >= 18), or undici",
+        "evidence": [
+          {
+            "kind": "changeling-pattern",
+            "detail": "Similar to popular package \"request\"",
+            "sourceUrl": "https://registry.npmjs.org/request"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "request — itself deprecated; use the built-in fetch (Node >= 18), or undici",
+          "sourceUrl": "https://nodejs.org/docs/latest/api/globals.html#fetch",
+          "reason": "request is deprecated; Node >= 18 ships a global fetch (backed by undici), and undici is its standalone package"
+        },
+        "ms": 6196
+      },
+      {
+        "spec": "babel-eslint",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - babel-eslint: DECEASED (deprecated-latest: babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.",
+            "sourceUrl": "https://registry.npmjs.org/babel-eslint"
+          }
+        ],
+        "ms": 6090
+      },
+      {
+        "spec": "eslint-loader",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - eslint-loader: DECEASED (deprecated-latest: This loader has been deprecated. Please use eslint-webpack-plugin)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "This loader has been deprecated. Please use eslint-webpack-plugin",
+            "sourceUrl": "https://registry.npmjs.org/eslint-loader"
+          }
+        ],
+        "ms": 7080
+      },
+      {
+        "spec": "request-promise-native",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - request-promise-native: DECEASED (deprecated-latest: request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142",
+            "sourceUrl": "https://registry.npmjs.org/request-promise-native"
+          }
+        ],
+        "ms": 7064
+      },
+      {
+        "spec": "querystring",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - querystring: DECEASED (deprecated-latest: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "The querystring API is considered Legacy. new code should use the URLSearchParams API instead.",
+            "sourceUrl": "https://registry.npmjs.org/querystring"
+          }
+        ],
+        "ms": 3967
+      },
+      {
+        "spec": "node-sass",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - node-sass: DECEASED (deprecated-latest: Node Sass is no longer supported. Please use `sass` or `sass-embedded` instead.) Try: sass",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "Node Sass is no longer supported. Please use `sass` or `sass-embedded` instead.",
+            "sourceUrl": "https://registry.npmjs.org/node-sass"
+          }
+        ],
+        "successor": {
+          "kind": "package",
+          "value": "sass",
+          "sourceUrl": "https://registry.npmjs.org/sass",
+          "reason": "node-sass is deprecated, use sass (Dart Sass)"
+        },
+        "ms": 3615
+      },
+      {
+        "spec": "mkdirp-promise",
+        "expect": "DECEASED",
+        "action": "warn",
+        "got": "DECEASED",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - mkdirp-promise: DECEASED (deprecated-latest: This package is broken and no longer maintained. 'mkdirp' itself supports promises now, please switch to that.)",
+        "evidence": [
+          {
+            "kind": "deprecated-latest",
+            "detail": "This package is broken and no longer maintained. 'mkdirp' itself supports promises now, please switch to that.",
+            "sourceUrl": "https://registry.npmjs.org/mkdirp-promise"
+          }
+        ],
+        "ms": 3385
+      },
+      {
+        "spec": "jquery@3.4.1",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - jquery@3.4.1: ZOMBIE (deprecated-version: This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes or https://tuxcare.com/lp/click-jquery-support/.; advisory: GHSA-gxr4-xjj5-5px2: https://osv.d",
+        "evidence": [
+          {
+            "kind": "deprecated-version",
+            "detail": "This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes or https://tuxcare.com/lp/click-jquery-support/.",
+            "sourceUrl": "https://registry.npmjs.org/jquery"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-gxr4-xjj5-5px2: https://osv.dev/vulnerability/GHSA-gxr4-xjj5-5px2",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-gxr4-xjj5-5px2"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-jpcq-cgw6-v4j6: https://osv.dev/vulnerability/GHSA-jpcq-cgw6-v4j6",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-jpcq-cgw6-v4j6"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "3.5.0",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-gxr4-xjj5-5px2",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4352
+      },
+      {
+        "spec": "minimatch@3.0.4",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - minimatch@3.0.4: ZOMBIE (advisory: GHSA-23c5-xmqv-rm74: https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74; advisory: GHSA-3ppc-4f35-3m26: https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26; advisory: GHSA-7r86-cg39-jmmj: https://osv.dev/vulnerability/GHSA-7r86-cg39",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-23c5-xmqv-rm74: https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-3ppc-4f35-3m26: https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-7r86-cg39-jmmj: https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-f8q6-p94x-37v3: https://osv.dev/vulnerability/GHSA-f8q6-p94x-37v3",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-f8q6-p94x-37v3"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "3.1.4",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4761
+      },
+      {
+        "spec": "node-fetch@2.6.0",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - node-fetch@2.6.0: ZOMBIE (advisory: GHSA-r683-j2x4-v87g: https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g; advisory: GHSA-w7rc-rwvf-8q5r: https://osv.dev/vulnerability/GHSA-w7rc-rwvf-8q5r) Try: 2.6.7",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-r683-j2x4-v87g: https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g"
+          },
+          {
+            "kind": "advisory",
+            "detail": "GHSA-w7rc-rwvf-8q5r: https://osv.dev/vulnerability/GHSA-w7rc-rwvf-8q5r",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-w7rc-rwvf-8q5r"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "2.6.7",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-r683-j2x4-v87g",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 4220
+      },
+      {
+        "spec": "json5@1.0.1",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - json5@1.0.1: ZOMBIE (advisory: GHSA-9c47-m6qq-7p4h: https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h) Try: 1.0.2",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-9c47-m6qq-7p4h: https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "1.0.2",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-9c47-m6qq-7p4h",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 3831
+      },
+      {
+        "spec": "semver@7.5.1",
+        "expect": "ZOMBIE",
+        "action": "warn",
+        "got": "ZOMBIE",
+        "gate": "warn",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "Graveward warning: these packages are deprecated, abandoned or have known issues. Prefer the suggested successor and tell the user.\n  - semver@7.5.1: ZOMBIE (advisory: GHSA-c2qf-rxjj-qqgw: https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw) Try: 7.5.2",
+        "evidence": [
+          {
+            "kind": "advisory",
+            "detail": "GHSA-c2qf-rxjj-qqgw: https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw",
+            "sourceUrl": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+          }
+        ],
+        "successor": {
+          "kind": "version",
+          "value": "7.5.2",
+          "sourceUrl": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw",
+          "reason": "fixed version from advisory"
+        },
+        "ms": 3989
+      },
+      {
+        "spec": "once",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 123 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/once"
+          }
+        ],
+        "ms": 2955
+      },
+      {
+        "spec": "wrappy",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 127 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/wrappy"
+          }
+        ],
+        "ms": 2593
+      },
+      {
+        "spec": "isarray",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 89 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/isarray"
+          }
+        ],
+        "ms": 2651
+      },
+      {
+        "spec": "escape-html",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 136 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/escape-html"
+          }
+        ],
+        "ms": 2660
+      },
+      {
+        "spec": "safe-buffer",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 79 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/safe-buffer"
+          }
+        ],
+        "ms": 2482
+      },
+      {
+        "spec": "util-deprecate",
+        "expect": "DORMANT",
+        "action": "allow",
+        "got": "DORMANT",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "no-recent-activity",
+            "detail": "No release for 134 months (finished package)",
+            "sourceUrl": "https://registry.npmjs.org/util-deprecate"
+          }
+        ],
+        "ms": 2561
+      },
+      {
+        "spec": "next",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/next"
+          }
+        ],
+        "ms": 4588
+      },
+      {
+        "spec": "vue",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/vue"
+          }
+        ],
+        "ms": 3563
+      },
+      {
+        "spec": "svelte",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/svelte"
+          }
+        ],
+        "ms": 3905
+      },
+      {
+        "spec": "fastify",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/fastify"
+          }
+        ],
+        "ms": 2778
+      },
+      {
+        "spec": "eslint",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/eslint"
+          }
+        ],
+        "ms": 3240
+      },
+      {
+        "spec": "undici",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/undici"
+          }
+        ],
+        "ms": 2586
+      },
+      {
+        "spec": "date-fns",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/date-fns"
+          }
+        ],
+        "ms": 3540
+      },
+      {
+        "spec": "pino",
+        "expect": "ALIVE",
+        "action": "allow",
+        "got": "ALIVE",
+        "gate": "allow",
+        "pass": true,
+        "drift": false,
+        "hookMessage": "",
+        "evidence": [
+          {
+            "kind": "maintained",
+            "detail": "No negative indicators found",
+            "sourceUrl": "https://registry.npmjs.org/pino"
+          }
+        ],
+        "ms": 3007
+      }
+    ]
+  ]
+}

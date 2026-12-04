@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T19:16:08.321Z",
+  "generatedAt": "2026-12-04T07:49:13.371Z",
   "trees": [
     {
       "pkg": "next",
@@ -7,7 +7,7 @@
       "role": "control",
       "packages": 51,
       "checked": 51,
-      "seconds": 25.4,
+      "seconds": 29.2,
       "counts": {
         "ALIVE": 49,
         "DORMANT": 2
@@ -21,7 +21,7 @@
       "role": "control",
       "packages": 77,
       "checked": 77,
-      "seconds": 41.5,
+      "seconds": 45.4,
       "counts": {
         "ALIVE": 46,
         "DORMANT": 29,
@@ -39,7 +39,7 @@
       "role": "control",
       "packages": 64,
       "checked": 64,
-      "seconds": 38.8,
+      "seconds": 42.1,
       "counts": {
         "ALIVE": 62,
         "DORMANT": 2
@@ -53,7 +53,7 @@
       "role": "control",
       "packages": 68,
       "checked": 68,
-      "seconds": 34.6,
+      "seconds": 40.8,
       "counts": {
         "ALIVE": 41,
         "DORMANT": 27
@@ -67,13 +67,87 @@
       "role": "control",
       "packages": 48,
       "checked": 48,
-      "seconds": 28.7,
+      "seconds": 31.6,
       "counts": {
         "ALIVE": 35,
         "DORMANT": 13
       },
       "blocks": [],
       "warns": []
+    },
+    {
+      "pkg": "react-scripts",
+      "version": "5.0.1",
+      "role": "scenario",
+      "packages": 1210,
+      "checked": 1210,
+      "seconds": 821.5,
+      "counts": {
+        "DORMANT": 461,
+        "ALIVE": 692,
+        "ZOMBIE": 23,
+        "DECEASED": 34
+      },
+      "blocks": [],
+      "warns": [
+        "eslint@8.57.1 ZOMBIE",
+        "webpack-dev-server@4.15.2 ZOMBIE",
+        "find-cache-dir@3.3.2 DECEASED",
+        "@babel/plugin-proposal-class-properties@7.18.6 DECEASED",
+        "@babel/plugin-proposal-nullish-coalescing-operator@7.18.6 DECEASED",
+        "@babel/plugin-proposal-numeric-separator@7.18.6 DECEASED",
+        "@babel/plugin-proposal-optional-chaining@7.21.0 DECEASED",
+        "@babel/plugin-proposal-private-methods@7.18.6 DECEASED",
+        "@babel/plugin-proposal-private-property-in-object@7.21.11 DECEASED",
+        "serialize-javascript@6.0.2 ZOMBIE",
+        "@humanwhocodes/config-array@0.13.0 DECEASED",
+        "cross-spawn@7.0.6 ZOMBIE",
+        "pkg-up@3.1.0 DECEASED",
+        "postcss@7.0.39 ZOMBIE",
+        "abab@2.0.6 DECEASED",
+        "terser@5.51.2 ZOMBIE",
+        "http-proxy-middleware@2.0.11 ZOMBIE",
+        "rimraf@3.0.2 ZOMBIE",
+        "webpack-dev-middleware@5.3.4 ZOMBIE",
+        "ws@8.22.2 ZOMBIE",
+        "@babel/plugin-proposal-private-property-in-object@7.21.0-placeholder-for-preset-env.2 DECEASED",
+        "svgo@1.3.2 ZOMBIE",
+        "pkg-dir@4.2.0 DECEASED",
+        "underscore@1.13.6 ZOMBIE",
+        "postcss-selector-parser@7.2.0 ZOMBIE",
+        "@humanwhocodes/object-schema@2.0.3 DECEASED",
+        "camel-case@4.1.2 DECEASED",
+        "param-case@3.0.4 DECEASED",
+        "jest-serializer@27.5.1 DECEASED",
+        "@types/parse-json@4.0.2 DECEASED",
+        "glob@7.2.3 ZOMBIE",
+        "node-forge@1.4.3 ZOMBIE",
+        "uuid@8.3.2 ZOMBIE",
+        "websocket-driver@0.7.5 ZOMBIE",
+        "rollup-plugin-terser@7.0.2 DECEASED",
+        "workbox-cacheable-response@6.6.0 ZOMBIE",
+        "workbox-google-analytics@6.6.0 ZOMBIE",
+        "stable@0.1.8 DECEASED",
+        "@types/json5@0.0.29 DECEASED",
+        "pascal-case@3.1.2 DECEASED",
+        "dot-case@3.0.4 DECEASED",
+        "@types/prettier@2.7.3 DECEASED",
+        "inflight@1.0.6 DECEASED",
+        "path-is-absolute@1.0.1 DECEASED",
+        "@types/mime@1.3.5 DECEASED",
+        "serialize-javascript@4.0.0 ZOMBIE",
+        "q@1.5.1 DECEASED",
+        "nth-check@1.0.2 ZOMBIE",
+        "no-case@3.0.4 DECEASED",
+        "mimic-fn@2.1.0 DECEASED",
+        "sourcemap-codec@1.4.8 DECEASED",
+        "lower-case@2.0.2 DECEASED",
+        "domexception@2.0.1 DECEASED",
+        "w3c-hr-time@1.0.2 DECEASED",
+        "whatwg-encoding@1.0.5 DECEASED",
+        "ws@7.5.13 ZOMBIE",
+        "@tootallnate/once@1.1.2 ZOMBIE"
+      ]
     }
   ]
 }

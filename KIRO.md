@@ -112,7 +112,7 @@ here: dev-only, not shipped in any bundle.
 
 ## The audit loop (how the last day was spent)
 
-After the first working build we ran three rounds of an **audit → fix → verify** loop (`loop/`): a fresh, read-only
+After the first working build we ran four rounds of an **audit → fix → verify** loop (`loop/`): a fresh, read-only
 auditor agent scored the repo against the five Kiroween criteria each round, Kiro fixed one finding per commit in up
 to four parallel worktree sessions, and a *separate* verifier agent — default verdict REJECT — re-ran the tests, the
 gate and both benchmarks itself before anything was merged.
@@ -122,10 +122,11 @@ gate and both benchmarks itself before anything was merged.
 | 1 | 6.8 | 16 | F9 (heredoc fix opened `timeout`/`nice`/`env` bypasses) |
 | 2 | 7.7 | 11 | — |
 | 3 | 8.0 | 9 | R3-2 (new property test flaky at the download cap), R3-flake (fix silently cut random coverage 13×) |
+| 4 | 8.2 / 8.1 (two auditors, same commit: noise ≈ ±0.1) | 14 | E1 (1,000-name popular list: benchmarks green, but blocked real packages like react-vis — direction closed), W6b (wrap fix broke a drawer label mid-word) |
 
 Twice Kiro itself **refused** to change a test expectation that the fix contradicted and asked instead
 (`.kiro/logs/r1-blocked.md`); the operator decisions are recorded in `loop/STATE.md`. Audit reports:
-`loop/audits/round-{1,2,3}.md`; every attempt: `loop/ledger.json`.
+`loop/audits/round-{1,2,3,4a,4b}.md`; every attempt: `loop/ledger.json`.
 
 ## What we would do differently
 
