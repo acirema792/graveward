@@ -6,7 +6,7 @@
  */
 
 import { ParseResult, Spec } from '../types.js';
-import { dynamicReason, expandBraces } from './dynamic.js';
+import { MAX_COMMAND_LENGTH, ParseLimitError, dynamicReason, expandBraces } from './dynamic.js';
 import { findManagerCalls } from './shell.js';
 import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
 import { createPackage, parseSubcommand, stripGlobalOptions } from './subcommand.js';
@@ -14,9 +14,16 @@ import { createPackage, parseSubcommand, stripGlobalOptions } from './subcommand
 /** What was parsed, and why some package names could not be read (xargs, `$(...)`, backticks, brace ranges). */
 export type InstallParse = ParseResult & { dynamic?: string[] };
 
+/** The reason given when a command is too large or too deeply nested to parse. */
+const TOO_LARGE = 'command too large or too deeply nested to read';
+
 export function parseInstallCommand(command: string): InstallParse {
   if (!command || typeof command !== 'string') {
     return { specs: [], skipped: [] };
+  }
+  // Too big to read in bounded time: do not parse it, and say the packages cannot be seen.
+  if (command.length > MAX_COMMAND_LENGTH) {
+    return { specs: [], skipped: [], dynamic: [TOO_LARGE] };
   }
 
   try {
@@ -92,8 +99,9 @@ export function parseInstallCommand(command: string): InstallParse {
     }
 
     return dynamic.size > 0 ? { specs, skipped, dynamic: [...dynamic] } : { specs, skipped };
-  } catch {
-    // Never throw; return empty result
+  } catch (error) {
+    // Never throw. A command too deeply nested to scan is reported, not allowed silently.
+    if (error instanceof ParseLimitError) return { specs: [], skipped: [], dynamic: [TOO_LARGE] };
     return { specs: [], skipped: [] };
   }
 }

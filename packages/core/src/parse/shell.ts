@@ -6,25 +6,65 @@
  * Pure string functions: no Node built-ins, runs in the browser.
  */
 
-import { XARGS_MARK, maskSubstitutions } from './dynamic.js';
+import { ScanBudget, XARGS_MARK, maskSubstitutions, scanBudget } from './dynamic.js';
 
 const MAX_DEPTH = 4;
 
-/** True when index `idx` of `line` is outside single and double quotes. */
-function outsideQuotes(line: string, idx: number): boolean {
-  let quote = '';
-  for (let i = 0; i < idx; i++) {
-    const ch = line[i];
-    if (quote) {
-      if (ch === '\\' && quote === '"') i++;
-      else if (ch === quote) quote = '';
-    } else if (ch === '"' || ch === "'") {
-      quote = ch;
+/**
+ * Reads shell text one character at a time and keeps track of quotes and comments. A `#` that
+ * starts a word (at the start, or after whitespace or one of `;&|()<>`) outside quotes begins a
+ * comment that runs to the end of the line; quotes inside a comment open nothing.
+ */
+class ShellScan {
+  quote = '';
+  comment = false;
+  pos = 0;
+  private boundary = true;
+  constructor(readonly text: string) {}
+
+  /** Read one character (two for a backslash escape). */
+  step(): void {
+    const ch = this.text[this.pos++];
+    if (this.comment) {
+      if (ch === '\n') {
+        this.comment = false;
+        this.boundary = true;
+      }
+    } else if (this.quote) {
+      if (ch === '\\' && this.quote === '"') this.pos++;
+      else if (ch === this.quote) this.quote = '';
+      this.boundary = false;
     } else if (ch === '\\') {
-      i++;
+      this.pos++;
+      this.boundary = false;
+    } else if (ch === '"' || ch === "'") {
+      this.quote = ch;
+      this.boundary = false;
+    } else if (ch === '#' && this.boundary) {
+      this.comment = true;
+    } else {
+      this.boundary = /[\s;&|()<>]/.test(ch);
     }
   }
-  return !quote;
+
+  /** True when index `idx`, asked in increasing order, is outside quotes and comments. */
+  outsideAt(idx: number): boolean {
+    while (this.pos < idx) this.step();
+    return !this.quote && !this.comment;
+  }
+}
+
+/** `text` without its comments. The newline that ends a comment stays. */
+export function stripComments(text: string): string {
+  if (!text.includes('#')) return text;
+  const scan = new ShellScan(text);
+  const out: string[] = [];
+  while (scan.pos < text.length) {
+    const start = scan.pos;
+    scan.step();
+    if (!scan.comment) out.push(text.slice(start, scan.pos));
+  }
+  return out.join('');
 }
 
 /**
@@ -35,17 +75,22 @@ function outsideQuotes(line: string, idx: number): boolean {
 export function stripHeredocs(command: string): string {
   const lines = command.split('\n');
   const out: string[] = [];
+  // Delimiters with no terminator line after some point have none after any later point either.
+  const unterminated = new Set<string>();
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
     out.push(line);
     let next = i + 1;
     const marker = /(?<!<)<<(?!<)(-?)\s*(?:'([^']+)'|"([^"]+)"|\\?([A-Za-z_][\w.-]*))/g;
+    const quotes = new ShellScan(line);
     let m: RegExpExecArray | null;
     while ((m = marker.exec(line)) !== null) {
-      if (!outsideQuotes(line, m.index)) continue;
+      if (!quotes.outsideAt(m.index)) continue;
       const dash = m[1] === '-';
       const delimiter = m[2] ?? m[3] ?? m[4];
+      const key = (dash ? '-' : '') + delimiter;
+      if (unterminated.has(key)) continue;
       let end = -1;
       for (let k = next; k < lines.length; k++) {
         const text = lines[k].replace(/\r$/, '');
@@ -55,6 +100,7 @@ export function stripHeredocs(command: string): string {
         }
       }
       if (end !== -1) next = end + 1;
+      else unterminated.add(key);
     }
     i = next;
   }
@@ -227,12 +273,16 @@ const SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
  * searched too.
  */
 export function findManagerCalls(input: string, depth = 0): string[] {
+  return findCalls(input, depth, scanBudget(input.length));
+}
+
+function findCalls(input: string, depth: number, budget: ScanBudget): string[] {
   if (depth > MAX_DEPTH) return [];
   const found: string[] = [];
   // The commands inside `$(...)` and backticks are searched in the same pass, after the outer one.
   const texts = [input];
   for (let t = 0; t < texts.length; t++) {
-    const { masked, inners } = maskSubstitutions(stripHeredocs(texts[t]));
+    const { masked, inners } = maskSubstitutions(stripComments(stripHeredocs(texts[t])), budget);
     texts.push(...inners);
     for (const part of splitCommands(masked)) {
       // The shell removes quotes and backslashes from the command word: `\npm`, `'npm'` and
@@ -248,10 +298,10 @@ export function findManagerCalls(input: string, depth = 0): string[] {
         const words = unquotedWords(command);
         const flag = words.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
         if (flag !== -1 && words[flag + 1] !== undefined) {
-          found.push(...findManagerCalls(words[flag + 1], depth + 1));
+          found.push(...findCalls(words[flag + 1], depth + 1, budget));
         }
       } else if (/^eval(?=\s)/.test(command)) {
-        found.push(...findManagerCalls(unquotedWords(command).slice(1).join(' '), depth + 1));
+        found.push(...findCalls(unquotedWords(command).slice(1).join(' '), depth + 1, budget));
       }
     }
   }

@@ -18,10 +18,12 @@ import { join, resolve } from 'node:path';
 import {
   CheckResult,
   DataSource,
+  MAX_COMMAND_LENGTH,
   Spec,
   checkSpecs,
   parseInstallCommand,
   parsePackageJson,
+  stripComments,
   stripHeredocs,
 } from 'graveward-core';
 import { findBareInstallDirs } from './bare-install.js';
@@ -165,7 +167,12 @@ export async function decideHook(
     const seen = new Set(specs.map((s) => s.rawSpec));
 
     const readManifest = options.readManifest ?? readManifestFromDisk;
-    for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
+    // A command past the limit is not parsed (parseInstallCommand says so), nor searched for bare installs.
+    const bareDirs =
+      command.length > MAX_COMMAND_LENGTH
+        ? []
+        : findBareInstallDirs(stripComments(stripHeredocs(command)), startDir);
+    for (const dir of bareDirs) {
       const text = await readManifest(dir);
       if (text === undefined) continue; // no package.json: nothing to install
       const manifest = parsePackageJson(text, await readProjectContext(dir));
