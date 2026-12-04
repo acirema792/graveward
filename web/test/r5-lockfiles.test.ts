@@ -75,7 +75,7 @@ describe('detect: pnpm-lock.yaml and yarn.lock', () => {
   });
 
   it('lists both new kinds, with labels, in the accepted-kinds error', () => {
-    expect(ACCEPTED_KINDS).toHaveLength(5);
+    expect(ACCEPTED_KINDS).toHaveLength(7);
     expect(KIND_LABEL['pnpm-lock']).toMatch(/pnpm-lock\.yaml/);
     expect(KIND_LABEL['yarn-lock']).toMatch(/yarn\.lock/);
     const err = detect('hello world!');

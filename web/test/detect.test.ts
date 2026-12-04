@@ -99,7 +99,7 @@ describe('Feature: graveward-web, Property 1: Detection is total and functional'
           expect(r.message.length).toBeGreaterThan(0);
           if (r.kind !== 'github-url') expect(r.specs.length).toBeGreaterThanOrEqual(1);
         } else {
-          expect(r.acceptedKinds.length).toBe(5);
+          expect(r.acceptedKinds.length).toBe(7);
         }
       }),
       { numRuns: 300 }

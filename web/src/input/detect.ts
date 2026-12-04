@@ -13,7 +13,6 @@ import { stripFences } from './strip-fences';
 import {
   ACCEPTED_KINDS,
   KIND_LABEL,
-  LOCKFILE_VARIANT_KINDS,
   type DetectedInput,
   type DetectError,
   type InputKind,
@@ -29,11 +28,7 @@ function plural(n: number, one: string, many = `${one}s`): string {
 }
 
 function helpfulError(reason: string): DetectError {
-  const kinds = ACCEPTED_KINDS.flatMap((k) =>
-    k === 'package-lock' ? [k, ...LOCKFILE_VARIANT_KINDS] : [k]
-  )
-    .map((k) => KIND_LABEL[k])
-    .join('; ');
+  const kinds = ACCEPTED_KINDS.map((k) => KIND_LABEL[k]).join('; ');
   return { acceptedKinds: [...ACCEPTED_KINDS], message: `${reason} Graveward accepts: ${kinds}.` };
 }
 

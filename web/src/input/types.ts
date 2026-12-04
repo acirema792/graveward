@@ -12,16 +12,12 @@ export type InputKind =
 export const ACCEPTED_KINDS: InputKind[] = [
   'package-json',
   'package-lock',
+  'pnpm-lock',
+  'yarn-lock',
   'install-command',
   'spec-list',
   'github-url',
 ];
-
-/**
- * Lockfile variants that sit next to package-lock in the "Graveward accepts" list.
- * DetectError.acceptedKinds keeps naming the five input families above.
- */
-export const LOCKFILE_VARIANT_KINDS: InputKind[] = ['pnpm-lock', 'yarn-lock'];
 
 export const KIND_LABEL: Record<InputKind, string> = {
   'package-json': 'a package.json',
