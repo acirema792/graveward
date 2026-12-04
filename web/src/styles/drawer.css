@@ -74,11 +74,12 @@
 }
 .drawer dl {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 104px 1fr;
   gap: 4px 12px;
   margin: 0;
 }
 .drawer dt {
+  overflow-wrap: normal;
   color: var(--ink-dim);
   font-size: 0.8rem;
   text-transform: uppercase;

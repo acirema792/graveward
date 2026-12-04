@@ -34,4 +34,13 @@ describe('R4-W6b: long tokens such as String.prototype.padStart() wrap at 375 px
     expect(ledger).toMatch(/grid-template-columns:\s*118px minmax\(0,\s*1fr\)/);
     expect(declarations(css('drawer.css'), '.drawer dl')).toMatch(/minmax\(0,\s*1fr\)/);
   });
+
+  it('drawer dt labels never break mid-word and their column fits PROVENANCE', () => {
+    const drawer = css('drawer.css');
+    expect(declarations(drawer, '.drawer dt')).toMatch(/overflow-wrap:\s*normal/);
+    const cols = declarations(drawer, '.drawer dl').match(/grid-template-columns:\s*(\d+)px\s+1fr/);
+    expect(cols).not.toBeNull();
+    // "PROVENANCE" renders about 94 px wide at 0.8rem uppercase with 0.06em tracking.
+    expect(Number(cols![1])).toBeGreaterThanOrEqual(100);
+  });
 });
