@@ -14,7 +14,8 @@ Costume Contest
 ## Links
 - App: https://acirema792.github.io/graveward/
 - Repo: https://github.com/acirema792/graveward
-- Video: _YouTube link_
+- Video: https://youtu.be/uD4dsnvAmJM
+- Blog: https://dev.to/oscar_ariza_7f9e69098e388/my-ai-agent-ran-npm-install-on-a-hijacked-package-heres-the-ward-i-built-with-kiro-to-stop-it-2omf
 - Review in 5 minutes: https://github.com/acirema792/graveward/blob/main/JUDGES.md
 
 ## Built with
