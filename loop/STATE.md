@@ -1,6 +1,6 @@
 # Loop state (read at start of every run, rewritten at end)
 
-Round: 3 closed (2026-12-03 ~17:45 EST). Loop STOPPED: max rounds (3) reached.
+Round: 4 (owner asked for another round after the planned stop; started 2026-12-03 20:55 EST). Code freeze Fri 10:00 EST.
 Baseline @ 6e55c07: gate PASS · 415 tests/39 files · visible 54/54 · held-out 41/41 · false blocks 0/54 · web build OK
 Scores: round 1 = 6.8, round 2 = 7.7, round 3 = 8.0 (target 9.0 not reached; stopped on max rounds and the Fri 10:00 code freeze)
 Budget: Kiro credits used before loop ≈ 50 free + see app.kiro.dev; loop cap 400

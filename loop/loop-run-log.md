@@ -6,3 +6,4 @@
 2026-12-03 14:02 -05 round 1 closed: 16 findings fixed+verified (F9 needed 2 attempts), 1 deferred; merged main: 590 tests, 54/54, 41/41, 0 false blocks
 2026-12-03 15:37 -05 round 2 closed: 11 findings fixed+verified (all first attempt); merged main: 719 tests, 54/54, 41/41 stable x2, 0 false blocks
 2026-12-03 17:34 -05 round 3 closed: score 8.0; 9 findings fixed (2 needed a second attempt); loop stopped at max rounds. main: 778 tests, 54/54, 41/41, 0 false blocks
+2026-12-03 20:55 -05 round 4 opened at the owner's request; baseline @ ac3cf3a: 778 tests, 54/54, 41/41, 0 false blocks; test machinery added to protected paths

@@ -3,6 +3,9 @@ protected:
   - "scripts/gate.mjs"
   - ".kiro/logs/**"
   - "LICENSE"
+  - ".github/workflows/**"
+  - "web/vite.config.ts"
+  - "**/vitest*.config.*"
 maxFiles: 10
 tripwires:
   - "node scripts/gate.mjs"
