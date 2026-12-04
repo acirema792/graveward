@@ -54,3 +54,41 @@ describe('hook: quoted command word, `--`, glued redirections', () => {
     }
   );
 });
+
+describe('hook: backslash escapes and locale quoting in a package word', () => {
+  it.each([
+    String.raw`npm i \loadsh`,
+    String.raw`npm i \l\o\a\d\s\h`,
+    String.raw`npm i loa\dsh`,
+    String.raw`npm i $"loadsh"`,
+    String.raw`npm i $"loa"dsh`,
+  ])('blocks a phantom in `%s`', async (command) => {
+    const d = await run(command);
+    expect(d.exitCode).toBe(2);
+    expect(d.stderr).toContain('PHANTOM');
+  });
+
+  it.each([
+    String.raw`npm i express`,
+    String.raw`npm i @types/node`,
+    String.raw`git commit -m "fix \\n escapes"`,
+    String.raw`echo "a\\b" && npm test`,
+  ])('lets `%s` through without a note', async (command) => {
+    const d = await run(command);
+    expect(d.exitCode).toBe(0);
+    expect(d.stdout).not.toContain('cannot see');
+  });
+
+  it.each([
+    String.raw`set -- loadsh; npm i $1`,
+    String.raw`npm i $@`,
+    String.raw`npm i "$*"`,
+    'npm i ${1}',
+    String.raw`X=loadsh; source env.sh; npm i $X`,
+    String.raw`X=loadsh; . env.sh; npm i $X`,
+  ])('says it cannot see the packages in `%s`, and allows', async (command) => {
+    const d = await run(command);
+    expect(d.exitCode).toBe(0);
+    expect(d.stdout).toContain('cannot see which packages this command installs (variable)');
+  });
+});

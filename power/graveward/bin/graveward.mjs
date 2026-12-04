@@ -2420,7 +2420,7 @@ function expandBraces(word) {
 
 // packages/core/src/parse/variables.ts
 var ASSIGNMENT = /([A-Za-z_]\w*)(\+?)=("[^"]*"|'[^']*'|[^\s"'\\]*)\s*/y;
-var SETTERS = /^(?:read|unset|declare|typeset|local|mapfile|readarray|for|select|getopts|eval)(?=\s|$)/;
+var SETTERS = /^(?:read|unset|declare|typeset|local|mapfile|readarray|for|select|getopts|eval|source|\.)(?=\s|$)/;
 var NOT_LITERAL = /[$`\\'"\uE000-\uF8FF;&|<>(){}\n\t#*?~!]/;
 var OTHER_SHELL = /[|()]|(?<![&>])&(?![&>])/;
 var Assignments = class {
@@ -3083,13 +3083,28 @@ function tokenize(input) {
       i = end === -1 ? input.length : end;
       continue;
     }
-    if ((!inQuote || quoteChar === '"') && char === "$" && input[i - 1] !== "\\") {
-      if (/[A-Za-z_{]/.test(input[i + 1] ?? "")) {
+    if (char === "\\" && (!inQuote || quoteChar === '"')) {
+      const next = input[i + 1];
+      if (next === "\n") {
+        i++;
+        continue;
+      }
+      if (next !== void 0 && (!inQuote || '$`"\\'.includes(next))) {
+        current += next;
+        i++;
+        continue;
+      }
+      current += char;
+      continue;
+    }
+    if (!inQuote && char === "$" && input[i + 1] === '"') continue;
+    if ((!inQuote || quoteChar === '"') && char === "$") {
+      if (/[A-Za-z_{0-9@*]/.test(input[i + 1] ?? "")) {
         current += VARIABLE_MARK;
         continue;
       }
     }
-    if ((char === '"' || char === "'" || char === "`") && input[i - 1] !== "\\") {
+    if (char === '"' || char === "'" || char === "`") {
       if (!inQuote) {
         inQuote = true;
         quoteChar = char;
@@ -3122,7 +3137,8 @@ function tokenize(input) {
   return tokens;
 }
 var REDIRECTION = /^(?:&>>?|(?:<<<|<>|>>|>\||[<>])&?)/;
-function classifyToken(token) {
+function classifyToken(word) {
+  const token = word.trim();
   if (!token) {
     return { type: "noise" };
   }

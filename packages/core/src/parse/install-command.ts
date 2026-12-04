@@ -224,16 +224,37 @@ function tokenize(input: string): string[] {
       continue;
     }
 
-    // A variable that is still in the text is expanded by the shell: its value is not known here
-    if ((!inQuote || quoteChar === '"') && char === '$' && input[i - 1] !== '\\') {
-      if (/[A-Za-z_{]/.test(input[i + 1] ?? '')) {
+    // A backslash escapes the next character. Outside quotes the shell removes it before any
+    // character; inside double quotes only before $ ` " \ and a newline.
+    if (char === '\\' && (!inQuote || quoteChar === '"')) {
+      const next = input[i + 1];
+      if (next === '\n') {
+        i++; // line continuation
+        continue;
+      }
+      if (next !== undefined && (!inQuote || '$`"\\'.includes(next))) {
+        current += next;
+        i++;
+        continue;
+      }
+      current += char; // a lone backslash, or one before an ordinary character in "..."
+      continue;
+    }
+
+    // $"..." is a locale-translated string: the same word as "..."
+    if (!inQuote && char === '$' && input[i + 1] === '"') continue;
+
+    // A variable or positional parameter that is still in the text is expanded by the shell: its
+    // value is not known here
+    if ((!inQuote || quoteChar === '"') && char === '$') {
+      if (/[A-Za-z_{0-9@*]/.test(input[i + 1] ?? '')) {
         current += VARIABLE_MARK;
         continue;
       }
     }
 
     // Handle quotes
-    if ((char === '"' || char === "'" || char === '`') && input[i - 1] !== '\\') {
+    if (char === '"' || char === "'" || char === '`') {
       if (!inQuote) {
         inQuote = true;
         quoteChar = char;
@@ -284,7 +305,9 @@ interface TokenClassification {
 /**
  * Classify a token: package spec, skipped form, or noise.
  */
-function classifyToken(token: string): TokenClassification {
+function classifyToken(word: string): TokenClassification {
+  // An escaped space can leave whitespace at the edge of a word; the name is read without it.
+  const token = word.trim();
   if (!token) {
     return { type: 'noise' };
   }

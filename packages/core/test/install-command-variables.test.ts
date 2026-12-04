@@ -72,3 +72,38 @@ describe('variables in an install command', () => {
     expect(parse(cmd).dynamic).toBeUndefined();
   });
 });
+
+describe('positional parameters and sourced files', () => {
+  it.each([
+    'set -- expresss; npm i $1',
+    'npm i $@',
+    'npm i "$*"',
+    'npm i ${1}',
+    'npm i pre-$1',
+    'X=express; source env.sh; npm i $X',
+    'X=express; . env.sh; npm i $X',
+    'X=express && source ./env.sh && npm i $X',
+  ])('reports %s as unreadable (variable)', (cmd) => {
+    expect(parse(cmd).dynamic).toEqual(['variable']);
+    expect(names(cmd)).toEqual([]);
+  });
+
+  it('still reads a value when no file is sourced', () => {
+    expect(names('X=expresss; echo source; npm i $X')).toEqual(['expresss']);
+  });
+});
+
+describe('backslashes and locale quotes in a package word', () => {
+  it.each([
+    [String.raw`npm i \expresss`, ['expresss']],
+    [String.raw`npm i \e\x\p\r\e\s\s\s`, ['expresss']],
+    [String.raw`npm i expre\sss`, ['expresss']],
+    ['npm i $"expresss"', ['expresss']],
+    ['npm i $"expre"sss', ['expresss']],
+    ['npm i express', ['express']],
+    ['npm i @types/node', ['@types/node']],
+  ])('reads %s as %j', (cmd, expected) => {
+    expect(names(cmd)).toEqual(expected);
+    expect(parse(cmd).dynamic).toBeUndefined();
+  });
+});
