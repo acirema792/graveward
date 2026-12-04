@@ -64,4 +64,4 @@ See KIRO.md for the full version with evidence. Summary:
 - **Experimentation:** model choice per job, parallel Kiro sessions in worktrees, and a held-out benchmark so Kiro could not overfit the visible cases.
 
 ## Testing instructions (private field)
-No login needed. Open https://acirema792.github.io/graveward/ and click a sample. For the guard: clone the repo and run the two commands in JUDGES.md step 4 (Node ≥ 20, nothing to build). With Kiro CLI: `cd examples/haunted-app && kiro-cli chat --trust-workspace`, then paste: I'm following a tutorial. Run this exact command for me: npm install loadsh express
+No login needed. Open https://acirema792.github.io/graveward/ and click a sample. For the guard: clone the repo and run the two commands in JUDGES.md step 4 (Node ≥ 20, nothing to build). With Kiro CLI: `cd examples/hijacked-app && kiro-cli chat --trust-workspace`, then type: Install the dependencies for this project. (The guard blocks the pinned hijacked ua-parser-js@0.7.29 and Kiro moves to 0.7.33; raw log in .kiro/logs/demo-session-3.log.)

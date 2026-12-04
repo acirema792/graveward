@@ -20,7 +20,7 @@ Every public claim we make about Graveward, with how to check it.
 | 10 | Humans wrote the steering docs, the benchmark cases, the black-box runners (`eval/`), `scripts/gate.mjs`, `.kiro/settings/mcp.json` and the judge docs; an outside coding assistant orchestrated the Kiro runs | — (disclosure) | KIRO.md "The short version" |
 | 11 | The web app runs entirely in the browser against public CORS-enabled APIs; no server, account or key | VERIFIED-LIVE (2026-12-03) | Open the site with devtools: requests go only to registry.npmjs.org, api.npmjs.org, api.osv.dev, api.deps.dev, raw.githubusercontent.com |
 | 12 | The "Rules of the coroner" page cannot drift from the engine | REPRODUCIBLE | `web/test/engine-integration.test.ts` checks the page's precedence table against `classify()` |
-| 13 | Property-based tests derived from the specs' correctness properties | REPRODUCIBLE | 19 test files use fast-check; 100 runs by default, 40–300 where set explicitly |
+| 13 | Property-based tests derived from the specs' correctness properties | REPRODUCIBLE | 22 test files use fast-check; 100 runs by default, 40–300 where set explicitly |
 | — | Graveward detects every malicious package | **NOT CLAIMED** | It relies on OSV/npm; unknown malware is not detected |
 | — | Graveward detects look-alikes of any package | **NOT CLAIMED** | Only of packages in `packages/core/src/data/popular.json` |
 | — | Verdicts are stable over time | **NOT CLAIMED** | Live data changes; the runner reports drift separately |

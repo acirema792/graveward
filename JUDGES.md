@@ -61,7 +61,7 @@ kiro-cli chat --trust-workspace
 
 Kiro runs the command; the hook blocks it (CHANGELING of lodash, a live typosquat with over 10k weekly downloads); Kiro
 reads the reason and installs `lodash` and `express` instead. Kiro sometimes spots the typo itself and never calls npm —
-see [three real sessions](docs/kiro-demo-transcript.md); step 4 shows the guard's behaviour deterministically. The exact payload contract we rely on was verified in a real
+see [four real sessions](docs/kiro-demo-transcript.md); step 4 shows the guard's behaviour deterministically. The exact payload contract we rely on was verified in a real
 Kiro session: [docs/kiro-hook-contract.md](docs/kiro-hook-contract.md).
 
 ## Where each judging criterion is answered

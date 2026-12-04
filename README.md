@@ -32,7 +32,7 @@ Graveward blocked 1 package(s). Do not install them. Use the suggested successor
   - loadsh: CHANGELING (changeling-pattern: Similar to popular package "lodash") Try: lodash
 ```
 
-Kiro reads that, installs `lodash` instead, and tells you why. A hijacked *version* is even sneakier: in [`examples/hijacked-app`](examples/hijacked-app/README.md) the manifest pins `ua-parser-js@0.7.29`; Kiro runs `npm install`, the guard blocks it (CURSED, try 0.7.33) and Kiro moves the pin ([raw log](.kiro/logs/demo-session-3.log)). Careful agents sometimes catch a bad name on their own; Graveward makes it deterministic for every model and every session ([three real sessions, reported as they happened](docs/kiro-demo-transcript.md)). Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
+Kiro reads that, installs `lodash` instead, and tells you why. A hijacked *version* is even sneakier: in [`examples/hijacked-app`](examples/hijacked-app/README.md) the manifest pins `ua-parser-js@0.7.29`; Kiro runs `npm install`, the guard blocks it (CURSED, try 0.7.33) and Kiro moves the pin ([raw log](.kiro/logs/demo-session-3.log)). Careful agents sometimes catch a bad name on their own; Graveward makes it deterministic for every model and every session ([four real sessions, reported as they happened](docs/kiro-demo-transcript.md)). Try it yourself in [`examples/haunted-app`](examples/haunted-app/README.md).
 
 ## The verdicts (the spooky names *are* the function)
 
@@ -129,7 +129,7 @@ bin/           committed single-file bundles of the CLI and the MCP server
 examples/      haunted-app: a Kiro workspace guarded by Graveward
 ```
 
-Development: `npm install && npm run build --workspaces --if-present && node scripts/gate.mjs`. After changing `packages/`, run `npm run bundle` and commit `bin/`.
+Development: `npm install && npm run build --workspaces --if-present && node scripts/gate.mjs` (build before `npx vitest --run`: the tests import the built workspace packages). After changing `packages/`, run `npm run bundle` and commit `bin/`.
 
 ## License
 
