@@ -61,7 +61,7 @@ we ran a probe hook in a real Kiro session: the shell tool arrives as `tool_name
 
 ## Property-based testing
 
-The design's correctness properties became fast-check suites (22 test files; 100 runs by default, 40–300 where set
+The design's correctness properties became fast-check suites (27 test files; 100 runs by default, 40–300 where set
 explicitly). What is actually property-tested: the three parsers never throw on arbitrary strings; every package named
 in an install command is either parsed or reported as skipped; specs round-trip through format/parse; a registry 404 is
 PHANTOM unless a malicious advisory exists; any malicious advisory yields CURSED/BLOCK regardless of other facts;
