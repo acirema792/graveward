@@ -1,7 +1,7 @@
 {
   "sampleId": "hallucinated-installs",
   "title": "An agent's hallucinated installs",
-  "recordedAt": "2026-12-03",
+  "recordedAt": "2026-12-04",
   "input": "npm install nodemailer-pro react-dom-utils-extra express-jwt-auth-middleware-pro lodahs expresss zod",
   "results": [
     {

@@ -14,3 +14,4 @@
 2026-12-04 01:40 -05 verifier E4: E1 REJECT (1000-name popular list blocks react-vis, httperrors, parley, ~1,800 short names; rule 5b fail-open), E2 APPROVE, E3 APPROVE -> direction "wider popular list" CLOSED for the event; E5 (Kiro, attempt 2) ports E2+E3 only
 2026-12-04 02:00 -05 verifier W6: a,c,d,e APPROVE; b REJECT (drawer label broke mid-word) -> W6b2 (Kiro, attempt 2) APPROVE after browser check -> merged
 2026-12-04 02:20 -05 verifier P5: a APPROVE (budget only trips on >=33 unclosed $(; 160 KB 37 s -> 1 ms), b APPROVE (5 changed rows all match bash) -> merged
+2026-12-04 02:40 -05 round 4 closed: 14 findings fixed+verified (W6b and E2/E3 needed a second attempt), E1 rejected and closed; main: 910 tests, 54/54, 41/41 stable x2, 0 false blocks, real-world 0 BLOCK in 1,518 packages

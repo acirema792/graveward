@@ -1,16 +1,18 @@
 # Loop state (read at start of every run, rewritten at end)
 
-Round: 4 (owner asked for another round after the planned stop; started 2026-12-03 20:55 EST). Code freeze Fri 10:00 EST.
-Baseline @ 6e55c07: gate PASS · 415 tests/39 files · visible 54/54 · held-out 41/41 · false blocks 0/54 · web build OK
-Scores: round 1 = 6.8, round 2 = 7.7, round 3 = 8.0 (target 9.0 not reached; stopped on max rounds and the Fri 10:00 code freeze)
-Budget: Kiro credits used before loop ≈ 50 free + see app.kiro.dev; loop cap 400
+Round: 4 closed 2026-12-04 02:40 EST (owner asked for a fourth round). Code freeze Fri 10:00 EST: no more code rounds.
+Main @ round-4 close: gate PASS · 910 tests/84 files · visible 54/54 · held-out 41/41 (stable x2) · false blocks 0/54 · real-world 0 BLOCK (308 controls + react-scripts 1,210) · web build OK
+Scores: round 1 = 6.8, round 2 = 7.7, round 3 = 8.0, round 4 (pre-fix noise pair) = 8.2 / 8.1 → noise ≈ ±0.1; target 9.0 not reached; stopped on max rounds + freeze
+Budget: Kiro credits — see app.kiro.dev; loop cap 400
 Code freeze: Fri 2026-12-04 10:00 EST
 
 ## Open findings
-- Not done (deliberately): R3-8 transposition distance (needs a full re-verification), R3-9 publish to npm (outward action, after the event), R3-10 PostFileSave scans the saved file / catalog: resolution, R2-10 bare installs behind wrappers/subshells, F15(c) vitest major upgrade.
+- Not done (deliberately): R3-9 publish to npm (outward action, after the event), R3-10 PostFileSave scans the saved file / catalog: resolution, F15(c) vitest major upgrade.
+- Known hook gaps (pre-existing, found by the P4/P5 verifiers): ANSI-C quoting `$'it\'s'`, an odd number of `"` inside a commit heredoc, `bash -c` with escaped substitutions, substitutions inside an unquoted heredoc. Variables (`npm i $PKGS`) are not flagged.
+- Known false positives: oji (68/wk), jio (49/wk) look like joi (BENCHMARK.md).
 
 ## Watch list
-- Real-world control rerun on merged main (react-scripts included) running.
+- Live site after the push: summary copy, 375 px layouts, hash dig.
 
 ## Waiting on a human (Escalations)
 - F15(c) vitest 1.x -> 3.2.6 (GHSA-5xrq-8626-4rwp, dev-only): deferred past the deadline; our own guard flags it as ZOMBIE (noted in KIRO.md).
@@ -21,6 +23,7 @@ Code freeze: Fri 2026-12-04 10:00 EST
 - 2026-12-03 13:40 F10: approved 'sample click starts the dig' as product behaviour; Kiro amended spec Req 7.3 / Property 14 to match (bbe732f).
 
 ## Closed directions
+- Round 4 fixed and verified: R4-W1..W4, R4-P1, R4-W6a..e (W6b 2 attempts), R4-P5a, R4-P5b, R4-E2+E3 (2 attempts, via E5). Closed: R4-E1 wider popular list (blocks real packages; react-vis, httperrors, parley) — not before the event.
 - Round 1 fixed and verified: L1, F1, F2, F3, F5, F6, F7, F8, F9 (2 attempts), F10, F11, F12, F13, F14, F15(a,b). Deferred: F15(c) vitest major upgrade.
 - Round 3 fixed and verified: R3-1, R3-2 (2 attempts), R3-3, R3-4, R3-5, R3-6, R3-7a, R3-7b, R3-flake (2 attempts).
 - Round 2 fixed and verified: R2-1, R2-2, R2-3, R2-4, R2-5, R2-6, R2-7, R2-9, R2-11, R2-12a, L2.
