@@ -21,7 +21,7 @@ numbered in order. Nothing below is reconstructed from memory.
 | **Spec mode** (`--mode spec`) | Requirements-first spec with an approval gate (we approved with one correction), and a Quick Spec in one pass | `.kiro/specs/graveward-core/`, `.kiro/specs/graveward-web/` |
 | **Bugfix spec** | Turning benchmark failures into a root-caused, test-pinned fix | `.kiro/specs/graveward-classify-bugfix/bugfix.md` |
 | **Parallel sessions in git worktrees** | Web UI, agent integrations and a bugfix ran as three Kiro sessions at once; later four audit-fix sessions | merge commits `0fba7ff` (integrations), `e232591` (web) |
-| **Model choice per job** | Haiku 4.5 / Qwen3 Coder Next on the free tier, then Sonnet 5.5 for UI and tricky fixes, Haiku 5.5 for integrations | run logs, `--model` in each launcher |
+| **Model choice per job** | Haiku 4.5 / Qwen3 Coder Next on the free tier, then Sonnet 5.5 for UI and tricky fixes, Haiku 5.5 for integrations | [docs/kiro-runs.md](docs/kiro-runs.md) (reconstructed from the launch commands; Kiro's logs don't record the model), `scripts/kiro-run.sh` |
 | Kiro Web | Not used: needs a paid tier we did not have during the build | — |
 
 ## Spec-driven development vs vibe coding
