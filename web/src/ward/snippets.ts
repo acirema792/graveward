@@ -16,7 +16,7 @@ export const HOOK_JSON = JSON.stringify(
         trigger: 'PreToolUse',
         matcher: 'shell',
         action: { type: 'command', command: 'node .kiro/graveward.mjs hook' },
-        timeout: 60,
+        timeout: 30,
       },
     ],
   },

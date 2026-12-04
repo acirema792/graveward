@@ -74,8 +74,8 @@ export const Ledger = forwardRef<HTMLDivElement, LedgerProps>(function Ledger(
       <div className="table-wrap">
         <table className="ledger-table" aria-describedby={captionId}>
           <caption id={captionId} className="visually-hidden">
-            Every checked package with its verdict, action, evidence and resurrection path. Activate
-            a row to open its autopsy.
+            Every checked package with its verdict, action, evidence and the resurrection path or
+            alternative. Activate a row to open its autopsy.
           </caption>
           <thead>
             <tr>
@@ -124,8 +124,20 @@ export const Ledger = forwardRef<HTMLDivElement, LedgerProps>(function Ledger(
                   <td className="cell-evidence" data-label="Evidence">
                     {row.evidence}
                   </td>
-                  <td className="cell-successor" data-label="Resurrection">
-                    {row.successor || <span className="muted">none known</span>}
+                  <td
+                    className="cell-successor"
+                    data-label={row.result.action === 'ALLOW' ? 'Alternative' : 'Resurrection'}
+                  >
+                    {row.successor ? (
+                      <>
+                        {row.result.action === 'ALLOW' && (
+                          <span className="cell-tag muted">Alternative </span>
+                        )}
+                        {row.successor}
+                      </>
+                    ) : (
+                      <span className="muted">none known</span>
+                    )}
                   </td>
                 </tr>
               );

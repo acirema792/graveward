@@ -1,6 +1,7 @@
 import { thresholds } from '../engine';
 import { PRECEDENCE, THRESHOLD_DOCS, formatThreshold } from '../results/precedence';
 import { SHAPE_NAME, SHAPE_OF, VERDICT_BLURB, VERDICT_ORDER } from '../results/verdicts';
+import { withArticle } from '../components/autopsy-drawer';
 import { VerdictBadge } from '../components/verdict-badge';
 
 export function RulesPage() {
@@ -88,7 +89,7 @@ export function RulesPage() {
             <VerdictBadge verdict={v} />
             <span>
               {VERDICT_BLURB[v]}{' '}
-              <span className="muted">Marked by a {SHAPE_NAME[SHAPE_OF[v]]}.</span>
+              <span className="muted">Marked by {withArticle(SHAPE_NAME[SHAPE_OF[v]])}.</span>
             </span>
           </li>
         ))}

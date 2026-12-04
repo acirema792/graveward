@@ -62,7 +62,14 @@ describe('Feature: graveward-web, Property 6: Summary counts equal ledger counts
         }
         expect(sum).toBe(results.length);
         const digits = verdictOfTheNight(s).match(/\d+/g)!.map(Number);
-        expect(digits).toEqual([s.block, s.warn]);
+        const named = results.filter((r) => r.action === 'BLOCK' && r.successor).length;
+        expect(s.named).toBe(named);
+        // BLOCK, then the blocked rows naming an alternative, then WARN (a 0 beside blocked rows is not repeated).
+        expect(digits).toEqual([
+          s.block,
+          ...(named > 0 ? [named] : []),
+          ...(s.warn > 0 || s.block === 0 ? [s.warn] : []),
+        ]);
         expect(s.block).toBe(results.filter((r) => r.action === 'BLOCK').length);
         expect(s.warn).toBe(results.filter((r) => r.action === 'WARN').length);
       }),
