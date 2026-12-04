@@ -23779,6 +23779,16 @@ var EMPTY_COMPLETION_RESULT = {
 // packages/mcp/src/tools.ts
 import { isAbsolute, relative, resolve, basename } from "node:path";
 
+// packages/core/src/parse/dynamic.ts
+var SUBSTITUTION_MARK = "\uE000";
+var BACKTICK_MARK = "\uE001";
+var XARGS_MARK = "\uE002";
+var REASONS = {
+  [SUBSTITUTION_MARK]: "command substitution",
+  [BACKTICK_MARK]: "backticks",
+  [XARGS_MARK]: "xargs"
+};
+
 // packages/core/src/parse/npm-spec.ts
 function parseSpec(rawSpec) {
   if (!rawSpec || typeof rawSpec !== "string") {

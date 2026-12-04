@@ -150,8 +150,9 @@ export async function decideHook(
 
   try {
     const startDir = startDirectory(payload, options.cwd ?? process.cwd());
+    const parsed = parseInstallCommand(command);
     const named = await dropLocalRunners(
-      parseInstallCommand(command).specs,
+      parsed.specs,
       startDir,
       options.hasLocalBin ?? hasLocalBinOnDisk
     );
@@ -167,12 +168,12 @@ export async function decideHook(
     for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === undefined) continue; // no package.json: nothing to install
-      const parsed = parsePackageJson(text, await readProjectContext(dir));
-      if (parsed.error) {
-        notes.push(`Graveward error: ${join(dir, 'package.json')}: ${parsed.error}\n`);
+      const manifest = parsePackageJson(text, await readProjectContext(dir));
+      if (manifest.error) {
+        notes.push(`Graveward error: ${join(dir, 'package.json')}: ${manifest.error}\n`);
         continue;
       }
-      for (const spec of parsed.specs) {
+      for (const spec of manifest.specs) {
         if (seen.has(spec.rawSpec)) continue;
         seen.add(spec.rawSpec);
         specs.push(spec);
@@ -180,16 +181,37 @@ export async function decideHook(
       }
     }
 
+    const failClosed = (options.env ?? process.env)[FAIL_CLOSED_ENV] === '1';
+    const blind = blindNote(parsed.dynamic);
     if (specs.length === 0) {
-      return notes.length ? { exitCode: 0, stdout: '', stderr: notes.join('') } : ALLOW;
+      const empty = withBlindNote(ALLOW, blind, failClosed);
+      return notes.length ? { ...empty, stderr: notes.join('') + empty.stderr } : empty;
     }
     const results = await checkSpecs(specs, makeDataSource(), { concurrency: CONCURRENCY });
-    const failClosed = (options.env ?? process.env)[FAIL_CLOSED_ENV] === '1';
-    const decision = toDecision(results, origins, failClosed);
+    const decision = withBlindNote(toDecision(results, origins, failClosed), blind, failClosed);
     return notes.length ? { ...decision, stderr: notes.join('') + decision.stderr } : decision;
   } catch (error) {
     return failOpen(error instanceof Error ? error.message : String(error));
   }
+}
+
+/** The line for an install whose package names are not in the command text (xargs, `$(...)`, ...). */
+function blindNote(reasons: string[] | undefined): string {
+  return reasons?.length
+    ? `Graveward cannot see which packages this command installs (${reasons.join(', ')}); ` +
+        'check them with graveward check before installing.\n'
+    : '';
+}
+
+/**
+ * Add the blind-install line to a decision: on STDOUT when the command runs, on stderr when it is
+ * blocked, and a block of its own when `failClosed` is set.
+ */
+function withBlindNote(decision: HookDecision, note: string, failClosed: boolean): HookDecision {
+  if (!note) return decision;
+  if (decision.exitCode === 2) return { ...decision, stderr: decision.stderr + note };
+  if (failClosed) return { exitCode: 2, stdout: '', stderr: decision.stdout + note };
+  return { ...decision, stdout: decision.stdout + note };
 }
 
 function failOpen(reason: string): HookDecision {

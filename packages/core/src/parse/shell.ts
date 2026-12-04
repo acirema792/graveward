@@ -6,6 +6,8 @@
  * Pure string functions: no Node built-ins, runs in the browser.
  */
 
+import { XARGS_MARK, maskSubstitutions } from './dynamic.js';
+
 const MAX_DEPTH = 4;
 
 /** True when index `idx` of `line` is outside single and double quotes. */
@@ -187,10 +189,11 @@ function skipWrapperArguments(name: string, wrapper: Wrapper, text: string): str
 /**
  * Remove what comes before the command: shell keywords, VAR=value assignments, and wrapper
  * commands (sudo, env, nice, timeout, xargs, ...) with their options. A wrapper may be given by
- * path (`/usr/bin/env`).
+ * path (`/usr/bin/env`). `xargs` is true when one of the wrappers was xargs, which adds names.
  */
-function stripLeading(command: string): string {
+function stripLeading(command: string): { command: string; xargs: boolean } {
   let rest = command;
+  let xargs = false;
   for (;;) {
     const m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
     if (m) {
@@ -199,7 +202,8 @@ function stripLeading(command: string): string {
     }
     const taken = takeWord(rest);
     const name = taken ? baseName(taken[0]) : '';
-    if (!taken || !Object.hasOwn(WRAPPERS, name)) return rest;
+    if (!taken || !Object.hasOwn(WRAPPERS, name)) return { command: rest, xargs };
+    if (name === 'xargs') xargs = true;
     rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
   }
 }
@@ -225,25 +229,29 @@ const SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 export function findManagerCalls(input: string, depth = 0): string[] {
   if (depth > MAX_DEPTH) return [];
   const found: string[] = [];
-  for (const part of splitCommands(stripHeredocs(input))) {
-    // The shell removes quotes and backslashes from the command word: `\npm`, `'npm'` and
-    // `n"pm"` all run npm.
-    const command = unquoteCommandWord(stripLeading(part));
-    const runner = RUNNER.exec(command);
-    if (runner) {
-      found.push(runner[1] + command.slice(runner[0].length));
-    } else if (SHELL.test(command)) {
-      const words = unquotedWords(command);
-      const flag = words.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
-      if (flag !== -1 && words[flag + 1] !== undefined) {
-        found.push(...findManagerCalls(words[flag + 1], depth + 1));
-      }
-    } else if (/^eval(?=\s)/.test(command)) {
-      found.push(...findManagerCalls(unquotedWords(command).slice(1).join(' '), depth + 1));
-    } else if (/^(?:echo|printf)(?=\s)/.test(command)) {
-      // The text is not run, but $(...) and backticks inside double quotes are.
-      for (const sub of command.matchAll(/\$\(([^()]*)\)|`([^`]*)`/g)) {
-        found.push(...findManagerCalls(sub[1] ?? sub[2], depth + 1));
+  // The commands inside `$(...)` and backticks are searched in the same pass, after the outer one.
+  const texts = [input];
+  for (let t = 0; t < texts.length; t++) {
+    const { masked, inners } = maskSubstitutions(stripHeredocs(texts[t]));
+    texts.push(...inners);
+    for (const part of splitCommands(masked)) {
+      // The shell removes quotes and backslashes from the command word: `\npm`, `'npm'` and
+      // `n"pm"` all run npm.
+      const leading = stripLeading(part);
+      const command = unquoteCommandWord(leading.command);
+      const runner = RUNNER.exec(command);
+      if (runner) {
+        // xargs appends the names it reads from its input: mark the place where they go.
+        const tail = leading.xargs ? ` ${XARGS_MARK}` : '';
+        found.push(runner[1] + command.slice(runner[0].length) + tail);
+      } else if (SHELL.test(command)) {
+        const words = unquotedWords(command);
+        const flag = words.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
+        if (flag !== -1 && words[flag + 1] !== undefined) {
+          found.push(...findManagerCalls(words[flag + 1], depth + 1));
+        }
+      } else if (/^eval(?=\s)/.test(command)) {
+        found.push(...findManagerCalls(unquotedWords(command).slice(1).join(' '), depth + 1));
       }
     }
   }

@@ -2242,6 +2242,118 @@ var require_semver2 = __commonJS({
 import { readFile as readFile3 } from "node:fs/promises";
 import { dirname as dirname2, resolve as resolve3 } from "node:path";
 
+// packages/core/src/parse/dynamic.ts
+var SUBSTITUTION_MARK = "\uE000";
+var BACKTICK_MARK = "\uE001";
+var XARGS_MARK = "\uE002";
+var REASONS = {
+  [SUBSTITUTION_MARK]: "command substitution",
+  [BACKTICK_MARK]: "backticks",
+  [XARGS_MARK]: "xargs"
+};
+function dynamicReason(word) {
+  for (const ch of word) if (Object.hasOwn(REASONS, ch)) return REASONS[ch];
+  return void 0;
+}
+function closingParen(text, start) {
+  let depth = 1;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "\\") {
+      i++;
+    } else if (ch === "'" || ch === '"') {
+      for (i++; i < text.length && text[i] !== ch; i++) if (ch === '"' && text[i] === "\\") i++;
+    } else if (ch === "(") {
+      depth++;
+    } else if (ch === ")" && --depth === 0) {
+      return i;
+    }
+  }
+  return -1;
+}
+function closingBacktick(text, start) {
+  for (let i = start; i < text.length; i++) {
+    if (text[i] === "\\") i++;
+    else if (text[i] === "`") return i;
+  }
+  return -1;
+}
+function maskSubstitutions(text) {
+  const inners = [];
+  let masked = "";
+  let single = false;
+  let double = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (single) {
+      single = ch !== "'";
+    } else if (ch === "\\") {
+      masked += ch + (text[++i] ?? "");
+      continue;
+    } else if (ch === "'" && !double) {
+      single = true;
+    } else if (ch === '"') {
+      double = !double;
+    } else if (ch === "$" && text[i + 1] === "(" && text[i + 2] !== "(") {
+      const end = closingParen(text, i + 2);
+      if (end !== -1) {
+        inners.push(text.slice(i + 2, end));
+        masked += SUBSTITUTION_MARK;
+        i = end;
+        continue;
+      }
+    } else if (ch === "`") {
+      const end = closingBacktick(text, i + 1);
+      if (end !== -1) {
+        inners.push(text.slice(i + 1, end).replace(/\\`/g, "`"));
+        masked += BACKTICK_MARK;
+        i = end;
+        continue;
+      }
+    }
+    masked += ch;
+  }
+  return { masked, inners };
+}
+var MAX_WORDS = 64;
+var SEQUENCE = /^(?:-?\d+|[A-Za-z])\.\.(?:-?\d+|[A-Za-z])(?:\.\.-?\d+)?$/;
+function braceGroup(word, start) {
+  const commas = [];
+  let depth = 0;
+  for (let i = start; i < word.length; i++) {
+    const ch = word[i];
+    if (ch === "\\") i++;
+    else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) return { end: i, commas };
+    else if (ch === "," && depth === 1) commas.push(i);
+  }
+  return void 0;
+}
+function expandBraces(word) {
+  for (let start = word.indexOf("{"); start !== -1; start = word.indexOf("{", start + 1)) {
+    if (word[start - 1] === "$") continue;
+    const group = braceGroup(word, start);
+    if (!group) continue;
+    const body = word.slice(start + 1, group.end);
+    if (group.commas.length === 0) {
+      if (SEQUENCE.test(body)) return void 0;
+      continue;
+    }
+    const bounds = [start, ...group.commas, group.end];
+    const tails = expandBraces(word.slice(group.end + 1));
+    if (!tails) return void 0;
+    const out = [];
+    for (let k = 0; k + 1 < bounds.length; k++) {
+      const alternatives = expandBraces(word.slice(bounds[k] + 1, bounds[k + 1]));
+      if (!alternatives) return void 0;
+      for (const a of alternatives) for (const t of tails) out.push(word.slice(0, start) + a + t);
+      if (out.length > MAX_WORDS) return void 0;
+    }
+    return out;
+  }
+  return [word];
+}
+
 // packages/core/src/parse/shell.ts
 var MAX_DEPTH = 4;
 function outsideQuotes(line, idx) {
@@ -2383,6 +2495,7 @@ function skipWrapperArguments(name, wrapper, text) {
 }
 function stripLeading(command) {
   let rest = command;
+  let xargs = false;
   for (; ; ) {
     const m = KEYWORD.exec(rest) ?? ASSIGNMENT.exec(rest);
     if (m) {
@@ -2391,7 +2504,8 @@ function stripLeading(command) {
     }
     const taken = takeWord(rest);
     const name = taken ? baseName(taken[0]) : "";
-    if (!taken || !Object.hasOwn(WRAPPERS, name)) return rest;
+    if (!taken || !Object.hasOwn(WRAPPERS, name)) return { command: rest, xargs };
+    if (name === "xargs") xargs = true;
     rest = skipWrapperArguments(name, WRAPPERS[name], taken[1]);
   }
 }
@@ -2406,22 +2520,25 @@ var SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 function findManagerCalls(input, depth = 0) {
   if (depth > MAX_DEPTH) return [];
   const found = [];
-  for (const part of splitCommands(stripHeredocs(input))) {
-    const command = unquoteCommandWord(stripLeading(part));
-    const runner = RUNNER.exec(command);
-    if (runner) {
-      found.push(runner[1] + command.slice(runner[0].length));
-    } else if (SHELL.test(command)) {
-      const words2 = unquotedWords(command);
-      const flag = words2.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
-      if (flag !== -1 && words2[flag + 1] !== void 0) {
-        found.push(...findManagerCalls(words2[flag + 1], depth + 1));
-      }
-    } else if (/^eval(?=\s)/.test(command)) {
-      found.push(...findManagerCalls(unquotedWords(command).slice(1).join(" "), depth + 1));
-    } else if (/^(?:echo|printf)(?=\s)/.test(command)) {
-      for (const sub of command.matchAll(/\$\(([^()]*)\)|`([^`]*)`/g)) {
-        found.push(...findManagerCalls(sub[1] ?? sub[2], depth + 1));
+  const texts = [input];
+  for (let t = 0; t < texts.length; t++) {
+    const { masked, inners } = maskSubstitutions(stripHeredocs(texts[t]));
+    texts.push(...inners);
+    for (const part of splitCommands(masked)) {
+      const leading = stripLeading(part);
+      const command = unquoteCommandWord(leading.command);
+      const runner = RUNNER.exec(command);
+      if (runner) {
+        const tail = leading.xargs ? ` ${XARGS_MARK}` : "";
+        found.push(runner[1] + command.slice(runner[0].length) + tail);
+      } else if (SHELL.test(command)) {
+        const words2 = unquotedWords(command);
+        const flag = words2.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
+        if (flag !== -1 && words2[flag + 1] !== void 0) {
+          found.push(...findManagerCalls(words2[flag + 1], depth + 1));
+        }
+      } else if (/^eval(?=\s)/.test(command)) {
+        found.push(...findManagerCalls(unquotedWords(command).slice(1).join(" "), depth + 1));
       }
     }
   }
@@ -2637,13 +2754,21 @@ function parseInstallCommand(command) {
       return { specs: [], skipped: [] };
     }
     const specs = [];
+    const dynamic = /* @__PURE__ */ new Set();
     const skipped = [];
     for (const installCmd of installCommands) {
       const { manager, tokens, runner } = parseCommand(installCmd);
       if (!manager) {
         continue;
       }
-      for (const token of tokens) {
+      const words2 = [];
+      for (const word of tokens) {
+        const reason = dynamicReason(word);
+        const expanded = reason ? void 0 : expandBraces(word);
+        if (expanded) words2.push(...expanded);
+        else dynamic.add(reason ?? "brace expansion");
+      }
+      for (const token of words2) {
         const classified = classifyToken(token);
         if (classified.type === "package") {
           if (classified.value) {
@@ -2679,7 +2804,7 @@ function parseInstallCommand(command) {
         }
       }
     }
-    return { specs, skipped };
+    return dynamic.size > 0 ? { specs, skipped, dynamic: [...dynamic] } : { specs, skipped };
   } catch {
     return { specs: [], skipped: [] };
   }
@@ -2732,6 +2857,9 @@ function parseCommand(input) {
     return { manager: null, tokens: [] };
   }
   if (sub.kind === "create") {
+    if (sub.args[0] && dynamicReason(sub.args[0])) {
+      return { manager: tokens[0], tokens: [sub.args[0]], runner: true };
+    }
     const created = sub.args[0] ? createPackage(sub.args[0]) : void 0;
     return { manager: tokens[0], tokens: created ? [created] : [], runner: true };
   }
@@ -5169,8 +5297,9 @@ async function decideHook(input, makeDataSource, options = {}) {
   }
   try {
     const startDir = startDirectory(payload, options.cwd ?? process.cwd());
+    const parsed = parseInstallCommand(command);
     const named = await dropLocalRunners(
-      parseInstallCommand(command).specs,
+      parsed.specs,
       startDir,
       options.hasLocalBin ?? hasLocalBinOnDisk
     );
@@ -5182,29 +5311,41 @@ async function decideHook(input, makeDataSource, options = {}) {
     for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
       const text = await readManifest(dir);
       if (text === void 0) continue;
-      const parsed = parsePackageJson(text, await readProjectContext(dir));
-      if (parsed.error) {
-        notes.push(`Graveward error: ${join2(dir, "package.json")}: ${parsed.error}
+      const manifest = parsePackageJson(text, await readProjectContext(dir));
+      if (manifest.error) {
+        notes.push(`Graveward error: ${join2(dir, "package.json")}: ${manifest.error}
 `);
         continue;
       }
-      for (const spec of parsed.specs) {
+      for (const spec of manifest.specs) {
         if (seen.has(spec.rawSpec)) continue;
         seen.add(spec.rawSpec);
         specs.push(spec);
         origins.set(spec, join2(dir, "package.json"));
       }
     }
+    const failClosed = (options.env ?? process.env)[FAIL_CLOSED_ENV] === "1";
+    const blind = blindNote(parsed.dynamic);
     if (specs.length === 0) {
-      return notes.length ? { exitCode: 0, stdout: "", stderr: notes.join("") } : ALLOW;
+      const empty = withBlindNote(ALLOW, blind, failClosed);
+      return notes.length ? { ...empty, stderr: notes.join("") + empty.stderr } : empty;
     }
     const results = await checkSpecs(specs, makeDataSource(), { concurrency: CONCURRENCY });
-    const failClosed = (options.env ?? process.env)[FAIL_CLOSED_ENV] === "1";
-    const decision = toDecision(results, origins, failClosed);
+    const decision = withBlindNote(toDecision(results, origins, failClosed), blind, failClosed);
     return notes.length ? { ...decision, stderr: notes.join("") + decision.stderr } : decision;
   } catch (error) {
     return failOpen(error instanceof Error ? error.message : String(error));
   }
+}
+function blindNote(reasons) {
+  return reasons?.length ? `Graveward cannot see which packages this command installs (${reasons.join(", ")}); check them with graveward check before installing.
+` : "";
+}
+function withBlindNote(decision, note, failClosed) {
+  if (!note) return decision;
+  if (decision.exitCode === 2) return { ...decision, stderr: decision.stderr + note };
+  if (failClosed) return { exitCode: 2, stdout: "", stderr: decision.stdout + note };
+  return { ...decision, stdout: decision.stdout + note };
 }
 function failOpen(reason) {
   return { exitCode: 0, stdout: "", stderr: `Graveward error: ${reason}

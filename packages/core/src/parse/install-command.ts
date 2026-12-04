@@ -6,11 +6,15 @@
  */
 
 import { ParseResult, Spec } from '../types.js';
+import { dynamicReason, expandBraces } from './dynamic.js';
 import { findManagerCalls } from './shell.js';
 import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
 import { createPackage, parseSubcommand, stripGlobalOptions } from './subcommand.js';
 
-export function parseInstallCommand(command: string): ParseResult {
+/** What was parsed, and why some package names could not be read (xargs, `$(...)`, backticks, brace ranges). */
+export type InstallParse = ParseResult & { dynamic?: string[] };
+
+export function parseInstallCommand(command: string): InstallParse {
   if (!command || typeof command !== 'string') {
     return { specs: [], skipped: [] };
   }
@@ -24,6 +28,7 @@ export function parseInstallCommand(command: string): ParseResult {
     }
 
     const specs: Spec[] = [];
+    const dynamic = new Set<string>();
     const skipped: Array<{ raw: string; reason: 'local-path' | 'git-url' | 'tarball' | 'file:' }> =
       [];
 
@@ -36,8 +41,18 @@ export function parseInstallCommand(command: string): ParseResult {
         continue;
       }
 
+      // A list in braces is read as the names it expands to; names from a substitution or xargs
+      // are not in the text.
+      const words: string[] = [];
+      for (const word of tokens) {
+        const reason = dynamicReason(word);
+        const expanded = reason ? undefined : expandBraces(word);
+        if (expanded) words.push(...expanded);
+        else dynamic.add(reason ?? 'brace expansion');
+      }
+
       // Parse each token
-      for (const token of tokens) {
+      for (const token of words) {
         const classified = classifyToken(token);
 
         if (classified.type === 'package') {
@@ -76,7 +91,7 @@ export function parseInstallCommand(command: string): ParseResult {
       }
     }
 
-    return { specs, skipped };
+    return dynamic.size > 0 ? { specs, skipped, dynamic: [...dynamic] } : { specs, skipped };
   } catch {
     // Never throw; return empty result
     return { specs: [], skipped: [] };
@@ -158,6 +173,9 @@ function parseCommand(input: string): CommandParse {
     return { manager: null, tokens: [] };
   }
   if (sub.kind === 'create') {
+    if (sub.args[0] && dynamicReason(sub.args[0])) {
+      return { manager: tokens[0], tokens: [sub.args[0]], runner: true };
+    }
     const created = sub.args[0] ? createPackage(sub.args[0]) : undefined;
     return { manager: tokens[0], tokens: created ? [created] : [], runner: true };
   }
