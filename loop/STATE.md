@@ -6,7 +6,7 @@ Scores: round 1 = 6.8, round 2 = 7.7, round 3 = 8.0, round 4 (pre-fix noise pair
 Budget: Kiro credits — see app.kiro.dev; loop cap 400
 Code freeze: lifted by the owner for round 5; code cutoff Fri 14:00 EST (see loop-constraints.md)
 
-## Round 5 (in progress, 2026-12-04)
+## Round 5 (closed 13:37 EST 2026-12-04; code cutoff reached)
 - R5-1 claims ledger (FACTS.md + test/claims-ledger.test.ts): done, 616db76.
 - Field mode: 12 rivals swept; blind panel of 5 (one hostile skeptic) on 13 shuffled packets, loop/audits/panel-r5/. Our mean 35.2/50 (36, 36, 37, 31, 36); leader 41.0. Every judge: biggest lift = the video (Presentation capped at 3). Same-idea rival (Banshee): all 5 judges rank us above it. Costume: 3 of 5 picked a rival whose 'every spooky element is a measurement'; R5-2 says ours is (60563d7).
 - Merged and verified: R5-H1..H3 (af2297b), R5-H4a-d (0a90fb7), R5-L1..L3 + L2b (a58ce09). Main: gate PASS, 1091 tests / 95 files, visible 54/54, held-out 41/41, false blocks 0/29 and 0/25 (re-run 12:2x EST, not committed: eval results are protected).

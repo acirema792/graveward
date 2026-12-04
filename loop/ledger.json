@@ -286,6 +286,86 @@
       "finding": "R4-P5b",
       "action": "Kiro P5 05d4311: shell comments",
       "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-1",
+      "action": "claims ledger FACTS.md + test 616db76",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-2",
+      "action": "panel: costume-is-measurement docs 60563d7",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-3",
+      "action": "pitch Q&A differentiation d02c0ec",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-H1",
+      "action": "Kiro 399b631 ANSI-C quoting",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-H2",
+      "action": "Kiro d445963 variables",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-H3",
+      "action": "Kiro 43633a3 escaped bash -c",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-H4",
+      "action": "Kiro 74ec6e6 backslash, $\"\", positional, source",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-L1",
+      "action": "Kiro run 1: server connection reset",
+      "outcome": "failure",
+      "error": "ServerConnectionResetError"
+    },
+    {
+      "round": 5,
+      "finding": "R5-L1",
+      "action": "Kiro 9fa996f pnpm/yarn parsers",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-L2",
+      "action": "Kiro 6c3536e web: ACCEPTED_KINDS kept at 5",
+      "outcome": "failure",
+      "error": "verifier ESCALATE: workaround for a test"
+    },
+    {
+      "round": 5,
+      "finding": "R5-L2b",
+      "action": "b0e100a list all 7 kinds (owner approved 5 -> 7)",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-L3",
+      "action": "Kiro 995a225 CLI scan lockfiles",
+      "outcome": "success"
+    },
+    {
+      "round": 5,
+      "finding": "R5-4",
+      "action": "docs: lockfile table, fs known case d6a2106",
+      "outcome": "success"
     }
   ]
 }
