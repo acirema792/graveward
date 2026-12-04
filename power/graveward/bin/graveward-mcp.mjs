@@ -23788,6 +23788,7 @@ var REASONS = {
   [BACKTICK_MARK]: "backticks",
   [XARGS_MARK]: "xargs"
 };
+var MAX_COMMAND_LENGTH = 64 * 1024;
 
 // packages/core/src/parse/npm-spec.ts
 function parseSpec(rawSpec) {

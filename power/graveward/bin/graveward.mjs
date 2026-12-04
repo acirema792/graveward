@@ -2255,6 +2255,17 @@ function dynamicReason(word) {
   for (const ch of word) if (Object.hasOwn(REASONS, ch)) return REASONS[ch];
   return void 0;
 }
+var MAX_COMMAND_LENGTH = 64 * 1024;
+var SCAN_BUDGET_FACTOR = 32;
+var ParseLimitError = class extends Error {
+};
+function scanBudget(commandLength) {
+  return { left: SCAN_BUDGET_FACTOR * commandLength + 1024 };
+}
+function spend(budget, text, start, end) {
+  budget.left -= (end === -1 ? text.length : end) - start;
+  if (budget.left < 0) throw new ParseLimitError("command too deeply nested");
+}
 function closingParen(text, start) {
   let depth = 1;
   for (let i = start; i < text.length; i++) {
@@ -2278,7 +2289,7 @@ function closingBacktick(text, start) {
   }
   return -1;
 }
-function maskSubstitutions(text) {
+function maskSubstitutions(text, budget = scanBudget(text.length)) {
   const inners = [];
   let masked = "";
   let single = false;
@@ -2296,6 +2307,7 @@ function maskSubstitutions(text) {
       double = !double;
     } else if (ch === "$" && text[i + 1] === "(" && text[i + 2] !== "(") {
       const end = closingParen(text, i + 2);
+      spend(budget, text, i + 2, end);
       if (end !== -1) {
         inners.push(text.slice(i + 2, end));
         masked += SUBSTITUTION_MARK;
@@ -2304,6 +2316,7 @@ function maskSubstitutions(text) {
       }
     } else if (ch === "`") {
       const end = closingBacktick(text, i + 1);
+      spend(budget, text, i + 1, end);
       if (end !== -1) {
         inners.push(text.slice(i + 1, end).replace(/\\`/g, "`"));
         masked += BACKTICK_MARK;
@@ -2356,35 +2369,46 @@ function expandBraces(word) {
 
 // packages/core/src/parse/shell.ts
 var MAX_DEPTH = 4;
-function outsideQuotes(line, idx) {
-  let quote = "";
-  for (let i = 0; i < idx; i++) {
-    const ch = line[i];
-    if (quote) {
-      if (ch === "\\" && quote === '"') i++;
-      else if (ch === quote) quote = "";
-    } else if (ch === '"' || ch === "'") {
-      quote = ch;
-    } else if (ch === "\\") {
-      i++;
-    }
+var QuoteScan = class {
+  constructor(line) {
+    this.line = line;
   }
-  return !quote;
-}
+  quote = "";
+  pos = 0;
+  outsideAt(idx) {
+    const line = this.line;
+    for (; this.pos < idx; this.pos++) {
+      const ch = line[this.pos];
+      if (this.quote) {
+        if (ch === "\\" && this.quote === '"') this.pos++;
+        else if (ch === this.quote) this.quote = "";
+      } else if (ch === '"' || ch === "'") {
+        this.quote = ch;
+      } else if (ch === "\\") {
+        this.pos++;
+      }
+    }
+    return !this.quote;
+  }
+};
 function stripHeredocs(command) {
   const lines = command.split("\n");
   const out = [];
+  const unterminated = /* @__PURE__ */ new Set();
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
     out.push(line);
     let next = i + 1;
     const marker = /(?<!<)<<(?!<)(-?)\s*(?:'([^']+)'|"([^"]+)"|\\?([A-Za-z_][\w.-]*))/g;
+    const quotes = new QuoteScan(line);
     let m;
     while ((m = marker.exec(line)) !== null) {
-      if (!outsideQuotes(line, m.index)) continue;
+      if (!quotes.outsideAt(m.index)) continue;
       const dash = m[1] === "-";
       const delimiter = m[2] ?? m[3] ?? m[4];
+      const key = (dash ? "-" : "") + delimiter;
+      if (unterminated.has(key)) continue;
       let end = -1;
       for (let k = next; k < lines.length; k++) {
         const text = lines[k].replace(/\r$/, "");
@@ -2394,6 +2418,7 @@ function stripHeredocs(command) {
         }
       }
       if (end !== -1) next = end + 1;
+      else unterminated.add(key);
     }
     i = next;
   }
@@ -2518,11 +2543,14 @@ function unquoteCommandWord(text) {
 var RUNNER = /^(?:\S*\/)?(npm|pnpm|yarn|bun|bunx|npx)(?:@\S*)?(?=\s|$)/;
 var SHELL = /^(?:\S*\/)?(?:sh|bash|zsh|dash)(?=\s)/;
 function findManagerCalls(input, depth = 0) {
+  return findCalls(input, depth, scanBudget(input.length));
+}
+function findCalls(input, depth, budget) {
   if (depth > MAX_DEPTH) return [];
   const found = [];
   const texts = [input];
   for (let t = 0; t < texts.length; t++) {
-    const { masked, inners } = maskSubstitutions(stripHeredocs(texts[t]));
+    const { masked, inners } = maskSubstitutions(stripHeredocs(texts[t]), budget);
     texts.push(...inners);
     for (const part of splitCommands(masked)) {
       const leading = stripLeading(part);
@@ -2535,10 +2563,10 @@ function findManagerCalls(input, depth = 0) {
         const words2 = unquotedWords(command);
         const flag = words2.findIndex((w) => /^-[A-Za-z]*c[A-Za-z]*$/.test(w));
         if (flag !== -1 && words2[flag + 1] !== void 0) {
-          found.push(...findManagerCalls(words2[flag + 1], depth + 1));
+          found.push(...findCalls(words2[flag + 1], depth + 1, budget));
         }
       } else if (/^eval(?=\s)/.test(command)) {
-        found.push(...findManagerCalls(unquotedWords(command).slice(1).join(" "), depth + 1));
+        found.push(...findCalls(unquotedWords(command).slice(1).join(" "), depth + 1, budget));
       }
     }
   }
@@ -2744,9 +2772,13 @@ function createPackage(initializer) {
 }
 
 // packages/core/src/parse/install-command.ts
+var TOO_LARGE = "command too large or too deeply nested to read";
 function parseInstallCommand(command) {
   if (!command || typeof command !== "string") {
     return { specs: [], skipped: [] };
+  }
+  if (command.length > MAX_COMMAND_LENGTH) {
+    return { specs: [], skipped: [], dynamic: [TOO_LARGE] };
   }
   try {
     const installCommands = extractInstallCommands(command);
@@ -2805,7 +2837,8 @@ function parseInstallCommand(command) {
       }
     }
     return dynamic.size > 0 ? { specs, skipped, dynamic: [...dynamic] } : { specs, skipped };
-  } catch {
+  } catch (error) {
+    if (error instanceof ParseLimitError) return { specs: [], skipped: [], dynamic: [TOO_LARGE] };
     return { specs: [], skipped: [] };
   }
 }
@@ -5308,7 +5341,8 @@ async function decideHook(input, makeDataSource, options = {}) {
     const notes = [];
     const seen = new Set(specs.map((s) => s.rawSpec));
     const readManifest = options.readManifest ?? readManifestFromDisk;
-    for (const dir of findBareInstallDirs(stripHeredocs(command), startDir)) {
+    const bareDirs = command.length > MAX_COMMAND_LENGTH ? [] : findBareInstallDirs(stripHeredocs(command), startDir);
+    for (const dir of bareDirs) {
       const text = await readManifest(dir);
       if (text === void 0) continue;
       const manifest = parsePackageJson(text, await readProjectContext(dir));

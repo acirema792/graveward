@@ -21,6 +21,35 @@ export function dynamicReason(word: string): string | undefined {
   return undefined;
 }
 
+/** Longest command the hook reads. Past this it does not parse and reports a blind install. */
+export const MAX_COMMAND_LENGTH = 64 * 1024;
+
+/**
+ * How many characters the substitution scans may read in total, as a multiple of the command
+ * length. Each `$(...)` is scanned to its closing paren, so nesting n levels deep costs about n
+ * times the length: the budget allows 32 levels. It also stops runs of unclosed `$(` and
+ * backticks, whose scans each run to the end of the text.
+ */
+const SCAN_BUDGET_FACTOR = 32;
+
+/** Raised when a command is too deeply nested or too tangled to scan in bounded time. */
+export class ParseLimitError extends Error {}
+
+/** Characters the substitution scans may still read; shared by every scan of one command. */
+export interface ScanBudget {
+  left: number;
+}
+
+export function scanBudget(commandLength: number): ScanBudget {
+  return { left: SCAN_BUDGET_FACTOR * commandLength + 1024 };
+}
+
+/** Pay for a scan that read `text` from `start` up to `end` (-1: to the end); throws when spent. */
+function spend(budget: ScanBudget, text: string, start: number, end: number): void {
+  budget.left -= (end === -1 ? text.length : end) - start;
+  if (budget.left < 0) throw new ParseLimitError('command too deeply nested');
+}
+
 /** Index of the `)` that closes a `$(` whose contents start at `start`, or -1. */
 function closingParen(text: string, start: number): number {
   let depth = 1;
@@ -52,7 +81,10 @@ function closingBacktick(text: string, start: number): number {
  * Replace every `$(...)` and backtick substitution outside single quotes with a marker. `inners`
  * are the commands inside them, which the shell runs. `$((...))` is arithmetic and stays.
  */
-export function maskSubstitutions(text: string): { masked: string; inners: string[] } {
+export function maskSubstitutions(
+  text: string,
+  budget: ScanBudget = scanBudget(text.length)
+): { masked: string; inners: string[] } {
   const inners: string[] = [];
   let masked = '';
   let single = false;
@@ -70,6 +102,7 @@ export function maskSubstitutions(text: string): { masked: string; inners: strin
       double = !double;
     } else if (ch === '$' && text[i + 1] === '(' && text[i + 2] !== '(') {
       const end = closingParen(text, i + 2);
+      spend(budget, text, i + 2, end);
       if (end !== -1) {
         inners.push(text.slice(i + 2, end));
         masked += SUBSTITUTION_MARK;
@@ -78,6 +111,7 @@ export function maskSubstitutions(text: string): { masked: string; inners: strin
       }
     } else if (ch === '`') {
       const end = closingBacktick(text, i + 1);
+      spend(budget, text, i + 1, end);
       if (end !== -1) {
         inners.push(text.slice(i + 1, end).replace(/\\`/g, '`'));
         masked += BACKTICK_MARK;
