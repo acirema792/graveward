@@ -1,0 +1,162 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by reading the constraints and the web code.
+[tool] Read steering docs and web layout
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read constraints, tests, and file layout
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read ledger, rules page, styles
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read layout, results, drawer CSS and ledger model
+[tool] Read focus-related code
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read scene component
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read stone group and card styles
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Find references to the successor column
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write failing test for W6a
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Check installed dependencies
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Install locked dependencies
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run W6a test (expect failure)
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Core needs to be built first (its dist is absent). The gate does `npm run build --workspaces` anyway; I'll build core.
+[tool] Build core and rerun W6a test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Apply W6a CSS fix and rerun test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Build web and run the gate
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Commit W6a
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read drawer CSS top and bottom
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write failing W6b test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Apply W6b CSS fix and rerun test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Harden stone list column and run gate
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Commit W6b
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read rest of ledger model
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write failing W6c test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Implement W6c name breaks
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Wrap name in a span for the grid card
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Fix test expectation and run gate
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Fix test expectation and rerun gate
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Commit W6c
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write failing W6d test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Implement W6d focus return
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Build, gate, commit W6d
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write failing W6e test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Implement W6e header and phone omission
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Build, gate, commit W6e
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+All five findings are fixed, one commit each. I haven't measured widths in a real browser, so please check 375 px and desktop yourself. The new tests assert CSS rules and markup, since jsdom can't measure layout. For each finding, `npm run build -w web` and `node scripts/gate.mjs` passed (exit 0).
+
+| Finding | Commit | Files |
+|---|---|---|
+| R4-W6a | `3f8acb8` | `web/src/styles/ledger.css`, `web/src/styles/pages.css`, `web/test/r4-w6a-rules-overflow.test.tsx` |
+| R4-W6b | `1ee6592` | `web/src/styles/ledger.css`, `web/src/styles/scene.css`, `web/src/styles/drawer.css`, `web/test/r4-w6b-long-tokens.test.ts` |
+| R4-W6c | `91b0b11` | `web/src/results/ledger-model.ts`, `web/src/components/ledger.tsx`, `web/src/styles/ledger.css`, `web/test/r4-w6c-name-breaks.test.tsx` |
+| R4-W6d | `c419b35` | `web/src/components/recorded-preview.tsx`, `web/src/components/graveyard-scene.tsx`, `web/test/r4-w6d-strip-focus.test.tsx` |
+| R4-W6e | `5a14396` | `web/src/results/ledger-model.ts`, `web/src/components/ledger.tsx`, `web/test/r4-w6e-ledger-column.test.tsx` |
+
+- **W6a:** The cause was that the phone card rules in `ledger.css` set `.table-wrap` to `overflow: visible` for every table on the site, including the Rules tables. I scoped them to `.ledger .table-wrap`, so the Rules tables scroll inside their own wrapper. I also added `overflow-wrap: break-word` to `.prose`.
+- **W6b:** Ledger cells, successor cells, the stone cards and the drawer can now break long tokens like `String.prototype.padStart()`. The phone grid columns use `minmax(0, 1fr)` so they can shrink below their longest token.
+- **W6c:** I removed `word-break: break-all` from the package column and gave it `min-width: 16ch`. A new `nameParts()` helper marks break points with `<wbr>`, after `-`, `/` or `.` and before a non-leading `@`. The name sits in a `<span>` so the phone card grid still has one child per cell. One exception: below 640 px the name can still break anywhere as a last resort, so a very long unbreakable name doesn't overflow the card.
+- **W6d:** Stones in the strip can't take focus, so on close focus now goes to the recorded card with the same `data-result-index`. Cards that opened the drawer still get focus back themselves.
+- **W6e:** The column header now reads "Resurrection / alternative". On a phone, ALLOW rows with no successor leave out the cell. On desktop they still show "none known".
+
+**Environment:** `node_modules` was missing, so I ran `npm ci`. Tests also needed `packages/core/dist`, so I built core. Both are gitignored. The workspace has no uncommitted changes apart from the two untracked `.kiro/logs/` files, which I left alone.
+
+real	27m45.618s
+user	9m54.917s
+sys	2m10.938s
+EXIT 0

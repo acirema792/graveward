@@ -1,0 +1,53 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+**R4-W6b2** is committed as `b63e77c`. `npm run build -w web` succeeds and `node scripts/gate.mjs` exits 0. I haven't checked the drawer in a browser at 1280 px or 375 px, so the PROVENANCE fix rests on the CSS and the new test.
+
+- **dt labels:** `.drawer dt` now has `overflow-wrap: normal`, so labels no longer break mid-word.
+- **Label column:** I widened the desktop column from 92 px to 104 px so "PROVENANCE" (about 94 px) fits.
+- **`.drawer`:** it keeps `overflow-wrap: anywhere`, because the existing W6b test asserts it and I can't loosen that. The `dt` override wins for labels, and `dd` values still wrap anywhere.
+- **375 px:** the mobile rule is unchanged (`minmax(0, 1fr)`, single column).
+- **Test:** the new test in `web/test/r4-w6b-long-tokens.test.ts` asserts the `dt` rule is `overflow-wrap: normal` and the label column is at least 100 px.
+- **Optional `<wbr>` after dots:** not done. It would mean splitting the successor text in the component and the tests, which isn't trivial.
+
+Files: `web/src/styles/drawer.css`, `web/test/r4-w6b-long-tokens.test.ts`.
+
+real	7m52.132s
+user	2m42.434s
+sys	0m31.338s
+EXIT 0

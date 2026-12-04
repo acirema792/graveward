@@ -9,3 +9,6 @@
 2026-12-03 20:55 -05 round 4 opened at the owner's request; baseline @ ac3cf3a: 778 tests, 54/54, 41/41, 0 false blocks; test machinery added to protected paths
 2026-12-03 21:10 -05 round 4 audits (noise pair on cbf4bdd): 8.2 and 8.1 -> noise ~ +/-0.1; findings queued to Kiro sessions E4 (engine), P4 (hook), W5 (web)
 2026-12-03 23:21 -05 Kiro sessions done: E4 3 commits (116 min), P4 1 commit (19 min), W5 4 commits (26 min); no protected paths touched; 3 verifiers launched (default REJECT, reward-hacking checks)
+2026-12-03 23:40 -05 verifier W5: 4/4 APPROVE -> merged; pre-existing layout defects queued as W6 (Kiro)
+2026-12-04 00:00 -05 verifier P4: APPROVE (129-case behaviour diff) -> merged; perf + comment bypass queued as P5 (Kiro)
+2026-12-04 01:40 -05 verifier E4: E1 REJECT (1000-name popular list blocks react-vis, httperrors, parley, ~1,800 short names; rule 5b fail-open), E2 APPROVE, E3 APPROVE -> direction "wider popular list" CLOSED for the event; E5 (Kiro, attempt 2) ports E2+E3 only
