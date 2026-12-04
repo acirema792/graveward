@@ -1,0 +1,119 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by checking the repo state and reading the constraints.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Tests fail as expected. Now the source change, plus a tie-break test.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+No `node_modules` exists. I'll install from the lockfile.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Core tests pass. Now the bundles and the gate.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now I'll run the evals and check the live cases.
+[tool] Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Both findings are committed on `r4-E5`, with `popular.json` and rule 5b untouched. The gate exited 0 for each, the core tests pass (367), and I rebuilt the bundles and committed them with each finding.
+
+**R4-E5a** — `6431959`
+- Optimal string alignment distance from dcf6989. `findLookalike` and `detectChangeling` both use it, and the thresholds are unchanged. It includes the OSA property tests.
+- `detectChangeling` now returns the closest popular name, with ties going to the earlier (more popular) entry. I added a closest-name test and a tie test.
+- Files (9): `packages/core/src/rules/changeling.ts`, `packages/core/test/changeling.test.ts`, `packages/core/test/changeling-transposition.test.ts`, `.kiro/specs/graveward-core/requirements.md`, and 4 bundles.
+- The requirements.md edit replaces the "known deviation" note on plain Levenshtein with the OSA note from dcf6989.
+- The failing test came first. The transposition file failed on the missing export, and the closest-name test returned `espree` instead of `express`.
+
+**R4-E5b** — `fc4e89e`
+- Successor chaining from 01858d3, with its tests. For `reqeust` the successor is now "request — itself deprecated; use the built-in fetch (Node >= 18), or undici".
+- Files (7): `packages/core/src/engine.ts`, `packages/core/src/rules/classify.ts`, `packages/core/test/lookalike-successor-chain.test.ts`, and 4 bundles.
+- The failing test came first. Two of its three tests failed before the fix.
+
+Live checks with the built CLI:
+- `raect` is CHANGELING/BLOCK with successor `react`.
+- `axois` is CURSED/BLOCK with successor `axios`.
+- `reqeust` is CHANGELING/BLOCK with the chained successor text above.
+
+Eval, `--runs 1`:
+
+| Run | Passed | Blocked correctly | False blocks | Median ms/case |
+|---|---|---|---|---|
+| Main (`eval/run.mjs`) | 54/54 | 25/25 | 0/29 | 4051 |
+| Holdout (`eval/holdout.yaml`) | 41/41 | 16/16 | 0/25 | 4238 |
+
+Per class, every class was fully correct in both runs. Main: CURSED 14/14, PHANTOM 8/8, CHANGELING 3/3, DECEASED 11/11, ZOMBIE 4/4, DORMANT 6/6, ALIVE 8/8. Holdout: CURSED 9/9, PHANTOM 5/5, CHANGELING 2/2, DECEASED 6/6, ZOMBIE 5/5, DORMANT 6/6, ALIVE 8/8.
+
+I restored `eval/results` with `git checkout`, deleted the new run file it wrote, and removed `/tmp/kiro-e5-holdout`. The only untracked files left are the two `.kiro/logs/` files that were already there.
+
+The workspace had no `node_modules`, so I ran `npm ci` from the lockfile before testing.
+
+real	13m53.282s
+user	7m47.836s
+sys	1m43.949s
+EXIT 0
