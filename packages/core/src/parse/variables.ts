@@ -7,9 +7,9 @@
 
 // One assignment: NAME=value, the value bare or in quotes.
 const ASSIGNMENT = /([A-Za-z_]\w*)(\+?)=("[^"]*"|'[^']*'|[^\s"'\\]*)\s*/y;
-// Words that can change a variable without an assignment.
+// Words that can change a variable without an assignment (`source` and `.` run a file that may).
 const SETTERS =
-  /^(?:read|unset|declare|typeset|local|mapfile|readarray|for|select|getopts|eval)(?=\s|$)/;
+  /^(?:read|unset|declare|typeset|local|mapfile|readarray|for|select|getopts|eval|source|\.)(?=\s|$)/;
 // Characters that make a value more than a plain string once it is pasted into a command.
 const NOT_LITERAL = /[$`\\'"\uE000-\uF8FF;&|<>(){}\n\t#*?~!]/;
 // A pipe, a subshell or a background job runs its assignments in another shell.
