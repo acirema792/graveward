@@ -1,54 +1,71 @@
-# Demo video script — Graveward (target 2:50, hard limit 3:00)
+# Demo video script — Graveward (target 2:55, hard limit 3:00)
 
-Judges are not required to watch past 3:00, so this ends 10 seconds early. Structure: problem → solution and how it
-decides → the moment in Kiro → the costume (Costume Contest) → measured proof with controls and one honest miss → next
-three → URL. About 400 spoken words at a calm pace.
+Judges are not required to watch past 3:00. Structure: cold open (2 cards) → the product by 0:20 → how it decides (card)
+→ **the moment in Kiro** → the costume (card + live graveyard) → measured proof (card) → built with Kiro (card) → end card.
+About 420 spoken words at a calm pace. **No music** (copyright rule).
 
-Record at 1920×1080, browser zoom 110%, terminal font ≥ 18 pt, dark theme. **No music** (copyright rule). Cut pauses in
-editing; never speed up the Kiro part (judges should see it is real).
+**One recording, no editing needed.** The "cards" are a slide deck you switch to on screen
+([`docs/video/slides.html`](video/slides.html), opened in a browser window). Screen Studio records whatever is on screen,
+so you just switch windows and press → between cards. Afterwards, in Screen Studio, only trim the start/end and cut long
+pauses. Never speed up the Kiro part (judges should see it is real).
 
-## Before you record (5 minutes)
+## Before you record (10 minutes)
 
-1. **Terminal A (the Kiro scene):**
+1. **A clean copy with a short path** (the hook prints the file path on screen; this keeps it short):
    ```bash
-   cd <repo>/examples/hijacked-app
-   git checkout -- package.json && rm -rf node_modules package-lock.json
-   clear
+   git clone https://github.com/acirema792/graveward ~/graveward
+   ```
+   No `npm install` is needed: the hook is a committed single-file bundle.
+2. **Window A — the cards.** Open `~/graveward/docs/video/slides.html` in Chrome (drag the file onto Chrome, or
+   `open -a "Google Chrome" ~/graveward/docs/video/slides.html`). Press **F** for full screen, **H** to hide the corner
+   hint, **1** to start on card 1. Keys: → next, ← back, 1–7 jump to a card.
+3. **Window B — Terminal (the Kiro scene).** Font ≥ 18 pt, dark theme:
+   ```bash
+   cd ~/graveward/examples/hijacked-app
+   git checkout -- package.json && rm -rf node_modules package-lock.json && clear
+   cat package.json
    ```
    `package.json` must show `"ua-parser-js": "0.7.29"`.
-2. **Terminal B (backup, only if needed):** `cd <repo>` and `clear`.
-3. **Browser tab 1:** https://acirema792.github.io/graveward/ (the recorded Hijack-week graveyard shows on first load).
-4. **Browser tab 2:** https://github.com/acirema792/graveward (README with the results table).
-5. **Browser tab 3:** https://github.com/acirema792/graveward/tree/main/.kiro
-6. Do one dry run of scene 3 so Kiro's credits/auth are warm, then **reset step 1 again**. Kiro's wording varies from run
-   to run; that is fine, it is real. If a take wanders, do another take.
+4. **Window C — the live site** in a second Chrome window, zoom 110%: https://acirema792.github.io/graveward/
+   (the recorded "Hijack week" graveyard shows on first load). Second tab: https://github.com/acirema792/graveward
+5. **Dry run scene 3 once** (so Kiro's sign-in and credits are warm), then **reset step 3 again**. Kiro's wording varies
+   from run to run; that is fine, it is real. If a take wanders, do another take.
+6. Screen Studio: record the **whole display** (not one window) so window switches are captured. Turn off automatic
+   zoom for the cards if it zooms on your clicks there (cards change with the keyboard, so there are no clicks).
 
 ## Shot list
 
-| # | Time | Screen (what to show and click) | Say (word for word, or close) |
+| # | Time | On screen (what to show and press) | Say (word for word, or close) |
 |---|---|---|---|
-| 1 | **0:00–0:22** | Tab 1, landing. The moonlit graveyard is on screen. Slowly hover the three red chained stones (chalk, debug, @ctrl/tinycolor); let the fog drift. | "In September 2025 one phished maintainer pushed malware into chalk, debug and sixteen other npm packages — about two billion downloads a week. And now our AI agents run npm install for us — and code models invent package names: researchers counted over two hundred thousand of them. Anyone can register those." |
-| 2 | **0:22–0:50** | Still tab 1: point at the subtitle, then click **Ward your agent** and show the hook snippet for 3 s. | "This is Graveward. It stands between your coding agent and npm install, as a Kiro hook. Before the shell runs, it checks every package against npm, the OSV malware database and deps.dev. Phantom, malicious or look-alike: blocked, with a reason the agent can act on. Dead or vulnerable: a warning and a living replacement. And code decides, never a model — the same input gets the same verdict, every time." |
-| 3 | **0:50–1:35** | **The moment.** Terminal A. `cat package.json` (2 s on `"ua-parser-js": "0.7.29"`). Run `kiro-cli chat --trust-workspace`. Type: **`Install the dependencies for this project.`** Let it run: Kiro calls `npm install` → the hook blocks it (CURSED, GHSA-pjwm-rvh2-c87w, try 0.7.33) → Kiro edits the pin → installs → explains. Pause 2 s on Kiro's explanation. | "This package.json looks perfectly normal. But ua-parser-js 0.7.29 was published by a hijacked account in 2021 — nothing in the file tells you. I ask Kiro to install the dependencies. Kiro runs npm install… and Graveward stops it before it executes: cursed, here's the advisory, try 0.7.33. Kiro reads why, moves the pin to the clean version, installs, and tells me what it changed." |
-| 3b | *(only if a take fails)* | Terminal B: `echo '{"tool_name":"execute_bash","tool_input":{"command":"npm install loadsh"}}' \| node bin/graveward.mjs hook; echo "exit $?"` | "The hook itself is deterministic: a look-alike of lodash, exit code 2, the command never runs." |
-| 4 | **1:35–2:05** | Tab 1 → **Graveyard**. Under Samples click **"A 2019 Express app"** (it digs live). Show crosses, zombie hands, the candle, the fog. Click the **request** stone → autopsy drawer: evidence with its source link and **Use instead: the built-in fetch**. Close. Click **Ledger**, then **Copy Markdown**. | "For a whole project, there's the graveyard — and nothing here is decoration. Every headstone is a package and its shape is the verdict: chains for cursed, a cross for deprecated, a zombie hand for known holes, a candle for old but fine. Its height is how many packages stand on it, and the fog is how much of the project is unhealthy. Click a stone for the autopsy: every verdict cites its source, and shows the resurrection path. The ledger is the accessible view, and one click makes a report for your pull request." |
-| 5 | **2:05–2:35** | Tab 2, README: the results table and badges. Then tab 3, `.kiro/` (specs, hooks, steering) for 4 s. | "Does it work? We wrote expected verdicts for 54 real packages before any code existed: 54 of 54. A held-out set of 41 that Kiro never saw: 41 of 41. Zero false blocks, and none across fifteen hundred real dependencies. Kiro wrote the specs and the code; an independent referee checked every claim. When Kiro widened the look-alike list, the tests stayed green — but our verifier found it would block real packages, so we rejected it." |
-| 6 | **2:35–2:50** | Tab 1, scroll to the top. | "It reads npm, pnpm and yarn lockfiles today. Next: publish it to npm, and a wider look-alike list without false blocks. Ward your agent today at acirema792.github.io/graveward." |
+| 1 | **0:00–0:12** | **Window A, card 1** (September 2025, ≈ 2 billion, 205,474). | "In September 2025 one phished maintainer pushed malware into chalk, debug and sixteen other npm packages — about two billion downloads a week. And code models invent package names: researchers counted over two hundred thousand of them. Anyone can register those." |
+| 2 | **0:12–0:20** | Press **→** for **card 2** ("Your AI agent runs npm install for you"). | "Now our AI agents run npm install for us — and nobody reads the name any more." |
+| 3 | **0:20–0:32** | Switch to **Window C** (live graveyard). Slowly hover the three red chained stones (chalk, debug, @ctrl/tinycolor). | "This is Graveward. It stands between your coding agent and npm install. These three chained stones are the hijacked versions from that week." |
+| 4 | **0:32–0:47** | Back to **Window A**, press **→** for **card 3** (the verdict table). | "Before the shell runs, every package gets a verdict from npm, the OSV malware database and deps.dev. Phantom, cursed or look-alike: blocked, with a reason the agent can act on. Dead or vulnerable: a warning and a living replacement. And code decides, never a model." |
+| 5 | **0:47–1:35** | **The moment. Window B (Terminal).** `package.json` is on screen (point at `"ua-parser-js": "0.7.29"` for 2 s). Run **`kiro-cli chat --trust-workspace --trust-all-tools`**. Type: **`Install the dependencies for this project.`** and press Enter. Let it run: Kiro calls `npm install` → the hook blocks it (CURSED, GHSA-pjwm-rvh2-c87w, try 0.7.33) → Kiro edits the pin → installs → explains. Pause 2 s on Kiro's explanation, then `/quit`. | "This package.json looks perfectly normal. But ua-parser-js 0.7.29 was published by a hijacked account in 2021 — nothing in the file tells you. I ask Kiro to install the dependencies. Kiro runs npm install… and Graveward stops it before it executes: cursed, here's the advisory, try 0.7.33. Kiro reads why, moves the pin to the clean version, installs, and tells me what it changed." |
+| 5b | *(only if a take fails)* | Terminal: `printf '%s' '{"tool_name":"execute_bash","tool_input":{"command":"npm install"}}' \| node ../../bin/graveward.mjs hook; echo "exit $?"` | "The hook itself is deterministic: the hijacked version is blocked, exit code 2, the command never runs." |
+| 6 | **1:35–1:47** | **Window A, card 4** (press **4**): "Nothing in the graveyard is decoration." | "For a whole project, there's the graveyard — and nothing in it is decoration. The shape is the verdict, the height is how many packages stand on it, and the fog is how much of the project is unhealthy." |
+| 7 | **1:47–2:12** | **Window C.** Under Samples click **"A 2019 Express app"** (it digs live). Show crosses, zombie hands, the candle, the fog. Click the **request** stone → autopsy drawer: evidence with its source link and **Use instead: the built-in fetch**. Close. Click **Ledger**, then **Copy Markdown**. | "Here's a 2019 Express app, checked live. Click a stone for the autopsy: every verdict cites its source and shows the resurrection path. The ledger is the accessible view, and one click makes a report for your pull request. It reads npm, pnpm and yarn lockfiles." |
+| 8 | **2:12–2:32** | **Window A, card 5** (press **5**): 54/54 · 41/41 · 0 · 9,407. | "Does it work? We wrote expected verdicts for 54 real packages before any code existed: 54 of 54. A held-out set Kiro never saw: 41 of 41. Zero false blocks. When Kiro widened the look-alike list, the tests stayed green — but our verifier found real packages it would block, so we rejected it." |
+| 9 | **2:32–2:46** | Press **→** for **card 6** (Built with Kiro). | "Kiro wrote the specs and the code: hooks that guard installs and refuse to stop until the build is real, steering for the design, the same engine as an MCP server and a Kiro Power — and five audit rounds with a verifier that defaults to reject." |
+| 10 | **2:46–2:55** | Press **→** for **card 7** (end card). Hold 3 s in silence at the end. | "Graveward. Ward your agent — acirema792.github.io/graveward." |
 
-## Numbers you are saying (all in BENCHMARK.md)
+## Numbers you are saying (all in BENCHMARK.md / FACTS.md)
 
-- 54/54 visible, 41/41 held-out (committed by hash), 0 false blocks of 54 should-pass packages.
-- Real world: 0 BLOCK in 308 packages (next, eslint, vite, express, fastify) + 0 BLOCK in react-scripts' 1,210 → "fifteen
-  hundred" (1,518).
+- 54/54 visible, 41/41 held-out (committed by hash), 0 false blocks (0/29 and 0/25 should-pass); 0 blocks across 308
+  real packages (next, eslint, vite, express, fastify).
+- 9,407 packages from six real npm/pnpm/yarn lockfiles scanned in round 5 (one explained block: npm's `fs` placeholder).
 - Hijack: Sept 2025, chalk/debug + 16 others, ≈ 2 billion weekly downloads. Hallucinated names: 205,474 (USENIX 2025).
 
 ## If something breaks while recording
 
-- Live APIs slow? The site offers the **recorded** result; show it and say "this is the recorded run from December 3".
+- Live APIs slow in shot 7? The site offers the **recorded** result; show it and say "this is the recorded run".
 - Kiro behaves differently (asks first, or edits the pin before running npm)? Keep it if the block or the reason is on
-  screen; otherwise use row 3b, which is deterministic.
-- Never ask in prose for a misspelled package in this video: strong models sometimes catch typos themselves, and then there
-  is nothing for the hook to block. The pinned hijacked version is invisible to any model, which is why it is the main scene.
+  screen; otherwise use row 5b, which is deterministic.
+- Kiro asks to approve each command? You started it without `--trust-all-tools`; approve with `y` or restart with it.
+- Never ask in prose for a misspelled package in this video: strong models sometimes catch typos themselves, and then
+  there is nothing for the hook to block. The pinned hijacked version is invisible to any model, which is why it is the
+  main scene.
+- Running long? Drop shot 3 (go straight from card 2 to card 3) and shorten shot 7 to the autopsy drawer only.
 
 ## Upload
 
