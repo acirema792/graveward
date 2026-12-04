@@ -48,6 +48,18 @@ Kiro reads that, installs `lodash` instead, and tells you why. A hijacked *versi
 | **ALIVE** | sprouting stone | Maintained, nothing known | ALLOW |
 | **UNKNOWN** | grey | A data source failed; we say so instead of guessing | ALLOW (with a note) |
 
+**Every spooky element in the graveyard is a measurement, not decoration:**
+
+| You see | It encodes | Source in code |
+|---|---|---|
+| The headstone's shape | its verdict (table above) | [`verdicts.ts`](web/src/results/verdicts.ts) `SHAPE_OF` |
+| How tall it stands | how many packages in the tree depend on it (1 for a leaf, up to 5) | [`stone-model.ts`](web/src/results/stone-model.ts) `heightFor` |
+| How far back it stands | front row = your direct dependency; deeper rows recede into the fog | [`stone-model.ts`](web/src/results/stone-model.ts) |
+| How thick the fog is | the share of packages that are not ALIVE | [`summary.ts`](web/src/results/summary.ts) `fogDensity` |
+| The autopsy drawer | the evidence behind the verdict, each line linked to its source | [`autopsy-drawer.tsx`](web/src/components/autopsy-drawer.tsx) |
+
+A healthy project is a clear night with sprouting stones; a hijacked one is fog and red chains. The **Ledger** view shows the same data as an accessible table.
+
 **Code decides, never a model.** Every verdict is a fixed rule over public data (npm registry, [OSV](https://osv.dev), [deps.dev](https://deps.dev) / OpenSSF Scorecard, npm download counts) and carries its evidence with a source link. The rules and their precedence are published on the site's [Rules of the coroner](https://acirema792.github.io/graveward/#/rules) page, which is generated from the engine's own thresholds.
 
 ## Results

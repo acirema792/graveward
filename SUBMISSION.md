@@ -33,6 +33,8 @@ Graveward is a gate at that moment. As a Kiro `PreToolUse` hook it reads the age
 
 The same engine runs as a CLI, an MCP server, a Kiro Power, a GitHub Action and a web graveyard that draws your dependency tree as a moonlit churchyard: each headstone's shape is its verdict, its height is how many packages depend on it, the fog thickens with every problem, and clicking a stone opens its autopsy.
 
+**Why Costume Contest:** the costume is the interface. Every spooky element is a measurement, not decoration: a headstone's shape is its verdict, its height is how many packages stand on it, its row is how deep it sits in the tree, and the fog is the share of packages that are not healthy. A clean project is a clear night; a hijacked one is fog and red chains.
+
 ### How we built it
 Kiro CLI (V3, headless) wrote the specs and the code. We wrote steering (product, tech, structure, and a `fileMatch`-scoped design system) and, before any code existed, a benchmark of 54 real packages with expected verdicts plus a black-box referee that only calls the built CLI and hook. Spec mode produced requirements (EARS), design with correctness properties, and tasks; Kiro implemented them; the referee scored every run; failures became bugfix specs. We ran up to four Kiro sessions in parallel git worktrees and picked models per job (Haiku and Qwen on the free tier, Sonnet 5.5 for the UI and tricky fixes). Every prompt and transcript is committed in `.kiro/logs/`.
 
