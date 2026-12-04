@@ -8,11 +8,13 @@
 export const SUBSTITUTION_MARK = '\uE000';
 export const BACKTICK_MARK = '\uE001';
 export const XARGS_MARK = '\uE002';
+export const VARIABLE_MARK = '\uE003';
 
 const REASONS: Record<string, string> = {
   [SUBSTITUTION_MARK]: 'command substitution',
   [BACKTICK_MARK]: 'backticks',
   [XARGS_MARK]: 'xargs',
+  [VARIABLE_MARK]: 'variable',
 };
 
 /** Why the names in `word` are unknown, or undefined when the word has no marker. */
@@ -89,15 +91,23 @@ export function maskSubstitutions(
   let masked = '';
   let single = false;
   let double = false;
+  let ansi = false; // inside $'...', where a backslash escapes the next character
+  let dollarAt = -2; // index of the last `$` that was not escaped
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
+    if (ch === '$') dollarAt = i;
     if (single) {
+      if (ansi && ch === '\\') {
+        masked += ch + (text[++i] ?? '');
+        continue;
+      }
       single = ch !== "'";
     } else if (ch === '\\') {
       masked += ch + (text[++i] ?? '');
       continue;
     } else if (ch === "'" && !double) {
       single = true;
+      ansi = dollarAt === i - 1;
     } else if (ch === '"') {
       double = !double;
     } else if (ch === '$' && text[i + 1] === '(' && text[i + 2] !== '(') {

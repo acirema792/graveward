@@ -6,7 +6,9 @@
  * Pure string functions: no Node built-ins, runs in the browser.
  */
 
+import { ansiCEnd, decodeAnsiC, opensAnsiC } from './ansi-c.js';
 import { ScanBudget, XARGS_MARK, maskSubstitutions, scanBudget } from './dynamic.js';
+import { Assignments } from './variables.js';
 
 const MAX_DEPTH = 4;
 
@@ -20,18 +22,22 @@ class ShellScan {
   comment = false;
   pos = 0;
   private boundary = true;
+  private ansi = false; // inside $'...', where a backslash escapes the next character
+  private dollar = false; // the character just read was an unescaped `$`
   constructor(readonly text: string) {}
 
   /** Read one character (two for a backslash escape). */
   step(): void {
     const ch = this.text[this.pos++];
+    const afterDollar = this.dollar;
+    this.dollar = ch === '$' && !this.quote && !this.comment;
     if (this.comment) {
       if (ch === '\n') {
         this.comment = false;
         this.boundary = true;
       }
     } else if (this.quote) {
-      if (ch === '\\' && this.quote === '"') this.pos++;
+      if (ch === '\\' && (this.quote === '"' || this.ansi)) this.pos++;
       else if (ch === this.quote) this.quote = '';
       this.boundary = false;
     } else if (ch === '\\') {
@@ -39,6 +45,7 @@ class ShellScan {
       this.boundary = false;
     } else if (ch === '"' || ch === "'") {
       this.quote = ch;
+      this.ansi = ch === "'" && afterDollar;
       this.boundary = false;
     } else if (ch === '#' && this.boundary) {
       this.comment = true;
@@ -127,6 +134,13 @@ function splitCommands(input: string): string[] {
       current += ch + (input[++i] ?? '');
       continue;
     }
+    if (opensAnsiC(input, i)) {
+      const end = ansiCEnd(input, i + 1);
+      const stop = end === -1 ? input.length : end + 1;
+      current += input.slice(i, stop);
+      i = stop - 1;
+      continue;
+    }
     if (ch === '"' || ch === "'") {
       quote = ch;
       current += ch;
@@ -147,12 +161,20 @@ function splitCommands(input: string): string[] {
   return parts.map((p) => p.trim()).filter(Boolean);
 }
 
-/** Words of a string with quotes removed. */
+/** Words of a string with quotes removed (and, inside double quotes, `\$` and `\"` unescaped). */
 function unquotedWords(text: string): string[] {
   const out: string[] = [];
-  const re = /"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/g;
+  const re = /\$'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|'([^']*)'|(\S+)/gs;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(text)) !== null) out.push(m[1] ?? m[2] ?? m[3]);
+  while ((m = re.exec(text)) !== null) {
+    out.push(
+      m[1] !== undefined
+        ? decodeAnsiC(m[1])
+        : m[2] !== undefined
+          ? m[2].replace(/\\([$`"\\])/g, '$1') // the shell drops these backslashes inside "..."
+          : (m[3] ?? m[4])
+    );
+  }
   return out;
 }
 
@@ -284,7 +306,9 @@ function findCalls(input: string, depth: number, budget: ScanBudget): string[] {
   for (let t = 0; t < texts.length; t++) {
     const { masked, inners } = maskSubstitutions(stripComments(stripHeredocs(texts[t])), budget);
     texts.push(...inners);
-    for (const part of splitCommands(masked)) {
+    const assigned = new Assignments(masked);
+    for (const written of splitCommands(masked)) {
+      const part = assigned.apply(written);
       // The shell removes quotes and backslashes from the command word: `\npm`, `'npm'` and
       // `n"pm"` all run npm.
       const leading = stripLeading(part);

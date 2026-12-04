@@ -6,7 +6,14 @@
  */
 
 import { ParseResult, Spec } from '../types.js';
-import { MAX_COMMAND_LENGTH, ParseLimitError, dynamicReason, expandBraces } from './dynamic.js';
+import { ansiCEnd, decodeAnsiC, opensAnsiC } from './ansi-c.js';
+import {
+  MAX_COMMAND_LENGTH,
+  ParseLimitError,
+  VARIABLE_MARK,
+  dynamicReason,
+  expandBraces,
+} from './dynamic.js';
 import { findManagerCalls } from './shell.js';
 import { formatSpec, parseSpec, resolveAlias } from './npm-spec.js';
 import { createPackage, parseSubcommand, stripGlobalOptions } from './subcommand.js';
@@ -208,6 +215,22 @@ function tokenize(input: string): string[] {
 
   for (let i = 0; i < input.length; i++) {
     const char = input[i];
+
+    // $'...' is one word with its backslash escapes decoded: `$'expresss'` is `expresss`
+    if (!inQuote && opensAnsiC(input, i) && input[i - 1] !== '\\') {
+      const end = ansiCEnd(input, i + 1);
+      current += decodeAnsiC(input.slice(i + 2, end === -1 ? input.length : end));
+      i = end === -1 ? input.length : end;
+      continue;
+    }
+
+    // A variable that is still in the text is expanded by the shell: its value is not known here
+    if ((!inQuote || quoteChar === '"') && char === '$' && input[i - 1] !== '\\') {
+      if (/[A-Za-z_{]/.test(input[i + 1] ?? '')) {
+        current += VARIABLE_MARK;
+        continue;
+      }
+    }
 
     // Handle quotes
     if ((char === '"' || char === "'" || char === '`') && input[i - 1] !== '\\') {
