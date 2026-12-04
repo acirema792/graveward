@@ -38,3 +38,9 @@ decides, never a model. 54/54 on cases written before the code, 41/41 on a hidde
 13. **Hardest bug?** Kiro reported 28/28 when a formatter had silently cut our benchmark to 28 of 54 cases — and its first
     "all 16 tasks done" when the CLI was a placeholder. Both caught by the independent referee.
 14. **Can I try it now?** https://acirema792.github.io/graveward/ — click "Hijack week".
+15. **Other entries also block hallucinated package names. What's different?** A name check asks "does this name
+    exist?". The most damaging case is a name that exists, is popular, and has one poisoned *version*: `ua-parser-js@0.7.29`,
+    `chalk@5.6.1`. → Graveward judges the exact version (OSV `MAL-*`, npm security holding packages) and names the clean
+    one, then warns on deprecated and abandoned packages with a living successor. → It is measured: verdicts written
+    before the code, a hash-committed held-out set, 0 false blocks across real dependency trees. → And the graveyard is the
+    report, not decoration: shape = verdict, height = dependents, fog = share unhealthy.
