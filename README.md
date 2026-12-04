@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-c9b78a)](LICENSE)
 [![Kiroween 2026](https://img.shields.io/badge/Kiroween%202026-Costume%20Contest-c58be0)](KIRO.md)
 
-**[Live graveyard](https://acirema792.github.io/graveward/)** · **[Review it in 5 minutes](JUDGES.md)** · **[How Kiro built it](KIRO.md)** · **[Benchmark](BENCHMARK.md)** · **[Every claim and its evidence](CLAIMS.md)** · Demo video: _link added on upload_
+**[Live graveyard](https://acirema792.github.io/graveward/)** · **[Review it in 5 minutes](JUDGES.md)** · **[How Kiro built it](KIRO.md)** · **[Benchmark](BENCHMARK.md)** · **[Every claim and its evidence](CLAIMS.md)** · **[Feedback for the Kiro team](FEEDBACK.md)** · Demo video: _link added on upload_
 
 ---
 
