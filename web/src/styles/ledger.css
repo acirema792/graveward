@@ -94,7 +94,7 @@
 .ledger-table tbody th.cell-name {
   font-family: var(--font-mono);
   font-weight: 400;
-  word-break: break-all;
+  min-width: 16ch;
 }
 .cell-version {
   font-family: var(--font-mono);

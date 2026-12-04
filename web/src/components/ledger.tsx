@@ -1,9 +1,10 @@
-import { forwardRef, useId, useMemo, useState } from 'react';
+import { Fragment, forwardRef, useId, useMemo, useState } from 'react';
 import type { CheckResult, Verdict } from '../engine';
 import {
   COLUMNS,
   ariaSort,
   filterByVerdict,
+  nameParts,
   sortRows,
   toRows,
   type SortDir,
@@ -111,7 +112,14 @@ export const Ledger = forwardRef<HTMLDivElement, LedgerProps>(function Ledger(
                     <VerdictBadge verdict={row.result.verdict} />
                   </td>
                   <th scope="row" className="cell-name" data-label="Package">
-                    {row.name}
+                    <span>
+                      {nameParts(row.name).map((part, i) => (
+                        <Fragment key={i}>
+                          {i > 0 && <wbr />}
+                          {part}
+                        </Fragment>
+                      ))}
+                    </span>
                   </th>
                   <td className="cell-version" data-label="Version">
                     {row.version}
