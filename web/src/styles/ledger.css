@@ -110,7 +110,7 @@
 
 /* Narrow screens: each row becomes a labelled card. */
 @media (max-width: 639px) {
-  .table-wrap {
+  .ledger .table-wrap {
     border: 0;
     background: none;
     overflow: visible;
