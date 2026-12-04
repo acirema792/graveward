@@ -4,7 +4,22 @@ Round: 4 closed 2026-12-04 02:40 EST (owner asked for a fourth round). Code free
 Main @ round-4 close: gate PASS · 910 tests/84 files · visible 54/54 · held-out 41/41 (stable x2) · false blocks 0/54 · real-world 0 BLOCK (308 controls + react-scripts 1,210) · web build OK
 Scores: round 1 = 6.8, round 2 = 7.7, round 3 = 8.0, round 4 (pre-fix noise pair) = 8.2 / 8.1 → noise ≈ ±0.1; target 9.0 not reached; stopped on max rounds + freeze
 Budget: Kiro credits — see app.kiro.dev; loop cap 400
-Code freeze: Fri 2026-12-04 10:00 EST
+Code freeze: lifted by the owner for round 5; code cutoff Fri 14:00 EST (see loop-constraints.md)
+
+## Round 5 (in progress, 2026-12-04)
+- R5-1 claims ledger (FACTS.md + test/claims-ledger.test.ts): done, 616db76.
+- Field mode: 12 rivals swept; blind panel of 5 (one hostile skeptic) on 13 shuffled packets, loop/audits/panel-r5/. Our mean 35.2/50 (36, 36, 37, 31, 36); leader 41.0. Every judge: biggest lift = the video (Presentation capped at 3). Same-idea rival (Banshee): all 5 judges rank us above it. Costume: 3 of 5 picked a rival whose 'every spooky element is a measurement'; R5-2 says ours is (60563d7).
+- Kiro makers: r5-H (hook gaps H1-H3), r5-L (pnpm/yarn lockfiles L1-L3); verifying.
+
+## Outcome levers (field)
+- Video under 3 min, public on YouTube: NOT YET (owner records after 14:00). Worth about +5 of 50 per panel judge.
+- Live no-login URL: yes. Judges' 5-minute guide: yes (JUDGES.md). Measured proof with held-out set: yes. Kiro in the product path (hook, MCP, Power): yes.
+
+## Constraint debt
+- No Kiro Web (paid tier) and no Kiro Crew app (owner chose to skip the $1k Crew bonus, 11:08).
+- Not published to npm (outward action, after the event): judges install from the repo.
+- No video yet: caps Presentation at about 3 until uploaded.
+- MAX_REACHABLE without the video ≈ 36/50 on the panel; with it ≈ 40-41 (level with the panel leader, within ±1 judge noise).
 
 ## Open findings
 - Not done (deliberately): R3-9 publish to npm (outward action, after the event), R3-10 PostFileSave scans the saved file / catalog: resolution, F15(c) vitest major upgrade.
