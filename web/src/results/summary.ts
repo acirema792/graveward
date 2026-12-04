@@ -9,8 +9,8 @@ export interface Summary {
   /** Packages whose action is WARN. */
   warn: number;
   fogDensity: number;
-  /** What the blocked rows name to use instead, when every one of them names something. */
-  gateNamed: 'versions' | 'alternatives' | null;
+  /** Blocked rows that name something to use instead (a package or a clean version). */
+  named: number;
 }
 
 export function summarise(results: CheckResult[]): Summary {
@@ -22,20 +22,14 @@ export function summarise(results: CheckResult[]): Summary {
     if (r.action === 'BLOCK') block += 1;
     if (r.action === 'WARN') warn += 1;
   }
-  const blocked = results.filter((r) => r.action === 'BLOCK');
-  const gateNamed =
-    blocked.length === 0 || blocked.some((r) => !r.successor)
-      ? null
-      : blocked.every((r) => r.successor?.kind === 'version')
-        ? 'versions'
-        : 'alternatives';
+  const named = results.filter((r) => r.action === 'BLOCK' && r.successor).length;
   return {
     total: results.length,
     byVerdict,
     block,
     warn,
     fogDensity: fogDensity(results),
-    gateNamed,
+    named,
   };
 }
 
@@ -47,20 +41,18 @@ export function fogDensity(results: Pick<CheckResult, 'verdict'>[]): number {
 }
 
 /**
- * The verdict of the night. The only numbers in the sentence are the BLOCK and WARN counts.
- * When every blocked row names a way out, say so: "0 need resurrection" alone would read as
- * "nothing can be saved".
+ * The verdict of the night. The numbers in the sentence are the BLOCK count, how many of those
+ * name an alternative (when any do) and the WARN count. A WARN count of 0 next to blocked rows
+ * is not repeated as "0 need resurrection", which reads as "nothing can be saved".
  */
 export function verdictOfTheNight(
-  s: Pick<Summary, 'block' | 'warn' | 'total'> & Partial<Pick<Summary, 'gateNamed'>>
+  s: Pick<Summary, 'block' | 'warn' | 'total'> & Partial<Pick<Summary, 'named'>>
 ): string {
-  const named = s.gateNamed
-    ? ` — ${s.gateNamed === 'versions' ? 'clean versions' : 'alternatives'} named`
-    : '';
+  const named = s.named ? ` — ${s.named} with an alternative named` : '';
   const stop = `${s.block} must be stopped at the gate${named}`;
-  const more = s.gateNamed ? ' more' : '';
-  const resurrect = `${s.warn}${more} ${s.warn === 1 ? 'needs' : 'need'} resurrection`;
+  const resurrect = `${s.warn} ${s.warn === 1 ? 'needs' : 'need'} resurrection`;
   if (s.total === 0) return `Nothing to examine. ${stop}, ${resurrect}.`;
   if (s.block === 0 && s.warn === 0) return `A quiet night. ${stop}, ${resurrect}.`;
+  if (s.warn === 0) return `${stop}, and nothing else needs resurrection.`;
   return `${stop}, ${resurrect}.`;
 }

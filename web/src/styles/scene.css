@@ -250,6 +250,19 @@ html[data-reduced-motion='false'] .stone.is-active .lantern {
   color: var(--lantern);
 }
 
+/* Below 480 px: a small scene strip that scrolls sideways, above the recorded cards. */
+.scene-strip {
+  overflow-x: auto;
+  margin: 0 0 10px;
+  border-radius: 10px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.scene-strip .scene {
+  width: 720px;
+  margin: 0;
+}
+
 /* A minority of UNKNOWN packages: one muted line under the summary, no red box. */
 .quiet-list {
   margin: -6px 0 12px;

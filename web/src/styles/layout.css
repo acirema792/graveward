@@ -215,3 +215,22 @@ main {
     margin-left: 0;
   }
 }
+
+/* Phones held upright: a tighter header and navigation. */
+@media (max-width: 479px) {
+  .site-header {
+    gap: 6px 12px;
+    padding: 10px 12px;
+  }
+  .wordmark {
+    font-size: 1.3rem;
+    gap: 8px;
+  }
+  .nav ul {
+    gap: 2px 2px;
+  }
+  .nav a {
+    padding: 4px 8px;
+    font-size: 0.9rem;
+  }
+}

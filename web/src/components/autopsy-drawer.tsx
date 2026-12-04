@@ -10,6 +10,11 @@ export interface DrawerProps {
   onClose: () => void;
 }
 
+/** "a cross", "an unlit candle": the indefinite article that goes with the next word. */
+export function withArticle(phrase: string): string {
+  return `${/^[aeiou]/i.test(phrase) ? 'an' : 'a'} ${phrase}`;
+}
+
 function isLink(url: string): boolean {
   return /^https?:\/\//.test(url);
 }
@@ -88,7 +93,9 @@ export function AutopsyDrawer({ result, depTree, onClose }: DrawerProps) {
         </div>
         <p className="drawer-blurb">
           {VERDICT_BLURB[result.verdict]}{' '}
-          <span className="muted">Marked by a {SHAPE_NAME[SHAPE_OF[result.verdict]]}.</span>
+          <span className="muted">
+            Marked by {withArticle(SHAPE_NAME[SHAPE_OF[result.verdict]])}.
+          </span>
         </p>
 
         {path && (
@@ -134,7 +141,9 @@ export function AutopsyDrawer({ result, depTree, onClose }: DrawerProps) {
         </section>
 
         <section aria-labelledby="autopsy-resurrection">
-          <h3 id="autopsy-resurrection">Resurrection path</h3>
+          <h3 id="autopsy-resurrection">
+            {result.action === 'ALLOW' ? 'Alternative' : 'Resurrection path'}
+          </h3>
           {s ? (
             <dl className="successor">
               <dt>Use instead</dt>
@@ -156,7 +165,8 @@ export function AutopsyDrawer({ result, depTree, onClose }: DrawerProps) {
             </dl>
           ) : (
             <p className="muted">
-              No successor is known for this package. Graveward does not guess one.
+              No {result.action === 'ALLOW' ? 'alternative' : 'successor'} is known for this
+              package. Graveward does not guess one.
             </p>
           )}
         </section>

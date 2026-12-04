@@ -26,12 +26,13 @@ export function AboutPage() {
       <h2>Honest labels</h2>
       <ul>
         <li>
-          <strong>Sample</strong> marks the example inputs. They are never pre-filled; you choose to
-          load one.
+          <strong>Sample</strong> marks the example inputs. They are never pre-filled into the input
+          box; you choose to load one.
         </li>
         <li>
-          <strong>Recorded</strong> plus a date marks saved results, shown only when you accept them
-          or ask for the demo. Recorded and live results are never mixed on one screen.
+          <strong>Recorded</strong> plus a date marks saved results. On first load the landing page
+          shows a recorded graveyard, labelled with the date it was recorded, so there is something
+          to see before you dig. Recorded and live results are never mixed on one screen.
         </li>
         <li>
           <strong>UNKNOWN</strong> means a data source failed or gave no usable answer. It is not a

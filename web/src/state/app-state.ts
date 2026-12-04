@@ -29,6 +29,8 @@ export type AppState =
 
 export type Action =
   | { type: 'edit'; input: string }
+  /** A new input arrived from outside (a shared link, back/forward): drop whatever is on screen. */
+  | { type: 'load-input'; input: string }
   | { type: 'dig-start' }
   | { type: 'dig-total'; total: number }
   | { type: 'dig-progress' }
@@ -49,6 +51,9 @@ export function appReducer(state: AppState, action: Action): AppState {
   switch (action.type) {
     case 'edit':
       return state.view === 'input' ? { view: 'input', input: action.input } : state;
+
+    case 'load-input':
+      return { view: 'input', input: action.input };
 
     case 'dig-start':
       if (state.view !== 'input') return state;

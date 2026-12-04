@@ -14,6 +14,15 @@ const fix = (kind: 'version' | 'package', value: string): CheckResult['successor
 const cursed = (name: string, successor?: CheckResult['successor']) =>
   result('CURSED', name, { successor });
 
+/** The counts the sentence carries: BLOCK, the blocked rows naming an alternative, and WARN. */
+function sentenceCounts(s: ReturnType<typeof summarise>): number[] {
+  return [
+    s.block,
+    ...(s.named > 0 ? [s.named] : []),
+    ...(s.warn > 0 || s.block === 0 ? [s.warn] : []),
+  ];
+}
+
 describe('R3-7b: the verdict of the night does not say "0 need resurrection" over named fixes', () => {
   it('says clean versions are named when every blocked row has a version successor', () => {
     const rs = [
@@ -23,21 +32,24 @@ describe('R3-7b: the verdict of the night does not say "0 need resurrection" ove
       result('ALIVE', 'ms'),
     ];
     expect(verdictOfTheNight(summarise(rs))).toBe(
-      '3 must be stopped at the gate — clean versions named, 0 more need resurrection.'
+      '3 must be stopped at the gate — 3 with an alternative named, and nothing else needs resurrection.'
     );
   });
 
   it('says alternatives are named when the successors are packages', () => {
     const rs = [cursed('a', fix('package', 'b')), cursed('c', fix('version', '1.0.1'))];
     expect(verdictOfTheNight(summarise(rs))).toBe(
-      '2 must be stopped at the gate — alternatives named, 0 more need resurrection.'
+      '2 must be stopped at the gate — 2 with an alternative named, and nothing else needs resurrection.'
     );
   });
 
   it('keeps the plain sentence when any blocked row has no successor, or nothing is blocked', () => {
     const mixed = [cursed('a', fix('version', '1.0.1')), cursed('b')];
     expect(verdictOfTheNight(summarise(mixed))).toBe(
-      '2 must be stopped at the gate, 0 need resurrection.'
+      '2 must be stopped at the gate — 1 with an alternative named, and nothing else needs resurrection.'
+    );
+    expect(verdictOfTheNight(summarise([cursed('a'), cursed('b')]))).toBe(
+      '2 must be stopped at the gate, and nothing else needs resurrection.'
     );
     expect(verdictOfTheNight(summarise([result('ALIVE', 'a')]))).toBe(
       'A quiet night. 0 must be stopped at the gate, 0 need resurrection.'
@@ -55,7 +67,7 @@ describe('R3-7b: the verdict of the night does not say "0 need resurrection" ove
       fc.property(arbResults(), (rs) => {
         const s = summarise(rs);
         const digits = verdictOfTheNight(s).match(/\d+/g)!.map(Number);
-        expect(digits).toEqual([s.block, s.warn]);
+        expect(digits).toEqual(sentenceCounts(s));
       }),
       { numRuns: 120 }
     );

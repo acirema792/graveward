@@ -1,17 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { CheckResult, DepTree } from '../engine';
-import {
-  layoutScene,
-  BOTTOM_PAD,
-  MOON,
-  SCENE_WIDTH,
-  type PlacedStone,
-} from '../results/scene-layout';
+import { layoutScene, LABEL_FONT, LABEL_LEAD, type PlacedStone } from '../results/scene-layout';
 import { stoneLabel } from '../results/stone-label';
 import { rankCap } from '../results/rank-cap';
 import { fogDensity } from '../results/summary';
-import { hashName, toStones, type Stone } from '../results/stone-model';
+import { toStones, type Stone } from '../results/stone-model';
 import { SHAPE_NAME, slug } from '../results/verdicts';
+import { Backdrop } from './backdrop';
 import { Digits } from './digits';
 import { StoneArt } from './stone-art';
 import { VerdictBadge } from './verdict-badge';
@@ -25,6 +20,11 @@ export interface SceneProps {
   onShowLedger?: () => void;
   /** Drop the hint line: the first-load preview carries its own caption. */
   compact?: boolean;
+  /**
+   * A purely visual scene for a phone: drawn even below 640 px, with stones that cannot be
+   * tabbed to (the list of cards beside it is the accessible twin). A tap still opens the autopsy.
+   */
+  strip?: boolean;
 }
 
 function resultIndex(stone: Stone): number {
@@ -35,88 +35,22 @@ function label(s: Stone): string {
   return `${s.name}, ${s.verdict}. ${s.epitaph}. Open the autopsy.`;
 }
 
-/** Fixed backdrop: moon, stars, a bare tree, an iron fence and engraved ground. */
-/** Ground band: the front baseline stands 100 units below its top edge (the fence line). */
-const GROUND = BOTTOM_PAD + 100;
-
-function Backdrop({ height }: { height: number }) {
-  const stars = useMemo(
-    () =>
-      Array.from({ length: 56 }, (_, i) => {
-        const h = hashName(`star-${i}`);
-        return { x: h % SCENE_WIDTH, y: ((h >>> 10) % 160) + 6, r: h % 9 === 0 ? 1.7 : 1 };
-      }),
-    []
-  );
+/** The name under a stone, counter-scaled so it stays about 14 units tall however big the stone is. */
+function StoneName({ name, scale }: { name: string; scale: number }) {
+  const text = stoneLabel(name);
   return (
-    <g aria-hidden="true">
-      <defs>
-        <radialGradient id="gw-moon-glow">
-          <stop offset="0" stopColor="#e8e4d8" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#e8e4d8" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="gw-lantern">
-          <stop offset="0" stopColor="#f6dc8e" stopOpacity="0.85" />
-          <stop offset="0.55" stopColor="#f6dc8e" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#f6dc8e" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="gw-ground" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#10141c" />
-          <stop offset="1" stopColor="#07080b" />
-        </linearGradient>
-        <pattern
-          id="gw-slab"
-          width="4"
-          height="4"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(40)"
-        >
-          <rect width="4" height="4" className="slab-base" />
-          <line x1="0" y1="0" x2="0" y2="4" className="slab-line" />
-        </pattern>
-        <pattern
-          id="gw-hatch"
-          width="5"
-          height="5"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(35)"
-        >
-          <line x1="0" y1="0" x2="0" y2="5" className="hatch-line" />
-        </pattern>
-      </defs>
-      {stars.map((s, i) => (
-        <circle
-          key={i}
-          className="star"
-          cx={s.x}
-          cy={s.y}
-          r={s.r}
-          style={{ animationDelay: `${(i % 9) * 0.7}s` }}
-        />
+    <text
+      className="stone-name"
+      y={LABEL_LEAD}
+      textAnchor="middle"
+      style={{ fontSize: `${((LABEL_FONT * text.size) / scale).toFixed(1)}px` }}
+    >
+      {text.lines.map((line, i) => (
+        <tspan key={i} x={0} dy={i === 0 ? 0 : '1.15em'}>
+          {line}
+        </tspan>
       ))}
-      <circle cx={MOON.cx} cy={MOON.cy} r={MOON.glow} fill="url(#gw-moon-glow)" />
-      <circle className="moon" cx={MOON.cx} cy={MOON.cy} r={MOON.r} />
-      <circle className="moon-crater" cx={MOON.cx - 10} cy={MOON.cy - 8} r={5.5} />
-      <circle className="moon-crater" cx={MOON.cx + 9} cy={MOON.cy + 9} r={4} />
-      <circle className="moon-crater" cx={MOON.cx + 8} cy={MOON.cy - 11} r={2.4} />
-      <path
-        className="tree"
-        d="M 96 190 C 98 150 92 120 84 96 C 74 90 60 88 48 78 M 84 96 C 90 80 88 66 100 52 M 92 120 C 108 112 122 104 136 86 M 100 52 C 110 46 120 46 128 38 M 136 86 C 148 84 158 78 166 66 M 84 96 C 76 80 62 74 56 58"
-      />
-      <path
-        className="fence"
-        d={`M 0 ${height - GROUND} H ${SCENE_WIDTH} ${Array.from({ length: 34 }, (_, i) => `M ${i * 30 + 6} ${height - GROUND} v -26 l 3 -7 l 3 7 v 26`).join(' ')}`}
-      />
-      <rect x="0" y={height - GROUND} width={SCENE_WIDTH} height={GROUND} fill="url(#gw-ground)" />
-      <rect
-        x="0"
-        y={height - GROUND}
-        width={SCENE_WIDTH}
-        height={GROUND}
-        fill="url(#gw-hatch)"
-        opacity="0.5"
-      />
-    </g>
+    </text>
   );
 }
 
@@ -125,24 +59,25 @@ function StoneGroup({
   active,
   onActive,
   onOpen,
+  decorative,
 }: {
   p: PlacedStone;
   active: boolean;
   onActive: (key: string | null) => void;
   onOpen: SceneProps['onOpen'];
+  decorative?: boolean;
 }) {
   const s = p.stone;
   const idx = resultIndex(s);
   const open = (el: Element) => onOpen(idx, el as HTMLElement);
-  const text = stoneLabel(s.name);
   return (
     <g
       className={`stone v-${slug(s.verdict)}${active ? ' is-active' : ''}`}
       transform={`translate(${p.x.toFixed(1)} ${p.y}) scale(${p.scale.toFixed(3)})`}
       style={{ opacity: Math.max(0.5, 1 - s.row * 0.14) }}
-      role="button"
-      tabIndex={0}
-      aria-label={label(s)}
+      role={decorative ? undefined : 'button'}
+      tabIndex={decorative ? undefined : 0}
+      aria-label={decorative ? undefined : label(s)}
       data-verdict={s.verdict}
       data-shape={s.shape}
       onMouseEnter={() => onActive(s.key)}
@@ -183,19 +118,7 @@ function StoneGroup({
         fill="transparent"
       />
       <StoneArt shape={s.shape} h={p.drawnHeight} />
-      <text
-        className="stone-name"
-        y={16}
-        textAnchor="middle"
-        // Counter-scale so the label stays about 14 units tall however big the stone is.
-        style={{ fontSize: `${((14 * text.size) / p.scale).toFixed(1)}px` }}
-      >
-        {text.lines.map((line, i) => (
-          <tspan key={i} x={0} dy={i === 0 ? 0 : '1.15em'}>
-            {line}
-          </tspan>
-        ))}
-      </text>
+      {p.labelShown && <StoneName name={s.name} scale={p.scale} />}
     </g>
   );
 }
@@ -223,8 +146,15 @@ function StoneList({ stones, onOpen }: { stones: Stone[]; onOpen: SceneProps['on
   );
 }
 
-export function GraveyardScene({ results, depTree, onOpen, onShowLedger, compact }: SceneProps) {
-  const narrow = useNarrow();
+export function GraveyardScene({
+  results,
+  depTree,
+  onOpen,
+  onShowLedger,
+  compact,
+  strip,
+}: SceneProps) {
+  const narrow = useNarrow() && !strip;
   const [active, setActive] = useState<string | null>(null);
   const stones = useMemo(() => toStones(results, depTree), [results, depTree]);
   const { shown, overflow } = useMemo(() => rankCap(stones), [stones]);
@@ -266,8 +196,19 @@ export function GraveyardScene({ results, depTree, onOpen, onShowLedger, compact
                   active={p.stone.key === active}
                   onActive={setActive}
                   onOpen={onOpen}
+                  decorative={strip}
                 />
               ))}
+              {tip && !tip.labelShown && (
+                // Back-line names show on hover or focus, drawn last so no nearer stone covers them.
+                <g
+                  className="stone is-active stone-hover-name"
+                  aria-hidden="true"
+                  transform={`translate(${tip.x.toFixed(1)} ${tip.y}) scale(${tip.scale.toFixed(3)})`}
+                >
+                  <StoneName name={tip.stone.name} scale={tip.scale} />
+                </g>
+              )}
             </svg>
             <div className="fog fog-a" aria-hidden="true" />
             <div className="fog fog-b" aria-hidden="true" />
