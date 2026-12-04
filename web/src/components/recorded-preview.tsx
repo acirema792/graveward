@@ -3,7 +3,7 @@ import hijackWeek from '../../public/recorded/hijack-week.json';
 import { isRecordedResult, previewLabel, type RecordedResult } from '../results/recorded';
 import { AutopsyDrawer } from './autopsy-drawer';
 import { GraveyardScene } from './graveyard-scene';
-import { useNarrow } from './use-narrow';
+import { useCompact, useNarrow } from './use-narrow';
 
 /** The bundled "Hijack week" recording: it ships inside the JS, so the first screen needs no network. */
 const BUNDLED: RecordedResult | null = isRecordedResult(hijackWeek)
@@ -18,6 +18,7 @@ export function RecordedPreview() {
   const [open, setOpen] = useState<number | null>(null);
   const invoker = useRef<HTMLElement | null>(null);
   const narrow = useNarrow();
+  const compact = useCompact();
   if (!BUNDLED) return null;
 
   function openAutopsy(index: number, el: HTMLElement) {
@@ -42,6 +43,11 @@ export function RecordedPreview() {
           Saved results for “{BUNDLED.title}”. Nothing here was checked just now.
         </span>
       </p>
+      {compact && (
+        <div className="scene-strip" aria-hidden="true">
+          <GraveyardScene results={BUNDLED.results} onOpen={openAutopsy} compact strip />
+        </div>
+      )}
       <GraveyardScene results={BUNDLED.results} onOpen={openAutopsy} compact />
       {open !== null && BUNDLED.results[open] && (
         <AutopsyDrawer result={BUNDLED.results[open]} onClose={closeAutopsy} />

@@ -20,6 +20,11 @@ export interface SceneProps {
   onShowLedger?: () => void;
   /** Drop the hint line: the first-load preview carries its own caption. */
   compact?: boolean;
+  /**
+   * A purely visual scene for a phone: drawn even below 640 px, with stones that cannot be
+   * tabbed to (the list of cards beside it is the accessible twin). A tap still opens the autopsy.
+   */
+  strip?: boolean;
 }
 
 function resultIndex(stone: Stone): number {
@@ -54,11 +59,13 @@ function StoneGroup({
   active,
   onActive,
   onOpen,
+  decorative,
 }: {
   p: PlacedStone;
   active: boolean;
   onActive: (key: string | null) => void;
   onOpen: SceneProps['onOpen'];
+  decorative?: boolean;
 }) {
   const s = p.stone;
   const idx = resultIndex(s);
@@ -68,9 +75,9 @@ function StoneGroup({
       className={`stone v-${slug(s.verdict)}${active ? ' is-active' : ''}`}
       transform={`translate(${p.x.toFixed(1)} ${p.y}) scale(${p.scale.toFixed(3)})`}
       style={{ opacity: Math.max(0.5, 1 - s.row * 0.14) }}
-      role="button"
-      tabIndex={0}
-      aria-label={label(s)}
+      role={decorative ? undefined : 'button'}
+      tabIndex={decorative ? undefined : 0}
+      aria-label={decorative ? undefined : label(s)}
       data-verdict={s.verdict}
       data-shape={s.shape}
       onMouseEnter={() => onActive(s.key)}
@@ -139,8 +146,15 @@ function StoneList({ stones, onOpen }: { stones: Stone[]; onOpen: SceneProps['on
   );
 }
 
-export function GraveyardScene({ results, depTree, onOpen, onShowLedger, compact }: SceneProps) {
-  const narrow = useNarrow();
+export function GraveyardScene({
+  results,
+  depTree,
+  onOpen,
+  onShowLedger,
+  compact,
+  strip,
+}: SceneProps) {
+  const narrow = useNarrow() && !strip;
   const [active, setActive] = useState<string | null>(null);
   const stones = useMemo(() => toStones(results, depTree), [results, depTree]);
   const { shown, overflow } = useMemo(() => rankCap(stones), [stones]);
@@ -182,6 +196,7 @@ export function GraveyardScene({ results, depTree, onOpen, onShowLedger, compact
                   active={p.stone.key === active}
                   onActive={setActive}
                   onOpen={onOpen}
+                  decorative={strip}
                 />
               ))}
               {tip && !tip.labelShown && (
