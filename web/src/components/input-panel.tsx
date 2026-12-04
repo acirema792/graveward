@@ -41,8 +41,8 @@ export function InputPanel(p: InputPanelProps) {
         Lay your dependencies out
       </h2>
       <label htmlFor="dep-input" className="input-label">
-        Paste a package.json, a package-lock.json, an install command, a list of packages, or a
-        GitHub repo URL.
+        Paste a package.json, a package-lock.json, a pnpm-lock.yaml, a yarn.lock, an install
+        command, a list of packages, or a GitHub repo URL.
       </label>
       <textarea
         id="dep-input"

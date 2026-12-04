@@ -2,13 +2,15 @@
 // Graveward CLI
 // check, scan, and hook commands for package dependency quality gates
 
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import {
   check,
   checkSpecs,
   parsePackageJson,
   parsePackageLock,
+  parsePnpmLock,
+  parseYarnLock,
   CheckResult,
   ParseResult,
 } from 'graveward-core';
@@ -74,7 +76,9 @@ Usage:
     Check package specs from command line
 
   graveward scan <file> [options]
-    Scan package.json or package-lock.json
+    Scan package.json, package-lock.json, pnpm-lock.yaml or yarn.lock
+    Without a file: the first of package-lock.json, pnpm-lock.yaml, yarn.lock,
+    package.json in the current directory
 
   graveward hook
     Read Kiro PreToolUse JSON from stdin and check install commands
@@ -88,6 +92,9 @@ Examples:
   graveward check request@^2.0.0
   graveward scan package.json
   graveward scan package-lock.json
+  graveward scan pnpm-lock.yaml
+  graveward scan yarn.lock
+  graveward scan
   cat hook-input.json | graveward hook
 `);
 }
@@ -122,12 +129,13 @@ async function handleCheck(specs: string[]) {
 }
 
 async function handleScan(args: string[]) {
-  if (args.length === 0) {
-    console.error('Error: scan command requires a file path');
+  const filePath = args.find((a) => !a.startsWith('-')) ?? (await findManifest());
+  if (!filePath) {
+    console.error(
+      `Error: scan command requires a file path, and none of ${MANIFEST_FILES.join(', ')} is in the current directory`
+    );
     return finish(EXIT_ERROR);
   }
-
-  const filePath = args[0];
   let content: string;
   try {
     content = await readFile(filePath, 'utf8');
@@ -143,7 +151,11 @@ async function handleScan(args: string[]) {
   const isLock = filePath.endsWith('package-lock.json') || filePath.endsWith('package-lock');
   const parsed = isLock
     ? parsePackageLock(content)
-    : parsePackageJson(content, await readProjectContext(dirname(resolve(filePath))));
+    : filePath.endsWith('pnpm-lock.yaml')
+      ? parsePnpmLock(content)
+      : filePath.endsWith('yarn.lock')
+        ? parseYarnLock(content)
+        : parsePackageJson(content, await readProjectContext(dirname(resolve(filePath))));
   if (parsed.error) {
     console.error(`Error: ${filePath}: ${parsed.error}`);
     return finish(EXIT_ERROR);
@@ -153,6 +165,21 @@ async function handleScan(args: string[]) {
   outputResults(results);
   outputSkipped(parsed.skipped, results.length);
   return finish(results.some((r) => r.action === 'BLOCK') ? EXIT_BLOCK : EXIT_OK);
+}
+
+/** What `scan` reads when no file is named, most precise first. */
+const MANIFEST_FILES = ['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'package.json'];
+
+async function findManifest(): Promise<string | undefined> {
+  for (const file of MANIFEST_FILES) {
+    try {
+      await access(file);
+      return file;
+    } catch {
+      // not here; try the next one
+    }
+  }
+  return undefined;
 }
 
 const SKIP_TEXT: Record<ParseResult['skipped'][number]['reason'], string> = {

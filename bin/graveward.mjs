@@ -2239,7 +2239,7 @@ var require_semver2 = __commonJS({
 });
 
 // packages/cli/src/main.ts
-import { readFile as readFile3 } from "node:fs/promises";
+import { access as access2, readFile as readFile3 } from "node:fs/promises";
 import { dirname as dirname2, resolve as resolve3 } from "node:path";
 
 // packages/core/src/parse/ansi-c.ts
@@ -4706,6 +4706,204 @@ async function check(specs, dataSource, options = {}) {
   return merged;
 }
 
+// packages/core/src/parse/lock-entries.ts
+function nonRegistryReason2(text) {
+  if (text.includes("workspace:")) return "workspace";
+  if (/(?:^|[@/])(?:link|portal|patch|exec):/.test(text)) return "local-path";
+  if (/(?:^|[@/])file:/.test(text)) return "file:";
+  if (/git\+|git:\/\/|(?:^|[@/])(?:github|gitlab|bitbucket|gist):|(?:github|gitlab)\.com|bitbucket\.org|codeload\.|\.git(?:#|$)/.test(
+    text
+  )) {
+    return "git-url";
+  }
+  if (/(?:^|[@/])https?:/.test(text)) return "tarball";
+  return void 0;
+}
+var LockCollector = class {
+  seen = /* @__PURE__ */ new Set();
+  seenSkipped = /* @__PURE__ */ new Set();
+  result = { specs: [], skipped: [] };
+  add(name, version) {
+    const spec = dependencySpec(name, version, "lockfile");
+    if (!spec) return;
+    const key = `${spec.name}@${spec.range}`;
+    if (this.seen.has(key)) return;
+    this.seen.add(key);
+    this.result.specs.push(spec);
+  }
+  skip(raw, reason) {
+    if (this.seenSkipped.has(raw)) return;
+    this.seenSkipped.add(raw);
+    this.result.skipped.push({ raw, reason });
+  }
+};
+
+// packages/core/src/parse/pnpm-lock.ts
+var SEMVER = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]*)?$/;
+var MIN_MAJOR = 5;
+var MAX_MAJOR = 9;
+function parsePnpmLock(text) {
+  if (!text || typeof text !== "string") {
+    return { specs: [], skipped: [] };
+  }
+  try {
+    const lines = text.split(/\r?\n/);
+    const versionLine = lines.find((l) => /^lockfileVersion\s*:/.test(l));
+    if (!versionLine) {
+      return { specs: [], skipped: [], error: "No lockfileVersion found in pnpm-lock.yaml" };
+    }
+    const declared = versionLine.replace(/^lockfileVersion\s*:/, "").replace(/#.*/, "");
+    const major = Number.parseInt(declared.trim().replace(/^['"]/, ""), 10);
+    if (!Number.isInteger(major)) {
+      return {
+        specs: [],
+        skipped: [],
+        error: `Invalid lockfileVersion in pnpm-lock.yaml: ${declared.trim()}`
+      };
+    }
+    if (major < MIN_MAJOR || major > MAX_MAJOR) {
+      return { specs: [], skipped: [], error: `Unsupported lockfileVersion: ${declared.trim()}` };
+    }
+    const out = new LockCollector();
+    let inPackages = false;
+    for (const line of lines) {
+      if (/^\S/.test(line)) {
+        if (line.startsWith("#")) continue;
+        inPackages = /^packages\s*:\s*(?:#.*)?$/.test(line);
+        continue;
+      }
+      if (!inPackages) continue;
+      const key = entryKey(line);
+      if (key !== void 0) addEntry(out, key);
+    }
+    return out.result;
+  } catch {
+    return { specs: [], skipped: [], error: "Unexpected error parsing pnpm-lock.yaml" };
+  }
+}
+function entryKey(line) {
+  const m = /^ {2}(\S.*?)\s*:\s*(?:\{\s*\})?\s*$/.exec(line);
+  if (!m) return void 0;
+  const key = m[1].replace(/^(['"])(.*)\1$/, "$2").replace(/^\//, "");
+  return key || void 0;
+}
+function addEntry(out, key) {
+  const unlocated = nonRegistryReason2(key);
+  if (unlocated) {
+    out.skip(key, unlocated);
+    return;
+  }
+  const nameVersion = splitKey(key);
+  if (!nameVersion) return;
+  const version = stripPeers(nameVersion.version);
+  if (SEMVER.test(version)) {
+    out.add(nameVersion.name, version);
+  } else if (/\//.test(key) || /:/.test(key)) {
+    out.skip(key, /^https?:/.test(version) ? "tarball" : "git-url");
+  }
+}
+function splitKey(key) {
+  const scopeEnd = key.startsWith("@") ? key.indexOf("/") : 0;
+  if (scopeEnd === -1) return void 0;
+  const afterScope = key.slice(scopeEnd === 0 ? 0 : scopeEnd + 1);
+  const at = afterScope.indexOf("@");
+  const slash = afterScope.indexOf("/");
+  const prefix = scopeEnd === 0 ? "" : key.slice(0, scopeEnd + 1);
+  if (at > 0 && (slash === -1 || at < slash)) {
+    return { name: prefix + afterScope.slice(0, at), version: afterScope.slice(at + 1) };
+  }
+  if (slash > 0) {
+    return { name: prefix + afterScope.slice(0, slash), version: afterScope.slice(slash + 1) };
+  }
+  return void 0;
+}
+function stripPeers(version) {
+  const paren = version.indexOf("(");
+  const base = paren === -1 ? version : version.slice(0, paren);
+  const underscore = base.indexOf("_");
+  return underscore === -1 ? base : base.slice(0, underscore);
+}
+
+// packages/core/src/parse/yarn-lock.ts
+function parseYarnLock(text) {
+  if (!text || typeof text !== "string") {
+    return { specs: [], skipped: [] };
+  }
+  try {
+    const out = new LockCollector();
+    let block;
+    let entries = 0;
+    let recognized = false;
+    const flush = () => {
+      if (block) {
+        entries += flushBlock(out, block);
+      }
+      block = void 0;
+    };
+    for (const line of text.split(/\r?\n/)) {
+      if (/^# yarn lockfile v1\s*$/.test(line) || /^__metadata:\s*$/.test(line)) {
+        recognized = true;
+      }
+      if (/^\S/.test(line)) {
+        flush();
+        if (!line.startsWith("#") && line.trimEnd().endsWith(":")) {
+          block = { descriptors: headerDescriptors(line.trimEnd().slice(0, -1)) };
+        }
+        continue;
+      }
+      if (!block) continue;
+      const version = /^ {2}version:?\s+"?([^"\s]+)"?\s*$/.exec(line);
+      if (version) block.version = version[1];
+      const resolved = /^ {2}resolved:?\s+"?([^"\s]+)"?\s*$/.exec(line);
+      if (resolved) block.resolved = resolved[1];
+    }
+    flush();
+    if (!recognized && entries === 0) {
+      return {
+        specs: [],
+        skipped: [],
+        error: 'Not a yarn.lock: no "# yarn lockfile v1" header, __metadata block or entries found'
+      };
+    }
+    return out.result;
+  } catch {
+    return { specs: [], skipped: [], error: "Unexpected error parsing yarn.lock" };
+  }
+}
+function headerDescriptors(header) {
+  return (header.match(/"[^"]*"|[^,\s]+/g) ?? []).map((d) => d.replace(/^"(.*)"$/, "$1"));
+}
+function splitDescriptor(descriptor) {
+  const at = descriptor.indexOf("@", 1);
+  if (at === -1) return void 0;
+  return { name: descriptor.slice(0, at), range: descriptor.slice(at + 1) };
+}
+function flushBlock(out, block) {
+  const parts = block.descriptors.map(splitDescriptor);
+  const first = parts.find((p) => p !== void 0);
+  if (!first) return 0;
+  for (const descriptor of block.descriptors) {
+    const reason = nonRegistryReason2(descriptor);
+    if (reason) {
+      out.skip(descriptor, reason);
+      return 1;
+    }
+  }
+  const resolvedReason = block.resolved ? nonRegistryReason2(block.resolved) : void 0;
+  if (resolvedReason === "git-url") {
+    out.skip(block.descriptors[0], "git-url");
+    return 1;
+  }
+  if (/^[\w.-]+\/[\w.-]+(?:#.*)?$/.test(first.range)) {
+    out.skip(block.descriptors[0], "git-url");
+    return 1;
+  }
+  if (!block.version) return 1;
+  const alias = first.range.startsWith("npm:") ? resolveAlias(block.descriptors[0]) : null;
+  out.add(alias && alias.range !== void 0 ? alias.name : first.name, block.version);
+  return 1;
+}
+
 // packages/core/src/sources/sha1.ts
 function sha1Hex(input) {
   const bytes = new TextEncoder().encode(input);
@@ -5663,7 +5861,9 @@ Usage:
     Check package specs from command line
 
   graveward scan <file> [options]
-    Scan package.json or package-lock.json
+    Scan package.json, package-lock.json, pnpm-lock.yaml or yarn.lock
+    Without a file: the first of package-lock.json, pnpm-lock.yaml, yarn.lock,
+    package.json in the current directory
 
   graveward hook
     Read Kiro PreToolUse JSON from stdin and check install commands
@@ -5677,6 +5877,9 @@ Examples:
   graveward check request@^2.0.0
   graveward scan package.json
   graveward scan package-lock.json
+  graveward scan pnpm-lock.yaml
+  graveward scan yarn.lock
+  graveward scan
   cat hook-input.json | graveward hook
 `);
 }
@@ -5704,11 +5907,13 @@ async function handleCheck(specs) {
   return finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
 }
 async function handleScan(args) {
-  if (args.length === 0) {
-    console.error("Error: scan command requires a file path");
+  const filePath = args.find((a) => !a.startsWith("-")) ?? await findManifest();
+  if (!filePath) {
+    console.error(
+      `Error: scan command requires a file path, and none of ${MANIFEST_FILES.join(", ")} is in the current directory`
+    );
     return finish(EXIT_ERROR);
   }
-  const filePath = args[0];
   let content;
   try {
     content = await readFile3(filePath, "utf8");
@@ -5721,7 +5926,7 @@ async function handleScan(args) {
     return finish(EXIT_ERROR);
   }
   const isLock = filePath.endsWith("package-lock.json") || filePath.endsWith("package-lock");
-  const parsed = isLock ? parsePackageLock(content) : parsePackageJson(content, await readProjectContext(dirname2(resolve3(filePath))));
+  const parsed = isLock ? parsePackageLock(content) : filePath.endsWith("pnpm-lock.yaml") ? parsePnpmLock(content) : filePath.endsWith("yarn.lock") ? parseYarnLock(content) : parsePackageJson(content, await readProjectContext(dirname2(resolve3(filePath))));
   if (parsed.error) {
     console.error(`Error: ${filePath}: ${parsed.error}`);
     return finish(EXIT_ERROR);
@@ -5730,6 +5935,17 @@ async function handleScan(args) {
   outputResults(results);
   outputSkipped(parsed.skipped, results.length);
   return finish(results.some((r) => r.action === "BLOCK") ? EXIT_BLOCK : EXIT_OK);
+}
+var MANIFEST_FILES = ["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "package.json"];
+async function findManifest() {
+  for (const file of MANIFEST_FILES) {
+    try {
+      await access2(file);
+      return file;
+    } catch {
+    }
+  }
+  return void 0;
 }
 var SKIP_TEXT = {
   "local-path": "local-path",

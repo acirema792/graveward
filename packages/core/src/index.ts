@@ -21,6 +21,8 @@ export { stripComments, stripHeredocs } from './parse/shell.js';
 export { MAX_COMMAND_LENGTH } from './parse/dynamic.js';
 export { parsePackageJson } from './parse/package-json.js';
 export { parsePackageLock } from './parse/package-lock.js';
+export { parsePnpmLock } from './parse/pnpm-lock.js';
+export { parseYarnLock } from './parse/yarn-lock.js';
 export { buildDepTree, type DepTree, type DepInfo } from './parse/dep-graph.js';
 export { parseSpec, formatSpec } from './parse/npm-spec.js';
 
