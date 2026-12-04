@@ -7,3 +7,5 @@
 2026-12-03 15:37 -05 round 2 closed: 11 findings fixed+verified (all first attempt); merged main: 719 tests, 54/54, 41/41 stable x2, 0 false blocks
 2026-12-03 17:34 -05 round 3 closed: score 8.0; 9 findings fixed (2 needed a second attempt); loop stopped at max rounds. main: 778 tests, 54/54, 41/41, 0 false blocks
 2026-12-03 20:55 -05 round 4 opened at the owner's request; baseline @ ac3cf3a: 778 tests, 54/54, 41/41, 0 false blocks; test machinery added to protected paths
+2026-12-03 21:10 -05 round 4 audits (noise pair on cbf4bdd): 8.2 and 8.1 -> noise ~ +/-0.1; findings queued to Kiro sessions E4 (engine), P4 (hook), W5 (web)
+2026-12-03 23:21 -05 Kiro sessions done: E4 3 commits (116 min), P4 1 commit (19 min), W5 4 commits (26 min); no protected paths touched; 3 verifiers launched (default REJECT, reward-hacking checks)

@@ -1,0 +1,215 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+I'll start by reading the constraints, steering and audits.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the failing tests for R4-W2.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+All four findings are done and committed. `node scripts/gate.mjs` exited 0 after each one, and so did `npm run build -w web`. I wrote each failing test first and watched it fail.
+
+| Finding | Commit | Files |
+|---|---|---|
+| R4-W1 | `4f57a48` | `scene-layout.ts`, `graveyard-scene.tsx`, new `backdrop.tsx`, `stones.css`, new `dense-scene.test.ts`, new `dense-scene-dom.test.tsx` |
+| R4-W2 | `a430602` | `summary.ts`, `ledger.tsx`, `ledger.css`, `autopsy-drawer.tsx`, `rules-of-the-coroner.tsx`, `about.tsx`, `ward/snippets.ts`, `results.test.ts`, `summary-copy.test.ts`, new `r4-copy.test.tsx` |
+| R4-W3 | `7f9dda7` | `pages/graveyard.tsx`, `state/app-state.ts`, new `r4-hash-change.test.tsx` |
+| R4-W4 | `f635cee` | `graveyard-scene.tsx`, `recorded-preview.tsx`, `use-narrow.ts`, `scene.css`, `layout.css`, new `r4-mobile.test.tsx` |
+
+**What each one does**
+- **R4-W1:**
+  - **Line pitch:** each line now sits above the tallest stone in front of it plus its label height, so no label is covered by a nearer stone. A property test over random stone sets checks that, and that nothing leaves the frame.
+  - **Dense scenes:** above 4 lines, stones shrink to a floor of 0.5 and the scene grows taller. Back-line names then appear only on hover or focus, drawn in a top layer, and the full name stays in `<title>`.
+  - **Scene size:** a 26-stone, single-row scene is about 690 units tall at the lowest stone height. A 60-package scene is about 1,040.
+  - **File split:** I moved `Backdrop` into its own file because `graveyard-scene.tsx` went over the 310-line limit.
+- **R4-W2:**
+  - **Summary sentence:** it now reads "5 must be stopped at the gate — 2 with an alternative named". When nothing is left to warn about, it ends "and nothing else needs resurrection" instead of "0 need resurrection".
+  - **Alternative label:** allowed rows say "Alternative" in the ledger cell and the drawer heading.
+  - **Article helper:** `withArticle` fixes "an unlit candle" in the legend and the drawer. It is exported from `autopsy-drawer.tsx` to stay within the 10-file limit.
+  - **About page:** the text now describes the dated recorded graveyard shown on first load.
+  - **Ward hook:** the timeout is 30.
+- **R4-W3:** a changed hash that differs from the input on screen now clears the view and digs the new input. A late answer from an interrupted dig is ignored. A hash equal to the current input is ignored.
+- **R4-W4:** below 480 px, the nav is more compact. A non-focusable, `aria-hidden` scene strip that scrolls sideways sits above the recorded cards. At 375 px a test confirms the strip, the cards and the reduced-motion CSS.
+
+**Expected values I changed in existing tests**
+- **R4-W2 sentence format:** it adds a second number, so I updated the old R3-7b expectations in `summary-copy.test.ts`. The two property tests that asserted the sentence's digits are now `[BLOCK, named if any, WARN unless 0 beside blocked rows]`, with `named` checked against the ledger rows.
+- **Left alone:** the "A quiet night" sentence, the "3…, 9 need resurrection" sentence and the "1 needs resurrection" sentence are unchanged.
+
+**Assumptions and gaps**
+- I kept the ledger column header as "Resurrection", because it spans all rows. Allowed rows get an "Alternative" tag in the cell and a card label.
+- A hash that is present on the first page load still only fills the input box. Only a later change digs.
+- `loop/audits/round-4a.md` and `round-4b.md` don't exist in the repo, so I worked from the prompt alone.
+- No `.kiro/logs/r4-blocked.md` was needed.
+- I didn't touch `web/vite.config.ts`, `eval/`, the gate script or any `test` script.
+
+real	25m33.401s
+user	8m5.174s
+sys	1m42.191s
+EXIT 0
